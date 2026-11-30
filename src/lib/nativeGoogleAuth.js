@@ -1,8 +1,8 @@
 import { supabase } from '@/utils/supabaseClient';
 
 /**
- * Chrome no entrega un salto directo a `dralo://`. Supabase vuelve a esta
- * página https y desde ahí se abre la app, que ya tiene el verificador.
+ * Supabase vuelve a esta página https, que abre la app con el código y ofrece
+ * un botón si Chrome no la abre solo. El verificador se queda en la app.
  */
 export const NATIVE_GOOGLE_CALLBACK = 'https://www.dralo.es/auth/app-return';
 const ANDROID_PACKAGE = 'es.dralo.academy';
@@ -34,10 +34,11 @@ export function isNativeCapacitorApp() {
   return String(window.navigator?.userAgent || '').includes('DraloApp');
 }
 
-function capacitorPlugin(name) {
-  const cap = typeof window !== 'undefined' ? window.Capacitor : null;
-  if (!cap?.registerPlugin || !isNativeCapacitorApp()) return null;
-  return cap.registerPlugin(name);
+/** Puente que inyecta la app. No trae `registerPlugin`, solo `nativePromise` y `addListener`. */
+function nativeBridge() {
+  if (typeof window === 'undefined' || !isNativeCapacitorApp()) return null;
+  const cap = window.Capacitor;
+  return cap?.nativePromise ? cap : null;
 }
 
 /**
@@ -87,16 +88,11 @@ export async function prepareGoogleOAuthUrl(redirectTo) {
 }
 
 async function openInSystemBrowser(url) {
-  const cap = typeof window !== 'undefined' ? window.Capacitor : null;
-  if (cap?.nativePromise && isNativeCapacitorApp()) {
-    await cap.nativePromise('Browser', 'open', { url });
-    return;
-  }
-  const browser = capacitorPlugin('Browser');
-  if (!browser?.open) {
+  const cap = nativeBridge();
+  if (!cap) {
     throw new Error('Actualiza la app para entrar con Google.');
   }
-  await browser.open({ url });
+  await cap.nativePromise('Browser', 'open', { url });
 }
 
 /** Abre Google en Chrome. El WebView de Android no puede hacer este acceso. */
@@ -105,54 +101,65 @@ export async function startNativeGoogleOAuth() {
   await openInSystemBrowser(url);
 }
 
-async function closeAuthBrowser() {
-  const cap = typeof window !== 'undefined' ? window.Capacitor : null;
+/**
+ * En Android la vuelta `dralo://` ya pone la app delante de Chrome, y cerrar
+ * la pestaña mientras se destruye puede volver a abrirla. Solo iOS la cierra.
+ */
+async function closeAuthBrowser(cap) {
+  if (cap.getPlatform?.() !== 'ios') return;
   try {
-    if (cap?.nativePromise && isNativeCapacitorApp()) {
-      await cap.nativePromise('Browser', 'close', {});
-      return;
-    }
-    const browser = capacitorPlugin('Browser');
-    if (!browser?.close) return;
-    await browser.close();
+    await cap.nativePromise('Browser', 'close', {});
   } catch {
     /* la pestaña ya se cerró al volver a la app */
   }
 }
 
+const LAUNCH_RETURN_KEY = 'dralo_native_google_launch';
+
+/** La dirección que arrancó la app se repite en cada carga: solo vale la primera vez. */
+function isNewLaunchUrl(url) {
+  try {
+    if (window.sessionStorage.getItem(LAUNCH_RETURN_KEY) === url) return false;
+    window.sessionStorage.setItem(LAUNCH_RETURN_KEY, url);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /** Escucha la vuelta `dralo://` y completa el acceso en la misma sesión de la app. */
 export function listenForNativeGoogleReturn() {
-  const app = capacitorPlugin('App');
-  if (!app?.addListener) return () => {};
+  const cap = nativeBridge();
+  if (!cap?.addListener) return () => {};
 
-  let remove = () => {};
   let stopped = false;
-  const seen = new Set();
+  let opened = '';
 
   const handle = (url) => {
     const target = nativeAuthCallbackTarget(url);
-    if (!target || seen.has(target)) return;
-    seen.add(target);
-    void closeAuthBrowser().finally(() => {
+    if (!target || stopped || target === opened) return;
+    opened = target;
+    void closeAuthBrowser(cap).finally(() => {
       if (!stopped) window.location.replace(target);
     });
   };
 
-  app.addListener('appUrlOpen', (event) => {
+  const listener = cap.addListener('App', 'appUrlOpen', (event) => {
     if (event?.url) handle(event.url);
-  }).then((listener) => {
-    remove = () => listener?.remove?.();
-    if (stopped) remove();
-  }).catch(() => {});
+  });
 
-  if (app.getLaunchUrl) {
-    app.getLaunchUrl().then((launch) => {
-      if (launch?.url) handle(launch.url);
-    }).catch(() => {});
-  }
+  cap.nativePromise('App', 'getLaunchUrl', {})
+    .then((launch) => {
+      if (launch?.url && nativeAuthCallbackTarget(launch.url) && isNewLaunchUrl(launch.url)) {
+        handle(launch.url);
+      }
+    })
+    .catch(() => {});
 
   return () => {
     stopped = true;
-    remove();
+    Promise.resolve(listener)
+      .then((subscription) => subscription?.remove?.())
+      .catch(() => {});
   };
 }

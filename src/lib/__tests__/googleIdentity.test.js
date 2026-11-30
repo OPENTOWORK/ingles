@@ -2,7 +2,11 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { webcrypto } from 'node:crypto';
 import { getGoogleClientId, createGoogleIdTokenNonce } from '@/lib/googleIdentity.js';
-import { nativeAppReturnLinks, nativeAuthCallbackTarget } from '@/lib/nativeGoogleAuth.js';
+import {
+  listenForNativeGoogleReturn,
+  nativeAppReturnLinks,
+  nativeAuthCallbackTarget,
+} from '@/lib/nativeGoogleAuth.js';
 import {
   googleSignInUrlWithoutAppRedirect,
   isSupabaseGoogleAuthorizeUrl,
@@ -74,5 +78,52 @@ describe('native google return', () => {
     );
     assert.equal(nativeAuthCallbackTarget('https://www.dralo.es/auth/callback/?code=abc'), null);
     assert.equal(nativeAuthCallbackTarget('dralo://billing/callback?code=abc'), null);
+  });
+
+  it('listens through the bridge the app injects, which has no registerPlugin', async () => {
+    const storage = new Map();
+    const replaced = [];
+    const nativeCalls = [];
+    let onUrlOpen = null;
+    globalThis.window = {
+      navigator: { userAgent: 'Mozilla/5.0 DraloApp' },
+      location: { replace: (url) => replaced.push(url) },
+      sessionStorage: {
+        getItem: (key) => (storage.has(key) ? storage.get(key) : null),
+        setItem: (key, value) => storage.set(key, String(value)),
+      },
+      Capacitor: {
+        isNativePlatform: () => true,
+        getPlatform: () => 'android',
+        addListener: (plugin, eventName, callback) => {
+          nativeCalls.push(`${plugin}.${eventName}`);
+          onUrlOpen = callback;
+          return { remove: async () => {} };
+        },
+        nativePromise: async (plugin, method) => {
+          nativeCalls.push(`${plugin}.${method}`);
+          return method === 'getLaunchUrl' ? { url: 'dralo://auth/callback?code=launch' } : {};
+        },
+      },
+    };
+    const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
+    try {
+      const stop = listenForNativeGoogleReturn();
+      await settle();
+      assert.deepEqual(replaced, ['/auth/callback/?code=launch']);
+
+      onUrlOpen({ url: 'dralo://auth/callback?code=fresh' });
+      await settle();
+      assert.deepEqual(replaced, ['/auth/callback/?code=launch', '/auth/callback/?code=fresh']);
+      stop();
+
+      listenForNativeGoogleReturn();
+      await settle();
+      assert.equal(replaced.length, 2, 'the launch url must not reload every page');
+      assert.ok(nativeCalls.includes('App.appUrlOpen'));
+      assert.equal(nativeCalls.includes('Browser.close'), false);
+    } finally {
+      delete globalThis.window;
+    }
   });
 });
