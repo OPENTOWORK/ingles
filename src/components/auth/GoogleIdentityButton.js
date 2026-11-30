@@ -7,8 +7,7 @@ import {
   loadGoogleIdentityScript,
 } from '@/lib/googleIdentity';
 import { isDraloAppSurface } from '@/lib/draloAppShell';
-import { isNativeCapacitorApp, startNativeGoogleOAuth } from '@/lib/nativeGoogleAuth';
-import { supabase } from '@/utils/supabaseClient';
+import { isNativeCapacitorApp, prepareGoogleOAuthUrl, startNativeGoogleOAuth } from '@/lib/nativeGoogleAuth';
 import { useReadingNightMode } from '@/hooks/useReadingNightMode';
 import styles from './GoogleIdentityButton.module.css';
 
@@ -35,14 +34,7 @@ async function startGoogleRedirect() {
     const value = current.get(key);
     if (value) redirectTo.searchParams.set(key, value);
   }
-  const { error } = await supabase.auth.signInWithOAuth({
-    provider: 'google',
-    options: {
-      redirectTo: redirectTo.toString(),
-      queryParams: { prompt: 'select_account' },
-    },
-  });
-  if (error) throw error;
+  window.location.assign(await prepareGoogleOAuthUrl(redirectTo.toString()));
 }
 
 export default function GoogleIdentityButton({

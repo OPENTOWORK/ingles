@@ -36,20 +36,41 @@ export function nativeAuthCallbackTarget(url) {
   return `/auth/callback/${parsed.search}${parsed.hash}`;
 }
 
-/** Abre Google en Chrome. El WebView de Android no puede hacer este acceso. */
-export async function startNativeGoogleOAuth() {
+/**
+ * Prepara el acceso y devuelve la dirección de Google ya limpia.
+ * `redirect_to` se queda en Supabase, no en la petición que ve Google.
+ */
+export async function prepareGoogleOAuthUrl(redirectTo) {
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: 'google',
     options: {
-      redirectTo: NATIVE_GOOGLE_CALLBACK,
+      redirectTo,
       skipBrowserRedirect: true,
       queryParams: { prompt: 'select_account' },
     },
   });
   if (error) throw error;
-  const url = data?.url;
-  if (!url) throw new Error('Google no devolvió la dirección de acceso.');
+  const authorizeUrl = data?.url;
+  if (!authorizeUrl) throw new Error('Google no devolvió la dirección de acceso.');
 
+  const response = await fetch('/api/auth/google-authorize', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ url: authorizeUrl }),
+  });
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok || !payload?.url) {
+    throw new Error(payload?.error || 'No se pudo abrir Google.');
+  }
+  return payload.url;
+}
+
+async function openInSystemBrowser(url) {
+  const cap = typeof window !== 'undefined' ? window.Capacitor : null;
+  if (cap?.nativePromise && isNativeCapacitorApp()) {
+    await cap.nativePromise('Browser', 'open', { url });
+    return;
+  }
   const browser = capacitorPlugin('Browser');
   if (!browser?.open) {
     throw new Error('Actualiza la app para entrar con Google.');
@@ -57,10 +78,21 @@ export async function startNativeGoogleOAuth() {
   await browser.open({ url });
 }
 
+/** Abre Google en Chrome. El WebView de Android no puede hacer este acceso. */
+export async function startNativeGoogleOAuth() {
+  const url = await prepareGoogleOAuthUrl(NATIVE_GOOGLE_CALLBACK);
+  await openInSystemBrowser(url);
+}
+
 async function closeAuthBrowser() {
-  const browser = capacitorPlugin('Browser');
-  if (!browser?.close) return;
+  const cap = typeof window !== 'undefined' ? window.Capacitor : null;
   try {
+    if (cap?.nativePromise && isNativeCapacitorApp()) {
+      await cap.nativePromise('Browser', 'close', {});
+      return;
+    }
+    const browser = capacitorPlugin('Browser');
+    if (!browser?.close) return;
     await browser.close();
   } catch {
     /* la pestaña ya se cerró al volver a la app */

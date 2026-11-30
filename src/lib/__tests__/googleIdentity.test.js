@@ -3,6 +3,10 @@ import { describe, it } from 'node:test';
 import { webcrypto } from 'node:crypto';
 import { getGoogleClientId, createGoogleIdTokenNonce } from '@/lib/googleIdentity.js';
 import { nativeAuthCallbackTarget } from '@/lib/nativeGoogleAuth.js';
+import {
+  googleSignInUrlWithoutAppRedirect,
+  isSupabaseGoogleAuthorizeUrl,
+} from '@/lib/googleOAuthUrl.js';
 
 if (!globalThis.crypto) {
   globalThis.crypto = webcrypto;
@@ -19,6 +23,32 @@ describe('googleIdentity', () => {
     assert.ok(nonce.length > 20);
     assert.match(hashedNonce, /^[a-f0-9]{64}$/);
     assert.notEqual(nonce, hashedNonce);
+  });
+});
+
+describe('google authorize url', () => {
+  const supabaseUrl = 'https://qnazrzvwvkwhkfbqsbmr.supabase.co';
+
+  it('accepts the project authorize url and drops redirect_to before Google sees it', () => {
+    const authorize =
+      `${supabaseUrl}/auth/v1/authorize?provider=google&redirect_to=` +
+      encodeURIComponent('dralo://auth/callback');
+    assert.equal(isSupabaseGoogleAuthorizeUrl(authorize, supabaseUrl), true);
+    assert.equal(
+      isSupabaseGoogleAuthorizeUrl(`${supabaseUrl}/auth/v1/authorize?provider=github`, supabaseUrl),
+      false,
+    );
+
+    const dirty = new URL('https://accounts.google.com/o/oauth2/v2/auth');
+    dirty.searchParams.set('client_id', 'abc');
+    dirty.searchParams.set('redirect_uri', `${supabaseUrl}/auth/v1/callback`);
+    dirty.searchParams.set('redirect_to', 'dralo://auth/callback');
+    dirty.searchParams.set('state', 'flow');
+    const clean = new URL(googleSignInUrlWithoutAppRedirect(dirty.toString()));
+    assert.equal(clean.searchParams.get('redirect_to'), null);
+    assert.equal(clean.searchParams.get('redirect_uri'), `${supabaseUrl}/auth/v1/callback`);
+    assert.equal(clean.searchParams.get('state'), 'flow');
+    assert.throws(() => googleSignInUrlWithoutAppRedirect('https://evil.example/o/oauth2/v2/auth'));
   });
 });
 
