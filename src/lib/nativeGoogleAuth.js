@@ -43,19 +43,13 @@ function nativeBridge() {
 
 /**
  * Parte de `dralo://auth/callback` que hay que llevar a `/auth/callback/`.
- * Devuelve null si la dirección no es la vuelta del acceso.
+ * Devuelve null si la dirección no es la vuelta del acceso. No usa `new URL`
+ * porque los WebView antiguos dejan vacío el host de `dralo://auth/...`.
  */
 export function nativeAuthCallbackTarget(url) {
-  let parsed;
-  try {
-    parsed = new URL(String(url || ''));
-  } catch {
-    return null;
-  }
-  if (parsed.protocol !== 'dralo:' || parsed.hostname !== 'auth') return null;
-  const path = parsed.pathname.replace(/\/+$/, '') || '/';
-  if (path !== '/callback') return null;
-  return `/auth/callback/${parsed.search}${parsed.hash}`;
+  const match = /^dralo:\/\/auth\/callback\/?(\?[^#]*)?(#.*)?$/i.exec(String(url || ''));
+  if (!match) return null;
+  return `/auth/callback/${match[1] || ''}${match[2] || ''}`;
 }
 
 /**

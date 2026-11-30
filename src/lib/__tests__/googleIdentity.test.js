@@ -76,8 +76,13 @@ describe('native google return', () => {
       nativeAuthCallbackTarget('dralo://auth/callback?error=access_denied#error'),
       '/auth/callback/?error=access_denied#error',
     );
+    assert.equal(
+      nativeAuthCallbackTarget('dralo://auth/callback/?code=abc'),
+      '/auth/callback/?code=abc',
+    );
     assert.equal(nativeAuthCallbackTarget('https://www.dralo.es/auth/callback/?code=abc'), null);
     assert.equal(nativeAuthCallbackTarget('dralo://billing/callback?code=abc'), null);
+    assert.equal(nativeAuthCallbackTarget('dralo://auth/callbacks?code=abc'), null);
   });
 
   it('listens through the bridge the app injects, which has no registerPlugin', async () => {
