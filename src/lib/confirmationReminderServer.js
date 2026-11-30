@@ -119,7 +119,7 @@ export async function runConfirmationReminders(adminClient) {
           type: 'signup',
           email,
           origin,
-          next: '/exam-practice/b2/exam-reading-and-use-of-english',
+          next: '/ejercicios-b2-first/reading-and-use-of-english',
         });
 
         if (link.alreadyRegistered || !link.url) {

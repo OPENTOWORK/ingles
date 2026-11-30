@@ -16,12 +16,20 @@ function ensureHistoryPatch() {
   const { pushState, replaceState } = window.history;
   window.history.pushState = function patchedPushState(...args) {
     const result = pushState.apply(this, args);
-    notifySearchChange();
+    try {
+      notifySearchChange();
+    } catch {
+      /* un listener no debe romper la navegación */
+    }
     return result;
   };
   window.history.replaceState = function patchedReplaceState(...args) {
     const result = replaceState.apply(this, args);
-    notifySearchChange();
+    try {
+      notifySearchChange();
+    } catch {
+      /* un listener no debe romper la navegación */
+    }
     return result;
   };
 }

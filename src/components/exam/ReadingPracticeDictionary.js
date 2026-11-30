@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { buildClientApiUrl } from '@/utils/clientApiUrl';
 import { supabase } from '@/utils/supabaseClient';
@@ -84,6 +84,8 @@ function ReadingPracticeDictionaryLive({ lang = 'en', alwaysOn = false }) {
   const [popup, setPopup] = useState(null);
   const hideTimer = useRef(0);
   const requestId = useRef(0);
+
+  useLayoutEffect(() => () => clearUnderline(), []);
 
   const dismiss = useCallback(() => {
     window.clearTimeout(hideTimer.current);

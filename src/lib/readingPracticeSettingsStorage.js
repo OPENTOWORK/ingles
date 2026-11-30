@@ -49,6 +49,7 @@ export function isReadingPracticePath(pathname = '') {
   if (!pathname) return false;
   return (
     pathname.includes('/exam-reading-and-use-of-english') ||
+    pathname.includes('/ejercicios-b2-first/reading-and-use-of-english') ||
     pathname.includes('/exam-reading')
   );
 }

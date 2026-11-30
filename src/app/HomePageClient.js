@@ -104,7 +104,7 @@ export default function HomePageClient() {
                 ))}
               </ul>
               <div className="home-hero__cta">
-                <Link href="/exam-practice/b2/exam-reading-and-use-of-english/?examen=1" className="home-cta__btn home-cta__btn--inline home-cta__btn--start">
+                <Link href="/ejercicios-b2-first/reading-and-use-of-english/part-1-multiple-choice-cloze/" data-cta-source="home" className="home-cta__btn home-cta__btn--inline home-cta__btn--start">
                   Start practising
                 </Link>
               </div>

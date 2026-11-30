@@ -1,3 +1,4 @@
+import { B2_RUOE_PAPER_PATH } from '@/data/b2FirstExerciseRoutes';
 import { LEVEL_EXAM_SECTION_RANGES } from '@/data/levelExamPartMap';
 import { LEVEL_SECTION_PRACTICE_HREF } from '@/data/nivelesLevelHub';
 
@@ -6,7 +7,7 @@ export const B2_EXAM_MODULES = [
   {
     partMin: 1,
     partMax: 7,
-    href: '/niveles/b2/exam-reading-and-use-of-english',
+    href: B2_RUOE_PAPER_PATH,
     title: 'Reading and Use of English',
   },
   {

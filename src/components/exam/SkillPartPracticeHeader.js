@@ -13,13 +13,15 @@ export default function SkillPartPracticeHeader({
   testSelector = null,
   titleActions = null,
   unlockHint = null,
+  headingAs = 'h1',
 }) {
+  const TitleTag = headingAs === 'h2' ? 'h2' : 'h1';
   const { compactToolbar, testLabel } = useExamPracticeSidebarSlots();
   if (compactToolbar) {
     return (
       <div className="levels-exam-split-card__title-row levels-exam-split-card__title-row--title-mode">
         <div className="levels-exam-split-card__part-title-block">
-          <h1 className="levels-exam-split-card__part-title">{[title, subtitle].filter(Boolean).join(' - ')}</h1>
+          <TitleTag className="levels-exam-split-card__part-title">{[title, subtitle].filter(Boolean).join(' - ')}</TitleTag>
           {testSelector || (exerciseLabel || testLabel ? (
             <p className="practice-exercise-test-label" title={unlockHint || undefined}>{exerciseLabel || testLabel}</p>
           ) : null)}
@@ -48,9 +50,9 @@ export default function SkillPartPracticeHeader({
             </p>
           ) : null}
           {subtitle ? (
-            <h1 className="levels-exam-split-card__part-title">{subtitle}</h1>
+            <TitleTag className="levels-exam-split-card__part-title">{subtitle}</TitleTag>
           ) : title ? (
-            <h1 className="levels-exam-split-card__part-title">{title}</h1>
+            <TitleTag className="levels-exam-split-card__part-title">{title}</TitleTag>
           ) : null}
         </div>
       ) : null}

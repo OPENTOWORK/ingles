@@ -25,8 +25,8 @@ const VALID_TYPES = ['signup', 'magiclink', 'recovery', 'invite', 'email', 'emai
 
 const DEFAULT_NEXT_BY_TYPE = {
   recovery: '/update-password',
-  signup: '/exam-practice/b2/exam-reading-and-use-of-english',
-  magiclink: '/exam-practice/b2/exam-reading-and-use-of-english',
+  signup: '/ejercicios-b2-first/reading-and-use-of-english',
+  magiclink: '/ejercicios-b2-first/reading-and-use-of-english',
   invite: '/perfil',
   email: '/perfil',
   email_change: '/perfil',

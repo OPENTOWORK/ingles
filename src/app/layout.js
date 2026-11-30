@@ -12,12 +12,14 @@ import '@/styles/navidad.css';
 import '@/styles/site-theme-picker.css';
 import Script from 'next/script';
 import ClientAppProviders from './ClientAppProviders';
+import ClientErrorListener from '@/components/analytics/ClientErrorListener';
 import { AccessibilityProvider } from '@/components/AccessibilityProvider';
 import { SITE_URL, SOCIAL_SHARE } from '@/lib/siteSeo';
 import { SESSION_HINT_BOOT_SCRIPT } from '@/lib/sessionHint';
 import { DRALO_APP_BOOT_SCRIPT } from '@/lib/draloAppShell';
 import { SITE_THEME_BOOT_SCRIPT } from '@/lib/siteTheme';
 import { landingFont } from '@/components/home/landing/landingFont';
+import { ATTRIBUTION_BOOT_SCRIPT, CHUNK_RELOAD_SCRIPT } from '@/lib/attributionBoot';
 import {
   DRALO_APP_ICON_SRC,
   DRALO_APPLE_TOUCH_ICON_PATH,
@@ -105,6 +107,8 @@ export default function RootLayout({ children }) {
     <html lang="es" className={landingFont.variable} suppressHydrationWarning>
       <head>
         <script id="session-hint-boot" dangerouslySetInnerHTML={{ __html: SESSION_HINT_BOOT_SCRIPT }} />
+        <script id="attribution-boot" dangerouslySetInnerHTML={{ __html: ATTRIBUTION_BOOT_SCRIPT }} />
+        <script id="chunk-reload" dangerouslySetInnerHTML={{ __html: CHUNK_RELOAD_SCRIPT }} />
         <script id="dralo-app-boot" dangerouslySetInnerHTML={{ __html: DRALO_APP_BOOT_SCRIPT }} />
         <script id="site-theme-boot" dangerouslySetInnerHTML={{ __html: SITE_THEME_BOOT_SCRIPT }} />
         <link rel="preconnect" href="https://qnazrzvwvkwhkfbqsbmr.supabase.co" crossOrigin="" />
@@ -112,7 +116,7 @@ export default function RootLayout({ children }) {
         <link rel="ard" href="/.well-known/ard.json" type="application/json" />
         <link rel="ai-catalog" href="/.well-known/ai-catalog.json" type="application/json" />
         {ENABLE_MARKETING_TAGS ? (
-          <Script id="gtm-init" strategy="afterInteractive">
+          <Script id="gtm-init" strategy="lazyOnload">
             {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
@@ -124,9 +128,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <>
             <Script
               src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-              strategy="afterInteractive"
+              strategy="lazyOnload"
             />
-            <Script id="google-analytics-gtag" strategy="afterInteractive">
+            <Script id="google-analytics-gtag" strategy="lazyOnload">
               {`
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){dataLayer.push(arguments);}
@@ -157,6 +161,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           dangerouslySetInnerHTML={{ __html: JSON.stringify(SITE_JSON_LD) }}
         />
         <AccessibilityProvider>
+          <ClientErrorListener />
           <ClientAppProviders>{children}</ClientAppProviders>
         </AccessibilityProvider>
       </body>

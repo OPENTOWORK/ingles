@@ -4,12 +4,13 @@
  * Shared paper part chooser: responsive cards on desktop and mobile.
  */
 
-function StepShell({ eyebrow, title, children }) {
+function StepShell({ eyebrow, title, children, headingAs = 'h1' }) {
+  const TitleTag = headingAs === 'h2' ? 'h2' : 'h1';
   return (
     <div className="phone-practice-step">
       <div className="phone-practice-step__head">
         {eyebrow ? <p className="phone-practice-step__eyebrow">{eyebrow}</p> : null}
-        <h1 className="phone-practice-step__title">{title}</h1>
+        <TitleTag className="phone-practice-step__title">{title}</TitleTag>
       </div>
       {children}
     </div>
@@ -22,11 +23,12 @@ export function ExamPracticePhonePartPicker({
   selectedPartId = null,
   onSelect,
   lang = 'en',
+  headingAs = 'h1',
 }) {
   const isEn = lang !== 'es';
 
   return (
-    <StepShell eyebrow={eyebrow} title={isEn ? 'Choose a part' : 'Elige una parte'}>
+    <StepShell eyebrow={eyebrow} headingAs={headingAs} title={isEn ? 'Choose a part' : 'Elige una parte'}>
       <ul className="phone-practice-step__list">
         {items.map((item) => (
           <li key={item.id}>
@@ -89,10 +91,10 @@ export function ExamPracticePhoneInstructions({
   );
 }
 
-export function ExamPracticePhoneStepLoading({ eyebrow, lang = 'en' }) {
+export function ExamPracticePhoneStepLoading({ eyebrow, lang = 'en', headingAs = 'h1' }) {
   const isEn = lang !== 'es';
   return (
-    <StepShell eyebrow={eyebrow} title={isEn ? 'Choose a part' : 'Elige una parte'}>
+    <StepShell eyebrow={eyebrow} headingAs={headingAs} title={isEn ? 'Choose a part' : 'Elige una parte'}>
       <p className="phone-practice-step__empty">{isEn ? 'Loading…' : 'Cargando…'}</p>
     </StepShell>
   );

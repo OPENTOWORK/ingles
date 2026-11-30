@@ -123,8 +123,8 @@ const DRALO_TOOLS = [
     title: 'Grammar Coach y Pronunciation Coach',
     text: 'Refuerzan justo los puntos débiles detectados en tu práctica.',
     links: [
-      { href: '/exam-practice/b2/exam-reading-and-use-of-english/?examen=1', label: 'Grammar Coach' },
-      { href: '/exam-practice/b2/exam-reading-and-use-of-english/?examen=1', label: 'Pronunciation Coach' },
+      { href: '/ejercicios-b2-first/reading-and-use-of-english/', label: 'Grammar Coach' },
+      { href: '/ejercicios-b2-first/reading-and-use-of-english/', label: 'Pronunciation Coach' },
     ],
   },
 ];
@@ -157,13 +157,15 @@ const FAQ_ITEMS = [
   },
 ];
 
-const READING_TEST_1_PATH = '/exam-practice/b2/exam-reading-and-use-of-english/';
+const READING_TEST_1_PATH = '/ejercicios-b2-first/reading-and-use-of-english/part-1-multiple-choice-cloze/';
 
 function useReadingTestHref() {
   const searchParams = useMountedSearchParams();
   const params = new URLSearchParams(searchParams.toString());
-  params.set('examen', '1');
-  return `${READING_TEST_1_PATH}?${params.toString()}`;
+  params.delete('src');
+  params.delete('examen');
+  const query = params.toString();
+  return query ? `${READING_TEST_1_PATH}?${query}` : READING_TEST_1_PATH;
 }
 
 function PillarCta({ children, className = '' }) {

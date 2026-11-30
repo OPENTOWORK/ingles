@@ -192,6 +192,7 @@ export function B2ExamPracticeContent({
   favoriteMeta = null,
   favoriteLang = 'en',
   skillUnlock = null,
+  headingAs = 'h1',
   directionsText = '',
   directionsLabel = 'Directions',
   directionsClassName = '',
@@ -226,6 +227,7 @@ export function B2ExamPracticeContent({
         <SkillPartPracticeHeader
           title={title}
           subtitle={titleSubtitle}
+          headingAs={headingAs}
           exerciseLabel={exerciseLabel}
           testSelector={testSelector}
           unlockHint={unlockHint}

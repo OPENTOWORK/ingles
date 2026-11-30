@@ -50,13 +50,15 @@ const FAQ_ITEMS = [
   },
 ];
 
-const READING_TEST_1_PATH = '/exam-practice/b2/exam-reading-and-use-of-english/';
+const READING_TEST_1_PATH = '/ejercicios-b2-first/reading-and-use-of-english/part-1-multiple-choice-cloze/';
 
 function useReadingTestHref() {
   const searchParams = useSearchParams();
   const params = new URLSearchParams(searchParams.toString());
-  params.set('examen', '1');
-  return `${READING_TEST_1_PATH}?${params.toString()}`;
+  params.delete('src');
+  params.delete('examen');
+  const query = params.toString();
+  return query ? `${READING_TEST_1_PATH}?${query}` : READING_TEST_1_PATH;
 }
 
 function ConversionUrgencyBanner() {

@@ -38,7 +38,7 @@ import { landingFont } from './landingFont';
 import { ExamStatsMock, PracticePickerMock, ResultsMock, WritingFeedbackMock } from './LandingMocks';
 import './home-guest-landing.css';
 
-const TRY_EXERCISE_HREF = '/exam-practice/b2/exam-reading-and-use-of-english/?examen=1';
+const TRY_EXERCISE_HREF = '/ejercicios-b2-first/reading-and-use-of-english/part-1-multiple-choice-cloze/';
 const WRITING_PRACTICE_HREF = '/exam-practice/b2/exam-writing/';
 const CONTACT_EMAIL = 'support@dralo.es';
 const TOUR_VIDEO_SRC = sitePublicPath('/dralo-tour.mp4?v=5');
@@ -345,11 +345,22 @@ function trackHomeCta(ctaId, destination) {
   });
 }
 
-function withSrc(href, src, search) {
+function trackExerciseCta(source, destination) {
+  if (!analyticsAllowed()) return;
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({
+    event: 'exercise_cta_click',
+    source,
+    cta_destination: destination,
+  });
+}
+
+function withTrackedHref(href, src, search) {
   const [path, query = ''] = String(href || '').split('?');
   const params = new URLSearchParams(query);
-  params.set('src', src);
-  return withAcquisitionParams(`${path}?${params.toString()}`, search);
+  if (path.replace(/\/+$/, '') === '/registro') params.set('src', src);
+  const next = params.toString();
+  return withAcquisitionParams(next ? `${path}?${next}` : path, search);
 }
 
 /** No cargar el vídeo hasta saber si la cookie de sesión va a ocultar la landing. */
@@ -662,23 +673,23 @@ export default function HomeGuestLanding({ pending = false, prioritizeLcp = fals
   const blackFriday = isBlackFridayOfferActive();
   const faq = publishedFaq(FAQ, blackFriday);
   const search = signupHref.search;
-  const headerHref = withSrc('/registro/', 'header', search);
+  const headerHref = withTrackedHref('/registro/', 'header', search);
   const heroCta = homeHeroCta();
-  const heroPrimaryHref = withSrc(heroCta.primary.href, heroCta.primary.src, search);
-  const heroSecondaryHref = withSrc(heroCta.secondary.href, heroCta.secondary.src, search);
-  const exerciseHref = withSrc(TRY_EXERCISE_HREF, 'hero-ejercicio', search);
-  const writingHref = withSrc(WRITING_PRACTICE_HREF, 'writing', search);
+  const heroPrimaryHref = withTrackedHref(heroCta.primary.href, heroCta.primary.src, search);
+  const heroSecondaryHref = withTrackedHref(heroCta.secondary.href, heroCta.secondary.src, search);
+  const exerciseHref = withTrackedHref(TRY_EXERCISE_HREF, 'hero-ejercicio', search);
+  const writingHref = withTrackedHref(WRITING_PRACTICE_HREF, 'writing', search);
   const midCta = homeBandCta('mid');
   const closeCta = homeBandCta('cierre');
-  const midPrimaryHref = withSrc(midCta.primary.href, midCta.primary.src, search);
+  const midPrimaryHref = withTrackedHref(midCta.primary.href, midCta.primary.src, search);
   const midSecondaryHref = midCta.secondary
-    ? withSrc(midCta.secondary.href, midCta.secondary.src, search)
+    ? withTrackedHref(midCta.secondary.href, midCta.secondary.src, search)
     : '';
-  const closePrimaryHref = withSrc(closeCta.primary.href, closeCta.primary.src, search);
+  const closePrimaryHref = withTrackedHref(closeCta.primary.href, closeCta.primary.src, search);
   const closeSecondaryHref = closeCta.secondary
-    ? withSrc(closeCta.secondary.href, closeCta.secondary.src, search)
+    ? withTrackedHref(closeCta.secondary.href, closeCta.secondary.src, search)
     : '';
-  const topbarHref = offer ? withSrc(offer.href, 'topbar', search) : '';
+  const topbarHref = offer ? withTrackedHref(offer.href, 'topbar', search) : '';
 
   return (
     <div className={`home-landing ${landingFont.variable}${pending ? ' home-landing--pending' : ''}`}>
@@ -776,7 +787,11 @@ export default function HomeGuestLanding({ pending = false, prioritizeLcp = fals
               <Link
                 href={exerciseHref}
                 className="hl-hero__exercise"
-                onClick={() => trackHomeCta('hero-ejercicio', exerciseHref)}
+                data-cta-source="hero"
+                onClick={() => {
+                  trackHomeCta('hero-ejercicio', exerciseHref);
+                  trackExerciseCta('hero', exerciseHref);
+                }}
               >
                 Prueba un ejercicio sin registrarte
               </Link>

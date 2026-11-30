@@ -3,7 +3,7 @@ import { SITE_URL } from '@/lib/siteSeo';
 export const B2_GUIDE_PAGE_PATH = '/guia-b2-first/';
 export const B2_GUIDE_PDF_PATH = '/guias/guia-b2-first-dralo.pdf';
 /** Ejercicio público: se puede probar sin cuenta y, desde ahí, registrarse. */
-export const B2_GUIDE_TRY_PATH = '/exam-practice/b2/exam-reading-and-use-of-english/?examen=1';
+export const B2_GUIDE_TRY_PATH = '/ejercicios-b2-first/reading-and-use-of-english/part-1-multiple-choice-cloze/';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const WINDOW_MS = 15 * 60 * 1000;

@@ -13,6 +13,7 @@ const AUTO_OPEN_PATHS = new Set([
   '/',
   '/exam-practice/b2',
   '/exam-practice/b2/exam-reading-and-use-of-english',
+  '/ejercicios-b2-first/reading-and-use-of-english',
   '/exam-practice/b2/exam-writing',
   '/exam-practice/b2/exam-listening',
   '/training',

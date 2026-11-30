@@ -26,7 +26,7 @@ export function readInitialB2ExamSlot(searchParams) {
  * Estado del examen 1–5 en páginas B2 de práctica (sync URL ?examen=, sessionStorage).
  * La query se lee sin suspender el HTML del servidor.
  */
-export function useB2ExamPracticeSlot() {
+export function useB2ExamPracticeSlot(initialSlot = 1, { preferStored = true } = {}) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useMountedSearchParams();
@@ -34,13 +34,19 @@ export function useB2ExamPracticeSlot() {
   const [examSlot, setExamSlotState] = useState(() => {
     const q = searchParams.get('examen');
     if (q !== null && q !== '') return clampB2ExamSlot(q);
-    return 1;
+    return clampB2ExamSlot(initialSlot);
   });
 
   useEffect(() => {
-    const next = readInitialB2ExamSlot(new URLSearchParams(queryString));
+    const params = new URLSearchParams(queryString);
+    const q = params.get('examen');
+    const next = q !== null && q !== ''
+      ? clampB2ExamSlot(q)
+      : preferStored
+        ? readInitialB2ExamSlot(params)
+        : clampB2ExamSlot(initialSlot);
     setExamSlotState((prev) => (prev === next ? prev : next));
-  }, [queryString]);
+  }, [queryString, preferStored, initialSlot]);
 
   const selectExamSlot = useCallback(
     (n) => {

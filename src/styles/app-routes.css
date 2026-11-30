@@ -2121,6 +2121,12 @@ body:not(.reading-night-mode) .levels-exam-practice-root .levels-b2-practice:not
   width: 100%;
 }
 
+h2.levels-b2-practice__title,
+h2.levels-exam-split-card__part-title,
+h2.phone-practice-step__title {
+  margin: 0.67em 0;
+}
+
 .levels-b2-practice__title-headline {
   display: block;
   font-size: clamp(1.12rem, 2.4vw, 1.42rem);

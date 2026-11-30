@@ -92,7 +92,7 @@ export async function POST(req) {
     type: 'signup',
     email,
     origin: getPublicSiteOrigin(req),
-    next: '/exam-practice/b2/exam-reading-and-use-of-english',
+    next: '/ejercicios-b2-first/reading-and-use-of-english',
   });
 
   if (link.alreadyRegistered) {

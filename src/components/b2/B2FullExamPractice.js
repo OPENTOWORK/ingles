@@ -20,6 +20,7 @@ import { useExamSlotPlanGating } from '@/hooks/useExamSlotPlanGating';
 import A2ExamGenerationStatus from '@/components/niveles/A2ExamGenerationStatus';
 import { formatExamSlotDisplayLabel } from '@/utils/formatExamDisplayLabel';
 import ExamPracticeReportError from '@/components/exam/ExamPracticeReportError';
+import { B2_RUOE_PAPER_PATH } from '@/data/b2FirstExerciseRoutes';
 export const B2_FULL_EXAM_PART_MIN = 1;
 export const B2_FULL_EXAM_PART_MAX = 17;
 export const B2_FULL_EXAM_PARTS_COUNT = B2_FULL_EXAM_PART_MAX - B2_FULL_EXAM_PART_MIN + 1;
@@ -30,7 +31,7 @@ const FULL_EXAM_SECTIONS = [
     title: 'Reading and Use of English',
     emoji: '📘',
     partsLabel: 'Parts 1–7',
-    href: '/niveles/b2/exam-reading-and-use-of-english',
+    href: B2_RUOE_PAPER_PATH,
     partMin: 1,
     partMax: 7,
   },

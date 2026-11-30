@@ -253,7 +253,7 @@ export function labelFromAcquisitionProfile(profile) {
 const LANDING_RULES = [
   { test: (path) => path.includes('/quiz-game'), label: 'Quiz game' },
   { test: (path) => path.includes('/exam-mode'), label: 'Exam mode' },
-  { test: (path) => path.includes('/exam-reading-and-use-of-english'), label: 'Reading and Use of English' },
+  { test: (path) => path.includes('/exam-reading-and-use-of-english') || path.includes('/ejercicios-b2-first'), label: 'Reading and Use of English' },
   { test: (path) => path.includes('/exam-useofenglish') || path.includes('/exam-use-of-english'), label: 'Use of English' },
   { test: (path) => path.includes('/exam-reading'), label: 'Reading' },
   { test: (path) => path.includes('/exam-writing'), label: 'Writing' },

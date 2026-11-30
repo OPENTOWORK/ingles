@@ -587,7 +587,7 @@ function RootLayoutClientInner({ children }) {
         <>
           <SiteHeaderBrand
             logoOnly
-            logoHref={isAbLanding ? '/' : '/exam-practice/b2/exam-reading-and-use-of-english/?examen=1'}
+            logoHref={isAbLanding ? '/' : '/ejercicios-b2-first/reading-and-use-of-english/'}
           />
           <main className="page-content page-content--conversion-landing">{children}</main>
         </>
@@ -779,6 +779,9 @@ function RootLayoutClientInner({ children }) {
                 <ul className="legal-footer-list footer-review__links">
                   <li>
                     <Link href="/precios">Pricing</Link>
+                  </li>
+                  <li>
+                    <Link href="/ejercicios-b2-first/">Ejercicios B2 First</Link>
                   </li>
                   <li>
                     <Link href="/blog">Blog</Link>

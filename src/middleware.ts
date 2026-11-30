@@ -10,6 +10,7 @@ import {
   isSpeakingB2HttpsRequest,
   isSpeakingB2LoopbackRequest,
 } from '@/features/speaking-b2-motor/services/lan-access-edge';
+import { legacyRuoeRedirectTarget } from '@/data/b2FirstExerciseRoutes';
 
 /**
  * Manifiestos ARD. Si esta petición pasa por el middleware, no puede ir a /login:
@@ -41,6 +42,15 @@ function discoveryManifestResponse(pathname: string) {
  */
 export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
+
+  const legacyExercise = legacyRuoeRedirectTarget(pathname, request.nextUrl.searchParams);
+  if (legacyExercise) {
+    const destination = request.nextUrl.clone();
+    const [path, query = ''] = legacyExercise.split('?');
+    destination.pathname = path;
+    destination.search = query ? `?${query}` : '';
+    return NextResponse.redirect(destination, 301);
+  }
 
   const manifest = discoveryManifestResponse(pathname);
   if (manifest) return manifest;

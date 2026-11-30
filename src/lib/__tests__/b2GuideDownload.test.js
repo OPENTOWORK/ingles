@@ -20,10 +20,10 @@ test('guide email only accepts a normal address and points at the PDF', () => {
   assert.equal(message.subject, 'Tu guía gratuita del B2 First');
   assert.equal(pdf, `https://www.dralo.es${B2_GUIDE_PDF_PATH}`);
   assert.match(message.text, new RegExp(pdf.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
-  assert.match(message.text, /exam-reading-and-use-of-english\/\?examen=1/);
+  assert.match(message.text, /ejercicios-b2-first\/reading-and-use-of-english\/part-1-multiple-choice-cloze\//);
   assert.match(message.html, /Descargar la guía del B2 First/);
   assert.match(message.html, /Probar un ejercicio gratis/);
-  assert.match(message.html, /href="https:\/\/www\.dralo\.es\/exam-practice\/b2\/exam-reading-and-use-of-english\/\?examen=1"/);
+  assert.match(message.html, /href="https:\/\/www\.dralo\.es\/ejercicios-b2-first\/reading-and-use-of-english\/part-1-multiple-choice-cloze\/"/);
   assert.equal(message.html.includes('ana@dralo.es'), false);
 });
 

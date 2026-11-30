@@ -61,6 +61,8 @@ export function useSkillPartFirstNavigation({
   skillRoute = null,
   partMin,
   partMax,
+  initialPartNumber = null,
+  bootstrapped = false,
   examPracticeOpen,
   examSlot,
   onSelectExam,
@@ -79,9 +81,14 @@ export function useSkillPartFirstNavigation({
     () => ({ bypassStarGating, maxExamSlot }),
     [bypassStarGating, maxExamSlot],
   );
-  const [selectedPartNumber, setSelectedPartNumber] = useState(null);
-  const partBootstrapRef = useRef(false);
-  const slotBootstrapRef = useRef(false);
+  const [selectedPartNumber, setSelectedPartNumber] = useState(() => {
+    if (!enabled) return null;
+    const requested = Number(initialPartNumber);
+    if (Number.isFinite(requested) && requested >= partMin && requested <= partMax) return requested;
+    return bootstrapped ? partMin : null;
+  });
+  const partBootstrapRef = useRef(Boolean(bootstrapped));
+  const slotBootstrapRef = useRef(Boolean(bootstrapped));
   const [progressReadyForResume, setProgressReadyForResume] = useState(false);
   const [resumeProgressBySlot, setResumeProgressBySlot] = useState(null);
   const lastResolvedSlotRef = useRef(null);

@@ -18,12 +18,13 @@ export function useB2ExamScoringSession({
   partMin,
   partMax,
   scoreSource = LEVELS_SCORE_SOURCE.SKILL_PRACTICE,
+  initiallyOpen = false,
 }) {
   const partsInPaper = partMax - partMin + 1;
   const [b2LevelId, setB2LevelId] = useState(null);
   const [examenIdBySlot, setExamenIdBySlot] = useState({});
   const [progressBySlot, setProgressBySlot] = useState({});
-  const [examPracticeOpen, setExamPracticeOpen] = useState(false);
+  const [examPracticeOpen, setExamPracticeOpen] = useState(Boolean(initiallyOpen));
   const [currentExamenId, setCurrentExamenId] = useState(null);
   const [partFinishNotice, setPartFinishNotice] = useState(null);
   const lastSavedPartSigRef = useRef('');

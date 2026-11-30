@@ -160,7 +160,7 @@ export const LEVEL_SECTION_PRACTICE_HREF = {
     Speaking: '/niveles/b1/exam-speaking',
   },
   b2: {
-    'Reading and Use of English': '/exam-practice/b2/exam-reading-and-use-of-english',
+    'Reading and Use of English': '/ejercicios-b2-first/reading-and-use-of-english',
     Writing: '/exam-practice/b2/exam-writing',
     Listening: '/exam-practice/b2/exam-listening',
     Speaking: '/exam-practice/b2/exam-speaking',
@@ -585,7 +585,7 @@ export const NIVELES_LEVEL_HUB = {
       { text: '📝 Exam mode', href: '/exam-practice/b2/exam-mode', enabledForStudents: true },
       {
         text: '📘 Reading and Use of English',
-        href: '/exam-practice/b2/exam-reading-and-use-of-english',
+        href: '/ejercicios-b2-first/reading-and-use-of-english',
         enabledForStudents: true,
       },
       { text: '✍️ Writing', href: '/exam-practice/b2/exam-writing', enabledForStudents: true },

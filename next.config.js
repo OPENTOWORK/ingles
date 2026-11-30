@@ -174,8 +174,13 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: `/level/:level(${cefr})/:path*`,
+        source: `/level/:level(a2|b1|c1|c2)/:path*`,
         destination: `/exam-practice/:level/:path*`,
+        permanent: true,
+      },
+      {
+        source: '/level/b2/:path((?!exam-reading-and-use-of-english).*)',
+        destination: '/exam-practice/b2/:path*',
         permanent: true,
       },
       {
@@ -184,8 +189,13 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: `/nivel/:level(${cefr})/:path*`,
+        source: `/nivel/:level(a2|b1|c1|c2)/:path*`,
         destination: `/exam-practice/:level/:path*`,
+        permanent: true,
+      },
+      {
+        source: '/nivel/b2/:path((?!exam-reading-and-use-of-english).*)',
+        destination: '/exam-practice/b2/:path*',
         permanent: true,
       },
       {
@@ -199,8 +209,13 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: `/:level(${cefr})/:path*`,
+        source: `/:level(a2|b1|c1|c2)/:path*`,
         destination: `/exam-practice/:level/:path*`,
+        permanent: true,
+      },
+      {
+        source: '/b2/:path((?!exam-reading-and-use-of-english).*)',
+        destination: '/exam-practice/b2/:path*',
         permanent: true,
       },
       {
@@ -256,7 +271,17 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: '/niveles/:path*',
+        source: '/niveles/:level(a2|b1|c1|c2)/:path*',
+        destination: '/exam-practice/:level/:path*',
+        permanent: true,
+      },
+      {
+        source: '/niveles/b2/:path((?!exam-reading-and-use-of-english).*)',
+        destination: '/exam-practice/b2/:path*',
+        permanent: true,
+      },
+      {
+        source: '/niveles/:path((?!b2/exam-reading-and-use-of-english).*)',
         destination: '/exam-practice/:path*',
         permanent: true,
       },

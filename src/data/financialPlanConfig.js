@@ -190,7 +190,7 @@ export const BLACK_FRIDAY_APP_PROMO = {
     title: 'Black Friday: 12 meses de Plan Plus por 19,99 €',
     text: 'Corrección de Writing y Speaking, exámenes mensuales y seguimiento de tu progreso durante todo el año. Hasta el 30/11.',
     cta: 'Quiero el año',
-    href: '/precios/?facturacion=anual&src=app-banner',
+    href: '/precios/?facturacion=anual',
     src: 'app-banner',
   },
   results: {
@@ -198,7 +198,7 @@ export const BLACK_FRIDAY_APP_PROMO = {
     text: 'Con el Plan Plus tienes corrección de Writing y Speaking, Training y Quiz sin límite de vidas y seguimiento de tu progreso. Son 1,67 € al mes.',
     cta: 'Quiero el año',
     dismiss: 'Ahora no',
-    href: '/precios/?facturacion=anual&src=app-resultados',
+    href: '/precios/?facturacion=anual',
     src: 'app-resultados',
   },
 };

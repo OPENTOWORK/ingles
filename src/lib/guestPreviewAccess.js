@@ -2,6 +2,7 @@ export const GUEST_PREVIEW_REGISTER_LABEL = 'Sign up to see more';
 
 const GUEST_APP_PREFIXES = [
   '/exam-practice',
+  '/ejercicios-b2-first',
   '/exam-strategies',
   '/training',
   '/precios',

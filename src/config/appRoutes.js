@@ -6,7 +6,7 @@ export const APP_ROUTES = {
   examPractice: '/exam-practice',
   examPracticeDefaultLevel: '/exam-practice/b2',
   /** Destino tras el login de un estudiante, en móvil, tablet y ordenador. */
-  examPracticeStudentEntry: '/exam-practice/b2/exam-reading-and-use-of-english',
+  examPracticeStudentEntry: '/ejercicios-b2-first/reading-and-use-of-english',
   draloAi: '/dralo-ai',
   contact: '/contacto',
   profile: '/profile',

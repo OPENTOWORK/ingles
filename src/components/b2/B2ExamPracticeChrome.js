@@ -135,7 +135,11 @@ function getPartTabLabel(part, lang, customLabelFn, partMinForLocalLabels) {
  */
 export function B2ExamPracticeLayout({ examPracticeOpen, children }) {
   useEffect(() => {
-    document.querySelectorAll('[data-practice-ssr-heading]').forEach((node) => node.remove());
+    document.querySelectorAll('[data-practice-ssr-heading]').forEach((node) => {
+      if (!(node instanceof HTMLElement)) return;
+      node.hidden = true;
+      node.setAttribute('aria-hidden', 'true');
+    });
   }, []);
 
   return (
@@ -219,6 +223,7 @@ export function B2ExamPracticeChrome({
   examPracticeOpen,
   title,
   subtitle,
+  headingAs = 'h1',
   focusMode = false,
   onExitFocusMode = null,
   refreshLabel,
@@ -265,14 +270,16 @@ export function B2ExamPracticeChrome({
   phoneInstructions = null,
   /** Optional start hook for the original Start exercise button. */
   onPhoneStartExercise = null,
+  /** Si el ejercicio ya viene en el HTML, ábrelo sin pasar por el selector. */
+  openExerciseOnLoad = false,
   children,
 }) {
   const { userRole } = useUserRole();
   const pathname = usePathname() || '';
   const [skillNavOpen, setSkillNavOpen] = useState(false);
   const [toolbarOpen, setToolbarOpen] = useState(false);
-  /** Móvil: 'parts' → 'instructions' → 'exercise'. */
-  const [phoneStep, setPhoneStep] = useState('parts');
+  /** Móvil: 'parts' → 'instructions' → 'exercise'. Con el ejercicio ya renderizado, se abre directo. */
+  const [phoneStep, setPhoneStep] = useState(openExerciseOnLoad ? 'exercise' : 'parts');
   const planGating = useExamSlotPlanGating(progressBySlot);
 
   useEffect(() => {
@@ -281,8 +288,8 @@ export function B2ExamPracticeChrome({
   }, [pathname, selectedPartId]);
 
   useEffect(() => {
-    setPhoneStep('parts');
-  }, [pathname]);
+    setPhoneStep(openExerciseOnLoad ? 'exercise' : 'parts');
+  }, [pathname, openExerciseOnLoad]);
   const handleSelectExamWithPlan = useCallback(
     (slot) => planGating.wrapSelectHandler(onSelectExam)(slot),
     [planGating, onSelectExam],
@@ -639,11 +646,19 @@ export function B2ExamPracticeChrome({
                     ) : null}
                   </div>
                 ) : null}
-                <h1 className="levels-b2-practice__title">
-                  <span className="levels-b2-practice__title-headline">
-                    {parsedTitle.headline || title}
-                  </span>
-                </h1>
+                {headingAs === 'h2' ? (
+                  <h2 className="levels-b2-practice__title">
+                    <span className="levels-b2-practice__title-headline">
+                      {parsedTitle.headline || title}
+                    </span>
+                  </h2>
+                ) : (
+                  <h1 className="levels-b2-practice__title">
+                    <span className="levels-b2-practice__title-headline">
+                      {parsedTitle.headline || title}
+                    </span>
+                  </h1>
+                )}
               </div>
             ) : (
               <>
@@ -652,7 +667,11 @@ export function B2ExamPracticeChrome({
                     {modeBadge}
                   </p>
                 ) : null}
-                <h1 className="levels-b2-practice__title">{title}</h1>
+                {headingAs === 'h2' ? (
+                  <h2 className="levels-b2-practice__title">{title}</h2>
+                ) : (
+                  <h1 className="levels-b2-practice__title">{title}</h1>
+                )}
               </>
             )}
             {compactPracticeToolbar && phoneStepView === 'exercise' && partsData?.length > 1 ? (
@@ -705,11 +724,12 @@ export function B2ExamPracticeChrome({
               .join(' ')}
           >
           {phoneStepView === 'parts-loading' ? (
-            <ExamPracticePhoneStepLoading eyebrow={phoneStepEyebrow} lang={lang} />
+            <ExamPracticePhoneStepLoading eyebrow={phoneStepEyebrow} lang={lang} headingAs={headingAs} />
           ) : null}
 
           {phoneStepView === 'parts' ? (
             <ExamPracticePhonePartPicker
+              headingAs={headingAs}
               eyebrow={phoneViewport ? parsedTitle.headline || title : null}
               items={phonePartItems}
               selectedPartId={selectedPartId}

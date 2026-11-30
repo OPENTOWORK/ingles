@@ -2,7 +2,7 @@ import { deliverTransactionalEmail } from '@/lib/emailDelivery';
 import { buildBrandedEmailFromPlainText } from '@/lib/emailBrandedLayout';
 import { generateAuthActionLink } from '@/lib/authActionLinks';
 
-const DEFAULT_NEXT = '/exam-practice/b2/exam-reading-and-use-of-english';
+const DEFAULT_NEXT = '/ejercicios-b2-first/reading-and-use-of-english';
 
 /**
  * Envía un enlace mágico con la plantilla de Dralo, no con el correo por defecto de Supabase.

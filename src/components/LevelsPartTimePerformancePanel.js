@@ -6,6 +6,7 @@ import { supabase } from '@/utils/supabaseClient';
 import { reloadExamNamesBySlot } from '@/hooks/useLevelsExamAdminFlow';
 import LevelsPartTimePerformanceSection from '@/components/LevelsPartTimePerformanceSection';
 import { buildPracticePerformanceSummary } from '@/utils/partTimePerformanceSummary';
+import { B2_RUOE_PAPER_PATH } from '@/data/b2FirstExerciseRoutes';
 
 const LEVEL_SLUGS = ['a2', 'b1', 'b2', 'c1', 'c2'];
 
@@ -13,7 +14,7 @@ const PRACTICE_ENTRY_LINKS = [
   {
     level: 'B2',
     label: 'Reading & Use of English',
-    href: '/niveles/b2/exam-reading-and-use-of-english',
+    href: B2_RUOE_PAPER_PATH,
     accent: '#6a4be8',
   },
   {
