@@ -18,7 +18,7 @@ import { capturePwaInstallPrompt } from '@/lib/pwaInstallPrompt';
 
 if (typeof window !== 'undefined') capturePwaInstallPrompt();
 
-const AUTH_FLOW_PATH_PREFIXES = ['/auth/callback', '/auth/confirm'];
+const AUTH_FLOW_PATH_PREFIXES = ['/auth/callback', '/auth/app-return', '/auth/confirm'];
 import Link from 'next/link';
 import DraloTagline from '@/components/DraloTagline';
 import FooterReviews from '@/components/site/FooterReviews';
@@ -798,7 +798,7 @@ function RootLayoutClientInner({ children }) {
                   <span className="legal-footer-meta__sep" aria-hidden="true">
                     ·
                   </span>
-                  <span className="legal-footer-version">Versión 1.0.55</span>
+                  <span className="legal-footer-version">Versión 1.0.56</span>
                 </p>
               </div>
             </div>

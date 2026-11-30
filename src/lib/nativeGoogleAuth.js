@@ -1,7 +1,28 @@
 import { supabase } from '@/utils/supabaseClient';
 
-/** Vuelta desde Chrome a la app. Tiene que estar en las URL permitidas de Supabase. */
-export const NATIVE_GOOGLE_CALLBACK = 'dralo://auth/callback';
+/**
+ * Chrome no entrega un salto directo a `dralo://`. Supabase vuelve a esta
+ * página https y desde ahí se abre la app, que ya tiene el verificador.
+ */
+export const NATIVE_GOOGLE_CALLBACK = 'https://www.dralo.es/auth/app-return';
+const ANDROID_PACKAGE = 'es.dralo.academy';
+const RETURN_QUERY_KEYS = ['code', 'error', 'error_code', 'error_description'];
+
+/** Direcciones que abren la app con el código que devolvió Google. */
+export function nativeAppReturnLinks(search = '') {
+  const incoming = new URLSearchParams(String(search).replace(/^\?/, ''));
+  const params = new URLSearchParams();
+  for (const key of RETURN_QUERY_KEYS) {
+    const value = incoming.get(key);
+    if (value) params.set(key, value);
+  }
+  const tail = params.toString();
+  const path = `auth/callback${tail ? `?${tail}` : ''}`;
+  return {
+    appUrl: `dralo://${path}`,
+    intentUrl: `intent://${path}#Intent;scheme=dralo;package=${ANDROID_PACKAGE};end`,
+  };
+}
 
 export function isNativeCapacitorApp() {
   if (typeof window === 'undefined') return false;

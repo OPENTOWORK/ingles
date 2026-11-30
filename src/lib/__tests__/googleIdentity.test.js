@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { webcrypto } from 'node:crypto';
 import { getGoogleClientId, createGoogleIdTokenNonce } from '@/lib/googleIdentity.js';
-import { nativeAuthCallbackTarget } from '@/lib/nativeGoogleAuth.js';
+import { nativeAppReturnLinks, nativeAuthCallbackTarget } from '@/lib/nativeGoogleAuth.js';
 import {
   googleSignInUrlWithoutAppRedirect,
   isSupabaseGoogleAuthorizeUrl,
@@ -53,6 +53,16 @@ describe('google authorize url', () => {
 });
 
 describe('native google return', () => {
+  it('sends the code from the https bridge back into the app', () => {
+    const links = nativeAppReturnLinks('?code=abc%2F123');
+    assert.equal(links.appUrl, 'dralo://auth/callback?code=abc%2F123');
+    assert.equal(
+      links.intentUrl,
+      'intent://auth/callback?code=abc%2F123#Intent;scheme=dralo;package=es.dralo.academy;end',
+    );
+    assert.equal(nativeAuthCallbackTarget(links.appUrl), '/auth/callback/?code=abc%2F123');
+  });
+
   it('keeps the code and the hash when Google returns to the app', () => {
     assert.equal(
       nativeAuthCallbackTarget('dralo://auth/callback?code=abc'),
