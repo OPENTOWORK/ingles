@@ -1,6 +1,6 @@
 # Subidas de iOS desde Codemagic. El .aab de Android también puede salir de aquí.
 # En la UI de Codemagic hay que crear antes:
-#   - iOS: integración de App Store Connect y el identificador es.dralo.academy
+#   - iOS: integración de App Store Connect llamada "dralo" y el identificador es.dralo.academy
 #   - Android: un code signing "dralo_upload" con android/app/dralo-upload.keystore
 # La app abre https://www.dralo.es (la misma web y la misma Supabase).
 
@@ -9,6 +9,8 @@ workflows:
     name: Dralo iOS
     max_build_duration: 90
     instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: dralo
     environment:
       xcode: latest
       node: 22
