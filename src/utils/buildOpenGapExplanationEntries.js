@@ -134,6 +134,7 @@ export function buildMcqGroupExplanationEntries({
   checkedQuestions = {},
   getOptionLabel,
   includeUnanswered = false,
+  includeLocked = false,
 }) {
   return mcqGroups
     .filter((group) => group?.questionNumber != null && group.questionNumber !== 0)
@@ -142,9 +143,9 @@ export function buildMcqGroupExplanationEntries({
         typeof getQuestionKey === 'function'
           ? getQuestionKey(group.questionNumber, group, groupIndex)
           : getQuestionKey(group.questionNumber);
-      if (!checkedQuestions[questionKey]) return null;
+      if (!checkedQuestions[questionKey] && !includeLocked) return null;
       const selectedOption = group.options?.find((o) => o.id === selectedOptions[questionKey]);
-      if (!selectedOption && !includeUnanswered) return null;
+      if (!selectedOption && !includeUnanswered && !includeLocked) return null;
       const correctOption = group.options?.find((o) => o.correcta);
       const labelFn =
         getOptionLabel ||

@@ -1,8 +1,24 @@
 import { Suspense } from 'react';
 import PracticeSsrHeading from '@/components/b2/PracticeSsrHeading';
+import { GuestModuleLock } from '@/components/exercises/GuestPracticeShell';
 import B2ExamPaperPracticePage from '@/components/b2/B2ExamPaperPracticePage';
+import { hasPracticeSession } from '@/lib/guestExerciseSession';
 
-export default function B2ListeningExamsPage() {
+export const dynamic = 'force-dynamic';
+
+export default async function B2ListeningExamsPage() {
+  const session = await hasPracticeSession();
+  if (!session) {
+    return (
+      <GuestModuleLock
+        title="Listening"
+        summary="Listening se practica con tu cuenta gratis, en el examen 1."
+        gateType="part_locked"
+        autoOpen
+      />
+    );
+  }
+
   return (
     <>
       <PracticeSsrHeading

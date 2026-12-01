@@ -1,0 +1,170 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+  background: rgba(31, 22, 48, 0.46);
+}
+
+.dialog {
+  width: min(100%, 32rem);
+  margin: 0;
+  padding: 1.15rem 1.15rem 1.25rem;
+  border: 0;
+  border-radius: 18px 18px 0 0;
+  background: #ffffff;
+  color: #1f1630;
+  box-shadow: 0 -12px 40px rgba(115, 74, 145, 0.28);
+  font-family: inherit;
+}
+
+.title {
+  margin: 0 2rem 0.55rem 0;
+  color: #734a91;
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+
+.text {
+  margin: 0;
+  color: #2b2438;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.primary {
+  border: 0;
+  background: #734a91;
+  color: #ffffff;
+}
+
+.secondary {
+  border: 2px solid #734a91;
+  background: #ffffff;
+  color: #734a91;
+}
+
+.note {
+  margin: 0.75rem 0 0;
+  color: #3d3550;
+  font-size: 0.92rem;
+}
+
+.close {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: #f1d7ff;
+  color: #734a91;
+  font: inherit;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.5rem;
+  margin-top: 0.35rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid #a87bc7;
+  border-radius: 999px;
+  background: #f7f1fb;
+  color: #4a3266;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.card {
+  display: flex;
+  width: 100%;
+  gap: 0.75rem;
+  align-items: center;
+  text-align: left;
+  padding: 0.9rem 1rem;
+  border: 1px solid #e4d4f0;
+  border-radius: 14px;
+  background: #f7f2fb;
+  color: #3a2d4e;
+  font: inherit;
+  cursor: pointer;
+}
+
+.card strong {
+  color: #4a3266;
+}
+
+.card p {
+  margin: 0.2rem 0 0;
+  color: #3a2d4e;
+  line-height: 1.4;
+}
+
+.cardOpen {
+  background: #ffffff;
+  border-color: #734a91;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: #4a3266;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.grade {
+  margin-top: 0.8rem;
+  min-height: 2.75rem;
+  padding: 0 1.15rem;
+  border: 0;
+  border-radius: 999px;
+  background: #734a91;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .backdrop {
+    align-items: center;
+    padding: 1.5rem;
+  }
+
+  .dialog {
+    border-radius: 18px;
+  }
+}

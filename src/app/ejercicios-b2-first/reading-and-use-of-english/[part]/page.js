@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import B2FirstExerciseFrame, { exerciseCrumbs } from '@/components/exercises/B2FirstExerciseFrame';
+import { GuestModuleLock } from '@/components/exercises/GuestPracticeShell';
 import ExamReadingPracticeClient from '@/app/niveles/b2/exam-reading/ExamReadingPracticeClient';
 import {
   B2_RUOE_PAPER_PATH,
@@ -8,11 +9,14 @@ import {
   b2RuoePartBySlug,
   b2RuoePartPath,
 } from '@/data/b2FirstExerciseRoutes';
+import { guestCanPractice, guestLockKind } from '@/lib/guestExerciseAccess';
+import { stripGuestRuoeParts } from '@/lib/guestExerciseContent';
 import { loadB2RuoeParts } from '@/lib/b2RuoeExerciseLoad';
+import { hasPracticeSession } from '@/lib/guestExerciseSession';
 import { clampB2ExamSlot } from '@/utils/b2ResolveExam';
 import { pageMetadata } from '@/lib/siteSeo';
 
-export const revalidate = 3600;
+export const dynamic = 'force-dynamic';
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -39,13 +43,11 @@ export default async function B2RuoePartPage({ params, searchParams }) {
 
   const query = await Promise.resolve(searchParams);
   const examSlot = clampB2ExamSlot(query?.examen || 1);
-  const loaded = await loadB2RuoeParts(examSlot);
-  const parts = (loaded.parts || []).filter((item) => {
-    const number = Number(String(item?.nombre || '').match(/\d+/)?.[0] || 0);
-    return number === part.part;
-  });
+  const session = await hasPracticeSession();
+  const open = guestCanPractice({ hasSession: session, exam: examSlot, part: part.part });
+  const kind = guestLockKind({ exam: examSlot, part: part.part });
 
-  return (
+  const frame = (children) => (
     <B2FirstExerciseFrame
       crumbs={exerciseCrumbs([
         { name: 'Reading and Use of English', path: B2_RUOE_PAPER_PATH },
@@ -58,13 +60,44 @@ export default async function B2RuoePartPage({ params, searchParams }) {
       resourceDescription={b2FirstExerciseMeta('part', part).description}
       resourcePath={b2RuoePartPath(part.part)}
     >
-      <ExamReadingPracticeClient
-        initialParts={parts.length ? parts : loaded.parts}
-        initialExamSlot={loaded.examSlot}
-        lockedPartNumber={part.part}
-        headingAs="h2"
-        preferStoredSlot={false}
-      />
+      {children}
     </B2FirstExerciseFrame>
+  );
+
+  if (!open) {
+    const campaign = new URLSearchParams();
+    for (const [key, value] of Object.entries(query || {})) {
+      if (typeof value === 'string' && (key.startsWith('utm_') || ['gclid', 'gbraid', 'wbraid', 'fbclid', 'ttclid', 'msclkid'].includes(key))) {
+        campaign.set(key, value);
+      }
+    }
+    return frame(
+      <GuestModuleLock
+        embedded
+        search={campaign.toString()}
+        title={`Parte ${part.part}. ${part.name}`}
+        summary={part.summary}
+        gateType={kind === 'plus' ? 'exam_locked' : 'part_locked'}
+        autoOpen
+      />,
+    );
+  }
+
+  const loaded = await loadB2RuoeParts(open && session ? examSlot : 1);
+  const parts = (loaded.parts || []).filter((item) => {
+    const number = Number(String(item?.nombre || '').match(/\d+/)?.[0] || 0);
+    return number === part.part;
+  });
+  const visible = session ? parts : stripGuestRuoeParts(parts, { exam: 1 });
+
+  return frame(
+    <ExamReadingPracticeClient
+      initialParts={visible.length ? visible : []}
+      initialExamSlot={session ? loaded.examSlot : 1}
+      lockedPartNumber={part.part}
+      headingAs="h2"
+      preferStoredSlot={false}
+      guestSample={!session}
+    />,
   );
 }

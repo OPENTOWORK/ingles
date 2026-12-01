@@ -1,7 +1,7 @@
-'use client';
+import PracticeRoute from '@/components/niveles/PracticeRoute';
 
-import LevelExamPaperPracticePage from '@/components/niveles/LevelExamPaperPracticePage';
+export const dynamic = 'force-dynamic';
 
-export default function A2UseOfEnglishExamPage() {
-  return <LevelExamPaperPracticePage slug="a2" skillRoute="exam-useofenglish" />;
+export default function Page() {
+  return <PracticeRoute slug="a2" skillRoute="exam-useofenglish" />;
 }

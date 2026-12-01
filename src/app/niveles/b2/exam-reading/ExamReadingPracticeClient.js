@@ -95,6 +95,11 @@ import ExamPracticeSideRailTop from '@/components/exam/ExamPracticeSideRailTop';
 import ExamStudyNotesSidebar from '@/components/exam/ExamStudyNotesSidebar';
 import { buildPartFinishNoticeDisplay } from '@/utils/partFinishNoticeDisplay';
 import GuestPracticeSignupPrompt from '@/components/exam/GuestPracticeSignupPrompt';
+import { GuestGateController } from '@/components/exercises/GuestPracticeShell';
+import styles from '@/components/exercises/GuestExerciseGate.module.css';
+import { FREE_SAMPLE, guestResultWallCopy } from '@/lib/guestExerciseAccess';
+import { pushExerciseEvent } from '@/lib/guestExerciseAnalytics';
+import { readGuestAttempt, writeGuestAttempt } from '@/lib/guestAttemptStore';
 import { getB2ReadingStrategyPack } from '@/data/b2ReadingPracticeStrategies';
 import { ReadingPracticeSessionProvider } from '@/context/ReadingPracticeSessionContext';
 import ReadingPracticeChrome from '@/components/exam/ReadingPracticeChrome';
@@ -186,6 +191,7 @@ function B2ReadingExamsPageInner({
   lockedPartNumber = null,
   headingAs = 'h1',
   preferStoredSlot = true,
+  guestSample = false,
 }) {
   const pathname = usePathname();
   const searchParams = useMountedSearchParams();
@@ -260,6 +266,13 @@ function B2ReadingExamsPageInner({
   const [openGrades, setOpenGrades] = useState({});
   /** @type {Record<string, { loading?: boolean, error?: string | null, text?: string | null }>} */
   const [aiHintsByKey, setAiHintsByKey] = useState({});
+  const [guestGate, setGuestGate] = useState(null);
+  const [guestLetters, setGuestLetters] = useState(null);
+  const [guestSampleQuestion, setGuestSampleQuestion] = useState(null);
+  const [guestGrading, setGuestGrading] = useState(false);
+  const [guestStats, setGuestStats] = useState(null);
+  const guestStartedRef = useRef(false);
+  const guestRestoredRef = useRef(false);
 
   const mountedRef = useRef(true);
   const skipInitialLoadRef = useRef(hasInitialParts);
@@ -276,6 +289,13 @@ function B2ReadingExamsPageInner({
 
   const loadReadingData = useCallback(async (slotOverride) => {
     const targetSlot = slotOverride ?? examSlot;
+    if (guestSample) {
+      setLoading(false);
+      if (Number(targetSlot) !== FREE_SAMPLE.exam) {
+        setGuestGate({ gateType: 'exam_locked', plus: true });
+      }
+      return;
+    }
     readingSession.resetAnswersRevealed();
     setLoading(true);
     setError('');
@@ -431,7 +451,7 @@ function B2ReadingExamsPageInner({
     } finally {
       if (mountedRef.current) setLoading(false);
     }
-  }, [examSlot, isCombinedPaper, partMin, partMax, lockedPartNumber]);
+  }, [examSlot, isCombinedPaper, partMin, partMax, lockedPartNumber, guestSample]);
 
   const adminFlow = useLevelsExamAdminFlow({
     slug: 'b2',
@@ -732,7 +752,7 @@ function B2ReadingExamsPageInner({
   ]);
 
   useEffect(() => {
-    if (reviewMode) return;
+    if (reviewMode || guestSample) return;
 
     if (!examModeActive && !reviewMode) {
       setOpenInputs({});
@@ -786,7 +806,7 @@ function B2ReadingExamsPageInner({
       setAiHintsByKey({});
       prevExamPartRef.current = pn;
     }
-  }, [selectedPart?.id, examModeActive, reviewMode, partNumberReading]);
+  }, [selectedPart?.id, examModeActive, reviewMode, partNumberReading, guestSample]);
 
   useEffect(() => {
     if (!examModeActive || reviewMode) return;
@@ -1020,6 +1040,12 @@ function B2ReadingExamsPageInner({
   const part1CorrectLetterByQuestion = useMemo(() => {
     const map = new Map();
     if (!isUoePart1) return map;
+    if (guestLetters) {
+      for (const [questionNumber, letter] of Object.entries(guestLetters)) {
+        map.set(Number(questionNumber), String(letter || '').toUpperCase());
+      }
+      return map;
+    }
     for (const row of selectedQuestion?.respuestas || []) {
       if (row?.correcta !== true) continue;
       const t = String(row.respuesta || '').trim();
@@ -1027,7 +1053,7 @@ function B2ReadingExamsPageInner({
       if (m) map.set(Number(m[1]), m[2].toUpperCase());
     }
     return map;
-  }, [isUoePart1, selectedQuestion?.preguntaId, selectedQuestion?.respuestas]);
+  }, [isUoePart1, selectedQuestion?.preguntaId, selectedQuestion?.respuestas, guestLetters]);
 
   const part1McqGroups = useMemo(() => {
     if (!isUoePart1) return null;
@@ -1357,7 +1383,7 @@ function B2ReadingExamsPageInner({
         partMax,
         examDraftRef,
       });
-      const { scores, partSnapshots } = scoreExamModeDrafts({
+      const { scores, partSnapshots, evaluations } = scoreExamModeDrafts({
         partMin: finishPayload.scorePartMin,
         partMax: finishPayload.scorePartMax,
         partsData,
@@ -1561,6 +1587,10 @@ function B2ReadingExamsPageInner({
 
   const handlePart1McqOptionSelect = useCallback(
     ({ group, option, questionKey }) => {
+      if (guestSample && !readingSession.answersRevealed) {
+        setSelectedOptions((prev) => ({ ...prev, [questionKey]: option.id }));
+        return;
+      }
       if (!hideInstantFeedback && checkedQuestions[questionKey]) return;
 
       const nextSelected = { ...selectedOptions, [questionKey]: option.id };
@@ -1615,12 +1645,17 @@ function B2ReadingExamsPageInner({
       selectedQuestion?.preguntaId,
       trySavePartAfterAnswer,
       readingSession,
+      guestSample,
     ],
   );
 
   /** Part 1 cloze: la explicación solo se pide cuando el alumno pulsa 💡 Explanation. */
   const handlePart1ExplanationRequest = useCallback(
     ({ questionKey, group }) => {
+      if (guestSample && Number(group?.questionNumber) !== Number(guestSampleQuestion)) {
+        setGuestGate({ gateType: 'explanation_locked' });
+        return;
+      }
       const existing = aiHintsByKey[questionKey];
       if (existing?.loading || existing?.text) return;
       const selectedId = selectedOptions[questionKey];
@@ -1643,7 +1678,7 @@ function B2ReadingExamsPageInner({
         answersFromDatabase: answersFromDatabase || undefined,
       });
     },
-    [aiHintsByKey, checkedQuestions, selectedOptions, requestAiJustification, selectedPart?.nombre],
+    [aiHintsByKey, checkedQuestions, selectedOptions, requestAiJustification, selectedPart?.nombre, guestSample, guestSampleQuestion],
   );
 
   const handleOpenGapCheck = useCallback(
@@ -2003,10 +2038,207 @@ function B2ReadingExamsPageInner({
     ],
   );
 
+  const gradeGuestSample = useCallback(async (presetSelections) => {
+    if (!guestSample || guestGrading || !selectedPart?.id) return;
+    const groups = (part1McqGroups || []).filter((group) => Number(group.questionNumber) > 0);
+    const selections = groups.map((group) => {
+      const groupIndex = (part1McqGroups || []).findIndex((item) => item.questionNumber === group.questionNumber);
+      const questionKey = getQuestionKey(
+        selectedPart.id,
+        group.questionNumber,
+        `extra-${groupIndex >= 0 ? groupIndex : 'mcq'}`,
+      );
+      const preset = presetSelections?.[String(group.questionNumber)];
+      const option = group.options?.find((item) => item.id === selectedOptions[questionKey]);
+      const fromId = String(option?.id || '').match(/-([A-D])$/i);
+      const letter = String(preset || fromId?.[1] || '').toUpperCase();
+      return {
+        questionNumber: group.questionNumber,
+        letter: /^[A-D]$/.test(letter) ? letter : null,
+        questionKey,
+      };
+    });
+    setGuestGrading(true);
+    try {
+      const response = await fetch('/api/exercises/guest-sample/grade', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          exam: FREE_SAMPLE.exam,
+          part: FREE_SAMPLE.part,
+          preguntaId: selectedQuestion?.preguntaId,
+          selections: selections.map(({ questionNumber, letter }) => ({ questionNumber, letter })),
+        }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !Array.isArray(data?.marks)) {
+        setError('No se ha podido corregir. Inténtalo de nuevo.');
+        return;
+      }
+      const letters = {};
+      for (const [questionNumber, letter] of part1CorrectLetterByQuestion.entries()) {
+        letters[questionNumber] = letter;
+      }
+      for (const mark of data.marks) {
+        if (!mark?.isCorrect) continue;
+        const chosen = selections.find((item) => item.questionNumber === mark.questionNumber);
+        if (chosen?.letter) letters[mark.questionNumber] = chosen.letter;
+      }
+      if (data.sample?.questionNumber && data.sample.letter) {
+        letters[data.sample.questionNumber] = data.sample.letter;
+      }
+      setGuestLetters(letters);
+      setGuestSampleQuestion(data.sample?.questionNumber ?? null);
+      const nextChecked = {};
+      for (const item of selections) {
+        if (item.letter) nextChecked[item.questionKey] = true;
+      }
+      setCheckedQuestions((prev) => ({ ...prev, ...nextChecked }));
+      const sampleItem = selections.find((item) => item.questionNumber === data.sample?.questionNumber);
+      if (sampleItem?.questionKey && data.sample?.explanation) {
+        setAiHintsByKey((prev) => ({
+          ...prev,
+          [sampleItem.questionKey]: { loading: false, error: null, text: data.sample.explanation },
+        }));
+      }
+      const stats = { correct: Number(data.score) || 0, total: Number(data.total) || 0, failed: Number(data.failed) || 0 };
+      setGuestStats(stats);
+      const wall = guestResultWallCopy(stats);
+      setGuestGate({ gateType: 'result_wall', title: wall.title, body: wall.body });
+      readingSession.revealAnswers();
+      const selectionMap = {};
+      for (const item of selections) {
+        if (item.letter) selectionMap[String(item.questionNumber)] = item.letter;
+      }
+      writeGuestAttempt(window.sessionStorage, {
+        v: 1,
+        exam: FREE_SAMPLE.exam,
+        part: FREE_SAMPLE.part,
+        preguntaId: selectedQuestion?.preguntaId,
+        selections: selectionMap,
+        graded: true,
+        score: stats.correct,
+        total: stats.total,
+        gateType: 'result_wall',
+      });
+      pushExerciseEvent('exercise_completed', {
+        exam: FREE_SAMPLE.exam,
+        part: FREE_SAMPLE.part,
+        score: stats.correct,
+      });
+    } catch {
+      setError('No se ha podido corregir. Inténtalo de nuevo.');
+    } finally {
+      setGuestGrading(false);
+    }
+  }, [
+    guestSample,
+    guestGrading,
+    selectedPart?.id,
+    part1McqGroups,
+    selectedOptions,
+    selectedQuestion?.preguntaId,
+    part1CorrectLetterByQuestion,
+    readingSession,
+    getQuestionKey,
+  ]);
+
+  useEffect(() => {
+    if (!guestSample || !selectedQuestion?.preguntaId) return undefined;
+    if (!guestStartedRef.current) {
+      guestStartedRef.current = true;
+      pushExerciseEvent('exercise_started', { exam: FREE_SAMPLE.exam, part: FREE_SAMPLE.part });
+    }
+    const onPageShow = (event) => {
+      if (!event.persisted) return;
+      pushExerciseEvent('exercise_started', { exam: FREE_SAMPLE.exam, part: FREE_SAMPLE.part });
+    };
+    window.addEventListener('pageshow', onPageShow);
+    return () => window.removeEventListener('pageshow', onPageShow);
+  }, [guestSample, selectedQuestion?.preguntaId]);
+
+  useEffect(() => {
+    if (guestRestoredRef.current || !selectedPart?.id || !selectedQuestion?.preguntaId) return undefined;
+    let attempt = null;
+    try {
+      attempt = readGuestAttempt(window.sessionStorage);
+    } catch {
+      attempt = null;
+    }
+    if (!attempt || attempt.preguntaId !== selectedQuestion.preguntaId) return undefined;
+    if (attempt.part !== partNumberReading) return undefined;
+    if (!(part1McqGroups || []).some((group) => Number(group.questionNumber) > 0)) return undefined;
+    guestRestoredRef.current = true;
+
+    try {
+      const nextSelected = {};
+      for (const group of part1McqGroups || []) {
+        const letter = attempt.selections[String(group.questionNumber)];
+        if (!letter) continue;
+        const option = group.options?.find((item) => String(item.id || '').endsWith(`-${letter}`));
+        if (!option) continue;
+        const groupIndex = (part1McqGroups || []).findIndex((item) => item.questionNumber === group.questionNumber);
+        const questionKey = getQuestionKey(
+          selectedPart.id,
+          group.questionNumber,
+          `extra-${groupIndex >= 0 ? groupIndex : 'mcq'}`,
+        );
+        nextSelected[questionKey] = option.id;
+      }
+      if (!Object.keys(nextSelected).length) return undefined;
+      setSelectedOptions((previous) => ({ ...previous, ...nextSelected }));
+      if (guestSample && attempt.graded) {
+        void gradeGuestSample(attempt.selections);
+        return undefined;
+      }
+      if (!guestSample) {
+        setCheckedQuestions((previous) => ({
+          ...previous,
+          ...Object.fromEntries(Object.keys(nextSelected).map((key) => [key, true])),
+        }));
+        readingSession.revealAnswers();
+        void fetch('/api/exercises/guest-sample/claim', {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ attempt }),
+        }).catch(() => {});
+        void scoring.trySavePartProgress({
+          examSlot,
+          partNumber: partNumberReading,
+          preguntaId: selectedQuestion.preguntaId,
+          parteId: selectedPart.id,
+          progress: {
+            complete: true,
+            correct: Number(attempt.score) || 0,
+            total: Number(attempt.total) || 0,
+            questionTotal: Number(attempt.total) || 0,
+            passing: Math.ceil((Number(attempt.total) || 0) * 0.6),
+            passed: (Number(attempt.score) || 0) >= Math.ceil((Number(attempt.total) || 0) * 0.6),
+          },
+        }).catch(() => {});
+      }
+    } catch {
+      /* si el intento no vale, el ejercicio queda listo para repetir */
+    }
+    return undefined;
+  }, [
+    guestSample,
+    selectedPart?.id,
+    selectedQuestion?.preguntaId,
+    partNumberReading,
+    part1McqGroups,
+    examSlot,
+    gradeGuestSample,
+    readingSession,
+    scoring,
+    getQuestionKey,
+  ]);
+
   const uoeInlineExplanationFooter = useMemo(() => {
     if (hideInstantFeedback) return null;
     const renderReview = (entries, onRequestExplanation) => {
-      const visibleEntries = useAnchoredAnswerReview
+      const visibleEntries = useAnchoredAnswerReview && !guestSample
         ? entries.filter((entry) => entry.questionKey === answerReviewSelection?.key)
         : entries;
       if (!visibleEntries.length) return null;
@@ -2016,8 +2248,14 @@ function B2ReadingExamsPageInner({
           entries={visibleEntries}
           aiHintsByKey={aiHintsByKey}
           onRequestExplanation={onRequestExplanation}
+          isEntryLocked={guestSample
+            ? (entry) => Number(entry.questionNumber) !== Number(guestSampleQuestion)
+            : undefined}
+          expandReview={guestSample}
+          onLockedEntry={() => setGuestGate({ gateType: 'explanation_locked' })}
         />
       );
+      if (guestSample) return panel;
       return useAnchoredAnswerReview
         ? <RuoeAnchoredReview selection={answerReviewSelection} onClose={closeAnswerReview}>{panel}</RuoeAnchoredReview>
         : panel;
@@ -2038,7 +2276,8 @@ function B2ReadingExamsPageInner({
         },
         selectedOptions,
         checkedQuestions,
-        includeUnanswered: useAnchoredAnswerReview,
+        includeUnanswered: guestSample || useAnchoredAnswerReview,
+        includeLocked: guestSample,
       });
       return renderReview(entries, handlePart1ExplanationRequest);
     }
@@ -2098,6 +2337,8 @@ function B2ReadingExamsPageInner({
     aiHintsByKey,
     handlePart1ExplanationRequest,
     handleOpenGapExplanationRequest,
+    guestSample,
+    guestSampleQuestion,
   ]);
 
   const activeMatchingEvidence = useMemo(() => {
@@ -2181,6 +2422,13 @@ function B2ReadingExamsPageInner({
   };
 
   const handleSelectPart = (part) => {
+    if (guestSample) {
+      const partNumber = Number(part?.nombre?.match(/\d+/)?.[0] || 0);
+      if (partNumber && partNumber !== FREE_SAMPLE.part) {
+        setGuestGate({ gateType: 'part_locked' });
+        return;
+      }
+    }
     setSelectedPartId(part.id);
     if (skillNav.active) {
       const n = Number(part.nombre?.match(/\d+/)?.[0] || 0);
@@ -2399,7 +2647,18 @@ function B2ReadingExamsPageInner({
     selectedQuestion?.enunciado,
   ]);
 
-  const manualCheckButton = useAnchoredAnswerReview && shouldShowCheckAnswersButton({
+  const guestGradeButton = guestSample && !readingSession.answersRevealed ? (
+    <button
+      type="button"
+      className={styles.grade}
+      disabled={guestGrading}
+      onClick={() => { void gradeGuestSample(); }}
+    >
+      {guestGrading ? 'Corrigiendo…' : 'Corregir'}
+    </button>
+  ) : null;
+
+  const manualCheckButton = !guestSample && useAnchoredAnswerReview && shouldShowCheckAnswersButton({
     skillPracticeMode: isSkillPracticeSession,
     hideFeedback,
     answersRevealed: readingSession.answersRevealed,
@@ -2535,15 +2794,26 @@ function B2ReadingExamsPageInner({
                     <RuoeTestSelector
                       currentSlot={Number(examSlot)}
                       slots={examSlotPickerProps.availableSlots}
-                      planLockedSlots={skillNav.planLockedSlots}
-                      isSlotUnlocked={(slot) => isExerciseSlotUnlocked(
+                      planLockedSlots={guestSample
+                        ? skillNav.planLockedSlots
+                        : skillNav.planLockedSlots}
+                      lockedStatusLabel={guestSample ? 'Plan Plus' : 'Locked'}
+                      isSlotUnlocked={(slot) => guestSample
+                        ? Number(slot) === FREE_SAMPLE.exam
+                        : isExerciseSlotUnlocked(
                         skillProgressForNav,
                         partNumberReading,
                         slot,
                         examSlotPickerProps.availableSlots,
                         skillNav.slotUnlockOptions,
                       )}
-                      onSelect={(slot) => skillNav.guardExamSlotSelect(slot, handleSelectExamSlot)}
+                      onSelect={(slot) => {
+                        if (guestSample && Number(slot) !== FREE_SAMPLE.exam) {
+                          setGuestGate({ gateType: 'exam_locked', plus: true });
+                          return;
+                        }
+                        skillNav.guardExamSlotSelect(slot, handleSelectExamSlot);
+                      }}
                     />
                   ) : null
                 }
@@ -2724,6 +2994,7 @@ function B2ReadingExamsPageInner({
                 footer={
                   <>
                     {!readingQuestions && manualCheckButton}
+                    {guestGradeButton}
                     {practiceExplanationFooter}
                   </>
                 }
@@ -2961,12 +3232,21 @@ function B2ReadingExamsPageInner({
       </div>
       </ReadingPracticeChrome>
       {skillNav.planUpgradeModal}
-      <GuestPracticeSignupPrompt
-        open={
-          Number(examSlot) === 1 &&
-          (readingSession.answersRevealed || Boolean(livePartProgressForNav))
-        }
-      />
+      {guestSample ? null : (
+        <GuestPracticeSignupPrompt
+          open={
+            Number(examSlot) === 1 &&
+            (readingSession.answersRevealed || Boolean(livePartProgressForNav))
+          }
+        />
+      )}
+      {guestSample ? (
+        <GuestGateController
+          gate={guestGate}
+          stats={guestStats || undefined}
+          onClose={() => setGuestGate(null)}
+        />
+      ) : null}
     </B2ExamPracticeLayout>
   );
 }

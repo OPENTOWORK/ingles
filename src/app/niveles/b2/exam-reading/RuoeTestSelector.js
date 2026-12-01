@@ -10,6 +10,7 @@ export default function RuoeTestSelector({
   isSlotUnlocked,
   onSelect,
   accent = 'purple',
+  lockedStatusLabel = 'Locked',
 }) {
   const dialogId = useId();
   const dialogRef = useRef(null);
@@ -120,7 +121,7 @@ export default function RuoeTestSelector({
                 >
                   <span>Test {slot}</span>
                   {current || planLocked || progressLocked ? (
-                    <span className={styles.status}>{current ? 'Current' : 'Locked'}</span>
+                    <span className={styles.status}>{current ? 'Current' : lockedStatusLabel}</span>
                   ) : null}
                 </button>
               </li>

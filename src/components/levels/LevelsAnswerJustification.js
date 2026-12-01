@@ -9,7 +9,7 @@ import { buildClientApiUrl } from '@/utils/clientApiUrl';
 /**
  * @param {{ hint?: { loading?: boolean, error?: string | null, text?: string | null } }} props
  */
-export default function LevelsAnswerJustification({ hint, ruoeReview = false, readingReview = false, readingPassage = '', readingGap, exactEvidence = '', hideEvidence = false, evidenceOnly = false, onOpenReview }) {
+export default function LevelsAnswerJustification({ hint, ruoeReview = false, expandReview = false, readingReview = false, readingPassage = '', readingGap, exactEvidence = '', hideEvidence = false, evidenceOnly = false, onOpenReview }) {
   const [spanish, setSpanish] = useState('');
   const [showSpanish, setShowSpanish] = useState(false);
   const [translating, setTranslating] = useState(false);
@@ -100,7 +100,7 @@ export default function LevelsAnswerJustification({ hint, ruoeReview = false, re
   return (
     <div className={ruoeReview ? reviewStyles.feedback : 'levels-answer-justification'}>
       {reviewSections ? reviewSections.map(({ title, text, empty }) => (
-        <details className={reviewStyles.feedbackSection} key={title} onToggle={onReviewToggle}>
+        <details className={reviewStyles.feedbackSection} key={title} open={expandReview || undefined} onToggle={onReviewToggle}>
           <summary className={reviewStyles.toggle}>{title}</summary>
           <p className={reviewStyles.feedbackBody}>
             {evidenceOnly && text ? text : hint?.loading || (!hint?.text && !hint?.error)

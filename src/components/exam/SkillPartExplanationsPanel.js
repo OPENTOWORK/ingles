@@ -6,6 +6,7 @@ import { getRuoeAnswerContext } from '@/utils/ruoeAnswerReview';
 import { landingFont } from '@/components/home/landing/landingFont';
 import reviewStyles from './RuoeAnswerReview.module.css';
 import { formatEnglishAnswerForDisplay } from '@/utils/b2ExamPaperShared';
+import { GuestExplanationLock } from '@/components/exercises/GuestPracticeShell';
 
 /**
  * Bottom-of-passage feedback block (Part 1 UOE style).
@@ -32,6 +33,9 @@ export default function SkillPartExplanationsPanel({
   onRequestExplanation,
   title = 'Explanations',
   ruoeReview,
+  isEntryLocked,
+  onLockedEntry,
+  expandReview = false,
 }) {
   const [openExplanations, setOpenExplanations] = useState({});
   const sorted = [...entries].sort((a, b) => a.questionNumber - b.questionNumber);
@@ -74,6 +78,18 @@ export default function SkillPartExplanationsPanel({
             ? 'levels-exam-mcq-explanations__verdict levels-exam-mcq-explanations__verdict--partial'
             : 'levels-exam-mcq-explanations__verdict levels-exam-mcq-explanations__verdict--incorrect';
 
+        if (typeof isEntryLocked === 'function' && isEntryLocked(entry)) {
+          return (
+            <article key={entry.questionKey} className={`${reviewStyles.card} ${landingFont.variable}`}>
+              <h3 className={reviewStyles.heading}>Question {entry.questionNumber}</h3>
+              <p className={reviewStyles.meta}>
+                {entry.userAnswer ? `${verdict} · Your answer: ${entry.userAnswer}` : 'Not answered'}
+              </p>
+              <GuestExplanationLock onOpen={() => onLockedEntry?.(entry)} />
+            </article>
+          );
+        }
+
         if (ruoeReview) {
           const { part, passage, passageEvidenceId } = ruoeReview;
           const context = getRuoeAnswerContext(part, passage, entry.questionNumber);
@@ -115,6 +131,7 @@ export default function SkillPartExplanationsPanel({
                 <LevelsAnswerJustification
                   hint={aiHintsByKey[entry.questionKey]}
                   ruoeReview
+                  expandReview={expandReview}
                   readingReview={part >= 5 && part <= 7}
                   readingPassage={passage}
                   hideEvidence={Boolean(passageEvidenceId)}

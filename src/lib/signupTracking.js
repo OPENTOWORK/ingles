@@ -13,7 +13,7 @@ export const SIGNUP_ACQUISITION_KEYS = [
   'msclkid',
 ];
 
-const NAMED_SOURCES = new Set(['hero', 'plan_plus', 'post_practice', 'promo_25']);
+const NAMED_SOURCES = new Set(['hero', 'plan_plus', 'post_practice', 'promo_25', 'gate']);
 const TRACKED_KEY = 'dralo_sign_up_tracked';
 const trackedInMemory = new Set();
 

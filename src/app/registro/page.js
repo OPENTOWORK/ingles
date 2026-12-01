@@ -19,6 +19,7 @@ import { readAttributionFromSearch } from '@/lib/abExperiment';
 import { PRO_LAUNCH_COPY } from '@/lib/proLaunchOffer.rules';
 import { trackRegistrationComplete, trackRegistrationStart } from '@/lib/abExperimentTrack';
 import { trackSignUp } from '@/lib/signupTracking';
+import { pushExerciseEvent } from '@/lib/guestExerciseAnalytics';
 import { claimRememberedCheckout, readPaidCheckout, rememberPaidCheckoutFromSearch } from '@/lib/stripe/guestCheckout';
 import { readStoredVisitorId } from '@/lib/visitorPresence';
 import { reportLoginAttempt } from '@/utils/reportLoginAttempt';
@@ -30,6 +31,30 @@ import {
   isPhoneViewport,
   markOpenMainMenuAfterLogin,
 } from '@/utils/postAuthNavigation';
+
+function loginHrefAfterSignup() {
+  if (typeof window === 'undefined') return '/login';
+  const params = new URLSearchParams(window.location.search);
+  const next = params.get('next');
+  const query = new URLSearchParams();
+  if (readPaidCheckout()) query.set('pago', 'ok');
+  if (next && next.startsWith('/') && !next.startsWith('//')) query.set('next', next);
+  const serialized = query.toString();
+  return serialized ? `/login/?${serialized}` : '/login';
+}
+
+function trackGateSignupCompleted() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('src') !== 'gate') return;
+    pushExerciseEvent('signup_completed', {
+      source: 'gate',
+      gate_type: 'result_wall',
+    });
+  } catch {
+    /* el alta sigue aunque la medición falle */
+  }
+}
 
 const PASSWORD_RULES = [
   { id: 'length', label: 'Al menos 8 caracteres', test: (p) => p.length >= 8 },
@@ -257,6 +282,7 @@ export default function RegistroPage() {
       );
       trackRegistrationComplete();
       trackSignUp({ method: 'email', userId: data?.user?.id });
+      trackGateSignupCompleted();
       if (data?.session?.access_token) {
         try {
           await claimRememberedCheckout();
@@ -264,7 +290,7 @@ export default function RegistroPage() {
           toast.error(claimError?.message || 'El pago está hecho, pero no se pudo activar el plan.');
         }
       }
-      router.push(readPaidCheckout() ? '/login/?pago=ok' : '/login');
+      router.push(loginHrefAfterSignup());
       return true;
     };
 
@@ -278,7 +304,8 @@ export default function RegistroPage() {
         );
         trackRegistrationComplete();
         trackSignUp({ method: 'email', userId: server.data?.userId });
-        router.push(readPaidCheckout() ? '/login/?pago=ok' : '/login');
+        trackGateSignupCompleted();
+        router.push(loginHrefAfterSignup());
         return;
       }
 
@@ -303,7 +330,7 @@ export default function RegistroPage() {
 
       if (server.data?.code === 'EMAIL_EXISTS') {
         toast.error(server.data.error, { duration: 6000 });
-        router.push(readPaidCheckout() ? '/login/?pago=ok' : '/login');
+        router.push(loginHrefAfterSignup());
         return;
       }
 
@@ -325,12 +352,15 @@ export default function RegistroPage() {
       ? getRedirectPathByRoleName(cachedRole)
       : await getRedirectPathByUserId(user?.id, user?.email);
     const phone = isPhoneViewport();
-    const path = destinationAfterLogin({ rolePath, phone });
+    const next = new URLSearchParams(window.location.search).get('next');
+    const nextPath = next && next.startsWith('/') && !next.startsWith('//') ? next : null;
+    const path = destinationAfterLogin({ rolePath, phone, nextPath });
     if (path === '/' && phone) markOpenMainMenuAfterLogin();
     const createdMs = Date.parse(user?.created_at || '');
     if (Number.isFinite(createdMs) && Date.now() - createdMs < 3 * 60 * 1000) {
       trackRegistrationComplete();
       trackSignUp({ method: 'google', userId: user?.id });
+      trackGateSignupCompleted();
     }
     await persistMarketingConsent(user?.id, user?.email, acceptedMarketing);
     router.replace(path);
