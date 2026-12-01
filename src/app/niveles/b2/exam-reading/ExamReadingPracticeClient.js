@@ -89,6 +89,7 @@ import {
   mergeLevelsEstadisticas,
   recordLevelsAnswerEvaluation,
 } from '@/utils/levelsEstadisticas';
+import { recordExamModeEvaluations, recordExamPartCompletion, recordExamPracticeItem } from '@/lib/learningItemResults/client';
 import B2ExamPracticeModuleNav from '@/components/b2/B2ExamPracticeModuleNav';
 import ReadingPracticeSideRail from '@/components/exam/ReadingPracticeSideRail';
 import ExamPracticeSideRailTop from '@/components/exam/ExamPracticeSideRailTop';
@@ -1320,6 +1321,13 @@ function B2ReadingExamsPageInner() {
         partsData,
         draftByPart: finishPayload.draftByPartForScore,
       });
+      void recordExamModeEvaluations({
+        examId: scoring.currentExamenId || scoring.examenIdBySlot?.[examSlot] || null,
+        examNumber: examSlot,
+        evaluations,
+        session: examSession,
+        section: examSection,
+      });
       handleFinishSection(finishPayload.answersSnapshot, scores, {
         redirectTo: redirectTo || (finishPayload.isPartRepeat ? resultsHref : undefined),
       });
@@ -1486,6 +1494,11 @@ function B2ReadingExamsPageInner() {
         treatSelectedMcqAsEvaluated: hideInstantFeedback && !isSkillPracticeSession,
       });
       if (!progress.complete) return;
+      void recordExamPartCompletion({
+        practiceMode: 'skill_practice',
+        examNumber: examSlot,
+        part: partNumberReading,
+      });
       void persistPartSessionTime(progress);
       void scoring.trySavePartProgress({
         examSlot,
@@ -1535,6 +1548,18 @@ function B2ReadingExamsPageInner() {
         checkedQuestions: nextChecked,
         selectedOptions: nextSelected,
       });
+      if (!wasChecked && !examModeActive) {
+        void recordExamPracticeItem({
+          practiceMode: 'skill_practice',
+          examId: scoring.currentExamenId || scoring.examenIdBySlot?.[examSlot] || null,
+          examNumber: examSlot,
+          part: partNumberReading,
+          questionNumber: group.questionNumber,
+          studentAnswer: option.formattedText || option.respuesta || '',
+          pointsAwarded: option.correcta ? 1 : 0,
+          pointsMax: 1,
+        });
+      }
       if (!wasChecked && !hideFeedback) {
         if (isSkillPracticeSession) playSkillPracticeAnswerSound(!!option.correcta);
         void (async () => {
@@ -1606,6 +1631,18 @@ function B2ReadingExamsPageInner() {
         setOpenGrades(nextOpenGrades);
         if (isSkillPracticeSession) playSkillPracticeAnswerSound(grade.score === 2);
         readingSession.incrementCheckAttempts();
+        if (!examModeActive) {
+          void recordExamPracticeItem({
+            practiceMode: 'skill_practice',
+            examId: scoring.currentExamenId || scoring.examenIdBySlot?.[examSlot] || null,
+            examNumber: examSlot,
+            part: partNumberReading,
+            questionNumber,
+            studentAnswer: currentValue,
+            pointsAwarded: grade.score,
+            pointsMax: 2,
+          });
+        }
         void (async () => {
           const uid = await getSessionUserId();
           const pid = selectedQuestion?.preguntaId;
@@ -1636,6 +1673,18 @@ function B2ReadingExamsPageInner() {
       setOpenChecks(nextOpenChecks);
       if (isSkillPracticeSession) playSkillPracticeAnswerSound(isCorrect);
       readingSession.incrementCheckAttempts();
+      if (!examModeActive) {
+        void recordExamPracticeItem({
+          practiceMode: 'skill_practice',
+          examId: scoring.currentExamenId || scoring.examenIdBySlot?.[examSlot] || null,
+          examNumber: examSlot,
+          part: partNumberReading,
+          questionNumber,
+          studentAnswer: currentValue,
+          pointsAwarded: isCorrect ? 1 : 0,
+          pointsMax: 1,
+        });
+      }
       void (async () => {
         const uid = await getSessionUserId();
         const pid = selectedQuestion?.preguntaId;

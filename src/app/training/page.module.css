@@ -2,8 +2,9 @@
   padding: 2rem 0 3rem;
   min-height: 100vh;
   font-family: var(--font-landing), 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
-  text-align: center;
-  background: linear-gradient(180deg, var(--train-page-from) 0%, var(--train-page-mid) 55%, var(--train-page-to) 100%);
+  text-align: left;
+  color: #19154d;
+  background: #f7f5ff;
 }
 
 .top {
@@ -90,6 +91,54 @@
   margin: 0;
   color: var(--train-muted);
   font-size: 0.95rem;
+}
+
+.catalogWrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 3vw, 2rem);
+  text-align: left;
+}
+
+.catalogHead {
+  margin-bottom: 1.5rem;
+}
+
+.catalogHead .title {
+  margin: 0;
+  color: #19154d;
+  font-size: 39px;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.catalogHead .subtitle {
+  margin: 8px 0 0;
+  color: #6e6782;
+  font-size: 16px;
+}
+
+.eyebrow {
+  margin: 0 0 9px;
+  color: #7048f5;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+:global(body.reading-night-mode) .page {
+  color: var(--train-ink);
+  background: linear-gradient(180deg, var(--train-page-from) 0%, var(--train-page-mid) 55%, var(--train-page-to) 100%);
+}
+
+:global(body.reading-night-mode) .catalogHead .title {
+  color: var(--train-ink);
+}
+
+:global(body.reading-night-mode) .catalogHead .subtitle {
+  color: var(--train-muted);
 }
 
 .livesNote {

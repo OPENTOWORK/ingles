@@ -48,23 +48,16 @@ export const NAV_LINK_PLACEMENT = {
 };
 
 export const NAV_LINK_TRAINING = {
-  href: '/training',
-  label: 'Training Practice',
+  href: '/training/',
+  label: 'Training',
   tourId: 'nav-training',
 };
 
-/** Practice: simulacros de examen y training. */
-export const PRACTICE_MENU_ITEMS = [
-  { href: APP_ROUTES.examPracticeDefaultLevel, label: 'Exam Practice' },
-  { href: NAV_LINK_TRAINING.href, label: NAV_LINK_TRAINING.label },
-];
-
+/** Exam Practice is a direct header link. Training is a separate top-level item. */
 export const NAV_LINK_PRACTICE = {
   href: APP_ROUTES.examPracticeDefaultLevel,
-  label: 'Practice',
+  label: 'Exam Practice',
   tourId: 'nav-levels',
-  menuId: 'practice',
-  menuItems: PRACTICE_MENU_ITEMS,
 };
 
 /** Placement Test en la home: solo administradores. */
@@ -88,7 +81,11 @@ export const NAV_LINK_EXAM_STRATEGIES = {
   menuItems: EXAM_STRATEGIES_MENU_ITEMS,
 };
 
-export const NAV_LINKS_BEFORE_DRALO = [NAV_LINK_PRACTICE, NAV_LINK_EXAM_STRATEGIES];
+export const NAV_LINKS_BEFORE_DRALO = [
+  NAV_LINK_PRACTICE,
+  NAV_LINK_TRAINING,
+  NAV_LINK_EXAM_STRATEGIES,
+];
 
 export const NAV_LINK_HOME = { href: '/', label: 'Home' };
 
@@ -209,8 +206,12 @@ export function isNavLinkActive(href, pathname, searchParams) {
     return Boolean(getExamUnitSlugFromPathname(pathname));
   }
 
+  const target = href.replace(/\/$/, '') || '/';
+  if (target === '/training') {
+    return path === '/training' || path.startsWith('/training/');
+  }
+
   if (href === APP_ROUTES.examPracticeDefaultLevel) {
-    if (path === '/training' || path.startsWith('/training/')) return true;
     if (path === '/niveles' && searchParams?.get('tab') !== 'theory') return true;
     if (isExamPracticeAppPath(path)) return true;
     if (path.startsWith('/niveles/')) return true;
@@ -219,7 +220,6 @@ export function isNavLinkActive(href, pathname, searchParams) {
     return false;
   }
 
-  const target = href.replace(/\/$/, '') || '/';
   if (target === '/') return path === '/';
   return path === target || path.startsWith(`${target}/`);
 }

@@ -1,0 +1,311 @@
+.layout {
+  --ink: #19154d;
+  --muted: #6e6782;
+  --purple: var(--brand-purple, #6a4be8);
+  --bright: var(--brand-purple, #6a4be8);
+  --line: #e7e0ed;
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  text-align: left;
+  color: var(--ink);
+  font-family: var(--font-landing), 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+}
+
+.sidebar,
+.content {
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: #fff;
+}
+
+.sidebar {
+  padding: 21px 15px;
+}
+
+.blockLabel {
+  margin: 0 5px 11px;
+  color: var(--purple);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.groupBlockNext .blockLabel {
+  margin-top: 23px;
+}
+
+.groupButton {
+  position: relative;
+  width: 100%;
+  margin: 0 0 9px;
+  padding: 17px 15px 17px 34px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--active-soft);
+  color: var(--active-ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+}
+
+.groupButton::before {
+  content: '';
+  position: absolute;
+  left: 16px;
+  top: 13px;
+  bottom: 13px;
+  width: 4px;
+  border-radius: 4px;
+  background: var(--active);
+}
+
+.tone_blue {
+  --active: #168ed4;
+  --active-ink: #1977b5;
+  --active-soft: #e7f4ff;
+}
+
+.tone_green {
+  --active: #1a9269;
+  --active-ink: #1a9269;
+  --active-soft: #e8f8f0;
+}
+
+.tone_violet {
+  --active: #7144a0;
+  --active-ink: #7144a0;
+  --active-soft: #f1e8fa;
+}
+
+.tone_pink {
+  --active: #d91c70;
+  --active-ink: #d91c70;
+  --active-soft: #fde8f2;
+}
+
+.content {
+  padding: 24px 28px 30px;
+}
+
+.contentLabel {
+  margin: 0 0 9px;
+  color: var(--bright);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.contentTitle {
+  margin: 0;
+  color: var(--ink);
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.intro {
+  margin: 6px 0 17px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.skill,
+.skillOpen {
+  border-top: 1px solid var(--line);
+}
+
+.skillOpen {
+  margin: 0 -12px;
+  padding: 0 12px 12px;
+  border-radius: 14px;
+  border-top-color: transparent;
+  background: var(--active-soft);
+}
+
+.skillButton {
+  display: grid;
+  grid-template-columns: 4px minmax(0, 1fr) 30px;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 15px 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.bar {
+  height: 42px;
+  border-radius: 5px;
+  background: var(--active);
+}
+
+.skillName {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--active);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.skillDescription {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.chev {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: var(--active);
+}
+
+.skillOpen .chev {
+  background: #fff;
+  transform: rotate(180deg);
+}
+
+.drop {
+  display: grid;
+  gap: 5px;
+  margin: -3px 0 0 18px;
+  padding: 7px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.38);
+}
+
+.lesson,
+.lessonOpen {
+  display: grid;
+  gap: 5px;
+}
+
+.lessonButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lessonButton svg {
+  flex: 0 0 auto;
+  color: var(--active);
+}
+
+.lessonOpen .lessonButton svg {
+  transform: rotate(180deg);
+}
+
+.free {
+  margin-left: auto;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: #efeaff;
+  color: #6a4be8;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.resource {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  padding: 10px 12px;
+  border: 1px solid rgba(115, 74, 145, 0.12);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: var(--active-soft);
+  color: var(--active);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.soon {
+  margin: 0;
+  padding: 10px 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.groupButton:focus-visible,
+.skillButton:focus-visible,
+.lessonButton:focus-visible,
+.resource:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 3px;
+}
+
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .content {
+    padding: 20px 16px 22px;
+  }
+}
+
+:global(body.reading-night-mode) .sidebar,
+:global(body.reading-night-mode) .content {
+  background: var(--train-surface);
+  border-color: var(--train-line);
+  color: var(--train-ink);
+}
+
+:global(body.reading-night-mode) .contentTitle {
+  color: var(--train-ink);
+}
+
+:global(body.reading-night-mode) .skill,
+:global(body.reading-night-mode) .skillOpen {
+  border-top-color: var(--train-line);
+}
+
+:global(body.reading-night-mode) .skillDescription,
+:global(body.reading-night-mode) .intro,
+:global(body.reading-night-mode) .soon {
+  color: var(--train-muted);
+}

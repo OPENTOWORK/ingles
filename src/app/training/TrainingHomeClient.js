@@ -1,128 +1,170 @@
 'use client';
 
-import Link from 'next/link';
-import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { useMountedSearchParams } from '@/hooks/useMountedSearchParams';
-import {
-  TRAINING_STARS_UPDATED_EVENT,
-  normalizeTrainingCefr,
-  normalizeTrainingDifficulty,
-  trainingHomePath,
-} from '@/utils/trainingStarsProgress';
-import { TrainingLivesMeter } from '@/components/training/TrainingLivesMeter';
-import TrainingExperienceMeter from '@/components/training/TrainingExperienceMeter';
-import WeeklyTrainingChallenge from '@/components/training/WeeklyTrainingChallenge';
-import { useUserRole } from '@/context/UserRoleContext';
-import { useTrainingLives } from '@/hooks/useTrainingLives';
-import { sitePublicPath } from '@/utils/sitePublicPath';
+import { useRouter, useSearchParams } from 'next/navigation';
+import ErrorAnalyticsPanel from '@/components/perfil/ErrorAnalyticsPanel';
+import TrainingCatalog from '@/components/training/TrainingCatalog';
+import WeeklyMissions from '@/components/training/WeeklyMissions';
+import { loadLearningProgress } from '@/lib/learningItemResults/client';
+import { trainingCatalogHref } from '@/lib/trainingCatalog';
+import { supabase } from '@/utils/supabaseClient';
 import styles from './page.module.css';
 
-const ENTRY_SKILL = 'use-of-english';
+const EMPTY = { access: 'loading', missions: null, mastery: null };
 
-const TrainingLevelPathMap = dynamic(
-  () => import('@/components/training/TrainingLevelPathMap'),
-  {
-    ssr: false,
-    loading: () => (
-      <p className={styles.loading}>Loading path…</p>
-    ),
+const SAMPLE_MASTERY = {
+  status: 'ready',
+  rankLabel: 'Strategist',
+  displayScore: 78,
+  imagePath: '/images/dralo-levels/strategist.png',
+};
+
+const SAMPLE_MISSIONS = {
+  status: 'ready',
+  missions: [
+    {
+      visibleName: 'Nouns',
+      equivalentErrors: 4.5,
+      attempts: 12,
+      trainingRoute: '/training/?skill=NN',
+      practiceOffer: { label: 'Practise' },
+    },
+    {
+      visibleName: 'Reported Speech',
+      equivalentErrors: 3,
+      attempts: 9,
+      trainingRoute: '/training/?skill=RS',
+      practiceOffer: { label: 'Practise' },
+    },
+  ],
+};
+
+function sampleSkill(name, attempts, errors, accuracy, href) {
+  return {
+    visibleName: name,
+    attempts,
+    equivalentErrors: errors,
+    recentAccuracy: accuracy,
+    sourceLabel: 'Exam Practice and Training',
+    practiceOffer: { active: true, href, label: 'Practise' },
+  };
+}
+
+const SAMPLE_DIAGNOSIS = {
+  empty: false,
+  windowDays: 30,
+  hasErrors: true,
+  recentAccuracy: 0.74,
+  itemCount: 46,
+  sourceLabel: 'Exam Practice and Training',
+  groups: [
+    {
+      id: 'nouns',
+      title: 'Nouns & Modifiers',
+      tone: 'blue',
+      percent: 46,
+      skills: [sampleSkill('Nouns', 12, 4.5, 0.62, '/training/?skill=NN')],
+    },
+    {
+      id: 'syntax',
+      title: 'Syntax & B2 Structures',
+      tone: 'violet',
+      percent: 32,
+      skills: [sampleSkill('Reported Speech', 9, 3, 0.67, '/training/?skill=RS')],
+    },
+    {
+      id: 'verbs',
+      title: 'Verbs & Tenses',
+      tone: 'green',
+      percent: 22,
+      skills: [sampleSkill('Present Perfect', 16, 2, 0.88, '/training/?skill=PP')],
+    },
+  ],
+  strengths: [sampleSkill('Present Perfect', 16, 2, 0.88, '/training/?skill=PP')],
+};
+
+const SAMPLE_READY = { access: 'ready', missions: SAMPLE_MISSIONS, mastery: SAMPLE_MASTERY };
+
+const SAMPLE_EMPTY = {
+  access: 'ready',
+  mastery: {
+    status: 'building',
+    evidenceMessage: 'Complete more practice to unlock your Mastery Score.',
   },
-);
+  missions: { status: 'no-results', missions: [] },
+};
+
+const SAMPLE_VIEWS = {
+  registered: SAMPLE_READY,
+  analytics: SAMPLE_READY,
+  empty: SAMPLE_EMPTY,
+};
 
 export default function TrainingHomeClient() {
   const router = useRouter();
-  const searchParams = useMountedSearchParams();
-  const { session } = useUserRole();
-  const guestPreview = !session;
-  const trainingLives = useTrainingLives();
-  const difficulty = normalizeTrainingDifficulty(searchParams.get('difficulty'));
-  const cefrLevel = normalizeTrainingCefr(searchParams.get('cefr'));
-  const [levelStars, setLevelStars] = useState({});
+  const searchParams = useSearchParams();
+  const skill = searchParams.get('skill') || '';
+  const sample = process.env.NODE_ENV === 'development' ? searchParams.get('sample') : '';
+  const [learning, setLearning] = useState(SAMPLE_VIEWS[sample] || EMPTY);
 
-  const loadLevelStars = useCallback(() => {
-    try {
-      const savedStars = localStorage.getItem(
-        `stars_${cefrLevel}_${ENTRY_SKILL}_${difficulty}`,
-      );
-      setLevelStars(savedStars ? JSON.parse(savedStars) : {});
-    } catch (error) {
-      console.warn('Could not load stars:', error);
-      setLevelStars({});
-    }
-  }, [cefrLevel, difficulty]);
+  const load = useCallback(() => {
+    let cancelled = false;
+    setLearning(EMPTY);
+    supabase.auth.getSession().then(async ({ data }) => {
+      const token = data?.session?.access_token || '';
+      if (!token) {
+        if (!cancelled) setLearning({ access: 'guest', missions: null, mastery: null });
+        return;
+      }
+      const progress = await loadLearningProgress(token);
+      if (!cancelled) setLearning(progress);
+    }).catch(() => {
+      if (!cancelled) setLearning({ access: 'failed', missions: null, mastery: null });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
-  useEffect(() => {
-    loadLevelStars();
-  }, [loadLevelStars]);
-
-  useEffect(() => {
-    const onStarsUpdated = () => loadLevelStars();
-    window.addEventListener(TRAINING_STARS_UPDATED_EVENT, onStarsUpdated);
-    return () => window.removeEventListener(TRAINING_STARS_UPDATED_EVENT, onStarsUpdated);
-  }, [loadLevelStars]);
+  useEffect(() => (SAMPLE_VIEWS[sample] ? undefined : load()), [load, sample]);
 
   return (
     <main className={styles.page}>
-      <div className={styles.top}>
-        <header className={styles.head}>
-          <h1 className={styles.title}>Training</h1>
-          {trainingLives.outOfLives ? (
-            <p className={styles.livesNote}>
-              {guestPreview ? (
-                <>You have 3 lives. One comes back every {trainingLives.regenHours || 10} hours.</>
-              ) : (
-                <>
-                  The free plan includes 3 lives. One comes back every {trainingLives.regenHours || 10} hours.{' '}
-                  <Link href="/precios">Plus and Premium are unlimited.</Link>
-                </>
-              )}
-            </p>
-          ) : null}
-        </header>
-        <aside className={styles.guide} aria-label="About Training">
-          <p className={styles.bubble}>
-            {guestPreview
-              ? 'This is Training. Follow the levels in order. Each one practises one grammar point, and one star unlocks the next. You have 3 lives, and one comes back every 10 hours.'
-              : 'This is Training. Follow the levels in order. Each one practises one grammar point, and two stars unlock the next.'}
+      <div className={styles.catalogWrap}>
+        <header className={styles.catalogHead}>
+          <p className={styles.eyebrow}>{sample === 'analytics' ? 'Profile · Error Analytics' : 'B2 First · Training'}</p>
+          <h1 className={styles.title}>{sample === 'analytics' ? 'Error Analytics' : 'Training'}</h1>
+          <p className={styles.subtitle}>
+            {sample === 'analytics'
+              ? 'Sample of a registered student. The numbers are invented.'
+              : 'Exercises to practise grammar and vocabulary.'}
           </p>
-          <img
-            className={styles.mascot}
-            src={sitePublicPath('/mascot/poses/think.png')}
-            alt=""
-            width={78}
-            height={92}
+        </header>
+        {sample === 'analytics' ? (
+          <ErrorAnalyticsPanel
+            diagnosis={SAMPLE_DIAGNOSIS}
+            missionsForTheWeek={SAMPLE_MISSIONS}
+            mastery={SAMPLE_MASTERY}
           />
-        </aside>
-        <div className={styles.tools}>
-          <WeeklyTrainingChallenge className={styles.toolChallenge} />
-          <TrainingExperienceMeter
-            className={styles.toolXp}
-            accessToken={session?.access_token}
+        ) : (
+          <WeeklyMissions
+            access={learning.access}
+            missionsForTheWeek={learning.missions}
+            mastery={learning.mastery}
+            practiceHref="#training-catalog"
+            onRetry={load}
           />
-        </div>
+        )}
+        {sample === 'analytics' ? null : (
+        <TrainingCatalog
+          guest={learning.access === 'guest'}
+          skillId={skill}
+            onOpenSkill={(skillId) => {
+              router.replace(trainingCatalogHref(skillId), { scroll: false });
+            }}
+          />
+        )}
       </div>
-
-      <TrainingLevelPathMap
-        key={`${cefrLevel}-${difficulty}`}
-        baseHref="/training"
-        levelStars={levelStars}
-        cefrLevel={cefrLevel}
-        difficulty={difficulty}
-        skill={ENTRY_SKILL}
-        onCefrChange={(id) => router.replace(trainingHomePath(difficulty, id), { scroll: false })}
-        onDifficultyChange={(id) => router.replace(trainingHomePath(id, cefrLevel), { scroll: false })}
-        lives={
-          <TrainingLivesMeter
-            loading={trainingLives.loading}
-            unlimited={trainingLives.unlimited}
-            lives={trainingLives.lives}
-            max={trainingLives.max}
-            nextLifeAt={trainingLives.nextLifeAt}
-          />
-        }
-      />
     </main>
   );
 }

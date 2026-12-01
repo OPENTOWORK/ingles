@@ -14,7 +14,8 @@ import {
   StudentRecentResults,
   useStudentExamSummary,
 } from '@/components/perfil/ProfileStudentOverview';
-import { profileHelpHref, SKILL_ANALYSIS_COMING_SOON, studentProfileHeading } from '@/lib/studentProfileNav';
+import ErrorAnalyticsPanel from '@/components/perfil/ErrorAnalyticsPanel';
+import { profileHelpHref, studentProfileHeading } from '@/lib/studentProfileNav';
 import TrainingExperienceSection from '@/components/training/TrainingExperienceSection';
 
 function SectionHeading({ tabId, detail }) {
@@ -140,15 +141,11 @@ export default function ProfileStudentSections(props) {
 
       {activeTab === 'error-analytics' ? (
         <>
-          <SectionHeading tabId="error-analytics" detail="Patterns in your mistakes will appear here when skill analysis is ready." />
-          <section className="perfil-student__card" role="status">
-            <span className="perfil-student__pill">Coming soon</span>
-            <h2>{SKILL_ANALYSIS_COMING_SOON}</h2>
-            <p>
-              This page will group your mistakes by skill. It is not ready yet, so there are no category scores to show.
-              Your saved practice stays on your account.
-            </p>
-          </section>
+          <SectionHeading
+            tabId="error-analytics"
+            detail="Learn from your mistakes: discover the skills you need to improve on."
+          />
+          <ErrorAnalyticsPanel accessToken={props.accessToken} />
         </>
       ) : null}
 

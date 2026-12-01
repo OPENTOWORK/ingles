@@ -1,0 +1,29 @@
+exam_tag,skill_id,visible_name,training_section,status
+NN,NN,Nouns,A.1.1,covered
+PD,PD,Pronouns & Determiners,A.1.2,covered
+AD,AD,Adjectives & Adverbs,A.1.3,covered
+QC,QC,Quantifiers & Comparatives,A.1.4,covered
+WH,WH,Wh- words & Relative Clauses,A.1.5,covered
+NO,NO,"Negatives, Opposites & Distributives",A.1.6,covered
+VB,VB,Verbs & Basic Tenses,A.2.1,covered
+AX,AX,Auxiliary Verbs & Emphasis,A.2.2,covered
+PP,PP,Present Perfect & Past Tenses,A.2.3,covered
+TE,TE,Time Expressions & Temporal Clauses,A.2.5,covered
+PR,PR,"Prepositions of Time, Place & Movement",A.2.6,covered
+MO,MO,Modal Verbs & Past Modals,A.3.1,covered
+MD,MO,Modal Verbs & Past Modals,A.3.1,alias
+MC,MO,Modal Verbs & Past Modals,A.3.1,alias
+CD,CD,Conditionals & Wishes,A.3.2,covered
+CC,CD,Conditionals & Wishes,A.3.2,alias
+PC,PC,Passive Voice & Causatives,A.3.3,covered
+RS,RS,Reported Speech & Reporting Verbs,A.3.4,covered
+RV,RS,Reported Speech & Reporting Verbs,A.3.4,alias
+VP,VP,Verb Patterns & Verb Prepositions,A.3.5,covered
+IF,VP,Verb Patterns & Verb Prepositions,A.3.5,alias
+DV,VP,Verb Patterns & Verb Prepositions,A.3.5,alias
+DG,DG,Degree & Result Structures,A.3.6,new_training_group_required
+PV,PV,Phrasal Verbs & Prepositional Verbs,B.01,covered
+CO,CO,Collocations & Fixed Pairs,B.02,covered
+EX,EX,Idioms & Fixed Expressions,B.03,covered
+ME,ME,Meaning & Lexical Precision,B.04,covered
+LN,LN,Linkers & Discourse Markers,B.05,covered

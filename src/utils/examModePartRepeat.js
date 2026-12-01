@@ -1,6 +1,7 @@
 import { buildEmptySectionScores } from '@/utils/examModeStatsRows';
 import { attachScoringVersionToExamModeScores } from '@/lib/b2ScoringV2FeatureFlag';
 import { getExamModeSection } from '@/utils/examModeSession';
+import { createLearningAttemptId } from '@/lib/learningItemResults/attemptId';
 import { mergeExamModeDraftSources, cloneExamModeDraftByPart } from '@/utils/examModeSectionDraft';
 
 function sumSectionScoresFromByPart(byPart, partMin, partMax, slug, incomingMeta = {}) {
@@ -71,6 +72,10 @@ export function prepareExamModePartRepeat(session, sectionKey, partNumber, slug 
       ...s,
       status: /** @type {'completed'} */ ('completed'),
       redoPart: pn,
+      learningAttemptByPart: {
+        ...(s.learningAttemptByPart || {}),
+        [pn]: createLearningAttemptId(),
+      },
       answers: {
         ...(s.answers || {}),
         draftByPart,

@@ -1,0 +1,153 @@
+.trigger {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.5rem;
+  padding: 0.45rem 0.9rem;
+  white-space: nowrap;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  color: #475569;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 4px 14px rgba(15, 23, 42, 0.04);
+  cursor: pointer;
+}
+
+.trigger:hover {
+  border-color: #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.triggerOpen {
+  border-color: color-mix(in srgb, var(--skill-practice-accent, #2563eb) 38%, #e2e8f0);
+  background: color-mix(in srgb, var(--skill-practice-accent, #2563eb) 9%, #ffffff);
+  color: #0f172a;
+  box-shadow: 0 2px 12px color-mix(in srgb, var(--skill-practice-accent, #2563eb) 14%, transparent);
+}
+
+.trigger:focus-visible,
+.close:focus-visible {
+  outline: 3px solid var(--skill-practice-accent, #2563eb);
+  outline-offset: 3px;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px;
+  background: rgba(25, 21, 77, 0.42);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  width: min(560px, 100%);
+  max-height: min(78vh, 720px);
+  overflow: hidden;
+  color: #19154d;
+  background: #fff;
+  border-radius: 22px;
+  box-shadow: 0 18px 50px rgba(25, 21, 77, 0.2);
+}
+
+.dock {
+  position: fixed;
+  z-index: 70;
+  max-height: calc(100vh - 24px);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex: 0 0 auto;
+  padding: 16px 16px 12px;
+  border-bottom: 1px solid #eadff0;
+}
+
+.bar h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.close {
+  width: 36px;
+  height: 36px;
+  color: #19154d;
+  background: #f6f3fb;
+  border: 0;
+  border-radius: 999px;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.body {
+  overflow: auto;
+  padding: 18px 18px 22px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.lessonTitle {
+  margin: 0 0 18px;
+  color: #19154d;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.subtitle {
+  margin: 22px 0 10px;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.body p {
+  margin: 0 0 14px;
+}
+
+.rules {
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.rules li {
+  margin: 0 0 14px;
+}
+
+.rules strong {
+  font-weight: 800;
+}
+
+.example {
+  display: block;
+  margin-top: 6px;
+  padding: 8px 10px;
+  background: var(--accent-soft, #e3f3ff);
+  border-radius: 8px;
+}
+
+@media (min-width: 720px) {
+  .overlay {
+    align-items: center;
+  }
+}
