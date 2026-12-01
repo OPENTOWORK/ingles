@@ -16,6 +16,7 @@ class DraloBridgeViewController: CAPBridgeViewController {
 
     override func capacitorDidLoad() {
         super.capacitorDidLoad()
+        bridge?.registerPluginInstance(DraloStorePlugin())
         webView?.allowsBackForwardNavigationGestures = true
     }
 }
