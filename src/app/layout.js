@@ -17,6 +17,7 @@ import { SITE_URL, SOCIAL_SHARE } from '@/lib/siteSeo';
 import { SESSION_HINT_BOOT_SCRIPT } from '@/lib/sessionHint';
 import { DRALO_APP_BOOT_SCRIPT } from '@/lib/draloAppShell';
 import { SITE_THEME_BOOT_SCRIPT } from '@/lib/siteTheme';
+import { META_PIXEL_GUARD_SCRIPT } from '@/lib/meta/pixelGuard';
 import { landingFont } from '@/components/home/landing/landingFont';
 import {
   DRALO_APP_ICON_SRC,
@@ -26,6 +27,9 @@ import {
   DRALO_MANIFEST_ICONS,
   DRALO_THEME_COLOR,
 } from '@/config/brandAssets';
+
+/** Chrome y las extensiones mueven nodos que React cree que sigue controlando. */
+const DOM_NODE_GUARD_SCRIPT = `(function(){if(typeof Node!=="function"||Node.prototype.__draloNodeGuard)return;Node.prototype.__draloNodeGuard=true;var removeChild=Node.prototype.removeChild;Node.prototype.removeChild=function(child){if(!child||child.parentNode!==this)return child;return removeChild.call(this,child);};var insertBefore=Node.prototype.insertBefore;Node.prototype.insertBefore=function(node,ref){if(ref&&ref.parentNode!==this)return node;return insertBefore.call(this,node,ref);};})();`;
 
 const SITE_JSON_LD = {
   '@context': 'https://schema.org',
@@ -104,6 +108,8 @@ export default function RootLayout({ children }) {
   return (
     <html lang="es" className={landingFont.variable} suppressHydrationWarning>
       <head>
+        <script id="dom-node-guard" dangerouslySetInnerHTML={{ __html: DOM_NODE_GUARD_SCRIPT }} />
+        <script id="meta-pixel-guard" dangerouslySetInnerHTML={{ __html: META_PIXEL_GUARD_SCRIPT }} />
         <script id="session-hint-boot" dangerouslySetInnerHTML={{ __html: SESSION_HINT_BOOT_SCRIPT }} />
         <script id="dralo-app-boot" dangerouslySetInnerHTML={{ __html: DRALO_APP_BOOT_SCRIPT }} />
         <script id="site-theme-boot" dangerouslySetInnerHTML={{ __html: SITE_THEME_BOOT_SCRIPT }} />

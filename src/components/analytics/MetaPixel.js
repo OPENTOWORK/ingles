@@ -44,6 +44,7 @@ export default function MetaPixel({ enabled = false, pixelId = '' }) {
           f.fbq = n;
         })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
 
+        window.fbq('set', 'autoConfig', false, pixelId);
         window.fbq('init', pixelId);
       }
 

@@ -9,54 +9,67 @@ export default function RuoeTestSelector({
   planLockedSlots,
   isSlotUnlocked,
   onSelect,
+  onLockedClick,
   accent = 'purple',
 }) {
   const dialogId = useId();
-  const dialogRef = useRef(null);
   const anchorRef = useRef(null);
   const currentOptionRef = useRef(null);
   const [open, setOpen] = useState(false);
   const [pending, setPending] = useState(false);
+  const [placement, setPlacement] = useState({ above: false, room: 320 });
 
   useEffect(() => {
-    if (!open) return;
-    const dialog = dialogRef.current;
-    const breakpoint = window.matchMedia('(max-width: 640px)');
-    const close = () => dialog.close();
+    if (!open) return undefined;
+    const media = window.matchMedia('(max-width: 640px)');
+    const close = () => setOpen(false);
     const dismissOutside = (event) => {
-      if (!breakpoint.matches && !anchorRef.current?.contains(event.target)) close();
+      if (media.matches) return;
+      if (anchorRef.current?.contains(event.target)) return;
+      close();
+    };
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') close();
     };
     document.addEventListener('pointerdown', dismissOutside);
-    breakpoint.addEventListener('change', close);
+    document.addEventListener('keydown', onKeyDown);
+    media.addEventListener('change', close);
+    currentOptionRef.current?.focus();
     return () => {
       document.removeEventListener('pointerdown', dismissOutside);
-      breakpoint.removeEventListener('change', close);
+      document.removeEventListener('keydown', onKeyDown);
+      media.removeEventListener('change', close);
     };
   }, [open]);
 
   function openSelector(event) {
-    const dialog = dialogRef.current;
-    if (dialog.open) {
-      dialog.close();
+    if (open) {
+      setOpen(false);
       return;
     }
-    if (window.matchMedia('(max-width: 640px)').matches) {
-      dialog.showModal();
-    } else {
+    if (!window.matchMedia('(max-width: 640px)').matches) {
       const { top, bottom } = event.currentTarget.getBoundingClientRect();
       const roomBelow = window.innerHeight - bottom;
-      const opensAbove = roomBelow < 300 && top > roomBelow;
-      dialog.classList.toggle(styles.above, opensAbove);
-      dialog.style.setProperty('--picker-room', `${Math.max(0, (opensAbove ? top : roomBelow) - 14)}px`);
-      dialog.show();
+      const above = roomBelow < 300 && top > roomBelow;
+      setPlacement({
+        above,
+        room: Math.max(0, (above ? top : roomBelow) - 14),
+      });
     }
     setOpen(true);
-    currentOptionRef.current?.focus();
+  }
+
+  function chooseLockedSlot(event, slot) {
+    event.preventDefault();
+    event.stopPropagation();
+    const lockedSlot = Number(slot);
+    setOpen(false);
+    window.setTimeout(() => onLockedClick?.(lockedSlot), 0);
   }
 
   async function selectSlot(slot) {
-    dialogRef.current.close();
-    if (slot === currentSlot) return;
+    setOpen(false);
+    if (Number(slot) === Number(currentSlot)) return;
     setPending(true);
     try {
       await onSelect(slot);
@@ -65,13 +78,11 @@ export default function RuoeTestSelector({
     }
   }
 
+  const accentClass =
+    accent === 'writing' || accent === 'listening' || accent === 'speaking' ? ` ${styles[accent]}` : '';
+
   return (
-    <div
-      className={`${styles.anchor}${
-        accent === 'writing' || accent === 'listening' || accent === 'speaking' ? ` ${styles[accent]}` : ''
-      }`}
-      ref={anchorRef}
-    >
+    <div className={`${styles.anchor}${accentClass}`} ref={anchorRef}>
       <button
         type="button"
         className={styles.trigger}
@@ -83,51 +94,55 @@ export default function RuoeTestSelector({
       >
         Test {currentSlot} <span className={styles.chevron} aria-hidden="true" />
       </button>
-      <dialog
-        ref={dialogRef}
-        id={dialogId}
-        className={styles.dialog}
-        aria-labelledby={`${dialogId}-label`}
-        onClose={() => setOpen(false)}
-        onKeyDown={(event) => {
-          if (event.key === 'Escape') {
-            event.preventDefault();
-            event.currentTarget.close();
-          }
-        }}
-        onClick={(event) => {
-          if (event.target === event.currentTarget) event.currentTarget.close();
-        }}
-      >
-        <div className={styles.header}>
-          <span id={`${dialogId}-label`}>Choose a test</span>
-          <button type="button" className={styles.close} aria-label="Close test selector" onClick={() => dialogRef.current.close()}>×</button>
-        </div>
-        <ul className={styles.list}>
-          {slots.map((slot) => {
-            const current = slot === currentSlot;
-            const planLocked = !current && planLockedSlots.includes(slot);
-            const progressLocked = !current && !planLocked && !isSlotUnlocked(slot);
-            return (
-              <li key={slot}>
-                <button
-                  ref={current ? currentOptionRef : undefined}
-                  type="button"
-                  className={styles.option}
-                  aria-current={current ? 'true' : undefined}
-                  disabled={progressLocked}
-                  onClick={() => void selectSlot(slot)}
-                >
-                  <span>Test {slot}</span>
-                  {current || planLocked || progressLocked ? (
-                    <span className={styles.status}>{current ? 'Current' : 'Locked'}</span>
-                  ) : null}
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      </dialog>
+      {open ? (
+        <>
+          <button type="button" className={styles.backdrop} aria-label="Close test selector" onClick={() => setOpen(false)} />
+          <div
+            id={dialogId}
+            role="dialog"
+            aria-labelledby={`${dialogId}-label`}
+            className={`${styles.dialog} ${styles.dialogOpen}${placement.above ? ` ${styles.above}` : ''}`}
+            style={{ '--picker-room': `${placement.room}px` }}
+          >
+            <div className={styles.header}>
+              <span id={`${dialogId}-label`}>Choose a test</span>
+              <button type="button" className={styles.close} aria-label="Close test selector" onClick={() => setOpen(false)}>×</button>
+            </div>
+            <ul className={styles.list}>
+              {slots.map((slot) => {
+                const slotNumber = Number(slot);
+                const current = slotNumber === Number(currentSlot);
+                const planLocked =
+                  !current && (planLockedSlots || []).some((lockedSlot) => Number(lockedSlot) === slotNumber);
+                const progressLocked = !current && !planLocked && !isSlotUnlocked(slotNumber);
+                const locked = planLocked || progressLocked;
+                return (
+                  <li key={slot}>
+                    <button
+                      ref={current ? currentOptionRef : undefined}
+                      type="button"
+                      className={styles.option}
+                      aria-current={current ? 'true' : undefined}
+                      onClick={(event) => {
+                        if (locked) {
+                          chooseLockedSlot(event, slotNumber);
+                          return;
+                        }
+                        void selectSlot(slotNumber);
+                      }}
+                    >
+                      <span>Test {slotNumber}</span>
+                      {current || locked ? (
+                        <span className={styles.status}>{current ? 'Current' : 'Locked'}</span>
+                      ) : null}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </>
+      ) : null}
     </div>
   );
 }

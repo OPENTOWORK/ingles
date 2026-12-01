@@ -19,6 +19,7 @@ import { readAttributionFromSearch } from '@/lib/abExperiment';
 import { PRO_LAUNCH_COPY } from '@/lib/proLaunchOffer.rules';
 import { trackRegistrationComplete, trackRegistrationStart } from '@/lib/abExperimentTrack';
 import { trackSignUp } from '@/lib/signupTracking';
+import { readMetaBrowserContext, trackCompleteRegistration } from '@/lib/meta/browser';
 import { claimRememberedCheckout, readPaidCheckout, rememberPaidCheckoutFromSearch } from '@/lib/stripe/guestCheckout';
 import { readStoredVisitorId } from '@/lib/visitorPresence';
 import { reportLoginAttempt } from '@/utils/reportLoginAttempt';
@@ -187,6 +188,7 @@ export default function RegistroPage() {
             referralToken: storedRef || undefined,
             deviceType: registrationDevice,
             visitorId: readStoredVisitorId() || undefined,
+            meta: readMetaBrowserContext(),
           }),
         });
       } catch {
@@ -257,6 +259,7 @@ export default function RegistroPage() {
       );
       trackRegistrationComplete();
       trackSignUp({ method: 'email', userId: data?.user?.id });
+      trackCompleteRegistration({ userId: data?.user?.id, email: normalizedEmail });
       if (data?.session?.access_token) {
         try {
           await claimRememberedCheckout();
@@ -278,6 +281,11 @@ export default function RegistroPage() {
         );
         trackRegistrationComplete();
         trackSignUp({ method: 'email', userId: server.data?.userId });
+        trackCompleteRegistration({
+          userId: server.data?.userId,
+          email: normalizedEmail,
+          serverSent: Boolean(server.data?.metaSent),
+        });
         router.push(readPaidCheckout() ? '/login/?pago=ok' : '/login');
         return;
       }
@@ -331,6 +339,7 @@ export default function RegistroPage() {
     if (Number.isFinite(createdMs) && Date.now() - createdMs < 3 * 60 * 1000) {
       trackRegistrationComplete();
       trackSignUp({ method: 'google', userId: user?.id });
+      trackCompleteRegistration({ userId: user?.id, email: user?.email });
     }
     await persistMarketingConsent(user?.id, user?.email, acceptedMarketing);
     router.replace(path);

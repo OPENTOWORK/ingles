@@ -76,6 +76,7 @@ const STUDENT_SECTIONS = `
 - **Home** (/): inicio con botón "Start practising".
 - **Exam practice** (/niveles): elegir nivel Cambridge (A2–C2), simulacros por skill, **Exam mode**, tips por parte y bloque de Exam Strategies dentro de cada nivel.
 - **Dralo AI** (menú desplegable): práctica con IA — Writing, Listening, Speaking, Grammar Coach, Pronunciation Coach (/dralo-ai/...). El diccionario está en pausa; no lo menciones ni envíes a /dralo-ai/dictionary.
+- **Pricing** (/precios): comparativa de planes.
 - **Contact** (/contacto): soporte.
 - **Profile** (/perfil) y **Logout** (con sesión iniciada).
 
@@ -91,7 +92,6 @@ const ADMIN_EXTRA_SECTIONS = `
 - **Theory** (/teoria): teoría y ejercicios por tema (también enlaces en la home para admin).
 - **Placement Test** (/prueba-nivel): test de nivel inicial.
 - **Training** (/training): camino de gramática.
-- **Precios** (/precios): comparativa de planes (solo administradores, oculto para estudiantes de momento).
 - **Plan financiero** (/admin/plan-financiero): monetización, sincronización del catálogo, suscripciones e ingresos (solo admin).
 - **Plan de marketing** (/admin/plan-marketing): promociones y calendario de campañas (admin y marketing).
 - **Permisos** (/admin/configuracion): permisos de módulos por rol (solo admin).

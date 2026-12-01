@@ -2,6 +2,7 @@
  * Acciones de pago desde el navegador. Todas piden al backend una URL de
  * Stripe y redirigen: nunca se manipulan importes ni planes en el cliente.
  */
+import { readMetaBrowserContext } from '@/lib/meta/browser';
 import { isNativeStoreApp, openStoreManagement, startStoreCheckout } from '@/lib/store/client';
 import { buildClientApiUrl } from '@/utils/clientApiUrl';
 import { redirectToStripe } from '@/lib/stripe/redirect';
@@ -47,7 +48,7 @@ async function startGuestCheckout({ planSlug, billingCycle }) {
   const res = await fetch(buildClientApiUrl('/api/stripe/guest-checkout'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ planSlug, billingCycle }),
+    body: JSON.stringify({ planSlug, billingCycle, meta: readMetaBrowserContext() }),
   });
   const payload = await res.json().catch(() => ({}));
   if (!res.ok) {
@@ -64,7 +65,11 @@ export async function startCheckout({ planSlug, billingCycle }) {
   if (!data?.session?.access_token && planSlug === 'premium' && billingCycle === 'annual') {
     return startGuestCheckout({ planSlug, billingCycle });
   }
-  const payload = await postWithAuth('/api/stripe/checkout', { planSlug, billingCycle });
+  const payload = await postWithAuth('/api/stripe/checkout', {
+    planSlug,
+    billingCycle,
+    meta: readMetaBrowserContext(),
+  });
   if (payload.usePortal) return openBillingPortal();
   if (payload.store === 'google' || payload.store === 'apple') {
     openStoreManagement(payload.store);

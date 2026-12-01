@@ -18,6 +18,7 @@ import {
   NAV_LINKS_BEFORE_DRALO,
   NAV_LINK_CONTACT,
   NAV_LINK_PLACEMENT,
+  NAV_LINK_PRICING,
   NAV_LINK_PROFILE,
   resolveNavItemHref,
 } from '@/config/appNavMenu';
@@ -306,6 +307,16 @@ function AppNavInner({ session, userRole, onLogout, hideMobileToggle = false }) 
         </div>
 
         <div className="app-nav__account" role="group" aria-label="Account">
+          {navModel.showPricing ? (
+            <NavLink
+              href={resolveNavItemHref(NAV_LINK_PRICING.href, session)}
+              className={desktopLinkClass(NAV_LINK_PRICING.href)}
+              onClick={closeDesktopDropdowns}
+              {...(NAV_LINK_PRICING.tourId ? { 'data-tour': NAV_LINK_PRICING.tourId } : {})}
+            >
+              {NAV_LINK_PRICING.label}
+            </NavLink>
+          ) : null}
           {navModel.guest ? (
             <>
               <NavLink

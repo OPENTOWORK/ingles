@@ -27,6 +27,7 @@ import { isProductiveStudyPath } from '@/lib/userActivity';
 import { usePageViewTracker } from '@/hooks/usePageViewTracker';
 import { useClarityPageTags } from '@/hooks/useClarityPageTags';
 import ClientAnalyticsLoader from '@/components/analytics/ClientAnalyticsLoader';
+import MetaSubscribePixel from '@/components/analytics/MetaSubscribePixel';
 import VisitorPresence from '@/components/analytics/VisitorPresence';
 const GuestCloseRegisterPrompt = dynamic(
   () => import('@/components/auth/GuestCloseRegisterPrompt'),
@@ -604,6 +605,7 @@ function RootLayoutClientInner({ children }) {
       )}
 
       <VisitorPresence />
+      <MetaSubscribePixel />
       <GuestCloseRegisterPrompt />
       <DeferredSiteAssistant enabled={Boolean(session) && !isMinimalLanding} />
 
@@ -798,7 +800,7 @@ function RootLayoutClientInner({ children }) {
                   <span className="legal-footer-meta__sep" aria-hidden="true">
                     ·
                   </span>
-                  <span className="legal-footer-version">Versión 1.0.59</span>
+                  <span className="legal-footer-version">Versión 1.0.60</span>
                 </p>
               </div>
             </div>

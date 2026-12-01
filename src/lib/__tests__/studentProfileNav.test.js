@@ -52,13 +52,13 @@ describe('student profile navigation', () => {
     assert.equal(resolveStudentProfileTab(''), 'overview');
   });
 
-  it('keeps Dralo AI, Pricing and Night mode for staff, and removes them from the student header', () => {
+  it('shows Dralo AI and Pricing in the student header, and keeps Night mode for staff', () => {
     const student = buildAppNavModel('student', { user: { id: 'student' } });
     const staff = buildAppNavModel('admin', { user: { id: 'staff' } });
     const guest = buildAppNavModel('', null);
 
-    assert.equal(student.showDralo, false);
-    assert.equal(student.showPricing, false);
+    assert.equal(student.showDralo, true);
+    assert.equal(student.showPricing, true);
     assert.equal(student.showNightMode, false);
     assert.equal(student.showContact, true);
     assert.equal(student.showLogout, true);

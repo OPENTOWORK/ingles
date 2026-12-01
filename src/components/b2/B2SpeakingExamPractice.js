@@ -8,6 +8,8 @@ import { usePhoneViewport } from '@/hooks/usePhoneViewport';
 import { B2ExamPracticeChrome, B2ExamPracticeLayout } from '@/components/b2/B2ExamPracticeChrome';
 import { useB2ExamScoringSession } from '@/hooks/useB2ExamScoringSession';
 import { usePartPracticeTimer } from '@/hooks/usePartPracticeTimer';
+import { useMetaExerciseStart } from '@/hooks/useMetaExerciseStart';
+import { trackExerciseCompleted } from '@/lib/meta/browser';
 import { getB2PartScoring } from '@/utils/levelsB2PartScoring';
 import { supabase } from '@/utils/supabaseClient';
 import SkillPartPracticeHeader from '@/components/exam/SkillPartPracticeHeader';
@@ -339,6 +341,13 @@ function B2SpeakingExamPracticeInner({ title, subtitle, loadingLabel, refreshLab
   );
 
   const partNumber = selectedPart?.partNumber ?? 0;
+
+  useMetaExerciseStart({
+    level: 'b2',
+    examSlot,
+    part: partNumber,
+    ready: !loading && !error && layoutPracticeOpen && Boolean(selectedPart?.id),
+  });
   const isPart1Motor =
     Boolean(selectedPart) &&
     getSkillLocalPartNumber(partNumber, B2_SPEAKING_PART_MIN) === 1 &&
@@ -476,6 +485,12 @@ function B2SpeakingExamPracticeInner({ title, subtitle, loadingLabel, refreshLab
       if (!selectedPart?.id || !scoring.examPracticeOpen) return;
 
       setSpeakingLiveScore({ correct, total, passed });
+      trackExerciseCompleted({
+        level: 'b2',
+        examSlot,
+        part: selectedPart.partNumber,
+        progress: { complete: true, correct, total },
+      });
 
       const payload = {
         partNumber: selectedPart.partNumber,
@@ -543,6 +558,8 @@ function B2SpeakingExamPracticeInner({ title, subtitle, loadingLabel, refreshLab
       void finishExamModeSupabasePersistence({
         partSnapshots: pendingSnapshots,
         examenId: scoring.currentExamenId || scoring.examenIdBySlot?.[examSlot],
+        level: 'b2',
+        examSlot,
       });
     },
     [
@@ -902,6 +919,7 @@ function B2SpeakingExamPracticeInner({ title, subtitle, loadingLabel, refreshLab
                       currentSlot={Number(examSlot)}
                       slots={examSlotPickerProps.availableSlots}
                       planLockedSlots={skillNav.planLockedSlots}
+                      onLockedClick={skillNav.onPlanLockedClick}
                       isSlotUnlocked={(slot) => isExerciseSlotUnlocked(
                         scoring.progressBySlot,
                         partNumber,

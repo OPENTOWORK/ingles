@@ -49,7 +49,7 @@ export function AppSharedDrawerNav({
   onNavigate,
   onLogout,
   draloVariant = 'mobile',
-  /** Site-wide mobile menus never show Pricing or Night mode. */
+  /** Site-wide mobile menus never show Night mode. Pricing stays visible. */
   hidePricingAndNight = false,
   /** Si viene informado, las opciones de la app (no el bloque legal) van aquí. Solo Home móvil sin sesión: login. */
   guestEntryHref = null,
@@ -175,7 +175,7 @@ export function AppSharedDrawerNav({
         </DrawerMenuGroup>
       ) : null}
 
-      {showPricing && !hidePricingAndNight ? (
+      {showPricing ? (
         <NavLink
           href={NAV_LINK_PRICING.href}
           className={linkClass}

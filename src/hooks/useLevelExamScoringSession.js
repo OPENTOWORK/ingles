@@ -11,6 +11,7 @@ import {
 } from '@/utils/levelsLevelCache';
 import { getSessionUserId } from '@/utils/levelsEstadisticas';
 import { LEVELS_SCORE_SOURCE } from '@/utils/levelsScoreSource';
+import { trackExerciseCompleted } from '@/lib/meta/browser';
 
 /**
  * Progreso y selector de examen (mismo patrón que B2) para cualquier nivel CEFR.
@@ -113,6 +114,7 @@ export function useLevelExamScoringSession({
   const trySavePartProgress = useCallback(
     async ({ examSlot, partNumber, preguntaId, parteId, progress }) => {
       if (!progress?.complete) return { saved: false };
+      trackExerciseCompleted({ level: slug, examSlot, part: partNumber, progress });
       const examenId = examenIdBySlotRef.current?.[examSlot] ?? currentExamenIdRef.current;
       const uid = await getSessionUserId();
       if (!uid || !preguntaId || !examenId || !partNumber) return { saved: false };
@@ -135,7 +137,7 @@ export function useLevelExamScoringSession({
       }
       return result;
     },
-    [refreshPuntuacionesProgress, scoreSource],
+    [refreshPuntuacionesProgress, scoreSource, slug],
   );
 
   const getPartSavedScoreLabel = useCallback(

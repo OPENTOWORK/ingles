@@ -278,6 +278,7 @@ export function useSkillPartFirstNavigation({
     slotUnlockOptions,
     lang,
     guardExamSlotSelect: planGating.guardExamSlotSelect,
+    onPlanLockedClick: planGating.showLockedSlotModal,
     planLockedSlots: planGating.lockedSlots,
     planUpgradeModal: planGating.planUpgradeModal,
   };

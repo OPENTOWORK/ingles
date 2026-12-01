@@ -13,6 +13,8 @@ import LevelsPartScorePanel from '@/components/levels/LevelsPartScorePanel';
 import LevelsPartFinishBanner from '@/components/levels/LevelsPartFinishBanner';
 import { BlackFridayResultsNotice } from '@/components/promo/BlackFridayAppPromo';
 import { usePartPracticeTimer } from '@/hooks/usePartPracticeTimer';
+import { useMetaExerciseStart } from '@/hooks/useMetaExerciseStart';
+import { trackExerciseCompleted } from '@/lib/meta/browser';
 import { LEVELS_SCORE_SOURCE } from '@/utils/levelsScoreSource';
 import { computeB2PartScoreMetrics } from '@/utils/levelsPaperScoreMetrics';
 import { getActiveB2RuoePartScoring } from '@/utils/levelsB2PartScoring';
@@ -377,6 +379,13 @@ function UseOfEnglishExamsPageInner() {
     () => Number(selectedPart?.nombre.match(/\d+/)?.[0] || 0),
     [selectedPart?.nombre],
   );
+
+  useMetaExerciseStart({
+    level: 'b2',
+    examSlot,
+    part: partNumberUoe,
+    ready: !loading && !error && examPracticeOpen && Boolean(selectedPart?.id),
+  });
 
   const categoryTimer = usePartPracticeTimer({
     practiceReady: !loading && !error && examPracticeOpen && Boolean(selectedPart?.id),
@@ -911,6 +920,7 @@ function UseOfEnglishExamsPageInner() {
       });
 
       if (!progress.complete) return;
+      trackExerciseCompleted({ level: 'b2', examSlot, part: partNumberUoe, progress });
 
       void recordExamPartCompletion({
         practiceMode: 'skill_practice',

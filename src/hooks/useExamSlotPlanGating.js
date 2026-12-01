@@ -70,15 +70,22 @@ export function useExamSlotPlanGating(progressBySlot = {}) {
     }));
   }, []);
 
+  const showLockedSlotModal = useCallback(
+    (slot, message = null) => {
+      showPlanUpgradeModal({ variant: 'locked_slot', slot: slot ?? null, message });
+    },
+    [showPlanUpgradeModal],
+  );
+
   const onLockedSlotClick = useCallback(
     (slot, message = null) => {
       if (isGuest) {
         router.push(getGuestRegisterHref(pathname || '/exam-practice/b2/'));
         return;
       }
-      showPlanUpgradeModal({ variant: 'locked_slot', slot: slot ?? null, message });
+      showLockedSlotModal(slot, message);
     },
-    [isGuest, pathname, router, showPlanUpgradeModal],
+    [isGuest, pathname, router, showLockedSlotModal],
   );
 
   const guardExamSlotSelect = useCallback(
@@ -162,6 +169,7 @@ export function useExamSlotPlanGating(progressBySlot = {}) {
     planSlug,
     lockedSlots,
     onLockedSlotClick,
+    showLockedSlotModal,
     guardExamSlotSelect,
     wrapSelectHandler,
     planUpgradeModal,

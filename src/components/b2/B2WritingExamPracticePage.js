@@ -6,6 +6,7 @@ import { useMountedSearchParams } from '@/hooks/useMountedSearchParams';
 import { useB2ExamPracticeSlot } from '@/hooks/useB2ExamPracticeSlot';
 import { useB2AutoOpenExamFromUrl } from '@/hooks/useB2AutoOpenExamFromUrl';
 import { useB2ExamScoringSession } from '@/hooks/useB2ExamScoringSession';
+import { useMetaExerciseStart } from '@/hooks/useMetaExerciseStart';
 import { B2ExamPracticeChrome, B2ExamPracticeLayout } from '@/components/b2/B2ExamPracticeChrome';
 import B2ExamPracticeModuleNav from '@/components/b2/B2ExamPracticeModuleNav';
 import B2WritingFirstTaskCard from '@/components/b2/B2WritingFirstTaskCard';
@@ -391,6 +392,13 @@ function B2WritingExamPracticePageInner({ guestPreview = false, onGuestAttemptBl
   const selectedPart =
     tabPartsData.find((p) => p.id === selectedPartId) || tabPartsData[0] || null;
   const partNumber = getPartNumber(selectedPart);
+
+  useMetaExerciseStart({
+    level: 'b2',
+    examSlot,
+    part: partNumber,
+    ready: !loading && !error && layoutPracticeOpen && Boolean(selectedPart?.id),
+  });
 
   const part8Part = tabPartsData.find((p) => getPartNumber(p) === 8) || null;
   const part9Part = tabPartsData.find((p) => getPartNumber(p) === 9) || null;
@@ -864,6 +872,8 @@ function B2WritingExamPracticePageInner({ guestPreview = false, onGuestAttemptBl
       void finishExamModeSupabasePersistence({
         partSnapshots: snapshots,
         examenId: scoring.currentExamenId || scoring.examenIdBySlot?.[examSlot],
+        level: 'b2',
+        examSlot,
       });
     },
     [
@@ -1126,6 +1136,7 @@ function B2WritingExamPracticePageInner({ guestPreview = false, onGuestAttemptBl
                             currentSlot={Number(examSlot)}
                             slots={examSlotPickerProps.availableSlots}
                             planLockedSlots={skillNav.planLockedSlots}
+                            onLockedClick={skillNav.onPlanLockedClick}
                             isSlotUnlocked={(slot) => isExerciseSlotUnlocked(
                               scoring.progressBySlot,
                               partNumber,

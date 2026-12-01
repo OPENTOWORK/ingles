@@ -9,6 +9,8 @@
 import { NextResponse } from 'next/server';
 import { getStripe, getStripeWebhookSecret, isStripeConfigured } from '@/lib/stripe/server';
 import { syncSubscriptionFromStripe } from '@/lib/stripe/subscriptions';
+import { buildPlusSubscribeEvent } from '@/lib/meta/events';
+import { sendMetaConversion } from '@/lib/meta/conversionsApi';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -66,6 +68,13 @@ export async function POST(req) {
         if (subscription) {
           await syncSubscriptionFromStripe(subscription, {
             userId: session.client_reference_id || session.metadata?.supabase_user_id || null,
+          });
+        }
+        const subscribe = buildPlusSubscribeEvent(session);
+        if (subscribe) {
+          await sendMetaConversion({
+            ...subscribe,
+            consent: true,
           });
         }
         break;

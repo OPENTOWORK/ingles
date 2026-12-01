@@ -5,6 +5,7 @@ import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'rea
 import { useMountedSearchParams } from '@/hooks/useMountedSearchParams';
 import { useB2ExamPracticeSlot } from '@/hooks/useB2ExamPracticeSlot';
 import { useLevelExamPracticeSlot } from '@/hooks/useLevelExamPracticeSlot';
+import { useMetaExerciseStart } from '@/hooks/useMetaExerciseStart';
 import { useB2AutoOpenExamFromUrl } from '@/hooks/useB2AutoOpenExamFromUrl';
 import { usePhoneViewport } from '@/hooks/usePhoneViewport';
 import { B2ExamPracticeChrome, B2ExamPracticeLayout } from '@/components/b2/B2ExamPracticeChrome';
@@ -816,6 +817,7 @@ function B2ExamPaperPracticePageInner({
         currentSlot={Number(examSlot)}
         slots={examSlotPickerProps.availableSlots}
         planLockedSlots={skillNav.planLockedSlots}
+        onLockedClick={skillNav.onPlanLockedClick}
         isSlotUnlocked={(slot) => isExerciseSlotUnlocked(
           scoring.progressBySlot,
           partNumber,
@@ -1077,6 +1079,13 @@ function B2ExamPaperPracticePageInner({
     () => Number(selectedPart?.nombre.match(/\d+/)?.[0] || 0),
     [selectedPart?.nombre],
   );
+
+  useMetaExerciseStart({
+    level: levelSlug,
+    examSlot,
+    part: partNumber,
+    ready: !loading && !error && layoutPracticeOpen && Boolean(selectedPart?.id),
+  });
 
   const handleKeepPracticing = useCallback(() => {
     runKeepPracticingSkillFlow({
@@ -3003,6 +3012,8 @@ function B2ExamPaperPracticePageInner({
       void finishExamModeSupabasePersistence({
         partSnapshots: snapshots,
         examenId: scoring.currentExamenId || scoring.examenIdBySlot?.[examSlot],
+        level: levelSlug,
+        examSlot,
       });
     },
     [

@@ -142,9 +142,10 @@ export function shouldShowLoggedInPrimaryNav(_session) {
   return true;
 }
 
-/** Dralo AI stays in the header for staff only. Students and guests do not see it. */
+/** Dralo AI in the header for signed-in students and staff. Guests do not see it. */
 export function shouldShowDraloNav(userRole) {
   return (
+    isStudentRole(userRole) ||
     isAdminRole(userRole) ||
     isTeacherRole(userRole) ||
     isCoordinatorRole(userRole) ||
@@ -162,7 +163,7 @@ export function buildAppNavModel(userRole, session) {
   const guest = isGuestNavSession(session);
   const admin = isAdminRole(userRole);
   const student = !guest && usesStudentContentRestrictions(userRole);
-  const showPricing = !student && (guest || canViewPricing(userRole));
+  const showPricing = guest || canViewPricing(userRole);
   const staffItems = guest ? [] : getStaffPanelMenuItemsForRole(userRole);
   const useAdminSidebarNav = admin && staffItems.length > 0;
 
