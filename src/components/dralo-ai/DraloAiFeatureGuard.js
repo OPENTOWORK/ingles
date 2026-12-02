@@ -44,8 +44,7 @@ function DraloAiBlockedScreen() {
 }
 
 /**
- * Premium students and staff use the tools. Free and Plus students can browse the same
- * screens; actions stay disabled and the APIs still reject them.
+ * Staff use the tools. The student role does not: the page stays closed and the APIs reject them.
  */
 export default function DraloAiFeatureGuard({ children }) {
   const { userRole, session } = useUserRole();

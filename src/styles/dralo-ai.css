@@ -794,9 +794,6 @@ body.reading-night-mode .dralo-ai-writing-correction__task {
   text-decoration: none;
 }
 
-.dralo-ai-coach-foot a:hover {
-  text-decoration: underline;
-}
 
 /* ——— Speaking Coach (mission roleplay) ——— */
 .dralo-ai-speaking-setup {
@@ -2250,9 +2247,6 @@ body.reading-night-mode .dralo-ai-writing-correction__task {
   text-decoration: none;
 }
 
-.dralo-dict__back a:hover {
-  text-decoration: underline;
-}
 
 .dralo-dict__phrase-source {
   margin: 0 0 12px;
@@ -2346,9 +2340,6 @@ body.reading-night-mode .dralo-ai-writing-correction__task {
   margin-right: auto;
 }
 
-.dralo-ai-back-link:hover {
-  text-decoration: underline;
-}
 
 /* Speaking role play */
 .dralo-ai-roleplay {

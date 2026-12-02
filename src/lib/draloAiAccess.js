@@ -24,7 +24,7 @@ function getRoleLookupDb(accessToken) {
   });
 }
 
-/** Whether the role may use Dralo AI pages and coach APIs. Students still need a Premium plan. */
+/** Whether the role may use Dralo AI pages and coach APIs. Students cannot. */
 export function canAccessDraloAiForRole(userRole) {
   return !isDraloAiLockedForRole(userRole);
 }

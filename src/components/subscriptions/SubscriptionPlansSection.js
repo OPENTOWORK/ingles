@@ -21,7 +21,6 @@ import {
   PLUS_ANNUAL_REGULAR_PRICE,
   PLUS_BLACK_FRIDAY_UNTIL_LABEL,
   PLUS_MONTHLY_PRICE,
-  PLUS_OFFER_UNTIL_LABEL,
   plusAnnualRegularDiscountPercent,
   plusAnnualRenewalCopy,
   plusAnnualSavingsVersusMonthlyEuros,
@@ -388,7 +387,6 @@ export default function SubscriptionPlansSection({
             interactive,
             isSelected,
           });
-          const showLaunchLabel = hasPaidPlan && planHasLaunchPricing(plan);
           const blackFridayYear = isAnnual && plan.slug === 'premium' && isBlackFridayOfferActive();
           const annualPlus = isAnnual && plan.slug === 'premium';
           const cardCta = blackFridayYear && cta.label === 'Suscribirme' ? { ...cta, label: 'Quiero el año' } : cta;
@@ -425,11 +423,6 @@ export default function SubscriptionPlansSection({
                       </span>
                       <span className={styles.cardPricePeriod}>{isAnnual ? '/año' : '/mes'}</span>
                     </span>
-                    {showLaunchLabel && isPlusOfferActive() && !isAnnual ? (
-                      <span className={styles.cardPriceLaunch}>
-                        Oferta disponible hasta el {PLUS_OFFER_UNTIL_LABEL}
-                      </span>
-                    ) : null}
                     {blackFridayYear ? (
                       <span className={styles.cardPriceAnnual}>
                         Equivale a {formatEuroAmount(plusBlackFridayEffectiveMonthly())}/mes

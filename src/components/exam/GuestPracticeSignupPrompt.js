@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { supabase } from '@/utils/supabaseClient';
 import { buildSignupHref } from '@/lib/signupTracking';
@@ -35,7 +36,7 @@ export default function GuestPracticeSignupPrompt({ open }) {
     };
   }, []);
 
-  if (!latched || signedIn !== false || dismissed) return null;
+  if (!latched || signedIn !== false || dismissed || typeof document === 'undefined') return null;
 
   const close = () => {
     setDismissed(true);
@@ -46,7 +47,7 @@ export default function GuestPracticeSignupPrompt({ open }) {
     }
   };
 
-  return (
+  return createPortal(
     <aside className={styles.prompt} role="dialog" aria-labelledby="guest-practice-signup-title" aria-modal="false">
       <h2 id="guest-practice-signup-title" className={styles.title}>
         Ya sabes cómo es esta parte. Ahora sigue practicando.
@@ -62,6 +63,7 @@ export default function GuestPracticeSignupPrompt({ open }) {
           Ahora no
         </button>
       </div>
-    </aside>
+    </aside>,
+    document.body,
   );
 }

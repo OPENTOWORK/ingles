@@ -158,7 +158,7 @@ export default function StaffTaskTemplatesSection({
           <button
             type="button"
             onClick={startCreate}
-            className="mt-2 text-sm text-violet-600 hover:underline font-medium"
+            className="mt-2 text-sm text-violet-600 font-medium"
           >
             + Nueva plantilla
           </button>

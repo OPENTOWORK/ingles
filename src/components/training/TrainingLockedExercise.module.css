@@ -1,0 +1,36 @@
+.page {
+  min-height: 50vh;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem 4rem;
+  font-family: var(--font-landing), 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+  color: #19154d;
+}
+
+.card {
+  width: min(100%, 28rem);
+  padding: 1.5rem;
+  border-radius: 18px;
+  background: #fff;
+}
+
+.card h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.4rem;
+}
+
+.card p {
+  margin: 0 0 1rem;
+  line-height: 1.5;
+}
+
+.card a,
+.card button {
+  margin: 0 0.75rem 0 0;
+  color: #6a4be8;
+  font: inherit;
+  font-weight: 700;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}

@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useRef, useEffect, useState, useCallback } from 'react';
+import Link from 'next/link';
 import { landingFont } from '@/components/home/landing/landingFont';
 import { ArrowLeft, BookOpen } from 'lucide-react';
 import { usePathname } from 'next/navigation';
@@ -27,6 +28,7 @@ import {
   useExamPracticeSidebarSlots,
 } from '@/context/ExamPracticeSidebarSlotsContext';
 import { useUserRole } from '@/context/UserRoleContext';
+import { useGuestGateLinks } from '@/components/exercises/GuestPracticeShell';
 import { resolvePartFinishNoticeFromProgress } from '@/utils/partFinishNoticeDisplay';
 import { isAdminRole } from '@/utils/authRoles';
 import { useExamSlotPlanGating } from '@/hooks/useExamSlotPlanGating';
@@ -274,8 +276,11 @@ export function B2ExamPracticeChrome({
   openExerciseOnLoad = false,
   children,
 }) {
-  const { userRole } = useUserRole();
+  const { userRole, session } = useUserRole();
   const pathname = usePathname() || '';
+  const isGuest = !session?.user;
+  const guestLinks = useGuestGateLinks('part_locked');
+  const guestFreePart = /reading-and-use-of-english/.test(`${skillRoute || ''} ${pathname}`);
   const [skillNavOpen, setSkillNavOpen] = useState(false);
   const [toolbarOpen, setToolbarOpen] = useState(false);
   /** Móvil: 'parts' → 'instructions' → 'exercise'. Con el ejercicio ya renderizado, se abre directo. */
@@ -338,6 +343,12 @@ export function B2ExamPracticeChrome({
     [partFinishNotice, progressBySlot, examSlot, skillExercisePartNumberEarly],
   );
 
+  const partLockHref = useCallback((partNumber) => {
+    if (!isGuest) return null;
+    if (guestFreePart && Number(partNumber) === 1) return null;
+    return guestLinks.registerHref;
+  }, [guestFreePart, guestLinks.registerHref, isGuest]);
+
   /** Móvil: partes del skill para el paso de selección previo al ejercicio. */
   const phonePartItems = useMemo(() => {
     if (!compactPracticeToolbar || !partsData?.length) return [];
@@ -352,6 +363,7 @@ export function B2ExamPracticeChrome({
         subtitle: getSkillPartPracticeTitle(levelSlug || 'b2', n, lang === 'en' ? 'en' : 'es')
           .subtitle,
         score: getPartSavedScoreLabel?.(part, examSlot) || null,
+        lockHref: partLockHref(n),
       };
     });
   }, [
@@ -363,6 +375,7 @@ export function B2ExamPracticeChrome({
     levelSlug,
     getPartSavedScoreLabel,
     examSlot,
+    partLockHref,
   ]);
 
   const phoneStepView = useMemo(() => {
@@ -572,6 +585,25 @@ export function B2ExamPracticeChrome({
         {partsData.map((part) => {
           const savedScore = getPartSavedScoreLabel?.(part, examSlot);
           const active = selectedPartId === part.id;
+          const partNumber = Number(
+            part.partNumber || String(part.nombre || part.nombre_parte || '').match(/\d+/)?.[0] || 0,
+          );
+          const lockHref = partLockHref(partNumber);
+          const label = getPartTabLabel(part, lang, getPartTabLabelProp, partMinForTabLabels);
+          if (lockHref) {
+            return (
+              <Link
+                key={part.id}
+                href={lockHref}
+                role="tab"
+                aria-selected={false}
+                className="levels-b2-part-tab levels-b2-part-tab--locked"
+                aria-label={lang === 'es' ? `${label} bloqueada. Crear cuenta gratis` : `${label} locked. Create a free account`}
+              >
+                <span>{label}</span>
+              </Link>
+            );
+          }
           return (
             <button
               key={part.id}
@@ -581,7 +613,7 @@ export function B2ExamPracticeChrome({
               className={`levels-b2-part-tab${active ? ' levels-b2-part-tab--active' : ''}`}
               onClick={() => onSelectPart(part)}
             >
-              <span>{getPartTabLabel(part, lang, getPartTabLabelProp, partMinForTabLabels)}</span>
+              <span>{label}</span>
               {savedScore && partTabsVariant !== 'excel' ? (
                 <span className="levels-b2-part-tab__score">
                   {savedPrefix} {savedScore}

@@ -432,9 +432,6 @@
   text-decoration: none;
 }
 
-.footerLink:hover {
-  text-decoration: underline;
-}
 
 /* Plan themes */
 .card_free {

@@ -816,6 +816,7 @@ function B2ExamPaperPracticePageInner({
         currentSlot={Number(examSlot)}
         slots={examSlotPickerProps.availableSlots}
         planLockedSlots={skillNav.planLockedSlots}
+        planLockHref={skillNav.lockedSlotHref}
         isSlotUnlocked={(slot) => isExerciseSlotUnlocked(
           scoring.progressBySlot,
           partNumber,

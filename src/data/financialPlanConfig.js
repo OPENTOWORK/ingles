@@ -263,6 +263,28 @@ export function isProTierPlanSlug(slug) {
   return normalized === 'pro' || normalized === 'friendly_premium';
 }
 
+/** Plus y Pro abren cualquier test. El bloqueo del catálogo es solo del plan gratuito. */
+export function planBypassesExamStarGating(slug) {
+  return isPlusTierPlanSlug(slug) || isProTierPlanSlug(slug);
+}
+
+/**
+ * Plan que ve el alumno en el perfil y en los tests.
+ * Si la suscripción sigue vigente, basta con que el plan de Stripe, la API o la sesión sea Plus o Pro.
+ * Una suscripción ya terminada no se reabre con un plan viejo de la sesión.
+ */
+export function resolveClientExamPlan({
+  apiPlan = null,
+  metadataPlan = null,
+  livePlan = null,
+  subscriptionEnded = false,
+} = {}) {
+  if (subscriptionEnded) return normalizeUserPlanSlug(apiPlan || 'free');
+  const paid = [livePlan, apiPlan, metadataPlan].find((slug) => planBypassesExamStarGating(slug));
+  if (paid) return normalizeUserPlanSlug(paid);
+  return normalizeUserPlanSlug(apiPlan || metadataPlan || livePlan || 'free');
+}
+
 /** Seguimiento de estudio monitorizado: planes PLUS y PREMIUM (incl. Friendly). */
 export function hasStudySessionPlanAccess(slug) {
   const normalized = normalizeUserPlanSlug(slug);

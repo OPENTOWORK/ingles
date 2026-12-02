@@ -534,9 +534,6 @@
   text-decoration: none;
 }
 
-.fullLink:hover {
-  text-decoration: underline;
-}
 
 .formResponses {
   display: flex;

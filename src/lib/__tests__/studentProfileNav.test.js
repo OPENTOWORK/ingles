@@ -197,7 +197,9 @@ describe('student profile navigation', () => {
 
   it('wires the seven sections to existing flows and keeps Night mode on this browser', () => {
     const sections = readSrc('components/perfil/ProfileStudentSections.js');
-    assert.match(sections, /SKILL_ANALYSIS_COMING_SOON/);
+    assert.match(sections, /ErrorAnalyticsPanel/);
+    assert.match(sections, /Learn from your mistakes: discover the skills you need to improve on\./);
+    assert.doesNotMatch(sections, /SKILL_ANALYSIS_COMING_SOON/);
     assert.doesNotMatch(sections, /UserErrorTrackerPanel|error-tracker|streak|achievement/i);
     assert.match(sections, /Danger zone/);
     assert.match(sections, /Invite a friend, get 2 months free/);

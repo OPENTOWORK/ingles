@@ -23,9 +23,6 @@
   text-decoration: none;
 }
 
-.topLink:hover {
-  text-decoration: underline;
-}
 
 .newBtn {
   font: inherit;
@@ -303,9 +300,6 @@
   text-decoration: none;
 }
 
-.viewLink:hover {
-  text-decoration: underline;
-}
 
 :global(body.reading-night-mode) .newBtnSecondary,
 :global(body.reading-night-mode) .typeTab,

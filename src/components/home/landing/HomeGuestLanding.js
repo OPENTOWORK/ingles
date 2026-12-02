@@ -711,9 +711,6 @@ export default function HomeGuestLanding({ pending = false, prioritizeLcp = fals
             <Link href={APP_ROUTES.examPracticeDefaultLevel} className="hl-nav__link">
               Práctica B2 First
             </Link>
-            <a href="#plan-plus" className="hl-nav__link">
-              Oferta
-            </a>
             <a href="#preguntas-frecuentes" className="hl-nav__link hl-nav__link--wide">
               Preguntas frecuentes
             </a>
@@ -753,7 +750,6 @@ export default function HomeGuestLanding({ pending = false, prioritizeLcp = fals
       <section id="plan-plus" className="hl-hero" aria-labelledby="hl-hero-title">
         <div className="hl-container hl-hero__grid">
           <div className="hl-hero__intro">
-            {offer ? <p className="hl-kicker">{offer.text}</p> : null}
             <h1 id="hl-hero-title" className="hl-hero__title">
               Prepara tu B2 First a tu ritmo y entiende tus errores
             </h1>

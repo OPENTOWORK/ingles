@@ -1,12 +1,23 @@
 'use client';
 
 import { useEffect, useId, useRef, useState } from 'react';
+import Link from 'next/link';
 import styles from './RuoeTestSelector.module.css';
+
+function LockMark() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+      <rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor" />
+      <path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" strokeWidth="1.6" />
+    </svg>
+  );
+}
 
 export default function RuoeTestSelector({
   currentSlot,
   slots,
   planLockedSlots,
+  planLockHref = null,
   isSlotUnlocked,
   onSelect,
   accent = 'purple',
@@ -109,21 +120,39 @@ export default function RuoeTestSelector({
             const current = slot === currentSlot;
             const planLocked = !current && planLockedSlots.includes(slot);
             const progressLocked = !current && !planLocked && !isSlotUnlocked(slot);
+            const lockHref = planLocked ? planLockHref : null;
+            const lockLabel = lockHref
+              ? (lockHref.includes('/registro') ? 'Regístrate' : 'Plan Plus')
+              : lockedStatusLabel;
+            const row = (
+              <>
+                <span>Test {slot}</span>
+                {current || planLocked || progressLocked ? (
+                  <span className={styles.status}>
+                    {planLocked ? <LockMark /> : null}
+                    {current ? 'Current' : lockLabel}
+                  </span>
+                ) : null}
+              </>
+            );
             return (
               <li key={slot}>
-                <button
-                  ref={current ? currentOptionRef : undefined}
-                  type="button"
-                  className={styles.option}
-                  aria-current={current ? 'true' : undefined}
-                  disabled={progressLocked}
-                  onClick={() => void selectSlot(slot)}
-                >
-                  <span>Test {slot}</span>
-                  {current || planLocked || progressLocked ? (
-                    <span className={styles.status}>{current ? 'Current' : lockedStatusLabel}</span>
-                  ) : null}
-                </button>
+                {lockHref ? (
+                  <Link href={lockHref} className={styles.option} aria-label={`Test ${slot}. ${lockLabel}`}>
+                    {row}
+                  </Link>
+                ) : (
+                  <button
+                    ref={current ? currentOptionRef : undefined}
+                    type="button"
+                    className={styles.option}
+                    aria-current={current ? 'true' : undefined}
+                    disabled={progressLocked}
+                    onClick={() => void selectSlot(slot)}
+                  >
+                    {row}
+                  </button>
+                )}
               </li>
             );
           })}

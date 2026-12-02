@@ -51,7 +51,7 @@ const PRESET_ROUTES = [
   { label: 'Quick Test', path: '/prueba-nivel/quick', roles: ['admin'] },
   { label: 'Training', path: '/training', roles: ['student', 'teacher', 'coordinator', 'support', 'informatico', 'marketing', 'admin'] },
   { label: 'Planes / Pricing', path: '/precios', roles: ['admin'] },
-  { label: 'Dralo AI', path: '/dralo-ai', roles: ['student', 'teacher', 'coordinator', 'support', 'informatico', 'marketing', 'admin'] },
+  { label: 'Dralo AI', path: '/dralo-ai', roles: ['teacher', 'coordinator', 'support', 'informatico', 'marketing', 'admin'] },
   { label: 'Contacto', path: '/contacto', roles: ['guest', 'student', 'teacher', 'coordinator', 'support', 'informatico', 'admin'] },
   { label: 'Panel profesor', path: '/teacher', roles: ['teacher'] },
   { label: 'Calendario profesor', path: '/teacher/calendario', roles: ['teacher'] },

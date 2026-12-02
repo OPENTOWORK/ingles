@@ -1,6 +1,13 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useUserRole } from '@/context/UserRoleContext';
+import {
+  authMetadataPlanSlug,
+  resolveClientExamPlan,
+} from '@/data/financialPlanConfig';
+import { getMaxExamSlotForPlan } from '@/lib/plusExamUnlock';
+import { useSubscription } from '@/hooks/useSubscription';
 import { buildClientApiUrl } from '@/utils/clientApiUrl';
 import { supabase } from '@/utils/supabaseClient';
 
@@ -11,6 +18,8 @@ export function usePlanEntitlements() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const mountedRef = useRef(true);
+  const { session } = useUserRole();
+  const { subscription, isActive: subscriptionIsActive, loading: subscriptionLoading } = useSubscription();
 
   const refresh = useCallback(async () => {
     try {
@@ -53,7 +62,18 @@ export function usePlanEntitlements() {
     };
   }, [refresh]);
 
-  const maxExamSlot = data?.maxExamSlot ?? 1;
+  const metadataPlan = authMetadataPlanSlug(session?.user?.user_metadata?.subscription_plan);
+  const livePlan = subscriptionIsActive && subscription?.plan_id
+    ? authMetadataPlanSlug(subscription.plan_id)
+    : null;
+  const subscriptionEnded = Boolean(subscription) && !subscriptionIsActive && !subscriptionLoading;
+  const planSlug = resolveClientExamPlan({
+    apiPlan: data?.planSlug ?? null,
+    metadataPlan,
+    livePlan,
+    subscriptionEnded,
+  });
+  const maxExamSlot = getMaxExamSlotForPlan(planSlug);
   const applyLimits = Boolean(data?.applyLimits);
 
   const isExamSlotLocked = useCallback(
@@ -65,7 +85,7 @@ export function usePlanEntitlements() {
     data,
     loading,
     refresh,
-    planSlug: data?.planSlug ?? 'free',
+    planSlug,
     applyLimits,
     maxExamSlot,
     subscriptionMonths: data?.subscriptionMonths ?? null,

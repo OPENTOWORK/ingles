@@ -24,8 +24,10 @@ export default function GuestExerciseGate({
   secondaryHref,
   secondaryLabel = 'Ya tengo cuenta',
   showFreeNote = false,
+  score = null,
   onClose,
   onPrimary,
+  variant = '',
 }) {
   const titleId = useId();
   const dialogRef = useRef(null);
@@ -73,7 +75,7 @@ export default function GuestExerciseGate({
     <div className={styles.backdrop}>
       <div
         ref={dialogRef}
-        className={styles.dialog}
+        className={variant === 'brand' ? `${styles.dialog} ${styles.dialogBrand}` : styles.dialog}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
@@ -82,6 +84,18 @@ export default function GuestExerciseGate({
           ×
         </button>
         <h2 id={titleId} className={styles.title}>{title}</h2>
+        {score ? (
+          <div className={styles.score}>
+            <p className={styles.scoreItem}>
+              <strong>{score.correct}</strong>
+              <span>{Number(score.correct) === 1 ? 'está bien' : 'están bien'}</span>
+            </p>
+            <p className={styles.scoreItem}>
+              <strong>{score.failed}</strong>
+              <span>{Number(score.failed) === 1 ? 'fue error' : 'fueron error'}</span>
+            </p>
+          </div>
+        ) : null}
         <p className={styles.text}>{body}</p>
         <div className={styles.actions}>
           <Link href={primaryHref} className={styles.primary} onClick={onPrimary}>

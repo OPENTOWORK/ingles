@@ -7,6 +7,7 @@ import {
   guestGateCopy,
   guestLockKind,
   guestLockPresentation,
+  practiceLockDestination,
   guestResultWallCopy,
   isFreeSample,
   withCampaignQuery,
@@ -15,6 +16,7 @@ import {
   buildGuestGradeResult,
   payloadHasLockedAnswers,
   stripAnswerKeyFromText,
+  guestRuoePartBoard,
   stripGuestRuoeParts,
 } from '@/lib/guestExerciseContent';
 import { parseGuestAttempt, writeGuestAttempt } from '@/lib/guestAttemptStore';
@@ -49,25 +51,38 @@ test('la muestra gratuita es el examen 1 parte 1 y se puede cambiar en un solo s
   assert.equal(guestCanPractice({ hasSession: true, exam: 4, part: 7 }), true);
 });
 
-test('la cuenta gratuita abre las partes del examen 1 y Plan Plus el resto de tests', () => {
+test('sin cuenta, el resto de partes y tests lleva al registro; con cuenta, el test 2 a precios', () => {
   assert.equal(FREE_ACCOUNT_MAX_EXAM, 1);
   assert.equal(guestLockKind({ exam: 1, part: 2 }), 'account');
+  assert.equal(guestLockKind({ exam: 2, part: 1 }), 'account');
   assert.equal(guestLockPresentation('account').label, 'Gratis con tu cuenta');
-  assert.equal(guestLockKind({ exam: 2, part: 1 }), 'plus');
+  assert.equal(guestLockPresentation('account').href, '/registro/');
   assert.equal(guestLockPresentation('plus').label, 'Plan Plus');
   assert.equal(guestLockPresentation('plus').href, '/precios/');
   assert.equal(guestLockKind({ module: 'listening' }), 'account');
+  assert.equal(practiceLockDestination({ hasSession: false }), 'register');
+  assert.equal(practiceLockDestination({ hasSession: true, isPlus: false }), 'pricing');
+  assert.equal(practiceLockDestination({ hasSession: true, isPlus: true }), null);
 });
 
-test('el muro no promete guardar el resultado: la cuenta gratis sí abre el resto de partes', () => {
+test('el muro dice cuántas están bien y cuántas fueron error, y pide registro para ver la clave', () => {
   const copy = guestResultWallCopy({ correct: 5, total: 8, failed: 3 });
-  assert.equal(copy.title, 'Has acertado 5 de 8');
-  assert.match(copy.body, /las otras 2/);
-  assert.match(copy.body, /resto de partes/);
+  assert.equal(copy.title, 'Tu resultado');
+  assert.equal(copy.correct, 5);
+  assert.equal(copy.failed, 3);
+  assert.match(copy.body, /Para ver las respuestas correctas, regístrate/);
   assert.doesNotMatch(copy.body, /guardar/);
-  assert.match(guestResultWallCopy({ correct: 8, total: 8, failed: 0 }).body, /resto de partes/);
-  assert.doesNotMatch(guestResultWallCopy({ correct: 8, total: 8, failed: 0 }).body, /has fallado/);
+  assert.doesNotMatch(copy.body, /sin responder/);
+  const perfect = guestResultWallCopy({ correct: 8, total: 8, failed: 0 });
+  assert.equal(perfect.correct, 8);
+  assert.equal(perfect.failed, 0);
+  assert.match(perfect.body, /regístrate/);
+  assert.doesNotMatch(perfect.body, /has fallado/);
+  const blank = guestResultWallCopy({ correct: 1, total: 8, failed: 2 });
+  assert.match(blank.body, /5 preguntas sin responder/);
+  assert.equal(guestResultWallCopy({ correct: 1, total: 2, failed: 1 }).failed, 1);
   assert.equal(guestGateCopy('exam_locked').title, 'Este test es de Plan Plus');
+  assert.match(guestGateCopy('explanation_locked').body, /regístrate/);
 });
 
 test('el visitante no recibe claves, respuestas abiertas ni partes cerradas', () => {
@@ -84,6 +99,14 @@ test('el visitante no recibe claves, respuestas abiertas ni partes cerradas', ()
   assert.equal(stripAnswerKeyFromText('Hello\n\nAnswers\n1 A'), 'Hello');
   const closedExam = stripGuestRuoeParts([samplePart], { exam: 2 });
   assert.equal(closedExam[0].questions.length, 0);
+  const board = guestRuoePartBoard(stripped, [
+    { part: 1, name: 'Multiple-choice cloze' },
+    { part: 3, name: 'Word formation' },
+  ]);
+  assert.equal(board.length, 2);
+  assert.equal(board[0].questions.length > 0, true);
+  assert.equal(board[1].id, 'guest-part-3');
+  assert.equal(board[1].questions.length, 0);
 });
 
 test('la corrección solo devuelve una explicación y no el resto de respuestas', () => {

@@ -354,23 +354,8 @@
   gap: clamp(1.5rem, 3vw, 2.75rem);
 }
 
-.home-landing .hl-kicker {
-  display: inline-flex;
-  max-width: 100%;
-  margin: 0;
-  padding: 0.45rem 0.95rem;
-  border-radius: 999px;
-  background: var(--hl-soft);
-  color: var(--hl-purple);
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  line-height: 1.35;
-  text-transform: uppercase;
-}
-
 .home-landing .hl-hero__title {
-  margin: 1.1rem 0 0;
+  margin: 0;
   color: var(--hl-ink);
   font-size: clamp(2.5rem, 4.7vw, 4.1rem);
   font-weight: 800;
@@ -2069,7 +2054,7 @@
 }
 
 /* ——— Anchos intermedios (portátil pequeño y tablet) ——— */
-/* Con los seis enlaces la cabecera no cabe en el contenedor de 1180 px; por debajo de 1600 px el botón de registro se salía de la pantalla. */
+/* Con los cinco enlaces la cabecera no cabe en el contenedor de 1180 px; por debajo de 1600 px el botón de registro se salía de la pantalla. */
 @media (max-width: 1599px) {
   .home-landing .hl-nav__link--wide {
     display: none;

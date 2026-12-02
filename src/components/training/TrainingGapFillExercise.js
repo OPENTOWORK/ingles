@@ -28,7 +28,6 @@ import {
 } from '@/lib/trainingGapFillGrading';
 import {
   TRAINING_TYPE_FORMATS,
-  canSubmitTrainingItem,
   isTrainingListeningItem,
   trainingDisplayOrder,
   trainingFormatFamily,
@@ -36,11 +35,13 @@ import {
   trainingSolutionLines,
 } from '@/lib/trainingItemFormats';
 import { expandItem } from '@/lib/trainingQuestionVariants';
-import { TrainingLivesEmpty, TrainingLivesMeter } from '@/components/training/TrainingLivesMeter';
+import { TrainingLivesMeter } from '@/components/training/TrainingLivesMeter';
 import { useTrainingLives } from '@/hooks/useTrainingLives';
 import { syncTrainingExperience } from '@/lib/trainingExperienceClient';
 import { saveExerciseResult } from '@/utils/progressTracker';
 import { saveTrainingLevelStars } from '@/utils/trainingStarsProgress';
+import { currentTrainingAttemptId, recordTrainingSetCompletion, startNewTrainingAttempt } from '@/lib/learningItemResults/client';
+import { recordTrainingItemResult } from '@/lib/learningItemResults/trainingAdapter';
 import styles from './TrainingGapFillExercise.module.css';
 
 const MAX_ATTEMPTS = 1;
@@ -157,13 +158,14 @@ export default function TrainingGapFillExercise({
   backHref,
   cefrLevel,
   skill,
+  journeySkill = '',
   difficulty,
   userId = null,
-  guest = false,
   completeLabel = '',
   sessionSize = SESSION_SIZE,
   trainingLives: trainingLivesProp = null,
 }) {
+  const trainingAttemptRef = useRef(null);
   const trainingLivesLocal = useTrainingLives({ enabled: !trainingLivesProp });
   const trainingLives = trainingLivesProp || trainingLivesLocal;
   const [items] = useState(() => pickSession(exercise.items, sessionSize));
@@ -210,7 +212,6 @@ export default function TrainingGapFillExercise({
     );
   }, [grade, status]);
 
-  const readyToCheck = canSubmitTrainingItem(item, values);
   const format = itemFormat(item);
   const family = trainingFormatFamily(item);
   const locked = status === 'correct' || status === 'revealed';
@@ -249,13 +250,36 @@ export default function TrainingGapFillExercise({
         timeSpent,
         result.attempts,
       ).catch(() => {});
+      if (!trainingAttemptRef.current) {
+        trainingAttemptRef.current = currentTrainingAttemptId({
+          userId,
+          exerciseId: exercise.exerciseId,
+          skillId: journeySkill,
+        });
+      }
+      const accepted = (result.item.gaps || [])
+        .map((gap) => (gap.acceptedAnswers || [gap.canonicalAnswer]).filter(Boolean).join(' | '))
+        .filter(Boolean)
+        .join(' / ');
+      void recordTrainingItemResult({
+        userId,
+        skillId: result.item.skillId,
+        journeySkill,
+        exerciseId: exercise.exerciseId,
+        setId: exercise.exerciseId,
+        itemKey: result.item.itemId || result.item.id,
+        studentAnswer: result.answers,
+        acceptedAnswer: accepted || null,
+        pointsAwarded: result.solved ? 1 : 0,
+        pointsMax: 1,
+        attemptId: trainingAttemptRef.current,
+      });
     },
-    [userId],
+    [userId, exercise.exerciseId, exercise.skillId, journeySkill],
   );
 
   const checkAnswer = useCallback(() => {
     if (status === 'correct' || status === 'revealed') return;
-    if (!readyToCheck) return;
 
     const outcome = gradeTrainingItem(item, values);
     if (outcome.correct) {
@@ -282,26 +306,25 @@ export default function TrainingGapFillExercise({
       recordResult({ item, answers: { ...values }, firstTry: false, solved: false, attempts: attempt });
     };
 
-    if (trainingLives.loading || spendingLifeRef.current) return;
-    if (trainingLives.unlimited) {
+    const canSpendLife =
+      !trainingLives.unlimited &&
+      !trainingLives.outOfLives &&
+      !trainingLives.loading &&
+      !spendingLifeRef.current;
+    if (!canSpendLife) {
       revealWrong();
       return;
     }
-    if (trainingLives.outOfLives) return;
 
     spendingLifeRef.current = true;
     setLifeError('');
     void trainingLives.loseLife().then((result) => {
       spendingLifeRef.current = false;
-      if (result?.unlimited || result?.spent) {
-        revealWrong();
-        return;
-      }
       if (result?.error) setLifeError('Could not update your lives. Try again.');
+      revealWrong();
     });
   }, [
     status,
-    readyToCheck,
     item,
     values,
     attempt,
@@ -336,6 +359,15 @@ export default function TrainingGapFillExercise({
   useEffect(() => {
     if (!finished || savedStarsRef.current) return;
     savedStarsRef.current = true;
+    if (userId && exercise.exerciseId) {
+      void recordTrainingSetCompletion({
+        userId,
+        exerciseId: exercise.exerciseId,
+        skillId: journeySkill,
+        sessionSize,
+        itemKeys: items.map((entry) => entry.itemId || entry.id),
+      });
+    }
 
     const { previous, saved } = saveTrainingLevelStars({
       cefrLevel,
@@ -348,9 +380,14 @@ export default function TrainingGapFillExercise({
     if (saved || stars > 0) {
       setCelebration({ stars, improved: saved && stars > previous });
     }
-  }, [finished, stars, cefrLevel, skill, difficulty, levelNumber]);
+  }, [finished, stars, cefrLevel, skill, difficulty, levelNumber, userId, exercise.exerciseId, journeySkill, sessionSize, items]);
 
   const restart = () => {
+    trainingAttemptRef.current = startNewTrainingAttempt({
+      userId,
+      exerciseId: exercise.exerciseId,
+      skillId: journeySkill,
+    });
     setIndex(0);
     setValues({});
     setAttempt(1);
@@ -373,7 +410,7 @@ export default function TrainingGapFillExercise({
           strokeLinejoin="round"
         />
       </svg>
-      Grammar path
+      Training
     </Link>
   );
 
@@ -513,33 +550,13 @@ export default function TrainingGapFillExercise({
                   {reviewing ? 'Hide mistakes' : 'Review mistakes'}
                 </button>
               ) : null}
-              {trainingLives.outOfLives ? null : (
-                <button type="button" className={styles.retryBtn} onClick={restart}>
-                  Try again
-                </button>
-              )}
+              <button type="button" className={styles.retryBtn} onClick={restart}>
+                Try again
+              </button>
               <Link href={backHref} className={styles.backBtn}>
-                Back to path
+                Back to Training
               </Link>
             </div>
-          </section>
-        </div>
-      </main>
-    );
-  }
-
-  if (trainingLives.outOfLives && (status === 'answering' || status === 'retry')) {
-    return (
-      <main className={styles.page}>
-        <div className={styles.shell}>
-          <section className={styles.card}>
-            {header}
-            <TrainingLivesEmpty
-              backHref={backHref}
-              nextLifeAt={trainingLives.nextLifeAt}
-              regenHours={trainingLives.regenHours}
-              guest={guest}
-            />
           </section>
         </div>
       </main>
@@ -814,7 +831,7 @@ export default function TrainingGapFillExercise({
                 type="button"
                 className={styles.primaryBtn}
                 onClick={checkAnswer}
-                disabled={!readyToCheck || trainingLives.loading || Boolean(trainingLives.error)}
+                disabled={trainingLives.loading || Boolean(trainingLives.error)}
               >
                 Check answer
               </button>
@@ -869,18 +886,9 @@ export default function TrainingGapFillExercise({
                 ) : null}
                 <p className={styles.feedbackText}>{item.explanation}</p>
                 <div className={styles.actions}>
-                  {trainingLives.outOfLives && index < total - 1 ? (
-                    <TrainingLivesEmpty
-                      backHref={backHref}
-                      nextLifeAt={trainingLives.nextLifeAt}
-                      regenHours={trainingLives.regenHours}
-                      guest={guest}
-                    />
-                  ) : (
-                    <button type="button" className={styles.primaryBtn} onClick={goNext}>
-                      {index < total - 1 ? 'Continue →' : 'See results'}
-                    </button>
-                  )}
+                  <button type="button" className={styles.primaryBtn} onClick={goNext}>
+                    {index < total - 1 ? 'Continue →' : 'See results'}
+                  </button>
                 </div>
               </div>
             ) : null}

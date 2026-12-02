@@ -26,9 +26,6 @@
   font-weight: 500;
 }
 
-.breadcrumb a:hover {
-  text-decoration: underline;
-}
 
 .breadcrumb span[aria-hidden] {
   color: #94a3b8;

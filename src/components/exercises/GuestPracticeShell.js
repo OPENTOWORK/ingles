@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { rememberLoginNext } from '@/lib/loginNext';
 import { buildSignupHref } from '@/lib/signupTracking';
 import {
   B2_RUOE_PARTS,
@@ -11,6 +12,7 @@ import {
 import { FREE_SAMPLE, guestGateCopy, guestLockKind, guestLockPresentation, withCampaignQuery } from '@/lib/guestExerciseAccess';
 import { pushExerciseEvent } from '@/lib/guestExerciseAnalytics';
 import GuestExerciseGate, { LockGlyph } from '@/components/exercises/GuestExerciseGate';
+import { ExamPracticePhonePartPicker } from '@/components/exam/ExamPracticePhoneSteps';
 import styles from '@/components/exercises/GuestExerciseGate.module.css';
 
 function currentReturnPath(pathname, search) {
@@ -33,7 +35,8 @@ export function useGuestGateLinks(gateType, initialSearch = '') {
     const signup = buildSignupHref(search, 'gate');
     const joiner = signup.includes('?') ? '&' : '?';
     const registerHref = `${signup}${joiner}next=${encodeURIComponent(returnPath)}`;
-    const loginHref = `/login?next=${encodeURIComponent(returnPath)}`;
+    rememberLoginNext(returnPath);
+    const loginHref = '/login/';
     const pricingHref = withCampaignQuery('/precios/', new URLSearchParams(search.replace(/^\?/, '')));
     return { registerHref, loginHref, pricingHref, returnPath, gateType };
   }, [pathname, search, gateType]);
@@ -63,8 +66,12 @@ export function GuestGateController({
       title={gate.title || copy.title}
       body={gate.body || copy.body}
       primaryHref={plus ? links.pricingHref : links.registerHref}
-      primaryLabel={plus ? 'Ver Plan Plus' : (gate.gateType === 'result_wall' || gate.gateType === 'explanation_locked' ? 'Ver por qué he fallado' : 'Crear cuenta gratis')}
+      primaryLabel={plus ? 'Ver Plan Plus' : (gate.gateType === 'result_wall' || gate.gateType === 'explanation_locked' ? 'Registrarme' : 'Crear cuenta gratis')}
       secondaryHref={links.loginHref}
+      score={gate?.gateType === 'result_wall' ? {
+        correct: Number(stats?.correct) || 0,
+        failed: Number(stats?.failed) || 0,
+      } : null}
       showFreeNote={!plus}
       onClose={onClose}
       onPrimary={() => {
@@ -97,9 +104,14 @@ export function GuestLockButton({
     </>
   );
 
-  if (href && kind === 'open') {
+  const target = href || (kind === 'open' ? null : presentation.href);
+  if (target) {
     return (
-      <Link href={href} className={`${styles.card} ${styles.cardOpen}`}>
+      <Link
+        href={target}
+        className={kind === 'open' ? `${styles.card} ${styles.cardOpen}` : styles.card}
+        aria-label={kind === 'open' ? title : `${presentation.srLabel}. ${title}`}
+      >
         {body}
       </Link>
     );
@@ -118,31 +130,27 @@ export function GuestLockButton({
 }
 
 export function GuestRuoeBoard({ search = '' }) {
-  const [gate, setGate] = useState(null);
+  const links = useGuestGateLinks('part_locked', search);
   const params = useMemo(() => new URLSearchParams(String(search).replace(/^\?/, '')), [search]);
   const partOneHref = withCampaignQuery(b2RuoePartPath(FREE_SAMPLE.part), params);
+  const items = B2_RUOE_PARTS.map((part) => {
+    const open = guestLockKind({ exam: FREE_SAMPLE.exam, part: part.part }) === 'open';
+    return {
+      id: part.slug,
+      label: `Part ${part.part}`,
+      subtitle: part.name,
+      href: open ? partOneHref : null,
+      lockHref: open ? null : links.registerHref,
+    };
+  });
 
   return (
-    <>
-      <ul className="b2-first-exercises__list">
-        {B2_RUOE_PARTS.map((part) => {
-          const kind = guestLockKind({ exam: FREE_SAMPLE.exam, part: part.part });
-          return (
-            <li key={part.slug}>
-              <GuestLockButton
-                kind={kind}
-                title={`Parte ${part.part}. ${part.name}`}
-                detail={part.summary}
-                gateType="part_locked"
-                href={kind === 'open' ? partOneHref : null}
-                onOpen={setGate}
-              />
-            </li>
-          );
-        })}
-      </ul>
-      <GuestGateController gate={gate} onClose={() => setGate(null)} />
-    </>
+    <div
+      className="levels-b2-practice levels-b2-practice--compact-toolbar levels-b2-practice--choosing-part"
+      data-skill-theme="reading"
+    >
+      <ExamPracticePhonePartPicker items={items} lang="en" headingAs="h2" eyebrow="Reading and Use of English" />
+    </div>
   );
 }
 
@@ -150,29 +158,23 @@ export function GuestModuleLock({
   title,
   summary,
   gateType = 'part_locked',
-  autoOpen = false,
   embedded = false,
   search = '',
 }) {
-  const [gate, setGate] = useState(autoOpen ? { gateType, plus: gateType === 'exam_locked' } : null);
+  const links = useGuestGateLinks(gateType, search);
   const kind = gateType === 'exam_locked' ? 'plus' : 'account';
+  const href = kind === 'plus' ? links.pricingHref : links.registerHref;
   const lock = (
     <GuestLockButton
       kind={kind}
       title={title}
       detail={embedded ? null : summary}
-      gateType={gateType}
-      onOpen={setGate}
+      href={href}
     />
   );
 
   if (embedded) {
-    return (
-      <>
-        <div style={{ padding: '0 1rem 1.5rem' }}>{lock}</div>
-        <GuestGateController gate={gate} search={search} onClose={() => setGate(null)} />
-      </>
-    );
+    return <div style={{ padding: '0 1rem 1.5rem' }}>{lock}</div>;
   }
 
   return (
@@ -180,7 +182,6 @@ export function GuestModuleLock({
       <h1 style={{ color: '#734A91', fontSize: '1.6rem' }}>{title}</h1>
       {summary ? <p>{summary}</p> : null}
       {lock}
-      <GuestGateController gate={gate} search={search} onClose={() => setGate(null)} />
     </section>
   );
 }

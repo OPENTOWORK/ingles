@@ -1,8 +1,7 @@
 import { NextResponse } from 'next/server';
 import { FREE_SAMPLE, isFreeSample } from '@/lib/guestExerciseAccess';
-import { buildGuestGradeResult, sampleExplanationText } from '@/lib/guestExerciseContent';
+import { buildGuestGradeResult } from '@/lib/guestExerciseContent';
 import { loadB2RuoeParts } from '@/lib/b2RuoeExerciseLoad';
-import { findLevelsJustificacion } from '@/lib/levelsJustificacionesServer';
 
 export const dynamic = 'force-dynamic';
 
@@ -35,24 +34,6 @@ export async function POST(req) {
   }
 
   const graded = buildGuestGradeResult(question.respuestas, selections);
-  let explanation = sampleExplanationText(graded.sample || {});
-  if (graded.sample?.respuestaId) {
-    try {
-      const storedRow = await findLevelsJustificacion({
-        respuestaId: graded.sample.respuestaId,
-        preguntaId: question.preguntaId,
-        itemNum: graded.sample.questionNumber,
-      });
-      const stored = String(storedRow?.justificacion || '').trim();
-      if (stored) {
-        explanation = /what this tests/i.test(stored)
-          ? stored
-          : `What this tests: the grammar and meaning of this gap. Why it's correct: ${stored}`;
-      }
-    } catch {
-      /* la plantilla basta si la base no responde */
-    }
-  }
 
   return NextResponse.json(
     {
@@ -60,14 +41,6 @@ export async function POST(req) {
       total: graded.total,
       failed: graded.failed,
       marks: graded.marks,
-      sample: graded.sample
-        ? {
-            questionNumber: graded.sample.questionNumber,
-            letter: graded.sample.letter,
-            word: graded.sample.word,
-            explanation,
-          }
-        : null,
     },
     { headers: { 'Cache-Control': 'no-store' } },
   );

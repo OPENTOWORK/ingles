@@ -347,7 +347,7 @@ export default function CoordinatorPanel({ title = 'Panel de coordinador' }) {
                               type="button"
                               onClick={() => handleRemove(s.id)}
                               disabled={saving}
-                              className="text-red-600 hover:underline text-xs disabled:opacity-50"
+                              className="text-red-600 text-xs disabled:opacity-50"
                             >
                               Quitar
                             </button>

@@ -88,7 +88,7 @@ export default function AdminStudentProfilePage() {
     return (
       <div className="max-w-4xl mx-auto px-4 py-10">
         <p className="text-red-600 mb-4">{error || 'Usuario no encontrado.'}</p>
-        <Link href={homeHref} className="text-indigo-700 hover:underline">
+        <Link href={homeHref} className="text-indigo-700">
           ← {homeHref === '/admin' ? 'Volver al panel de administración' : 'Volver a marketing'}
         </Link>
       </div>
@@ -103,7 +103,7 @@ export default function AdminStudentProfilePage() {
       <div className="flex flex-wrap items-center gap-4">
         <Link
           href={homeHref}
-          className="text-sm text-indigo-700 hover:text-indigo-900 hover:underline"
+          className="text-sm text-indigo-700 hover:text-indigo-900"
         >
           ← {homeHref === '/admin' ? 'Panel de administración' : 'Marketing'}
         </Link>

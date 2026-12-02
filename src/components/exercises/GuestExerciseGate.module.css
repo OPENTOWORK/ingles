@@ -10,6 +10,7 @@
 }
 
 .dialog {
+  position: relative;
   width: min(100%, 32rem);
   margin: 0;
   padding: 1.15rem 1.15rem 1.25rem;
@@ -35,6 +36,33 @@
   line-height: 1.5;
 }
 
+.score {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin: 0 0 0.9rem;
+}
+
+.scoreItem {
+  margin: 0;
+  padding: 0.75rem 0.5rem;
+  border-radius: 12px;
+  background: #f7f2fb;
+  text-align: center;
+}
+
+.scoreItem strong {
+  display: block;
+  color: #734a91;
+  font-size: 1.75rem;
+  line-height: 1.1;
+}
+
+.scoreItem span {
+  color: #3a2d4e;
+  font-weight: 700;
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -48,12 +76,36 @@
   align-items: center;
   justify-content: center;
   min-height: 2.75rem;
+  margin: 0;
   padding: 0 1.1rem;
   border-radius: 999px;
   font: inherit;
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
+}
+
+.dialogBrand {
+  font-family: var(--font-landing), 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+}
+
+.dialogBrand .title,
+.dialogBrand .close,
+.dialogBrand .secondary {
+  color: #6a4be8;
+}
+
+.dialogBrand .close {
+  background: #efeaff;
+}
+
+.dialogBrand .primary {
+  background: #6a4be8;
+  color: #ffffff;
+}
+
+.dialogBrand .secondary {
+  border-color: #6a4be8;
 }
 
 .primary {

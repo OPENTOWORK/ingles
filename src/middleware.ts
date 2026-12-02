@@ -11,6 +11,7 @@ import {
   isSpeakingB2LoopbackRequest,
 } from '@/features/speaking-b2-motor/services/lan-access-edge';
 import { legacyRuoeRedirectTarget } from '@/data/b2FirstExerciseRoutes';
+import { LOGIN_NEXT_COOKIE, sanitizeLoginNext } from '@/lib/loginNext';
 
 /**
  * Manifiestos ARD. Si esta petición pasa por el middleware, no puede ir a /login:
@@ -117,8 +118,18 @@ export async function middleware(request: NextRequest) {
   if (!user) {
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = '/login';
-    loginUrl.searchParams.set('next', `${pathname}${request.nextUrl.search}`);
-    return NextResponse.redirect(loginUrl);
+    loginUrl.search = '';
+    const redirect = NextResponse.redirect(loginUrl);
+    const next = sanitizeLoginNext(`${pathname}${request.nextUrl.search}`);
+    if (next) {
+      redirect.cookies.set(LOGIN_NEXT_COOKIE, next, {
+        path: '/',
+        maxAge: 600,
+        sameSite: 'lax',
+        httpOnly: false,
+      });
+    }
+    return redirect;
   }
 
   return response;

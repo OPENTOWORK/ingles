@@ -86,7 +86,7 @@ export default function CustomerJourneyPanel({ userId, allowMockPreview = true }
         {allowMockPreview && !data?.hasData && !loading ? (
           <button
             type="button"
-            className="text-sm text-indigo-700 hover:underline"
+            className="text-sm text-indigo-700"
             onClick={() => {
               setShowMock(true);
               void loadJourney(true);

@@ -199,8 +199,12 @@ function RootLayoutClientInner({ children }) {
       return undefined;
     }
     const search = typeof window !== 'undefined' ? window.location.search : '';
-    const next = encodeURIComponent(`${pathname}${search}`);
-    router.replace(`/login?next=${next}`);
+    try {
+      sessionStorage.setItem('dralo_login_next', `${pathname}${search}`);
+    } catch {
+      /* el login abre igual, sin el destino en la URL */
+    }
+    router.replace('/login/');
     return undefined;
   }, [allowWithoutAuth, authPending, session, loggedOut, pathname, router]);
 
@@ -801,7 +805,7 @@ function RootLayoutClientInner({ children }) {
                   <span className="legal-footer-meta__sep" aria-hidden="true">
                     ·
                   </span>
-                  <span className="legal-footer-version">Versión 1.0.58</span>
+                  <span className="legal-footer-version">Versión 1.0.64</span>
                 </p>
               </div>
             </div>

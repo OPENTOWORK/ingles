@@ -25,10 +25,6 @@
   text-decoration: none;
 }
 
-.back:hover,
-.linkBtn:hover {
-  text-decoration: underline;
-}
 
 .adminPill {
   display: inline-flex;

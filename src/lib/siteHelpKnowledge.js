@@ -75,14 +75,13 @@ const STUDENT_SECTIONS = `
 ## Lo que ve un estudiante (menú superior)
 - **Home** (/): inicio con botón "Start practising".
 - **Exam practice** (/niveles): elegir nivel Cambridge (A2–C2), simulacros por skill, **Exam mode**, tips por parte y bloque de Exam Strategies dentro de cada nivel.
-- **Dralo AI** (menú desplegable): práctica con IA — Writing, Listening, Speaking, Grammar Coach, Pronunciation Coach (/dralo-ai/...). El diccionario está en pausa; no lo menciones ni envíes a /dralo-ai/dictionary.
 - **Contact** (/contacto): soporte.
 - **Profile** (/perfil) y **Logout** (con sesión iniciada).
 
 ## Importante para estudiantes
-- En el menú **NO** aparecen Theory, Placement Test ni Training; no indiques esas rutas salvo que el usuario sea staff/admin.
+- En el menú **NO** aparecen Dralo AI, Theory, Placement Test ni Training. No indiques /dralo-ai ni esas rutas a un estudiante.
 - Para empezar a practicar: menú **Exam practice** → elegir nivel → papers o Exam mode.
-- Para estudiar con IA (gramática, writing, speaking, etc.): menú **Dralo AI** → elegir herramienta. **No des tú esa ayuda de estudio**; solo indica la ruta.
+- Para writing, speaking, gramática o listening: **Exam practice**. **No des tú esa ayuda de estudio**; solo indica la ruta. **No envíes a Dralo AI.**
 - Si no puede iniciar sesión: comprobar email/contraseña, recuperación en /reset-password o /contacto.
 `;
 
@@ -125,7 +124,7 @@ export function isSiteAssistantNavigationOnly(userRole = 'student') {
 }
 
 export const SITE_ASSISTANT_WELCOME_STUDENT =
-  "Hi! I'm the Dralo assistant. I help with navigation and using the site — where to find Exam practice, Dralo AI, your profile, or support. I can't solve exercises or teach English here; I'll point you to the right section instead. Pick a topic below or ask about the site.";
+  "Hi! I'm the Dralo assistant. I help with navigation and using the site — where to find Exam practice, your profile, or support. I can't solve exercises or teach English here; I'll point you to the right section instead. Pick a topic below or ask about the site.";
 
 export const SITE_ASSISTANT_WELCOME_ADMIN =
   "Hi! I'm the Dralo assistant. Ask me how to use the site — Exam practice, Dralo AI, Theory, Placement Test, Training, your account, or support. Pick a topic below or type your question.";
@@ -153,9 +152,9 @@ export const SITE_ASSISTANT_STARTERS_STUDENT = [
   },
   {
     id: 'study-tools',
-    label: 'Where is AI study help?',
-    hint: 'Grammar, writing, speaking and more',
-    question: 'Where do I find AI tools to study — grammar, writing, speaking, etc.?',
+    label: 'Where do I practise skills?',
+    hint: 'Reading, writing, listening and speaking',
+    question: 'Where do I practise reading, writing, listening and speaking?',
   },
   {
     id: 'support',

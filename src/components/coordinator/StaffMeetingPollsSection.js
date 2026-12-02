@@ -145,7 +145,7 @@ function PollFormModal({ open, onClose, form, onChange, onSave, saving }) {
                 </div>
               ))}
             </div>
-            <button type="button" onClick={addOption} className="mt-2 text-sm text-violet-600 hover:underline">
+            <button type="button" onClick={addOption} className="mt-2 text-sm text-violet-600">
               + Añadir otra fecha
             </button>
           </div>
@@ -279,7 +279,7 @@ function ConfirmMeetingModal({ open, poll, onClose, onConfirm, saving }) {
                 </div>
               ))}
             </div>
-            <button type="button" onClick={addPunto} className="mt-2 text-sm text-violet-600 hover:underline">
+            <button type="button" onClick={addPunto} className="mt-2 text-sm text-violet-600">
               + Añadir punto
             </button>
           </div>
@@ -357,14 +357,14 @@ function PollCard({ poll, onVote, onClose, onDelete, onConfirm, saving }) {
               <button
                 type="button"
                 onClick={() => onConfirm(poll)}
-                className="text-xs text-violet-700 hover:underline font-medium"
+                className="text-xs text-violet-700 font-medium"
               >
                 Confirmar fecha
               </button>
               <button
                 type="button"
                 onClick={() => void onClose(poll)}
-                className="text-xs text-gray-600 hover:underline"
+                className="text-xs text-gray-600"
               >
                 Cerrar
               </button>
@@ -373,7 +373,7 @@ function PollCard({ poll, onVote, onClose, onDelete, onConfirm, saving }) {
           <button
             type="button"
             onClick={() => void onDelete(poll)}
-            className="text-xs text-red-600 hover:underline"
+            className="text-xs text-red-600"
           >
             Eliminar
           </button>

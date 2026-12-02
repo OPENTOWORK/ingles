@@ -1,13 +1,12 @@
 .prompt {
   position: fixed;
-  z-index: 40;
-  right: 1rem;
-  bottom: 1rem;
-  left: 1rem;
+  z-index: 1400;
+  left: 50%;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  width: min(28rem, calc(100vw - 2rem));
+  transform: translateX(-50%);
   display: grid;
   gap: 0.7rem;
-  max-width: 28rem;
-  margin-inline: auto;
   padding: 1.1rem 1.15rem 1rem;
   border: 1px solid #cdbfff;
   border-radius: 18px;
@@ -42,6 +41,7 @@
   align-items: center;
   justify-content: center;
   min-height: 2.6rem;
+  margin-right: 0;
   padding: 0 1.15rem;
   border-radius: 999px;
   background: var(--brand-purple);

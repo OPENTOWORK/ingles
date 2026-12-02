@@ -32,6 +32,7 @@ import { buildExerciseFavoriteMeta } from '@/lib/exerciseFavoriteMeta';
 import { getExamSkillSectionTitle } from '@/data/levelExamPartMap';
 import { useUserRole } from '@/context/UserRoleContext';
 import { getSessionUserId, mergeLevelsEstadisticas } from '@/utils/levelsEstadisticas';
+import { recordExamPartCompletion, recordExamPracticeItem } from '@/lib/learningItemResults/client';
 import {
   computeUoePartProgressFromState,
   saveUoePartPuntuacionIfComplete,
@@ -911,6 +912,11 @@ function UseOfEnglishExamsPageInner() {
 
       if (!progress.complete) return;
 
+      void recordExamPartCompletion({
+        practiceMode: 'skill_practice',
+        examNumber: examSlot,
+        part: partNumberUoe,
+      });
       void persistPartSessionTime(progress);
 
       setPartFinishNotice(buildPartFinishNoticeDisplay(progress, partNumberUoe, { saved: false }));
@@ -976,6 +982,18 @@ function UseOfEnglishExamsPageInner() {
       setSelectedOptions(nextSelected);
       setCheckedQuestions(nextChecked);
       if (!wasChecked) {
+        void recordExamPracticeItem({
+          practiceMode: 'skill_practice',
+          examId: currentExamenIdRef.current || currentExamenId || examenIdBySlot[examSlot] || null,
+          examNumber: examSlot,
+          part: partNumberUoe,
+          questionNumber: group.questionNumber,
+          studentAnswer: option.formattedText || option.respuesta || '',
+          pointsAwarded: option.correcta ? 1 : 0,
+          pointsMax: 1,
+        });
+      }
+      if (!wasChecked) {
         playSkillPracticeAnswerSound(!!option.correcta);
         void (async () => {
           const uid = await getSessionUserId();
@@ -1007,6 +1025,10 @@ function UseOfEnglishExamsPageInner() {
       selectedPart?.id,
       selectedQuestion?.preguntaId,
       trySavePartAfterAnswer,
+      examSlot,
+      partNumberUoe,
+      currentExamenId,
+      examenIdBySlot,
     ],
   );
 
@@ -1046,6 +1068,16 @@ function UseOfEnglishExamsPageInner() {
         const nextOpenGrades = { ...openGrades, [questionKey]: grade };
         setOpenGrades(nextOpenGrades);
         playSkillPracticeAnswerSound(grade.score === 2);
+        void recordExamPracticeItem({
+          practiceMode: 'skill_practice',
+          examId: currentExamenIdRef.current || currentExamenId || examenIdBySlot[examSlot] || null,
+          examNumber: examSlot,
+          part: partNumberUoe,
+          questionNumber,
+          studentAnswer: currentValue,
+          pointsAwarded: grade.score,
+          pointsMax: 2,
+        });
         void (async () => {
           const uid = await getSessionUserId();
           const pid = selectedQuestion?.preguntaId;
@@ -1075,6 +1107,16 @@ function UseOfEnglishExamsPageInner() {
       const nextOpenChecks = { ...openChecks, [questionKey]: isCorrect };
       setOpenChecks(nextOpenChecks);
       playSkillPracticeAnswerSound(isCorrect);
+      void recordExamPracticeItem({
+        practiceMode: 'skill_practice',
+        examId: currentExamenIdRef.current || currentExamenId || examenIdBySlot[examSlot] || null,
+        examNumber: examSlot,
+        part: partNumberUoe,
+        questionNumber,
+        studentAnswer: currentValue,
+        pointsAwarded: isCorrect ? 1 : 0,
+        pointsMax: 1,
+      });
       void (async () => {
         const uid = await getSessionUserId();
         const pid = selectedQuestion?.preguntaId;
@@ -1104,6 +1146,9 @@ function UseOfEnglishExamsPageInner() {
       selectedQuestion?.preguntaId,
       selectedPart?.id,
       partNumberUoe,
+      examSlot,
+      currentExamenId,
+      examenIdBySlot,
       trySavePartAfterAnswer,
     ],
   );

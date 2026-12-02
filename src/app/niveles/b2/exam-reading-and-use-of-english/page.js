@@ -1,27 +1,38 @@
-import { GuestRuoeBoard } from '@/components/exercises/GuestPracticeShell';
 import PracticeSsrHeading from '@/components/b2/PracticeSsrHeading';
 import ExamReadingPracticeClient from '../exam-reading/ExamReadingPracticeClient';
+import { B2_RUOE_PARTS } from '@/data/b2FirstExerciseRoutes';
 import { hasPracticeSession } from '@/lib/guestExerciseSession';
+import { loadB2RuoeParts } from '@/lib/b2RuoeExerciseLoad';
+import { guestRuoePartBoard, stripGuestRuoeParts } from '@/lib/guestExerciseContent';
+import { FREE_SAMPLE } from '@/lib/guestExerciseAccess';
 import { Suspense } from 'react';
 
 export const dynamic = 'force-dynamic';
 
-export default async function B2ReadingAndUseOfEnglishPage({ searchParams }) {
+export default async function B2ReadingAndUseOfEnglishPage() {
   const session = await hasPracticeSession();
   if (!session) {
-    const params = await Promise.resolve(searchParams);
-    const query = new URLSearchParams();
-    for (const [key, value] of Object.entries(params || {})) {
-      if (typeof value === 'string') query.set(key, value);
-    }
+    const loaded = await loadB2RuoeParts(FREE_SAMPLE.exam);
+    const parts = guestRuoePartBoard(
+      stripGuestRuoeParts(loaded.parts || [], { exam: FREE_SAMPLE.exam }),
+      B2_RUOE_PARTS,
+    );
     return (
       <>
         <PracticeSsrHeading
           title="B2 Reading and Use of English"
           subtitle="Elige una parte"
-          note="La Parte 1 del examen 1 está abierta. El resto pide una cuenta gratis."
+          note="La Parte 1 del test 1 está abierta. El resto pide una cuenta gratis."
         />
-        <GuestRuoeBoard search={query.toString()} />
+        <Suspense fallback={null}>
+          <ExamReadingPracticeClient
+            initialParts={parts}
+            initialExamSlot={FREE_SAMPLE.exam}
+            guestSample
+            preferStoredSlot={false}
+            openOnPartPicker
+          />
+        </Suspense>
       </>
     );
   }

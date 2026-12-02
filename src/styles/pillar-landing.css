@@ -45,9 +45,6 @@
   text-decoration: none;
 }
 
-.pillar-landing__toc-list a:hover {
-  text-decoration: underline;
-}
 
 .pillar-landing__section {
   scroll-margin-top: 1.5rem;

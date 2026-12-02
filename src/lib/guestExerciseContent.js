@@ -56,9 +56,26 @@ function stripSampleQuestion(question) {
 }
 
 /**
- * Lo que puede viajar al navegador de un visitante.
- * Solo el examen y la parte de la muestra llevan preguntas, y sin la clave.
+ * Las 7 partes del tablero. La muestra trae preguntas; el resto queda vacío
+ * para pintarlo con candado, sin claves.
  */
+export function guestRuoePartBoard(parts, catalog = []) {
+  const byNumber = new Map();
+  for (const part of parts || []) {
+    const n = partNumberFromName(part?.nombre);
+    if (n > 0 && !byNumber.has(n)) byNumber.set(n, part);
+  }
+  return catalog.map((item) => {
+    const n = Number(item.part);
+    return byNumber.get(n) || {
+      id: `guest-part-${n}`,
+      nombre: `Part ${n}`,
+      descripcion: item.name || '',
+      questions: [],
+    };
+  });
+}
+
 export function stripGuestRuoeParts(parts, { exam = FREE_SAMPLE.exam, sample = FREE_SAMPLE } = {}) {
   const examNumber = Number(exam);
   return (parts || []).map((part) => {
@@ -92,7 +109,8 @@ export function payloadHasLockedAnswers(parts) {
 
 /**
  * Corrige la muestra en el servidor.
- * La respuesta solo lleva acierto/fallo y la letra de UNA pregunta.
+ * `sample` se usa en las pruebas. La ruta HTTP no lo envía:
+ * el visitante solo recibe si cada respuesta está bien o mal.
  */
 export function buildGuestGradeResult(answerRows, selections) {
   const byQuestion = new Map();
@@ -146,12 +164,4 @@ export function buildGuestGradeResult(answerRows, selections) {
       .map(({ questionNumber, isCorrect }) => ({ questionNumber, isCorrect })),
     sample,
   };
-}
-
-export function sampleExplanationText({ letter = '', word = '' } = {}) {
-  const option = [letter ? `${letter})` : '', word].filter(Boolean).join(' ').trim();
-  return [
-    'What this tests: choosing the word that fits the grammar and the meaning of the gap.',
-    `Why it's correct: ${option || 'the keyed option'} completes the sentence around the gap.`,
-  ].join(' ');
 }

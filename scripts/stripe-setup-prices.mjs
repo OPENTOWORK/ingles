@@ -16,6 +16,7 @@ import { upsertEnvLocalLine } from './stripe-vercel-env.mjs';
 import {
   DRALO_SUBSCRIPTION_PLANS,
   getPlanMonthlyPrice,
+  plusAnnualChargeEuros,
 } from '../src/data/financialPlanConfig.js';
 
 loadEnvLocal();
@@ -58,11 +59,10 @@ const stripe = new Stripe(secretKey);
 const isLive = secretKey.startsWith('sk_live_');
 
 function centsFor(plan, interval) {
-  const monthlyEuros = plan.getAmountEuros(interval);
   if (interval === 'year') {
-    return Math.round(monthlyEuros * 12 * 100);
+    return Math.round(plusAnnualChargeEuros({ slug: plan.slug, precio: plan.getAmountEuros('month') }) * 100);
   }
-  return Math.round(monthlyEuros * 100);
+  return Math.round(plan.getAmountEuros('month') * 100);
 }
 
 function formatEuros(cents) {

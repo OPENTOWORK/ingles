@@ -286,6 +286,7 @@ export function useSkillPartFirstNavigation({
     lang,
     guardExamSlotSelect: planGating.guardExamSlotSelect,
     planLockedSlots: planGating.lockedSlots,
+    lockedSlotHref: planGating.lockedSlotHref,
     planUpgradeModal: planGating.planUpgradeModal,
   };
 }

@@ -4,12 +4,14 @@ import { useCallback, useMemo, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { useMountedSearchParams } from '@/hooks/useMountedSearchParams';
 import PlanUpgradeModal from '@/components/subscriptions/PlanUpgradeModal';
-import { isPlusTierPlanSlug } from '@/data/financialPlanConfig';
+import { isPlusTierPlanSlug, planBypassesExamStarGating } from '@/data/financialPlanConfig';
 import { usePlanEntitlements } from '@/hooks/usePlanEntitlements';
 import { useUserRole } from '@/context/UserRoleContext';
 import { B2_EXAM_SLOT_MAX } from '@/lib/b2ExamCatalog';
 import { isComplimentaryExamModeSlot } from '@/lib/plusExamUnlock';
-import { getGuestRegisterHref, isGuestExamSlotAllowed } from '@/lib/guestPreviewAccess';
+import { isGuestExamSlotAllowed } from '@/lib/guestPreviewAccess';
+import { practiceLockDestination } from '@/lib/guestExerciseAccess';
+import { buildSignupHref } from '@/lib/signupTracking';
 import { requestStartExamSession } from '@/utils/requestStartExamSession';
 
 function slotHasPriorProgress(progressBySlot, slot) {
@@ -31,7 +33,7 @@ function slotHasPriorProgress(progressBySlot, slot) {
 export function useExamSlotPlanGating(progressBySlot = {}) {
   const { applyLimits, maxExamSlot, isExamSlotLocked, refresh, planSlug } = usePlanEntitlements();
   const { session } = useUserRole();
-  const isGuest = !session;
+  const isGuest = !session?.user;
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useMountedSearchParams();
@@ -55,6 +57,23 @@ export function useExamSlotPlanGating(progressBySlot = {}) {
     return slots;
   }, [effectiveApplyLimits, effectiveMaxExamSlot]);
 
+  const registerHref = useMemo(() => {
+    const search = searchParams?.toString?.() || '';
+    const signup = buildSignupHref(search, 'gate');
+    const returnPath = `${pathname || '/'}${search ? `?${search}` : ''}`;
+    return `${signup}&next=${encodeURIComponent(returnPath)}`;
+  }, [pathname, searchParams]);
+
+  const lockDestination = practiceLockDestination({
+    hasSession: !isGuest,
+    isPlus: !isGuest && planBypassesExamStarGating(planSlug),
+  });
+  const lockedSlotHref = lockDestination === 'register'
+    ? registerHref
+    : lockDestination === 'pricing'
+      ? '/precios/'
+      : null;
+
   const closePlanUpgradeModal = useCallback(() => {
     setModalState((current) => ({ ...current, open: false }));
   }, []);
@@ -73,12 +92,16 @@ export function useExamSlotPlanGating(progressBySlot = {}) {
   const onLockedSlotClick = useCallback(
     (slot, message = null) => {
       if (isGuest) {
-        router.push(getGuestRegisterHref(pathname || '/exam-practice/b2/'));
+        router.push(registerHref);
         return;
       }
-      showPlanUpgradeModal({ variant: 'locked_slot', slot: slot ?? null, message });
+      if (message || !lockedSlotHref) {
+        showPlanUpgradeModal({ variant: 'locked_slot', slot: slot ?? null, message });
+        return;
+      }
+      router.push(lockedSlotHref);
     },
-    [isGuest, pathname, router, showPlanUpgradeModal],
+    [isGuest, lockedSlotHref, registerHref, router, showPlanUpgradeModal],
   );
 
   const guardExamSlotSelect = useCallback(
@@ -93,7 +116,7 @@ export function useExamSlotPlanGating(progressBySlot = {}) {
 
       const examModeFreeSlot = inExamMode && isComplimentaryExamModeSlot(n);
 
-      if (applyLimits && isExamSlotLocked(n) && !examModeFreeSlot) {
+      if (applyLimits && isExamSlotLocked(n) && !examModeFreeSlot && !planBypassesExamStarGating(planSlug)) {
         const isPlus = isPlusTierPlanSlug(planSlug);
         const message = isPlus
           ? `Con Plus tienes desbloqueados los exámenes 1–${maxExamSlot}. Cada mes se desbloquean 10 nuevos hasta completar el catálogo. El examen ${n} estará disponible pronto.`
@@ -165,6 +188,7 @@ export function useExamSlotPlanGating(progressBySlot = {}) {
     guardExamSlotSelect,
     wrapSelectHandler,
     planUpgradeModal,
+    lockedSlotHref,
     pickerPlanProps: { lockedSlots, onLockedSlotClick },
   };
 }

@@ -7,6 +7,7 @@ import {
   attachScoringVersionToExamModeScores,
 } from '@/lib/b2ScoringV2FeatureFlag';
 import { starsFromLevelsEarnedMax } from '@/lib/levelsStars';
+import { createLearningAttemptId, isLearningAttemptId } from '@/lib/learningItemResults/attemptId';
 
 export const EXAM_MODE_SESSION_VERSION = 1;
 
@@ -40,6 +41,7 @@ export const EXAM_MODE_SESSION_VERSION = 1;
  * @property {string} updatedAt
  * @property {ExamModeSectionState[]} sections
  * @property {boolean} resultsReleased
+ * @property {string} [learningAttemptId] — UUID for this exam sitting, also mirrored to sessionStorage
  * @property {1|2} [scoringVersion] — local scoring model; must match active feature flag
  */
 
@@ -50,6 +52,28 @@ function storageKey(slug, examSlot, userId = '') {
 
 function isSectionBlockedForRole(section, userRole = '') {
   return isExamModeSectionKeyBlockedForStudent(userRole, section?.key);
+}
+
+export function attachLearningAttemptId(session) {
+  if (!session) return session;
+  if (isLearningAttemptId(session.learningAttemptId)) return session;
+  return { ...session, learningAttemptId: createLearningAttemptId() };
+}
+
+/** Part repeat uses its own UUID. The rest of the sitting keeps learningAttemptId. */
+export function examModeAttemptIdForPart(session, section, partNumber) {
+  const specific = section?.learningAttemptByPart?.[Number(partNumber)];
+  if (isLearningAttemptId(specific)) return specific;
+  if (isLearningAttemptId(session?.learningAttemptId)) return session.learningAttemptId;
+  return null;
+}
+
+function freshPartAttemptIds(partMin, partMax) {
+  const ids = {};
+  for (let part = partMin; part <= partMax; part += 1) {
+    ids[part] = createLearningAttemptId();
+  }
+  return ids;
 }
 
 function getPlayableSections(session, userRole = '') {
@@ -164,6 +188,7 @@ export function createExamModeSession(slug, examSlot, userRole = '') {
     createdAt: now,
     updatedAt: now,
     sections,
+    learningAttemptId: createLearningAttemptId(),
     resultsReleased: false,
   };
 
@@ -186,7 +211,11 @@ export function loadExamModeSession(slug, examSlot, userId = '') {
       }
       return null;
     }
-    return parsed;
+    const withAttempt = attachLearningAttemptId(parsed);
+    if (withAttempt.learningAttemptId !== parsed.learningAttemptId) {
+      saveExamModeSession(withAttempt, userId);
+    }
+    return withAttempt;
   } catch {
     return null;
   }
@@ -381,6 +410,7 @@ export function resetExamModeSection(session, sectionKey) {
       sectionDraft: null,
       scores: null,
       remainingSeconds: s.durationSeconds ?? null,
+      learningAttemptByPart: freshPartAttemptIds(s.partMin, s.partMax),
     };
   });
 

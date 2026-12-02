@@ -22470,6 +22470,15 @@ body.reading-night-mode .levels-b2-practice--compact-toolbar[data-skill-theme] .
   color: var(--skill-btn-ink, #1d1857); font-size: 12px; font-weight: 700; line-height: 1.5;
 }
 .levels-b2-practice--choosing-part .phone-practice-step__item-sub { font-size: 13px; line-height: 1.5; color: #514e6c; }
+.levels-b2-practice--choosing-part a.phone-practice-step__item {
+  color: inherit; text-decoration: none;
+}
+.levels-b2-practice--choosing-part .phone-practice-step__item--locked { color: inherit; }
+.levels-b2-practice--choosing-part .phone-practice-step__lock {
+  display: inline-flex; flex: none; align-items: center; justify-content: center;
+  width: 34px; height: 34px; border-radius: 999px;
+  background: #efeaff; color: #6a4be8;
+}
 .levels-b2-practice--choosing-part .phone-practice-step__item-score { display: none; }
 .levels-b2-practice--choosing-part .phone-practice-step__item-chevron { flex: none; color: var(--skill-accent); font-size: 18px; }
 .levels-b2-practice--compact-toolbar .practice-exercise-test-label {

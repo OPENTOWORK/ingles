@@ -1,4 +1,4 @@
-import { computeB2PartProgressFromState } from '@/utils/recordLevelsB2PartScore';
+import { computeB2PartProgressFromState, isScorableMcqGroup } from '@/utils/recordLevelsB2PartScore';
 import {
   getB2PartScoring,
   getB2PartScoringV2,
@@ -23,6 +23,69 @@ import {
 import { isMcqSelectionCorrect } from '@/utils/b2ExamTextBlocks';
 import { parseB2KeyWordAnswerKeyRows } from '@/lib/parseB2KeyWordAnswerKey';
 import { computeSilentPart4OpenGrades } from '@/lib/b2Part4Grading';
+
+/**
+ * One evaluated RUOE item. Several accepted answers stay one row.
+ * Parts outside 1–4 are not part of the Error Analytics catalog.
+ */
+export function collectRuoePartEvaluations({
+  part,
+  useOpen,
+  openQuestionNumbers,
+  openChecks,
+  openGrades,
+  usePart4V2Grading,
+  groupedAnswers,
+  selectedOptions,
+  openInputs,
+  getQuestionKey,
+  partId,
+}) {
+  if (part < 1 || part > 4) return [];
+  const rows = [];
+  if (useOpen) {
+    for (const questionNumber of openQuestionNumbers || []) {
+      const key = getQuestionKey(partId, questionNumber, 'open');
+      const studentAnswer = String(openInputs?.[key] || '');
+      if (usePart4V2Grading) {
+        const grade = openGrades?.[key];
+        if (!grade || typeof grade.score !== 'number') continue;
+        rows.push({
+          part,
+          questionNumber,
+          studentAnswer,
+          pointsAwarded: grade.score,
+          pointsMax: 2,
+        });
+      } else if (typeof openChecks?.[key] === 'boolean') {
+        rows.push({
+          part,
+          questionNumber,
+          studentAnswer,
+          pointsAwarded: openChecks[key] ? 1 : 0,
+          pointsMax: 1,
+        });
+      }
+    }
+    return rows;
+  }
+
+  (groupedAnswers || []).forEach((group, groupIndex) => {
+    if (!isScorableMcqGroup(group)) return;
+    const key = getQuestionKey(partId, group.questionNumber, `extra-${groupIndex}`);
+    const selectedValue = selectedOptions?.[key];
+    if (selectedValue == null || selectedValue === '') return;
+    const option = (group.options || []).find((entry) => entry.id === selectedValue);
+    rows.push({
+      part,
+      questionNumber: group.questionNumber,
+      studentAnswer: option?.formattedText || option?.respuesta || String(selectedValue),
+      pointsAwarded: isMcqSelectionCorrect(group, selectedValue) ? 1 : 0,
+      pointsMax: 1,
+    });
+  });
+  return rows;
+}
 
 /**
  * Grade open inputs silently (exam mode — no UI feedback until results).
@@ -410,11 +473,26 @@ export function scoreExamModeDrafts({ partMin, partMax, partsData, draftByPart, 
       partId,
     });
 
-    partSnapshots[p] = { draft: { ...draft, parteId: draft.parteId || partId }, progress };
+    const evaluations = collectRuoePartEvaluations({
+      part: p,
+      useOpen,
+      openQuestionNumbers: openNums,
+      openChecks,
+      openGrades,
+      usePart4V2Grading,
+      groupedAnswers,
+      selectedOptions: remappedSelectedOptions,
+      openInputs: draft.openInputs || {},
+      getQuestionKey: getKey,
+      partId,
+    });
+
+    partSnapshots[p] = { draft: { ...draft, parteId: draft.parteId || partId }, progress, evaluations };
   }
 
   return {
     partSnapshots,
+    evaluations: Object.values(partSnapshots).flatMap((snapshot) => snapshot.evaluations || []),
     scores: aggregateExamModeSectionScores({
       partMin,
       partMax,

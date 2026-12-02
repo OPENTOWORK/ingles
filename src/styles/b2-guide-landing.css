@@ -450,9 +450,6 @@ body:has(.b2-guide) .legal-footer {
   text-decoration: none;
 }
 
-.b2-guide__check a:hover {
-  text-decoration: underline;
-}
 
 .b2-guide__button--block {
   width: 100%;

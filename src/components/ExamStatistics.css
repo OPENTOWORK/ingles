@@ -597,9 +597,6 @@
   text-decoration: none;
 }
 
-.exam-stats__empty a:hover {
-  text-decoration: underline;
-}
 
 body.reading-night-mode .exam-stats__subtitle,
 body.reading-night-mode .exam-stats__filter label {

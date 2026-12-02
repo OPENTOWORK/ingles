@@ -3,9 +3,9 @@
  * Cámbiala aquí: el resto de la práctica lee esta constante.
  *
  * Permisos reales (no los cambies desde esta muestra):
- * - Visitante: solo el examen y la parte de FREE_SAMPLE, con una explicación.
+ * - Visitante: solo el examen y la parte de FREE_SAMPLE. El resto lleva al registro.
  * - Cuenta gratuita: examen 1 completo (las 7 partes) y sus explicaciones.
- *   No incluye los exámenes 2+ ni el seguimiento de progreso de Plan Plus.
+ *   El test 2 y los siguientes llevan a precios, para coger Plan Plus.
  * - Plan Plus: catálogo de exámenes.
  */
 export const FREE_SAMPLE = { exam: 1, part: 1 };
@@ -32,9 +32,19 @@ export function isFreeSample(exam, part, sample = FREE_SAMPLE) {
  */
 export function guestLockKind({ exam = 1, part = 1, module = 'ruoe', sample = FREE_SAMPLE } = {}) {
   if (module !== 'ruoe') return 'account';
-  if (Number(exam) > FREE_ACCOUNT_MAX_EXAM) return 'plus';
   if (!isFreeSample(exam, part, sample)) return 'account';
   return 'open';
+}
+
+/**
+ * A dónde va un test cerrado.
+ * Sin cuenta, al registro. Con cuenta gratis, a precios. Plan Plus no se cierra aquí.
+ * @returns {'register'|'pricing'|null}
+ */
+export function practiceLockDestination({ hasSession = false, isPlus = false } = {}) {
+  if (!hasSession) return 'register';
+  if (isPlus) return null;
+  return 'pricing';
 }
 
 export function guestLockPresentation(kind) {
@@ -49,7 +59,7 @@ export function guestLockPresentation(kind) {
   return {
     label: GUEST_LOCK_LABEL_ACCOUNT,
     srLabel: GUEST_LOCK_SR_LABEL,
-    href: null,
+    href: '/registro/',
     action: 'register',
   };
 }
@@ -60,23 +70,26 @@ export function guestCanPractice({ hasSession, exam, part, module = 'ruoe', samp
 }
 
 /**
- * Texto del muro al terminar la muestra.
- * Z son las otras preguntas falladas, sin contar la explicación de muestra.
- * Si no hay fallos, no decimos que ha fallado.
- * La cuenta gratuita sí abre el resto de partes del examen 1, así que lo decimos.
+ * Ventana al pulsar Check sin cuenta.
+ * Dice cuántas están bien y cuántas fueron error, sin la clave.
+ * Para ver las respuestas correctas hay que registrarse.
  */
 export function guestResultWallCopy({ correct = 0, total = 0, failed = 0 } = {}) {
   const safeCorrect = Number.isFinite(Number(correct)) ? Number(correct) : 0;
   const safeTotal = Number.isFinite(Number(total)) ? Number(total) : 0;
   const safeFailed = Number.isFinite(Number(failed)) ? Number(failed) : 0;
-  const title = `Has acertado ${safeCorrect} de ${safeTotal}`;
-  let body = 'Crea tu cuenta gratis para seguir con el resto de partes.';
-  if (safeFailed > 1) {
-    body = `Crea tu cuenta gratis para ver por qué has fallado las otras ${safeFailed - 1} y seguir con el resto de partes.`;
-  } else if (safeFailed === 1) {
-    body = 'Crea tu cuenta gratis para ver por qué has fallado y seguir con el resto de partes.';
-  }
-  return { title, body };
+  const unanswered = Math.max(0, safeTotal - safeCorrect - safeFailed);
+  let body = 'Para ver las respuestas correctas, regístrate.';
+  if (unanswered === 1) body = `1 pregunta sin responder. ${body}`;
+  else if (unanswered > 1) body = `${unanswered} preguntas sin responder. ${body}`;
+  return {
+    title: 'Tu resultado',
+    body,
+    correct: safeCorrect,
+    failed: safeFailed,
+    total: safeTotal,
+    unanswered,
+  };
 }
 
 export function guestGateCopy(gateType, stats = {}) {
@@ -89,8 +102,8 @@ export function guestGateCopy(gateType, stats = {}) {
   }
   if (gateType === 'explanation_locked') {
     return {
-      title: 'Esta explicación va con tu cuenta',
-      body: 'Crea tu cuenta gratis para ver por qué has fallado las otras y seguir con el resto de partes.',
+      title: 'La respuesta correcta va con tu cuenta',
+      body: 'Para ver las respuestas correctas, regístrate.',
     };
   }
   return {

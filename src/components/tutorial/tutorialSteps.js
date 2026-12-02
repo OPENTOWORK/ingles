@@ -1,16 +1,8 @@
 import { APP_ROUTES } from '@/config/appRoutes';
-import { TRAINING_LIFE_REGEN_HOURS, TRAINING_LIVES_MAX } from '@/lib/trainingLives';
-import { TRAINING_UNLOCK_STARS } from '@/lib/trainingPathUnlock';
-import { TRAINING_CEFR_OPTIONS, TRAINING_DIFFICULTY_OPTIONS } from '@/utils/trainingStarsProgress';
 
 const EXAM_PRACTICE_HUB = `${APP_ROUTES.examPracticeDefaultLevel}/`;
 const TRAINING_HOME = '/training/';
 const NAV_COLLAPSED_MQ = '(max-width: 900px)';
-
-const cefrRange = `${TRAINING_CEFR_OPTIONS[0].label} a ${TRAINING_CEFR_OPTIONS[TRAINING_CEFR_OPTIONS.length - 1].label}`;
-const difficultyList = new Intl.ListFormat('es', { type: 'disjunction' }).format(
-  TRAINING_DIFFICULTY_OPTIONS.map((option) => option.label),
-);
 
 /**
  * `target`: selectores en orden de preferencia; se destaca el primero visible.
@@ -32,17 +24,15 @@ export const TUTORIAL_STEPS = [
   {
     id: 'menu-practice',
     eyebrow: 'Menú',
-    title: 'Todo empieza en Practice',
-    body: 'Desde aquí entras a las dos zonas de práctica: Exam Practice, con exámenes tipo B2 First, y Training Practice, un camino de gramática por niveles.',
+    title: 'Exam Practice y Training',
+    body: 'Exam Practice abre los exámenes tipo B2 First. Training es la entrada de gramática y vocabulario.',
     target: '.app-nav--desktop [data-tour="nav-levels"]',
-    include: '.app-nav__dropdown',
-    reveal: true,
     padding: 8,
     mobile: {
       target: ['.app-nav__toggle', '.app-side-menu__tab'],
       include: null,
       reveal: false,
-      body: 'Abre el menú y entra en Practice. Ahí están las dos zonas de práctica: Exam Practice, con exámenes tipo B2 First, y Training Practice, un camino de gramática por niveles.',
+      body: 'Abre el menú. Exam Practice y Training están al mismo nivel.',
     },
   },
   {
@@ -92,32 +82,12 @@ export const TUTORIAL_STEPS = [
   },
   {
     id: 'training',
-    eyebrow: 'Training Practice',
-    title: 'Gramática paso a paso',
-    body: `Un camino de niveles en orden: cada uno trabaja un punto de gramática y con ${TRAINING_UNLOCK_STARS} estrellas desbloqueas el siguiente. Empieza por el nivel marcado.`,
+    eyebrow: 'Training',
+    title: 'Gramática y vocabulario',
+    body: 'Elige una categoría y abre la subcategoría. Los ejercicios publicados se abren desde ahí. Lo que todavía no tiene ejercicios aparece como coming soon.',
     route: TRAINING_HOME,
-    target: [
-      '[data-tour="training-path"] [aria-current="step"]',
-      '[data-tour="training-path"] [data-path-station]',
-    ],
-    include: '[data-station-tag]',
+    target: '[data-tour="training-catalog"]',
     padding: 12,
-  },
-  {
-    id: 'training-filters',
-    eyebrow: 'Training Practice',
-    title: 'Tu nivel y tu dificultad',
-    body: `Elige el nivel, de ${cefrRange}, y la dificultad: ${difficultyList}. Cada combinación tiene su propio camino y guarda tu progreso.`,
-    route: TRAINING_HOME,
-    target: '[data-tour="training-filters"]',
-  },
-  {
-    id: 'training-lives',
-    eyebrow: 'Training Practice',
-    title: 'Tus vidas',
-    body: `Los corazones son tus vidas. En el plan gratuito tienes ${TRAINING_LIVES_MAX}: cada fallo gasta una y recuperas una cada ${TRAINING_LIFE_REGEN_HOURS} horas. En Plus y Premium son ilimitadas. El quiz tiene sus propias vidas, con las mismas reglas.`,
-    route: TRAINING_HOME,
-    target: '[data-tour="training-lives"]',
   },
   {
     id: 'final',

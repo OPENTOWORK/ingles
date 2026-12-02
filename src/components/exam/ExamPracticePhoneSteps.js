@@ -1,8 +1,20 @@
 'use client';
 
+import Link from 'next/link';
+import './practicePartCards.css';
+
 /**
  * Shared paper part chooser: responsive cards on desktop and mobile.
  */
+
+function LockMark() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true">
+      <rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor" />
+      <path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" strokeWidth="1.6" />
+    </svg>
+  );
+}
 
 function StepShell({ eyebrow, title, children, headingAs = 'h1' }) {
   const TitleTag = headingAs === 'h2' ? 'h2' : 'h1';
@@ -30,27 +42,51 @@ export function ExamPracticePhonePartPicker({
   return (
     <StepShell eyebrow={eyebrow} headingAs={headingAs} title={isEn ? 'Choose a part' : 'Elige una parte'}>
       <ul className="phone-practice-step__list">
-        {items.map((item) => (
-          <li key={item.id}>
-            <button
-              type="button"
-              className={`phone-practice-step__item${
-                item.id === selectedPartId ? ' phone-practice-step__item--current' : ''
-              }`}
-              onClick={() => onSelect(item)}
-            >
+        {items.map((item) => {
+          const locked = Boolean(item.lockHref);
+          const className = `phone-practice-step__item${
+            item.id === selectedPartId ? ' phone-practice-step__item--current' : ''
+          }${locked ? ' phone-practice-step__item--locked' : ''}`;
+          const body = (
+            <>
               <span className="phone-practice-step__item-body">
                 <span className="phone-practice-step__item-num">{item.label}</span>
                 {item.subtitle ? (
                   <span className="phone-practice-step__item-sub">{item.subtitle}</span>
                 ) : null}
               </span>
-              {item.score ? (
+              {locked ? (
+                <span className="phone-practice-step__lock" aria-hidden="true">
+                  <LockMark />
+                </span>
+              ) : item.score ? (
                 <span className="phone-practice-step__item-score">{item.score}</span>
               ) : null}
-            </button>
-          </li>
-        ))}
+            </>
+          );
+          const href = locked ? item.lockHref : item.href;
+          if (href) {
+            const label = locked
+              ? (isEn
+                ? `${item.label} locked. Create a free account`
+                : `${item.label} bloqueada. Crear cuenta gratis`)
+              : item.label;
+            return (
+              <li key={item.id}>
+                <Link href={href} className={className} aria-label={label}>
+                  {body}
+                </Link>
+              </li>
+            );
+          }
+          return (
+            <li key={item.id}>
+              <button type="button" className={className} onClick={() => onSelect?.(item)}>
+                {body}
+              </button>
+            </li>
+          );
+        })}
       </ul>
     </StepShell>
   );

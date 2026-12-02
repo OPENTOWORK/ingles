@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { isLevelIncludedInPlan, minPlanForLevel } from '@/data/financialPlanConfig.js';
+import {
+  isLevelIncludedInPlan,
+  minPlanForLevel,
+  resolveClientExamPlan,
+} from '@/data/financialPlanConfig.js';
 import { getNivelesLevelPlanLock } from '@/lib/nivelesPlanLevelAccess.js';
 
 describe('nivelesPlanLevelAccess', () => {
@@ -16,5 +20,17 @@ describe('nivelesPlanLevelAccess', () => {
       requiredPlanName: 'PREMIUM',
     });
     assert.equal(getNivelesLevelPlanLock('C2', 'pro'), null);
+  });
+
+  it('keeps Plus open when the profile session is Plus and the exam API still says free', () => {
+    assert.equal(
+      resolveClientExamPlan({ apiPlan: 'free', metadataPlan: 'premium', subscriptionEnded: false }),
+      'premium',
+    );
+    assert.equal(
+      resolveClientExamPlan({ apiPlan: 'free', metadataPlan: 'premium', subscriptionEnded: true }),
+      'free',
+    );
+    assert.equal(resolveClientExamPlan({ apiPlan: null, metadataPlan: null }), 'free');
   });
 });

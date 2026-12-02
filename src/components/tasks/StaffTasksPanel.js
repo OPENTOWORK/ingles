@@ -1413,7 +1413,7 @@ export default function StaffTasksPanel({ currentUserId, userRole, embedded = fa
               <button
                 type="button"
                 onClick={openNewPhase}
-                className="mt-2 text-violet-600 hover:underline text-sm"
+                className="mt-2 text-violet-600 text-sm"
               >
                 Crear la primera fase
               </button>
@@ -1446,7 +1446,7 @@ export default function StaffTasksPanel({ currentUserId, userRole, embedded = fa
                       <button
                         type="button"
                         onClick={() => openEditPhase(phase)}
-                        className="shrink-0 text-xs text-violet-600 hover:underline"
+                        className="shrink-0 text-xs text-violet-600"
                       >
                         Editar
                       </button>
@@ -1477,7 +1477,7 @@ export default function StaffTasksPanel({ currentUserId, userRole, embedded = fa
                       <button
                         type="button"
                         onClick={() => setFilters((f) => ({ ...f, faseId: phase.id, subfaseId: '' }))}
-                        className="text-xs text-violet-700 hover:underline"
+                        className="text-xs text-violet-700"
                       >
                         Ver tareas de esta fase
                       </button>
@@ -1513,7 +1513,7 @@ export default function StaffTasksPanel({ currentUserId, userRole, embedded = fa
               type="button"
               onClick={() => openNewSubphase(filters.faseId)}
               disabled={saving || subphasesReady === false}
-              className="text-sm text-indigo-700 hover:underline disabled:opacity-50"
+              className="text-sm text-indigo-700 disabled:opacity-50"
             >
               + Nueva subfase
             </button>
@@ -1549,7 +1549,7 @@ export default function StaffTasksPanel({ currentUserId, userRole, embedded = fa
               <button
                 type="button"
                 onClick={() => openNewSubphase(filters.faseId)}
-                className="mt-2 text-indigo-600 hover:underline text-sm"
+                className="mt-2 text-indigo-600 text-sm"
               >
                 Crear la primera subfase
               </button>
@@ -1587,7 +1587,7 @@ export default function StaffTasksPanel({ currentUserId, userRole, embedded = fa
                       <button
                         type="button"
                         onClick={() => openEditSubphase(subphase)}
-                        className="shrink-0 text-xs text-indigo-600 hover:underline"
+                        className="shrink-0 text-xs text-indigo-600"
                       >
                         Editar
                       </button>
@@ -1621,7 +1621,7 @@ export default function StaffTasksPanel({ currentUserId, userRole, embedded = fa
                             subfaseId: subphase.id,
                           }))
                         }
-                        className="text-xs text-indigo-700 hover:underline"
+                        className="text-xs text-indigo-700"
                       >
                         Ver tareas de esta subfase
                       </button>
@@ -1692,7 +1692,7 @@ export default function StaffTasksPanel({ currentUserId, userRole, embedded = fa
             <button
               type="button"
               onClick={() => openNewTask()}
-              className="mt-2 text-sm text-violet-600 hover:underline"
+              className="mt-2 text-sm text-violet-600"
             >
               + Crear la primera tarea
             </button>
@@ -1883,7 +1883,7 @@ export default function StaffTasksPanel({ currentUserId, userRole, embedded = fa
                           <li key={file.id}>
                             <button
                               type="button"
-                              className="text-violet-700 hover:underline text-left"
+                              className="text-violet-700 text-left"
                               onClick={() => {
                                 void staffTasksDownloadFile(detailTask.id, file).catch((error) => {
                                   alert(error.message);

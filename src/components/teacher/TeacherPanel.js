@@ -805,7 +805,7 @@ function StudentsTable({ students, selectedIds = [], onToggle, onRemove, showSel
                   <button
                     type="button"
                     onClick={() => onRemove(s.id)}
-                    className="text-red-600 text-xs hover:underline"
+                    className="text-red-600 text-xs"
                   >
                     Quitar
                   </button>

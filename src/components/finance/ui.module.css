@@ -687,9 +687,6 @@
   font-size: inherit;
 }
 
-.link:hover {
-  text-decoration: underline;
-}
 
 .positive {
   color: #15803d;

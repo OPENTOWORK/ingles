@@ -132,6 +132,8 @@
   border-radius: .4rem;
   text-align: left;
   font-size: .875rem;
+  text-decoration: none;
+  color: inherit;
 }
 
 .option:not(:disabled):hover,
@@ -214,6 +216,9 @@
 }
 
 .status {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
   font-size: .75rem;
 }
 

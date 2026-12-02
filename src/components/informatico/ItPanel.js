@@ -408,7 +408,7 @@ export default function ItPanel() {
                     href="https://supabase.com/dashboard/project/qnazrzvwvkwhkfbqsbmr/settings/api"
                     target="_blank"
                     rel="noreferrer"
-                    className="text-sky-600 hover:underline"
+                    className="text-sky-600"
                   >
                     Abrir API Keys en Supabase →
                   </a>
@@ -493,7 +493,7 @@ export default function ItPanel() {
                     href={supabaseDashboardTablesUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-sm text-sky-600 hover:underline"
+                    className="text-sm text-sky-600"
                   >
                     Abrir en Supabase →
                   </a>

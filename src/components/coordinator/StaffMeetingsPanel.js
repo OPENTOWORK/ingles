@@ -153,7 +153,7 @@ function MeetingFormModal({ open, onClose, form, onChange, onSave, saving, title
             <button
               type="button"
               onClick={addPunto}
-              className="mt-2 text-sm text-violet-600 hover:underline"
+              className="mt-2 text-sm text-violet-600"
             >
               + Añadir punto
             </button>
@@ -382,7 +382,7 @@ export default function StaffMeetingsPanel() {
           <button
             type="button"
             onClick={openCreate}
-            className="mt-3 text-sm text-violet-600 hover:underline font-medium"
+            className="mt-3 text-sm text-violet-600 font-medium"
           >
             + Crear la primera reunión
           </button>
@@ -417,14 +417,14 @@ export default function StaffMeetingsPanel() {
                   <button
                     type="button"
                     onClick={() => openEdit(meeting)}
-                    className="text-xs text-violet-600 hover:underline"
+                    className="text-xs text-violet-600"
                   >
                     Editar
                   </button>
                   <button
                     type="button"
                     onClick={() => void deleteMeeting(meeting)}
-                    className="text-xs text-red-600 hover:underline"
+                    className="text-xs text-red-600"
                   >
                     Eliminar
                   </button>
