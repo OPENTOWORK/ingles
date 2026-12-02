@@ -1,10 +1,14 @@
 'use client';
 
 import { bypassesExamStarGating } from '@/constants/studentFeatureAccess';
+import { planBypassesExamStarGating } from '@/data/financialPlanConfig';
 import { useUserRole } from '@/context/UserRoleContext';
+import usePlanEntitlements from '@/hooks/usePlanEntitlements';
 
-/** Whether the signed-in user can open any exam variant without earning stars first. */
+/** Staff, Plus and Pro can open any test. The free plan keeps them locked. */
 export function useExamStarGatingBypass() {
   const { userRole, session } = useUserRole();
-  return bypassesExamStarGating(userRole, session?.user?.email || '');
+  const { planSlug } = usePlanEntitlements();
+  if (bypassesExamStarGating(userRole, session?.user?.email || '')) return true;
+  return planBypassesExamStarGating(planSlug);
 }

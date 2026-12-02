@@ -4,7 +4,7 @@ import { useCallback, useMemo, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { useMountedSearchParams } from '@/hooks/useMountedSearchParams';
 import PlanUpgradeModal from '@/components/subscriptions/PlanUpgradeModal';
-import { isPlusTierPlanSlug } from '@/data/financialPlanConfig';
+import { isPlusTierPlanSlug, planBypassesExamStarGating } from '@/data/financialPlanConfig';
 import { usePlanEntitlements } from '@/hooks/usePlanEntitlements';
 import { useUserRole } from '@/context/UserRoleContext';
 import { B2_EXAM_SLOT_MAX } from '@/lib/b2ExamCatalog';
@@ -29,7 +29,7 @@ function slotHasPriorProgress(progressBySlot, slot) {
  * El aviso de plan se muestra siempre en español.
  */
 export function useExamSlotPlanGating(progressBySlot = {}) {
-  const { applyLimits, maxExamSlot, isExamSlotLocked, refresh, planSlug } = usePlanEntitlements();
+  const { applyLimits, maxExamSlot, refresh, planSlug } = usePlanEntitlements();
   const { session } = useUserRole();
   const isGuest = !session;
   const router = useRouter();
@@ -40,7 +40,12 @@ export function useExamSlotPlanGating(progressBySlot = {}) {
   const inExamMode =
     (pathname || '').includes('/exam-mode') || examModeParam === '1' || examModeParam === 'review';
   const effectiveApplyLimits = applyLimits || isGuest;
-  const effectiveMaxExamSlot = isGuest ? guestMaxExamSlot : maxExamSlot;
+  const paidCatalog = !isGuest && planBypassesExamStarGating(planSlug);
+  const effectiveMaxExamSlot = isGuest
+    ? guestMaxExamSlot
+    : paidCatalog
+      ? B2_EXAM_SLOT_MAX
+      : maxExamSlot;
   const [modalState, setModalState] = useState({
     open: false,
     variant: 'locked_slot',
@@ -100,7 +105,7 @@ export function useExamSlotPlanGating(progressBySlot = {}) {
 
       const examModeFreeSlot = inExamMode && isComplimentaryExamModeSlot(n);
 
-      if (applyLimits && isExamSlotLocked(n) && !examModeFreeSlot) {
+      if (applyLimits && n > effectiveMaxExamSlot && !examModeFreeSlot) {
         const isPlus = isPlusTierPlanSlug(planSlug);
         const message = isPlus
           ? `Con Plus tienes desbloqueados los exámenes 1–${maxExamSlot}. Cada mes se desbloquean 10 nuevos hasta completar el catálogo. El examen ${n} estará disponible pronto.`
@@ -133,7 +138,7 @@ export function useExamSlotPlanGating(progressBySlot = {}) {
     },
     [
       applyLimits,
-      isExamSlotLocked,
+      effectiveMaxExamSlot,
       inExamMode,
       isGuest,
       maxExamSlot,

@@ -263,6 +263,11 @@ export function isProTierPlanSlug(slug) {
   return normalized === 'pro' || normalized === 'friendly_premium';
 }
 
+/** Plus y Pro abren cualquier test. El bloqueo del catálogo es solo del plan gratuito. */
+export function planBypassesExamStarGating(slug) {
+  return isPlusTierPlanSlug(slug) || isProTierPlanSlug(slug);
+}
+
 /** Seguimiento de estudio monitorizado: planes PLUS y PREMIUM (incl. Friendly). */
 export function hasStudySessionPlanAccess(slug) {
   const normalized = normalizeUserPlanSlug(slug);

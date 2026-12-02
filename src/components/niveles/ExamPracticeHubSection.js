@@ -453,12 +453,18 @@ function ExamPracticeHubLayoutStyles() {
         }
         .niveles-level-page .exam-practice-hub__skills-grid,
         .niveles-level-page .exam-practice-hub--split .exam-practice-hub__skills-grid {
-          flex: 1 1 auto;
+          flex: 0 0 auto;
           min-height: 0;
           display: flex;
           flex-direction: column;
           gap: 8px;
           grid-template-columns: none;
+        }
+        .niveles-level-page .exam-practice-hub__exam-mode,
+        .niveles-level-page .exam-practice-hub--split .exam-practice-hub__exam-mode {
+          flex: 0 0 auto;
+          width: 100%;
+          margin-top: 8px;
         }
         .niveles-level-page .exam-practice-hub__card,
         .niveles-level-page .exam-practice-hub--split .exam-practice-hub__card {
@@ -477,7 +483,7 @@ function ExamPracticeHubLayoutStyles() {
         .niveles-level-page .exam-practice-hub--split .exam-practice-hub__exam-mode .exam-practice-hub__card {
           display: grid;
           flex: 0 0 auto;
-          grid-template-columns: 1fr 2.5rem 8.4rem 1fr;
+          grid-template-columns: 1fr 2.5rem minmax(8.4rem, max-content) 1fr;
           align-items: center;
           column-gap: 12px;
           width: 100%;
@@ -531,6 +537,24 @@ function ExamPracticeHubLayoutStyles() {
           grid-row: 1;
           font-size: 0.92rem;
           line-height: 1.2;
+        }
+        .niveles-level-page .exam-practice-hub__exam-mode .exam-practice-hub__icon-wrap,
+        .niveles-level-page .exam-practice-hub--split .exam-practice-hub__exam-mode .exam-practice-hub__icon-wrap {
+          grid-column: 2;
+          grid-row: auto;
+          justify-self: center;
+          align-self: center;
+        }
+        .niveles-level-page .exam-practice-hub__exam-mode .exam-practice-hub__label,
+        .niveles-level-page .exam-practice-hub--split .exam-practice-hub__exam-mode .exam-practice-hub__label {
+          grid-column: 3;
+          grid-row: auto;
+          justify-self: start;
+          align-self: center;
+          width: max-content;
+          max-width: none;
+          white-space: nowrap;
+          text-align: start;
         }
         .niveles-level-page .exam-practice-hub__card-foot {
           display: contents;
