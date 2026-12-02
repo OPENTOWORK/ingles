@@ -10,6 +10,8 @@ import {
   isSpeakingB2HttpsRequest,
   isSpeakingB2LoopbackRequest,
 } from '@/features/speaking-b2-motor/services/lan-access-edge';
+import { legacyRuoeRedirectTarget } from '@/data/b2FirstExerciseRoutes';
+import { LOGIN_NEXT_COOKIE, sanitizeLoginNext } from '@/lib/loginNext';
 
 /**
  * Manifiestos ARD. Si esta petición pasa por el middleware, no puede ir a /login:
@@ -41,6 +43,15 @@ function discoveryManifestResponse(pathname: string) {
  */
 export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
+
+  const legacyExercise = legacyRuoeRedirectTarget(pathname, request.nextUrl.searchParams);
+  if (legacyExercise) {
+    const destination = request.nextUrl.clone();
+    const [path, query = ''] = legacyExercise.split('?');
+    destination.pathname = path;
+    destination.search = query ? `?${query}` : '';
+    return NextResponse.redirect(destination, 301);
+  }
 
   const manifest = discoveryManifestResponse(pathname);
   if (manifest) return manifest;
@@ -107,8 +118,18 @@ export async function middleware(request: NextRequest) {
   if (!user) {
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = '/login';
-    loginUrl.searchParams.set('next', `${pathname}${request.nextUrl.search}`);
-    return NextResponse.redirect(loginUrl);
+    loginUrl.search = '';
+    const redirect = NextResponse.redirect(loginUrl);
+    const next = sanitizeLoginNext(`${pathname}${request.nextUrl.search}`);
+    if (next) {
+      redirect.cookies.set(LOGIN_NEXT_COOKIE, next, {
+        path: '/',
+        maxAge: 600,
+        sameSite: 'lax',
+        httpOnly: false,
+      });
+    }
+    return redirect;
   }
 
   return response;

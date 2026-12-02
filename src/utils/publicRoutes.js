@@ -14,6 +14,7 @@ export const PUBLIC_ROUTE_PREFIXES = [
   '/blog',
   '/newsletter',
   '/exam-practice',
+  '/ejercicios-b2-first',
   '/exam-strategies',
   '/exam-theory',
   '/training',

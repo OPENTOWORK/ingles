@@ -20,6 +20,7 @@ import { readAttributionFromSearch } from '@/lib/abExperiment';
 import { trackRegistrationStart } from '@/lib/abExperimentTrack';
 import { landingFont } from '@/components/home/landing/landingFont';
 import { claimRememberedCheckout } from '@/lib/stripe/guestCheckout';
+import { readRememberedLoginNext, rememberLoginNext, sanitizeLoginNext } from '@/lib/loginNext';
 import {
   DRALO_APP_DROP_PARAM,
   appSessionShouldPersist,
@@ -58,11 +59,11 @@ function isAuthOrLandingNextPath(path = '') {
 }
 
 function getSafeNextPath(searchParams) {
-  const next = searchParams?.get('next')?.trim();
-  if (!next || !next.startsWith('/') || next.startsWith('//') || isAuthOrLandingNextPath(next)) {
-    return null;
-  }
-  return next;
+  const fromQuery = sanitizeLoginNext(searchParams?.get('next') || '');
+  if (fromQuery && !isAuthOrLandingNextPath(fromQuery)) return fromQuery;
+  const stored = readRememberedLoginNext();
+  if (stored && !isAuthOrLandingNextPath(stored)) return stored;
+  return null;
 }
 
 async function resolvePostLoginPath(user, searchParams) {
@@ -119,6 +120,16 @@ function LoginPageInner() {
     const index = Math.floor(Math.random() * LOGIN_GREETINGS.length);
     setGreeting(LOGIN_GREETINGS[index]);
   }, []);
+
+  useEffect(() => {
+    const raw = searchParams?.get('next');
+    if (!raw) return;
+    rememberLoginNext(raw);
+    const params = new URLSearchParams(searchParams.toString());
+    params.delete('next');
+    const query = params.toString();
+    router.replace(query ? `/login/?${query}` : '/login/');
+  }, [searchParams, router]);
 
   useEffect(() => {
     let cancelled = false;
