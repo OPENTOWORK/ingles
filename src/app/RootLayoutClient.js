@@ -800,7 +800,7 @@ function RootLayoutClientInner({ children }) {
                   <span className="legal-footer-meta__sep" aria-hidden="true">
                     ·
                   </span>
-                  <span className="legal-footer-version">Versión 1.0.61</span>
+                  <span className="legal-footer-version">Versión 1.0.62</span>
                 </p>
               </div>
             </div>
