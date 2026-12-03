@@ -29,7 +29,7 @@ export default async function B2RuoePaperPage({ searchParams }) {
     return <GuestRuoeBoard search={query.toString()} />;
   }
 
-  const examSlot = clampB2ExamSlot(params?.examen || 1);
+  const examSlot = clampB2ExamSlot(params?.examen || params?.exam || 1);
   const loaded = await loadB2RuoeParts(examSlot);
 
   return (

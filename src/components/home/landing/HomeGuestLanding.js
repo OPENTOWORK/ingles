@@ -38,7 +38,7 @@ import { landingFont } from './landingFont';
 import { ExamStatsMock, PracticePickerMock, ResultsMock, WritingFeedbackMock } from './LandingMocks';
 import './home-guest-landing.css';
 
-const TRY_EXERCISE_HREF = '/ejercicios-b2-first/reading-and-use-of-english/part-1-multiple-choice-cloze/';
+const TRY_EXERCISE_HREF = '/ejercicios-b2-first/reading-and-use-of-english/?exam=1';
 const WRITING_PRACTICE_HREF = '/exam-practice/b2/exam-writing/';
 const CONTACT_EMAIL = 'support@dralo.es';
 const TOUR_VIDEO_SRC = sitePublicPath('/dralo-tour.mp4?v=5');

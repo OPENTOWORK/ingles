@@ -44,6 +44,9 @@ function discoveryManifestResponse(pathname: string) {
 export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
 
+  const examFlagRedirect = redirectBareExamFlag(request);
+  if (examFlagRedirect) return examFlagRedirect;
+
   const legacyExercise = legacyRuoeRedirectTarget(pathname, request.nextUrl.searchParams);
   if (legacyExercise) {
     const destination = request.nextUrl.clone();
@@ -133,6 +136,18 @@ export async function middleware(request: NextRequest) {
   }
 
   return response;
+}
+
+/** Retire bare ?exam-1 (ignored flag) → canonical ?exam=1 on the same paper. */
+function redirectBareExamFlag(request: NextRequest) {
+  const path = request.nextUrl.pathname.replace(/\/+$/, '') || '/';
+  if (path !== '/ejercicios-b2-first/reading-and-use-of-english') return null;
+  if (!request.nextUrl.searchParams.has('exam-1')) return null;
+  const destination = request.nextUrl.clone();
+  destination.pathname = '/ejercicios-b2-first/reading-and-use-of-english/';
+  destination.searchParams.delete('exam-1');
+  destination.searchParams.set('exam', '1');
+  return NextResponse.redirect(destination, 301);
 }
 
 function requestHasPreviewMark(request: NextRequest) {

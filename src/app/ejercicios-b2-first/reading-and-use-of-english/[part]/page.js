@@ -42,7 +42,7 @@ export default async function B2RuoePartPage({ params, searchParams }) {
   if (!part) notFound();
 
   const query = await Promise.resolve(searchParams);
-  const examSlot = clampB2ExamSlot(query?.examen || 1);
+  const examSlot = clampB2ExamSlot(query?.examen || query?.exam || 1);
   const session = await hasPracticeSession();
   const open = guestCanPractice({ hasSession: session, exam: examSlot, part: part.part });
   const kind = guestLockKind({ exam: examSlot, part: part.part });
