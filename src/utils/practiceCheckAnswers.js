@@ -99,3 +99,74 @@ export function practiceHasCheckableAnswers({
     return Boolean(selectedOptions[questionKey]);
   });
 }
+
+/**
+ * Items evaluated by Check. Instant feedback records on each click, so a gap
+ * already checked is left out. The example gap (0) is not an exam item.
+ * Parts outside Reading and Use of English 1–4 are not in Error Analytics.
+ */
+export function learningRecordsFromCheckedPart({
+  part,
+  examModeActive = false,
+  previouslyChecked = {},
+  mcqGroups = [],
+  getMcqQuestionKey,
+  selectedOptions = {},
+  openQuestionNumbers = [],
+  openInputs = {},
+  previousOpenChecks = {},
+  nextOpenChecks = {},
+  previousOpenGrades = {},
+  nextOpenGrades = {},
+  usePart4V2Grading = false,
+  getOpenQuestionKey,
+}) {
+  if (examModeActive || part < 1 || part > 4) return [];
+  const records = [];
+
+  if (openQuestionNumbers.length && getOpenQuestionKey) {
+    for (const questionNumber of openQuestionNumbers) {
+      const key = getOpenQuestionKey(questionNumber);
+      const studentAnswer = String(openInputs[key] ?? '');
+      if (!studentAnswer.trim()) continue;
+      if (usePart4V2Grading) {
+        const previous = previousOpenGrades[key];
+        if (previous && typeof previous.score === 'number') continue;
+        const grade = nextOpenGrades[key];
+        if (!grade || typeof grade.score !== 'number') continue;
+        records.push({
+          questionNumber,
+          studentAnswer,
+          pointsAwarded: grade.score,
+          pointsMax: 2,
+        });
+        continue;
+      }
+      if (typeof previousOpenChecks[key] === 'boolean') continue;
+      const isCorrect = nextOpenChecks[key];
+      if (typeof isCorrect !== 'boolean') continue;
+      records.push({
+        questionNumber,
+        studentAnswer,
+        pointsAwarded: isCorrect ? 1 : 0,
+        pointsMax: 1,
+      });
+    }
+    return records;
+  }
+
+  mcqGroups.forEach((group, index) => {
+    if (group?.questionNumber == null || group.questionNumber === 0) return;
+    const key = getMcqQuestionKey(group, index);
+    if (previouslyChecked[key]) return;
+    const option = (group.options || []).find((item) => item.id === selectedOptions[key]);
+    if (!option) return;
+    records.push({
+      questionNumber: group.questionNumber,
+      studentAnswer: option.formattedText || option.respuesta || '',
+      pointsAwarded: option.correcta ? 1 : 0,
+      pointsMax: 1,
+    });
+  });
+  return records;
+}

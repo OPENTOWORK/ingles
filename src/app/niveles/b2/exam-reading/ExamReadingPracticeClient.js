@@ -121,6 +121,7 @@ import {
 } from '@/utils/skillPracticeNavigation';
 import {
   buildBulkAnswerCheckUpdate,
+  learningRecordsFromCheckedPart,
   practiceHasCheckableAnswers,
   resolvePracticeHideFeedback,
   shouldShowCheckAnswersButton,
@@ -1957,6 +1958,34 @@ function B2ReadingExamsPageInner({
         ? { openGrades: nextOpenGrades, checkedQuestions: nextChecked }
         : { openChecks: nextOpenChecks, checkedQuestions: nextChecked },
     );
+    if (!examModeActive && partNumberReading >= 1 && partNumberReading <= 4) {
+      const examId = scoring.currentExamenId || scoring.examenIdBySlot?.[examSlot] || null;
+      const records = learningRecordsFromCheckedPart({
+        part: partNumberReading,
+        previouslyChecked: checkedQuestions,
+        mcqGroups: isOpenClozePart || isKeyWordPart ? [] : mcqGroupsForCheck,
+        getMcqQuestionKey: resolveMcqQuestionKey,
+        selectedOptions,
+        openQuestionNumbers: isOpenClozePart || isKeyWordPart ? openQuestionNumbers : [],
+        openInputs,
+        previousOpenChecks: openChecks,
+        nextOpenChecks,
+        previousOpenGrades: openGrades,
+        nextOpenGrades,
+        usePart4V2Grading: scoringV2Part4,
+        getOpenQuestionKey: (questionNumber) =>
+          getQuestionKey(selectedPart.id, questionNumber, 'open'),
+      });
+      for (const record of records) {
+        void recordExamPracticeItem({
+          practiceMode: 'skill_practice',
+          examId,
+          examNumber: examSlot,
+          part: partNumberReading,
+          ...record,
+        });
+      }
+    }
     if (useAnchoredAnswerReview) {
       const entries = isOpenClozePart || isKeyWordPart
         ? openQuestionNumbers.map((number) => {
@@ -1992,6 +2021,10 @@ function B2ReadingExamsPageInner({
     checkedQuestions,
     trySavePartAfterAnswer,
     scoring.setPartFinishNotice,
+    scoring.currentExamenId,
+    scoring.examenIdBySlot,
+    examModeActive,
+    examSlot,
     partNumberReading,
     groupedAnswersForUiAndScore,
     getQuestionKey,

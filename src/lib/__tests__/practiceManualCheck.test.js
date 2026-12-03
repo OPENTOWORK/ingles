@@ -4,6 +4,7 @@ import {
   resolvePracticeHideFeedback,
   shouldShowCheckAnswersButton,
   buildBulkAnswerCheckUpdate,
+  learningRecordsFromCheckedPart,
   practiceHasCheckableAnswers,
 } from '@/utils/practiceCheckAnswers';
 
@@ -73,5 +74,35 @@ describe('manual checking in paper practice', () => {
     assert.equal(practiceHasCheckableAnswers(questions), false);
     assert.equal(practiceHasCheckableAnswers({ ...questions, openInputs: { open1: '  ' } }), false);
     assert.equal(practiceHasCheckableAnswers({ ...questions, openInputs: { open1: 'answer' } }), true);
+  });
+
+  it('records each newly checked Reading and Use of English answer', () => {
+    const records = learningRecordsFromCheckedPart({
+      part: 1,
+      previouslyChecked: { done: true },
+      mcqGroups: [
+        { questionNumber: 0, options: [{ id: 'ex', correcta: true, formattedText: 'A) example' }] },
+        { questionNumber: 1, options: [{ id: 'a', correcta: false, formattedText: 'B) in' }] },
+        { questionNumber: 2, options: [{ id: 'b', correcta: true, formattedText: 'A) essential' }] },
+      ],
+      getMcqQuestionKey: (group) => (group.questionNumber === 2 ? 'done' : `q${group.questionNumber}`),
+      selectedOptions: { q0: 'ex', q1: 'a', done: 'b' },
+    });
+    assert.deepEqual(records, [{
+      questionNumber: 1,
+      studentAnswer: 'B) in',
+      pointsAwarded: 0,
+      pointsMax: 1,
+    }]);
+  });
+
+  it('does not record a timed exam or a part outside Use of English', () => {
+    const mcq = {
+      mcqGroups: [{ questionNumber: 1, options: [{ id: 'a', correcta: true, respuesta: 'yes' }] }],
+      getMcqQuestionKey: () => 'q1',
+      selectedOptions: { q1: 'a' },
+    };
+    assert.deepEqual(learningRecordsFromCheckedPart({ part: 1, examModeActive: true, ...mcq }), []);
+    assert.deepEqual(learningRecordsFromCheckedPart({ part: 5, ...mcq }), []);
   });
 });
