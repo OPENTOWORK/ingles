@@ -78,9 +78,11 @@ export default function ReadingPracticeDictionary(props) {
   return <ReadingPracticeDictionaryLive {...props} />;
 }
 
-function ReadingPracticeDictionaryLive({ lang = 'en', alwaysOn = false }) {
+function ReadingPracticeDictionaryLive({ lang = 'en' }) {
   const en = lang === 'en';
-  const [active, setActive] = useState(alwaysOn);
+  const [active, setActive] = useState(false);
+  const activeRef = useRef(false);
+  activeRef.current = active;
   const [popup, setPopup] = useState(null);
   const hideTimer = useRef(0);
   const requestId = useRef(0);
@@ -103,6 +105,8 @@ function ReadingPracticeDictionaryLive({ lang = 'en', alwaysOn = false }) {
   }, []);
 
   const captureSelection = useCallback(() => {
+    if (!activeRef.current) return;
+
     const selection = window.getSelection();
     if (!selection || selection.isCollapsed || selection.rangeCount === 0) return;
 
@@ -320,7 +324,13 @@ function ReadingPracticeDictionaryLive({ lang = 'en', alwaysOn = false }) {
           className={`reading-practice-header-tools__btn${active ? ' is-active' : ''}`}
           aria-pressed={active}
           title={hint}
-          onClick={() => setActive((value) => !value)}
+          onClick={() => {
+            setActive((value) => {
+              const next = !value;
+              activeRef.current = next;
+              return next;
+            });
+          }}
         >
           <span className="reading-practice-header-tools__btn-title">{label}</span>
           <span className="reading-practice-header-tools__btn-state">{stateLabel}</span>
