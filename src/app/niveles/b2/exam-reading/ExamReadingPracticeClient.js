@@ -15,6 +15,8 @@ import { isB2ScoringV2Enabled, isB2RuoeV2SessionPersistenceBlocked } from '@/lib
 import { parseB2KeyWordAnswerKeyRows } from '@/lib/parseB2KeyWordAnswerKey';
 import { gradeB2Part4Gap } from '@/lib/b2Part4Grading';
 import { usePartPracticeTimer } from '@/hooks/usePartPracticeTimer';
+import { useMetaExerciseStart } from '@/hooks/useMetaExerciseStart';
+import { trackExamPartSnapshots } from '@/lib/meta/browser';
 import { computeB2PartScoreMetrics } from '@/utils/levelsPaperScoreMetrics';
 import { postLevelsAnswerJustification } from '@/utils/levelsJustifyClient';
 import { supabase } from '@/utils/supabaseClient';
@@ -620,6 +622,13 @@ function B2ReadingExamsPageInner({
     () => Number(selectedPart?.nombre?.match(/\d+/)?.[0] || 0),
     [selectedPart?.nombre],
   );
+
+  useMetaExerciseStart({
+    level: 'b2',
+    examSlot,
+    part: partNumberReading,
+    ready: !loading && !error && layoutPracticeOpen && Boolean(selectedPart?.id),
+  });
 
   const categoryTimer = usePartPracticeTimer({
     practiceReady: !loading && !error && layoutPracticeOpen && Boolean(selectedPart?.id),
@@ -1393,6 +1402,7 @@ function B2ReadingExamsPageInner({
         partsData,
         draftByPart: finishPayload.draftByPartForScore,
       });
+      trackExamPartSnapshots({ level: 'b2', examSlot, partSnapshots });
       void recordExamModeEvaluations({
         examId: scoring.currentExamenId || scoring.examenIdBySlot?.[examSlot] || null,
         examNumber: examSlot,

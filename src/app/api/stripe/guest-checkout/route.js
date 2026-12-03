@@ -11,6 +11,7 @@ import {
   resolveActivePriceId,
   toStripeInterval,
 } from '@/lib/stripe/server';
+import { metaCheckoutMetadataFromRequest } from '@/lib/meta/events';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -47,7 +48,11 @@ export async function POST(req) {
       locale: 'es',
       success_url: `${siteUrl}/registro/?pago=ok&session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${siteUrl}/precios/?facturacion=anual&checkout=cancelled`,
-      metadata: { plan_slug: plan.slug, guest_checkout: '1', billing_cycle: 'annual' },
+      metadata: {
+        plan_slug: plan.slug,
+        guest_checkout: '1',
+        ...metaCheckoutMetadataFromRequest(req, body.meta, 'annual'),
+      },
       subscription_data: {
         metadata: { plan_slug: plan.slug, guest_checkout: '1' },
       },

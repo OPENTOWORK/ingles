@@ -19,6 +19,7 @@ import {
   getOrCreateStripeCustomer,
   getSubscriptionsDb,
 } from '@/lib/stripe/subscriptions';
+import { metaCheckoutMetadataFromRequest } from '@/lib/meta/events';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -88,9 +89,13 @@ export async function POST(req) {
       billing_address_collection: 'auto',
       customer_update: { address: 'auto', name: 'auto' },
       locale: 'es',
-      success_url: `${siteUrl}/perfil/?checkout=success`,
+      success_url: `${siteUrl}/perfil/?checkout=success&session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${siteUrl}/precios/?checkout=cancelled`,
-      metadata: { supabase_user_id: auth.user.id, plan_slug: plan.slug },
+      metadata: {
+        supabase_user_id: auth.user.id,
+        plan_slug: plan.slug,
+        ...metaCheckoutMetadataFromRequest(req, body.meta, interval === 'year' ? 'annual' : 'monthly'),
+      },
       subscription_data: {
         metadata: { supabase_user_id: auth.user.id, plan_slug: plan.slug },
       },

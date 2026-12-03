@@ -285,6 +285,7 @@ export function useSkillPartFirstNavigation({
     slotUnlockOptions,
     lang,
     guardExamSlotSelect: planGating.guardExamSlotSelect,
+    onPlanLockedClick: planGating.showLockedSlotModal,
     planLockedSlots: planGating.lockedSlots,
     lockedSlotHref: planGating.lockedSlotHref,
     planUpgradeModal: planGating.planUpgradeModal,

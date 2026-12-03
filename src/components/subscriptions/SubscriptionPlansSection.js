@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
   ANNUAL_BILLING_DISCOUNT_PERCENT,
@@ -105,6 +105,20 @@ function publicAnnualSavingsPercent() {
   if (isBlackFridayOfferActive()) return plusAnnualRegularDiscountPercent();
   const paid = getPublicSubscriptionPlans().find((plan) => Number(plan.precio) > 0);
   return (paid && getPlanAnnualSavingsPercent(paid)) || ANNUAL_BILLING_DISCOUNT_PERCENT;
+}
+
+function plusPlanIndex(plans) {
+  const bySlug = plans.findIndex((plan) => plan.slug === 'premium');
+  if (bySlug >= 0) return bySlug;
+  const recommended = plans.findIndex((plan) => plan.recommended);
+  return recommended >= 0 ? recommended : 0;
+}
+
+function scrollTrackToCard(track, index) {
+  const card = track.children[index];
+  if (!card) return;
+  const left = card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2;
+  track.scrollTo({ left: Math.max(0, left), behavior: 'auto' });
 }
 
 function annualBillingHint() {
@@ -267,10 +281,26 @@ export default function SubscriptionPlansSection({
   }
   const [checkoutPlan, setCheckoutPlan] = useState('');
   const [checkoutError, setCheckoutError] = useState('');
-  const [activeCard, setActiveCard] = useState(0);
+  const publicPlans = getPublicSubscriptionPlans();
+  const mobileStartIndex = plusPlanIndex(publicPlans);
+  const [activeCard, setActiveCard] = useState(mobileStartIndex);
   const cardsRef = useRef(null);
   const isAnnual = billingCycle === 'annual';
-  const publicPlans = getPublicSubscriptionPlans();
+
+  useLayoutEffect(() => {
+    const track = cardsRef.current;
+    if (!track || typeof window === 'undefined') return;
+    const media = window.matchMedia('(max-width: 639px)');
+
+    function showPlusCard() {
+      if (!media.matches) return;
+      scrollTrackToCard(track, mobileStartIndex);
+    }
+
+    showPlusCard();
+    media.addEventListener('change', showPlusCard);
+    return () => media.removeEventListener('change', showPlusCard);
+  }, [mobileStartIndex]);
   const { data: entitlementsData, planSlug: userPlanSlug, loading: planLoading } = usePlanEntitlements();
   const currentPlanSlug = enableCheckout && entitlementsData ? userPlanSlug : null;
 

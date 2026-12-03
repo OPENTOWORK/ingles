@@ -9,6 +9,8 @@ import { AUTOMATED_EMAIL_TRIGGERS } from '@/lib/automatedEmailTriggers';
 import { generateAuthActionLink, getPublicSiteOrigin } from '@/lib/authActionLinks';
 import { markReferralRegistered } from '@/lib/referrals';
 import { isValidVisitorId } from '@/lib/marketing/crm/constants';
+import { registrationEventId } from '@/lib/meta/events';
+import { sendMetaConversion } from '@/lib/meta/conversionsApi';
 import {
   inferDeviceTypeFromUserAgent,
   normalizeRegistrationDeviceType,
@@ -388,9 +390,32 @@ export async function POST(req) {
       console.error('api/auth/register confirmation email:', err);
     }
 
+    const metaConsent = body?.meta?.consent === true;
+    const metaEventId = metaConsent ? registrationEventId(userId) : '';
+    let metaSent = false;
+    if (metaEventId) {
+      const forwarded = req.headers.get('x-forwarded-for');
+      const metaResult = await sendMetaConversion({
+        eventName: 'CompleteRegistration',
+        eventId: metaEventId,
+        customData: {},
+        email,
+        phone: body?.phone || body?.meta?.phone || '',
+        fbp: body?.meta?.fbp,
+        fbc: body?.meta?.fbc,
+        clientIpAddress: forwarded ? forwarded.split(',')[0].trim() : req.headers.get('x-real-ip') || '',
+        clientUserAgent: req.headers.get('user-agent') || '',
+        eventSourceUrl: 'https://www.dralo.es/registro/',
+        consent: true,
+      }).catch(() => ({ ok: false }));
+      metaSent = Boolean(metaResult?.ok);
+    }
+
     return NextResponse.json({
       ok: true,
       userId,
+      metaEventId,
+      metaSent,
       confirmationEmailSent,
       requiresEmailConfirmation: true,
       message: confirmationEmailSent

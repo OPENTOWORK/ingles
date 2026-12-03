@@ -9,6 +9,7 @@ import {
   isTrainingLockedForUser,
   usesStudentContentRestrictions,
 } from '@/constants/studentFeatureAccess.js';
+import { planBypassesExamStarGating } from '@/data/financialPlanConfig.js';
 import { B2_EXAM_SLOT_MAX } from '@/lib/b2ExamCatalog.js';
 import { isExerciseSlotUnlocked } from '@/utils/b2StarsWayProgress.js';
 
@@ -34,6 +35,14 @@ describe('staff exam slot access', () => {
         `slot ${slot}`,
       );
     }
+  });
+
+  it('opens every test for Plus and Pro and keeps the free plan locked', () => {
+    assert.equal(planBypassesExamStarGating('premium'), true);
+    assert.equal(planBypassesExamStarGating('friendly_plus'), true);
+    assert.equal(planBypassesExamStarGating('pro'), true);
+    assert.equal(planBypassesExamStarGating('free'), false);
+    assert.equal(planBypassesExamStarGating('starter'), false);
   });
 
   it('still caps students at their plan slot and requires a star to advance', () => {

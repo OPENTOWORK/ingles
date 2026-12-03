@@ -162,7 +162,7 @@ export function buildAppNavModel(userRole, session) {
   const guest = isGuestNavSession(session);
   const admin = isAdminRole(userRole);
   const student = !guest && usesStudentContentRestrictions(userRole);
-  const showPricing = !student && (guest || canViewPricing(userRole));
+  const showPricing = guest || canViewPricing(userRole);
   const staffItems = guest ? [] : getStaffPanelMenuItemsForRole(userRole);
   const useAdminSidebarNav = admin && staffItems.length > 0;
 

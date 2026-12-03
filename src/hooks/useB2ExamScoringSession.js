@@ -10,6 +10,7 @@ import { buildPartFinishNoticeDisplay, formatPartSavedScoreLabel } from '@/utils
 import { saveB2PartPuntuacionIfComplete } from '@/utils/recordLevelsB2PartScore';
 import { LEVELS_SCORE_SOURCE } from '@/utils/levelsScoreSource';
 import { dispatchLevelsPartProgressSaved } from '@/utils/levelsProgressEvents';
+import { trackExerciseCompleted } from '@/lib/meta/browser';
 
 /**
  * Progreso, guardado y selector de examen compartido (partes partMin–partMax).
@@ -119,6 +120,7 @@ export function useB2ExamScoringSession({
       progress,
     }) => {
       if (!progress?.complete) return { saved: false };
+      trackExerciseCompleted({ level: 'b2', examSlot, part: partNumber, progress });
 
       const examenId =
         examenIdBySlotRef.current?.[examSlot] ?? currentExamenIdRef.current;
