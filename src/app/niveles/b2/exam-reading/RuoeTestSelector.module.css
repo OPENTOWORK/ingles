@@ -79,7 +79,6 @@
   inset: auto auto calc(100% + 6px) 0;
 }
 
-.dialog[open],
 .dialogOpen {
   display: flex;
   flex-direction: column;
