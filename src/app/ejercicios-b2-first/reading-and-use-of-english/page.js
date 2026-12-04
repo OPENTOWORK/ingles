@@ -38,6 +38,7 @@ export default async function B2RuoePaperPage({ searchParams }) {
       initialExamSlot={loaded.examSlot}
       headingAs="h2"
       preferStoredSlot={false}
+      openOnPartPicker
     />
   );
 }
