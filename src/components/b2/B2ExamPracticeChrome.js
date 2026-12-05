@@ -4,7 +4,8 @@ import { useMemo, useRef, useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
 import { landingFont } from '@/components/home/landing/landingFont';
 import { ArrowLeft, BookOpen } from 'lucide-react';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
+import { B2_RUOE_PAPER_PATH } from '@/data/b2FirstExerciseRoutes';
 import SiteMascot from '@/components/SiteMascot';
 import ExamSkillIcon from '@/components/exam/ExamSkillIcon';
 import { B2ExamSlotProgressPicker } from '@/components/b2/B2ExamSlotProgressPicker';
@@ -266,6 +267,7 @@ export function B2ExamPracticeChrome({
 }) {
   const { userRole, session } = useUserRole();
   const pathname = usePathname() || '';
+  const router = useRouter();
   const isGuest = !session?.user;
   const guestLinks = useGuestGateLinks('part_locked');
   const guestFreePart = /reading-and-use-of-english/.test(`${skillRoute || ''} ${pathname}`);
@@ -283,6 +285,23 @@ export function B2ExamPracticeChrome({
   useEffect(() => {
     setPhoneStep(openExerciseOnLoad ? 'exercise' : 'parts');
   }, [pathname, openExerciseOnLoad]);
+
+  /** Prefer the in-page picker when all parts are loaded; otherwise open the paper URL. */
+  const openPartChooser = useCallback(() => {
+    if ((partsData?.length || 0) > 1) {
+      setPhoneStep('parts');
+      return;
+    }
+    const paperHref =
+      (levelSlug && skillRoute ? getLevelSkillPracticeHref(levelSlug, skillRoute) : null) ||
+      (guestFreePart ? B2_RUOE_PAPER_PATH : null);
+    if (paperHref) {
+      router.push(paperHref.endsWith('/') ? paperHref : `${paperHref}/`);
+      return;
+    }
+    setPhoneStep('parts');
+  }, [partsData?.length, levelSlug, skillRoute, guestFreePart, router]);
+
   const handleSelectExamWithPlan = useCallback(
     (slot) => planGating.wrapSelectHandler(onSelectExam)(slot),
     [planGating, onSelectExam],
@@ -694,13 +713,13 @@ export function B2ExamPracticeChrome({
                 )}
               </>
             )}
-            {compactPracticeToolbar && phoneStepView === 'exercise' && partsData?.length > 1 ? (
+            {compactPracticeToolbar && phoneStepView === 'exercise' ? (
               <div className="practice-paper-actions">
                 <span className="practice-paper-level">{String(levelSlug || parsedTitle.level || '').toUpperCase()}</span>
                 <button
                   type="button"
                   className="practice-change-part"
-                  onClick={() => setPhoneStep('parts')}
+                  onClick={openPartChooser}
                 >
                   <ArrowLeft size={15} strokeWidth={1.5} aria-hidden="true" />
                   {lang === 'es' ? 'Cambiar parte' : 'Change part'}
@@ -813,7 +832,7 @@ export function B2ExamPracticeChrome({
           )}
 
           {phoneSkillChrome && phoneStepView === 'exercise' ? (
-            <button type="button" className="practice-mobile-change-part" onClick={() => setPhoneStep('parts')}>
+            <button type="button" className="practice-mobile-change-part" onClick={openPartChooser}>
               <ArrowLeft size={15} aria-hidden="true" />{lang === 'es' ? 'Cambiar parte' : 'Change part'}
             </button>
           ) : null}

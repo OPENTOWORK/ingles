@@ -120,6 +120,8 @@
 .levels-b2-practice--choosing-part .phone-practice-step__list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: auto;
+  align-content: start;
   gap: 0.9rem;
   margin: 0;
   padding: 0;
@@ -241,5 +243,60 @@
 
   .levels-b2-practice--choosing-part .phone-practice-step__lock {
     margin-top: 0;
+  }
+}
+
+/*
+  Phone skill shell fills the viewport with flex. Inside that shell, a tall
+  grid would stretch each part card. Keep the shell, but make the part list the
+  scroll area and size rows to their content.
+*/
+@media (max-width: 639px) {
+  .levels-b2-practice--choosing-part .levels-b2-practice__work-panel,
+  .levels-b2-practice--choosing-part .levels-b2-practice__work-panel--phone-step {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .levels-b2-practice--choosing-part .phone-practice-step {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: hidden !important;
+  }
+
+  .levels-b2-practice--choosing-part .phone-practice-step__list {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    grid-auto-rows: max-content !important;
+    align-content: start !important;
+    justify-items: stretch !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior-y: contain !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .levels-b2-practice--choosing-part .phone-practice-step__list > li {
+    height: auto !important;
+    max-height: none !important;
+    align-self: start !important;
+    min-height: 0 !important;
+  }
+
+  .levels-b2-practice--choosing-part .phone-practice-step__item {
+    height: auto !important;
+    max-height: none !important;
+    min-height: 4.5rem !important;
+    flex: none !important;
+    align-self: stretch !important;
   }
 }

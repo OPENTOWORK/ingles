@@ -1,0 +1,189 @@
+/* Part 1 MCQ cloze gap menu — needed on ejercicios without full app-routes.css */
+
+.levels-exam-inline-mcq-gap--open {
+  z-index: 40;
+}
+
+.levels-exam-inline-mcq-gap__menu--fixed {
+  position: fixed;
+  top: auto;
+  left: auto;
+  z-index: 10000;
+  max-height: min(70dvh, 320px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.levels-exam-inline-mcq-gap__menu--above {
+  top: auto;
+  bottom: calc(100% + 0.35rem);
+}
+
+.levels-exam-inline-mcq-gap {
+  position: relative;
+  display: inline;
+  vertical-align: baseline;
+}
+
+.levels-exam-inline-mcq-gap--example {
+  margin: 0 0.12rem;
+}
+
+.levels-exam-mcq-example-panel {
+  margin: 0.65rem 0 1rem;
+  padding: 0.75rem 0.95rem;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+}
+
+.levels-exam-mcq-example-panel__label {
+  margin: 0 0 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #475569;
+}
+
+.levels-exam-mcq-example-panel__options {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.levels-exam-mcq-example-panel__option {
+  font-size: 0.95rem;
+  color: #1e293b;
+}
+
+.levels-exam-mcq-example-panel__answer {
+  margin: 0.55rem 0 0;
+  padding: 0.35rem 0.55rem;
+  border-radius: 6px;
+  background: #e0f2fe;
+  color: #0c4a6e;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.levels-exam-inline-mcq-gap__marker {
+  font-weight: 700;
+  color: #475569;
+  margin-right: 0.15rem;
+}
+
+.levels-exam-inline-mcq-gap__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  margin: 0 0.1rem;
+  padding: 0.12rem 0.45rem;
+  border-radius: 6px;
+  border: 2px solid #eab308;
+  background: #fef9c3;
+  color: #1e293b;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.35;
+  cursor: pointer;
+  vertical-align: baseline;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.levels-exam-inline-mcq-gap__trigger:hover:not(:disabled) {
+  background: #fef08a;
+  border-color: #ca8a04;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+}
+
+.levels-exam-inline-mcq-gap__trigger--empty .levels-exam-inline-mcq-gap__value {
+  color: #64748b;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.levels-exam-inline-mcq-gap__trigger--example {
+  cursor: default;
+  border-color: #cbd5e1;
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.levels-exam-inline-mcq-gap__trigger--correct {
+  border-color: #16a34a;
+  background: #dcfce7;
+  color: #14532d;
+}
+
+.levels-exam-inline-mcq-gap__trigger--incorrect {
+  border-color: #dc2626;
+  background: #fee2e2;
+  color: #7f1d1d;
+}
+
+.levels-exam-inline-mcq-gap__trigger:disabled {
+  cursor: default;
+}
+
+.levels-exam-inline-mcq-gap--open .levels-exam-inline-mcq-gap__trigger {
+  border-color: #2563eb;
+  background: #dbeafe;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+}
+
+.levels-exam-inline-mcq-gap__menu {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 0.35rem);
+  left: 0;
+  min-width: min(14rem, 72vw);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.45rem;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+}
+
+.levels-exam-inline-mcq-gap__menu.levels-exam-inline-mcq-gap__menu--fixed {
+  position: fixed;
+  z-index: 10000;
+  max-height: min(70dvh, 320px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.levels-exam-inline-mcq-gap__option {
+  text-align: left;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 0.55rem 0.7rem;
+  background: #fff;
+  color: #1e293b;
+  font: inherit;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.levels-exam-inline-mcq-gap__option:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+.levels-exam-inline-mcq-gap__option--selected {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.levels-exam-inline-mcq-gap__feedback {
+  display: block;
+  margin: 0.35rem 0 0.5rem;
+  max-width: min(28rem, 90vw);
+}
