@@ -1,17 +1,9 @@
-.git
-.next
-out
-node_modules
-agent-transcripts
-mcps
-/Ejercicios
-Imagenes
-public/listening
-*.sql
-*.txt
-!public/llms.txt
-*.docx
-*.mpeg
-*.mp3
-!public/listening-preview/*.mp3
-temp_part1_backup.js
+/DRALO_ERROR_ANALYTICS_IMPLEMENTATION
+/DRALO_RUOE_LIVE_TAG_AUDIT_2026-11-26.local
+/TRAINING PILOTO
+/b1-motor-review
+/supabase
+/public/home/DRALO_Desktop_Global_Menu_Concept.html
+/public/home/DRALO_Mobile_Global_Menu_Concept (1).html
+/public/home/DRALO_Profile_Mobile_Concept (1).html
+/public/home/DRALO_Profile_Redesign_Concept (1).html

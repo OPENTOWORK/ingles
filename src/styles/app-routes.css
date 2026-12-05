@@ -1386,6 +1386,25 @@
   padding: var(--levels-b2-page-padding-y) var(--levels-b2-page-padding-x);
 }
 
+.levels-exam-practice-root > .levels-b2-practice {
+  width: 100%;
+  max-width: var(--levels-b2-page-max-width);
+  margin-inline: auto;
+  align-self: stretch;
+  box-sizing: border-box;
+}
+
+/* Exam picker only: center the cards without shrinking an open exercise. */
+.levels-exam-practice-root--picker {
+  min-height: calc(100vh - 4rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  width: 100%;
+  box-sizing: border-box;
+}
+
 body.study-session-active .levels-exam-practice-root {
   padding-bottom: calc(var(--levels-b2-page-padding-y, 1.25rem) + 0.5rem);
 }
@@ -2614,11 +2633,14 @@ body.reading-night-mode .reading-dictionary-pop__translation {
   color: #f8fafc;
 }
 
-.levels-listening-practice-layout--with-strategy.levels-listening-practice-layout--side-under-toolbar {
+.levels-listening-practice-layout--with-strategy.levels-listening-practice-layout--side-under-toolbar,
+.levels-listening-practice-layout--with-strategy:not(:has(> .levels-listening-practice-side)) {
   grid-template-columns: minmax(0, 1fr);
 }
 
-.levels-listening-practice-layout--side-under-toolbar > .levels-listening-practice-main {
+.levels-listening-practice-layout--side-under-toolbar > .levels-listening-practice-main,
+.levels-listening-practice-layout--with-strategy:not(:has(> .levels-listening-practice-side))
+  > .levels-listening-practice-main {
   grid-column: 1;
   width: 100%;
   max-width: 100%;
@@ -2661,12 +2683,30 @@ body.reading-night-mode .reading-dictionary-pop__translation {
 
 .levels-b2-practice--skill-compact:has(.levels-listening-practice-layout--with-strategy):not(
     :has(.levels-b2-practice__toolbar-band--stacked)
-  )
+  ):not(:has(.levels-listening-practice-layout--side-under-toolbar))
   .levels-b2-practice__toolbar-band {
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--exam-practice-sidebar-col);
   gap: 1.25rem;
   align-items: stretch;
+}
+
+/* Side rail is under the toolbar — don't keep a phantom second column. */
+.levels-b2-practice--skill-compact:has(.levels-listening-practice-layout--side-under-toolbar)
+  .levels-b2-practice__toolbar-band:has(.levels-b2-practice__toolbar-band-aside) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.65rem 1.25rem;
+}
+
+.levels-b2-practice--skill-compact:has(.levels-listening-practice-layout--side-under-toolbar)
+  .levels-b2-practice__toolbar-band-aside {
+  grid-column: auto;
+  margin-left: auto;
+  flex: 0 0 auto;
+  width: auto;
+  max-width: 100%;
 }
 
 .levels-b2-practice--skill-compact:has(.levels-b2-practice__toolbar-band--stacked)
@@ -12610,6 +12650,12 @@ body.reading-night-mode .practice-answer-correction {
   align-items: start;
 }
 
+/* Side rail portaled to the toolbar leaves no grid child — don't keep an empty column. */
+.levels-listening-practice-layout--with-strategy.levels-listening-practice-layout--side-under-toolbar,
+.levels-listening-practice-layout--with-strategy:not(:has(> .levels-listening-practice-side)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .levels-listening-practice-layout--with-strategy > * {
   min-width: 0;
   max-width: 100%;
@@ -22432,68 +22478,19 @@ body.reading-night-mode .levels-b2-practice--compact-toolbar[data-skill-theme] .
   color: #e2e8f0;
 }
 
-/* Paper entry: the same part cards on mobile and desktop. */
-.levels-b2-practice--compact-toolbar[data-skill-theme="reading"] { --skill-accent: #38bdf8; }
-.levels-b2-practice__work-panel--phone-step > .exam-practice-tools-target { display: none !important; }
-.levels-b2-practice--choosing-part .phone-practice-step {
-  display: flex; flex-direction: column; gap: 20px; padding: 12px 0 24px;
+/* Paper entry: hide exercise chrome while choosing a part (card look lives in practicePartCards.css). */
+.levels-b2-practice__work-panel--phone-step > .exam-practice-tools-target,
+.levels-b2-practice--choosing-part .exam-practice-tools-target,
+.levels-b2-practice--choosing-part .practice-compact-toolbar,
+.levels-b2-practice--choosing-part .levels-b2-practice__work-body {
+  display: none !important;
 }
-.levels-b2-practice--choosing-part .phone-practice-step__head { display: flex; flex-direction: column; gap: 6px; }
-.levels-b2-practice--choosing-part .phone-practice-step__title {
-  margin: 0; color: #1d1857; font: 700 24px/1.3 var(--font-landing), sans-serif; letter-spacing: -.4px;
-}
-.levels-b2-practice--choosing-part .phone-practice-step__eyebrow {
-  margin: 0; color: var(--skill-accent); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em;
-}
-.levels-b2-practice--choosing-part .phone-practice-step__list {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
-  margin: 0; padding: 0; list-style: none; overflow: visible;
-}
-.levels-b2-practice--choosing-part .phone-practice-step__list > li { min-width: 0; }
-.levels-b2-practice--choosing-part .phone-practice-step__item {
-  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 112px; height: 100%;
-  padding: 18px; background: #fff; border: 1px solid #e8e4f7; border-radius: 18px;
-  box-shadow: 0 10px 28px rgba(76, 56, 170, 0.07); text-align: left; font: inherit; cursor: pointer;
-}
-.levels-b2-practice--choosing-part .phone-practice-step__item:hover,
-.levels-b2-practice--choosing-part .phone-practice-step__item--current {
-  background: #fff;
-  border-color: color-mix(in srgb, var(--skill-accent, #6a4be8) 32%, #e8e4f7);
-  box-shadow: 0 14px 32px rgba(76, 56, 170, 0.12);
-}
-.levels-b2-practice--choosing-part .phone-practice-step__item:focus-visible { outline: 2px solid var(--skill-accent); outline-offset: 3px; }
-.levels-b2-practice--choosing-part .phone-practice-step__item-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 9px; min-width: 0; }
-.levels-b2-practice--choosing-part .phone-practice-step__item-num {
-  display: inline-flex; align-items: center; justify-content: center; flex: none;
-  width: auto; height: auto; min-height: 30px; padding: 5px 12px; border-radius: 999px;
-  background: color-mix(in srgb, var(--skill-accent, #38bdf8) 16%, white);
-  color: var(--skill-btn-ink, #1d1857); font-size: 12px; font-weight: 700; line-height: 1.5;
-}
-.levels-b2-practice--choosing-part .phone-practice-step__item-sub { font-size: 13px; line-height: 1.5; color: #514e6c; }
-.levels-b2-practice--choosing-part a.phone-practice-step__item {
-  color: inherit; text-decoration: none;
-}
-.levels-b2-practice--choosing-part .phone-practice-step__item--locked { color: inherit; }
-.levels-b2-practice--choosing-part .phone-practice-step__lock {
-  display: inline-flex; flex: none; align-items: center; justify-content: center;
-  width: 34px; height: 34px; border-radius: 999px;
-  background: #efeaff; color: #6a4be8;
-}
-.levels-b2-practice--choosing-part .phone-practice-step__item-score { display: none; }
-.levels-b2-practice--choosing-part .phone-practice-step__item-chevron { flex: none; color: var(--skill-accent); font-size: 18px; }
 .levels-b2-practice--compact-toolbar .practice-exercise-test-label {
   margin: 7px 0 0; color: #64748b; font-size: 12px; line-height: 1.5; font-weight: 400;
 }
 .practice-mobile-change-part {
   display: inline-flex; gap: 6px; align-items: center; align-self: flex-start;
   margin: 0 0 10px; padding: 6px 0; border: 0; background: transparent; color: #475569; font: inherit; font-size: 12px;
-}
-@media (max-width: 760px) {
-  .levels-b2-practice--choosing-part .phone-practice-step__list { grid-template-columns: 1fr; gap: 8px; }
-  .levels-b2-practice--choosing-part .phone-practice-step__item { min-height: 88px; padding: 12px 14px; }
-  .levels-b2-practice--choosing-part .phone-practice-step__item-body { gap: 5px; }
-  .levels-b2-practice--choosing-part .phone-practice-step__list { overflow-y: auto; }
-  .levels-b2-practice--choosing-part .phone-practice-step { min-height: 0; padding: 5px 0 0; }
 }
 body.reading-night-mode .levels-b2-practice--choosing-part .phone-practice-step__title { color: #eeeaff; }
 body.reading-night-mode .levels-b2-practice--choosing-part .phone-practice-step__item { background: #192132; border-color: #394458; }

@@ -66,6 +66,30 @@ function getSafeNextPath(searchParams) {
   return null;
 }
 
+function withTimeout(promise, ms, fallback) {
+  return new Promise((resolve) => {
+    let settled = false;
+    const timer = setTimeout(() => {
+      if (settled) return;
+      settled = true;
+      resolve(fallback);
+    }, ms);
+    Promise.resolve(promise)
+      .then((value) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        resolve(value);
+      })
+      .catch(() => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        resolve(fallback);
+      });
+  });
+}
+
 async function resolvePostLoginPath(user, searchParams) {
   const nextPath = getSafeNextPath(searchParams);
   const phone = isPhoneViewport();
@@ -78,12 +102,46 @@ async function resolvePostLoginPath(user, searchParams) {
     const cachedRole = peekCachedRoleName(user.id);
     const rolePath = cachedRole
       ? getRedirectPathByRoleName(cachedRole)
-      : await getRedirectPathByUserId(user.id, user.email);
+      : await withTimeout(
+          getRedirectPathByUserId(user.id, user.email),
+          2500,
+          getRedirectPathByRoleName('student'),
+        );
     path = destinationAfterLogin({ rolePath, phone, app });
   }
 
   if (path === '/' && phone) markOpenMainMenuAfterLogin();
   return app ? withAppPreviewSearch(path) : path;
+}
+
+/** Tras el login: no bloquear por Stripe; navegar de verdad (no soft-nav). */
+async function leaveLoginAfterSuccess({ user, searchParams, onAppEntry }) {
+  void ensureAppUserProfile().catch(() => {});
+  void claimRememberedCheckout()
+    .then((claimed) => {
+      if (claimed) toast.success('El año de Plus ya está activo en tu cuenta.');
+    })
+    .catch((claimError) => {
+      toast.error(claimError?.message || 'El pago está hecho, pero no se pudo activar el plan.');
+    });
+
+  let path = '/ejercicios-b2-first/reading-and-use-of-english/';
+  try {
+    path = await withTimeout(
+      resolvePostLoginPath(user, searchParams),
+      3000,
+      path,
+    );
+  } catch (error) {
+    console.error('resolvePostLoginPath failed:', error);
+  }
+
+  if (isDraloAppSurface()) {
+    onAppEntry?.(path);
+    return;
+  }
+
+  window.location.assign(path);
 }
 
 /** Mensajes de /auth/confirm cuando un enlace de correo no se puede canjear. */
@@ -149,11 +207,15 @@ function LoginPageInner() {
       const { data: { session } } = await supabase.auth.getSession();
       if (cancelled || !session?.user) return;
       if (inApp && !getSafeNextPath(searchParams)) {
-        router.replace(withAppPreviewSearch('/'));
+        window.location.assign(withAppPreviewSearch('/'));
         return;
       }
-      const path = await resolvePostLoginPath(session.user, searchParams);
-      if (!cancelled) router.replace(path);
+      const path = await withTimeout(
+        resolvePostLoginPath(session.user, searchParams),
+        3000,
+        '/ejercicios-b2-first/reading-and-use-of-english/',
+      );
+      if (!cancelled) window.location.assign(path);
     })();
     return () => {
       cancelled = true;
@@ -277,21 +339,11 @@ function LoginPageInner() {
 
     toast.success("Inicio de sesión exitoso");
     setFailedAttempts(0);
-    void ensureAppUserProfile().catch(() => {});
-    try {
-      const claimed = await claimRememberedCheckout();
-      if (claimed) toast.success('El año de Plus ya está activo en tu cuenta.');
-    } catch (claimError) {
-      toast.error(claimError?.message || 'El pago está hecho, pero no se pudo activar el plan.');
-    }
-
-    const path = await resolvePostLoginPath(result.user, searchParams);
-    if (isDraloAppSurface()) {
-      setEntryChoice({ path });
-      return;
-    }
-
-    router.replace(path);
+    await leaveLoginAfterSuccess({
+      user: result.user,
+      searchParams,
+      onAppEntry: (path) => setEntryChoice({ path }),
+    });
   };
 
   const handleResendConfirmation = async () => {
@@ -369,19 +421,11 @@ function LoginPageInner() {
     }
 
     toast.success('Inicio de sesión exitoso');
-    void ensureAppUserProfile().catch(() => {});
-    try {
-      const claimed = await claimRememberedCheckout();
-      if (claimed) toast.success('El año de Plus ya está activo en tu cuenta.');
-    } catch (claimError) {
-      toast.error(claimError?.message || 'El pago está hecho, pero no se pudo activar el plan.');
-    }
-    const path = await resolvePostLoginPath(result.user, searchParams);
-    if (isDraloAppSurface()) {
-      setEntryChoice({ path });
-      return;
-    }
-    router.replace(path);
+    await leaveLoginAfterSuccess({
+      user: result.user,
+      searchParams,
+      onAppEntry: (path) => setEntryChoice({ path }),
+    });
   };
 
   const confirmAppEntry = (save) => {

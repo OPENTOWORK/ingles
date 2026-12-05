@@ -145,20 +145,9 @@ export function B2ExamPracticeLayout({ examPracticeOpen, children }) {
 
   return (
     <main
-      className={`levels-exam-practice-root ${landingFont.variable}`}
-      style={{
-        ...(!examPracticeOpen
-          ? {
-              minHeight: 'calc(100vh - 4rem)',
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'center',
-              alignItems: 'center',
-              width: '100%',
-              boxSizing: 'border-box',
-            }
-          : {}),
-      }}
+      className={`levels-exam-practice-root ${landingFont.variable}${
+        examPracticeOpen ? '' : ' levels-exam-practice-root--picker'
+      }`}
     >
       {children}
       <ExamPracticeSurfaceStyles />
@@ -718,16 +707,16 @@ export function B2ExamPracticeChrome({
                 </button>
               </div>
             ) : null}
-            {!hideMascot ? (
+            {!hideMascot && phoneStepView === 'exercise' ? (
               <div className="levels-b2-practice__mascot" aria-hidden>
                 <SiteMascot variant={10} width={128} alt="" />
               </div>
             ) : null}
-            {!hideSubtitle && subtitle ? (
+            {!hideSubtitle && subtitle && phoneStepView === 'exercise' ? (
               <p className="levels-b2-practice__subtitle">{subtitle}</p>
             ) : null}
 
-            {effectiveShowRefresh && onRefresh ? (
+            {effectiveShowRefresh && onRefresh && phoneStepView === 'exercise' ? (
               <div className="levels-b2-practice__refresh">
                 <button
                   type="button"
@@ -761,7 +750,6 @@ export function B2ExamPracticeChrome({
           {phoneStepView === 'parts' ? (
             <ExamPracticePhonePartPicker
               headingAs={headingAs}
-              eyebrow={phoneViewport ? parsedTitle.headline || title : null}
               items={phonePartItems}
               selectedPartId={selectedPartId}
               lang={lang}
@@ -830,6 +818,8 @@ export function B2ExamPracticeChrome({
             </button>
           ) : null}
 
+          {/* While choosing a part, only the picker is visible — keep the exercise unmounted. */}
+          {phoneStepView !== 'exercise' ? null : (
           <ExamPracticeToolsProvider>
             <ExamPracticeSidebarSlotsProvider
               exerciseStars={sidebarExerciseStars}
@@ -1027,6 +1017,7 @@ export function B2ExamPracticeChrome({
               </div>
             </ExamPracticeSidebarSlotsProvider>
           </ExamPracticeToolsProvider>
+          )}
           </div>
         </div>
       )}

@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { BookOpen } from 'lucide-react';
 import { rememberLoginNext } from '@/lib/loginNext';
 import { buildSignupHref } from '@/lib/signupTracking';
 import {
@@ -146,10 +147,20 @@ export function GuestRuoeBoard({ search = '' }) {
 
   return (
     <div
-      className="levels-b2-practice levels-b2-practice--compact-toolbar levels-b2-practice--choosing-part"
+      className="levels-b2-practice levels-b2-practice--compact-toolbar levels-b2-practice--skill-compact levels-b2-practice--choosing-part"
       data-skill-theme="reading"
     >
-      <ExamPracticePhonePartPicker items={items} lang="en" headingAs="h2" eyebrow="Reading and Use of English" />
+      <header className="levels-b2-practice__header">
+        <div className="levels-b2-practice__title-block">
+          <span className="levels-b2-practice__category-icon" aria-hidden="true">
+            <BookOpen size={18} strokeWidth={1.5} />
+          </span>
+          <h2 className="levels-b2-practice__title">
+            <span className="levels-b2-practice__title-headline">Reading and Use of English</span>
+          </h2>
+        </div>
+      </header>
+      <ExamPracticePhonePartPicker items={items} lang="en" headingAs="h2" />
     </div>
   );
 }

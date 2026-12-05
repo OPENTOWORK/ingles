@@ -90,7 +90,8 @@ export default async function B2RuoePartPage({ params, searchParams }) {
   });
   const visible = session ? parts : stripGuestRuoeParts(parts, { exam: 1 });
 
-  return frame(
+  // Practice chrome (Notes / Strategy / Tools), not the SEO breadcrumbs frame.
+  return (
     <ExamReadingPracticeClient
       initialParts={visible.length ? visible : []}
       initialExamSlot={session ? loaded.examSlot : 1}
@@ -98,6 +99,6 @@ export default async function B2RuoePartPage({ params, searchParams }) {
       headingAs="h2"
       preferStoredSlot={false}
       guestSample={!session}
-    />,
+    />
   );
 }
