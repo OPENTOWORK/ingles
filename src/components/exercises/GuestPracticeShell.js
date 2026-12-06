@@ -69,10 +69,6 @@ export function GuestGateController({
       primaryHref={plus ? links.pricingHref : links.registerHref}
       primaryLabel={plus ? 'Ver Plan Plus' : (gate.gateType === 'result_wall' || gate.gateType === 'explanation_locked' ? 'Registrarme' : 'Crear cuenta gratis')}
       secondaryHref={links.loginHref}
-      score={gate?.gateType === 'result_wall' ? {
-        correct: Number(stats?.correct) || 0,
-        failed: Number(stats?.failed) || 0,
-      } : null}
       showFreeNote={!plus}
       onClose={onClose}
       onPrimary={() => {

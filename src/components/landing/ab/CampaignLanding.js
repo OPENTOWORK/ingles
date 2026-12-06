@@ -72,7 +72,7 @@ function planPoints() {
 const FAQ = [
   {
     q: '¿Qué incluye el Plan Plus a 3,99 €?',
-    a: 'Training y Quiz con vidas ilimitadas, exámenes mensuales, Writing Correction, Speaking Correction, Dralo AI, Exam Strategies y seguimiento de progreso.',
+    a: 'Training con vidas ilimitadas, exámenes mensuales, Speaking Correction, corrección Writing avanzada, Tracking error, Exam Strategies y seguimiento de progreso.',
   },
   {
     q: '¿Hasta cuándo está disponible esta oferta?',

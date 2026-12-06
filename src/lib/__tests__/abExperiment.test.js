@@ -62,7 +62,7 @@ describe('ab experiment routes and attribution', () => {
     assert.match(CONDITION_SUMMARY, /3,99/);
     assert.match(CONDITION_SUMMARY, /31\/12\/2026/);
     assert.equal(AB_CTA_LABEL, 'Empezar con el Plan Plus');
-    assert.ok(PLUS_HIGHLIGHTS.some((item) => /Writing Correction/i.test(item)));
+    assert.ok(PLUS_HIGHLIGHTS.some((item) => /Tracking error/i.test(item)));
     assert.ok(CAMPAIGN_FAQ.some((item) => item.q.includes('tarjeta')));
   });
 

@@ -71,8 +71,8 @@ export function guestCanPractice({ hasSession, exam, part, module = 'ruoe', samp
 
 /**
  * Ventana al pulsar Check sin cuenta.
- * Dice cuántas están bien y cuántas fueron error, sin la clave.
- * Para ver las respuestas correctas hay que registrarse.
+ * No muestra aciertos ni errores: pide registro para ver las respuestas.
+ * correct/failed siguen en el objeto por si el cuerpo menciona preguntas sin responder.
  */
 export function guestResultWallCopy({ correct = 0, total = 0, failed = 0 } = {}) {
   const safeCorrect = Number.isFinite(Number(correct)) ? Number(correct) : 0;

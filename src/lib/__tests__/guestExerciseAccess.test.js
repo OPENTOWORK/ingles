@@ -65,22 +65,21 @@ test('sin cuenta, el resto de partes y tests lleva al registro; con cuenta, el t
   assert.equal(practiceLockDestination({ hasSession: true, isPlus: true }), null);
 });
 
-test('el muro dice cuántas están bien y cuántas fueron error, y pide registro para ver la clave', () => {
+test('el muro pide registro para ver la clave y no menciona aciertos ni errores', () => {
   const copy = guestResultWallCopy({ correct: 5, total: 8, failed: 3 });
   assert.equal(copy.title, 'Tu resultado');
-  assert.equal(copy.correct, 5);
-  assert.equal(copy.failed, 3);
   assert.match(copy.body, /Para ver las respuestas correctas, regístrate/);
+  assert.doesNotMatch(copy.body, /bien/);
+  assert.doesNotMatch(copy.body, /error/);
   assert.doesNotMatch(copy.body, /guardar/);
   assert.doesNotMatch(copy.body, /sin responder/);
   const perfect = guestResultWallCopy({ correct: 8, total: 8, failed: 0 });
-  assert.equal(perfect.correct, 8);
-  assert.equal(perfect.failed, 0);
   assert.match(perfect.body, /regístrate/);
   assert.doesNotMatch(perfect.body, /has fallado/);
+  assert.doesNotMatch(perfect.body, /\b8\b/);
   const blank = guestResultWallCopy({ correct: 1, total: 8, failed: 2 });
   assert.match(blank.body, /5 preguntas sin responder/);
-  assert.equal(guestResultWallCopy({ correct: 1, total: 2, failed: 1 }).failed, 1);
+  assert.doesNotMatch(blank.body, /está bien|fueron error|fue error/);
   assert.equal(guestGateCopy('exam_locked').title, 'Este test es de Plan Plus');
   assert.match(guestGateCopy('explanation_locked').body, /regístrate/);
 });

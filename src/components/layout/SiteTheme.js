@@ -28,25 +28,24 @@ const BATS_FLIGHT_MS = 10500;
 
 const FLAKE_ARM = 'M12 2v20M9 3.8l3 2.7 3-2.7M9 20.2l3-2.7 3 2.7';
 
+/** Nieve suave en bucle mientras el tema Navidad está activo en la home. */
 const FLAKES = [
-  { left: 3, size: 16, duration: 9, delay: 0, drift: 26 },
-  { left: 11, size: 11, duration: 11, delay: 1.6, drift: -18 },
-  { left: 18, size: 20, duration: 8.4, delay: 3.2, drift: 22 },
-  { left: 26, size: 12, duration: 10.5, delay: 0.8, drift: -24 },
-  { left: 34, size: 15, duration: 9.6, delay: 2.4, drift: 18 },
-  { left: 42, size: 10, duration: 12, delay: 4, drift: -14 },
-  { left: 49, size: 18, duration: 8.8, delay: 1.2, drift: 28 },
-  { left: 57, size: 12, duration: 10.8, delay: 3.6, drift: -20 },
-  { left: 64, size: 16, duration: 9.2, delay: 0.4, drift: 16 },
-  { left: 71, size: 11, duration: 11.5, delay: 2.8, drift: -26 },
-  { left: 78, size: 19, duration: 8.6, delay: 1.9, drift: 20 },
-  { left: 85, size: 13, duration: 10.2, delay: 4.4, drift: -16 },
-  { left: 91, size: 15, duration: 9.4, delay: 0.9, drift: 24 },
-  { left: 97, size: 10, duration: 11.8, delay: 3, drift: -22 },
+  { left: 2, size: 14, duration: 11, delay: 0, drift: 24, soft: true },
+  { left: 8, size: 10, duration: 13.5, delay: 1.4, drift: -16, soft: false },
+  { left: 14, size: 18, duration: 10.2, delay: 2.8, drift: 20, soft: true },
+  { left: 21, size: 11, duration: 12.4, delay: 0.6, drift: -22, soft: false },
+  { left: 28, size: 15, duration: 11.6, delay: 3.5, drift: 18, soft: true },
+  { left: 35, size: 9, duration: 14, delay: 1.1, drift: -12, soft: false },
+  { left: 42, size: 17, duration: 10.8, delay: 4.2, drift: 26, soft: true },
+  { left: 49, size: 12, duration: 12.8, delay: 2.2, drift: -20, soft: false },
+  { left: 56, size: 16, duration: 11.1, delay: 0.3, drift: 14, soft: true },
+  { left: 63, size: 10, duration: 13.2, delay: 3.1, drift: -24, soft: false },
+  { left: 70, size: 19, duration: 10.5, delay: 1.7, drift: 22, soft: true },
+  { left: 77, size: 12, duration: 12.1, delay: 4.6, drift: -15, soft: false },
+  { left: 84, size: 15, duration: 11.4, delay: 0.9, drift: 19, soft: true },
+  { left: 90, size: 9, duration: 13.8, delay: 2.5, drift: -18, soft: false },
+  { left: 96, size: 13, duration: 11.9, delay: 3.8, drift: 16, soft: true },
 ];
-
-/** Lo que tarda en caer el último copo. */
-const SNOW_FALL_MS = 16500;
 
 /** Una sola pasada por pestaña, y nada si el sistema pide reducir el movimiento. */
 function useOncePerTab(sessionKey, durationMs) {
@@ -94,15 +93,21 @@ function HalloweenBats() {
 }
 
 function ChristmasSnow() {
-  const falling = useOncePerTab('dralo-navidad-snow', SNOW_FALL_MS);
-  if (!falling) return null;
+  const [enabled, setEnabled] = useState(false);
+
+  useEffect(() => {
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    setEnabled(true);
+  }, []);
+
+  if (!enabled) return null;
 
   return (
     <div className="navidad-snow" aria-hidden="true">
-      {FLAKES.map(({ left, size, duration, delay, drift }) => (
+      {FLAKES.map(({ left, size, duration, delay, drift, soft }) => (
         <span
           key={left}
-          className="navidad-flake"
+          className={`navidad-flake${soft ? ' navidad-flake--soft' : ''}`}
           style={{
             left: `${left}%`,
             width: size,

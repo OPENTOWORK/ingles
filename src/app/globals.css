@@ -2421,11 +2421,21 @@ body.ruoe-answer-review-open .site-assistant-panel {
 }
 
 .dralo-tagline--footer {
+  display: inline-block;
   text-align: right;
   font-size: clamp(0.78rem, 1.1vw, 0.92rem);
   font-weight: 600;
   letter-spacing: 0.04em;
   line-height: 1.35;
+  padding: 0.28em 0.55em;
+  border-radius: 0.4em;
+  /* Dark→light chip: original Learn/Practise/Improve colors stay readable */
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, #fff 8%, #6a4be8) 0%,
+    color-mix(in srgb, #fff 35%, #6a4be8) 48%,
+    color-mix(in srgb, #fff 82%, #6a4be8) 100%
+  );
 }
 
 @media (max-width: 640px) {

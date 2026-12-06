@@ -6339,9 +6339,10 @@ button.exam-practice-level-strip__pill {
   .levels-exam-module-nav {
     flex-direction: column;
     align-items: stretch;
-    gap: 0.55rem;
+    gap: 0.65rem;
     min-width: 0;
     max-width: 100%;
+    box-sizing: border-box;
   }
 
   .levels-exam-module-nav--balanced,
@@ -6368,7 +6369,8 @@ button.exam-practice-level-strip__pill {
     width: 100%;
   }
 
-  .levels-exam-module-nav--centered-parts .levels-exam-module-nav__zone--forward {
+  .levels-exam-module-nav--centered-parts .levels-exam-module-nav__zone--forward,
+  .levels-exam-module-nav--balanced:not(.levels-exam-module-nav--with-check) .levels-exam-module-nav__zone--forward {
     display: none;
   }
 
@@ -6379,19 +6381,37 @@ button.exam-practice-level-strip__pill {
     min-width: 0;
     max-width: 100%;
     justify-self: stretch;
+    justify-content: stretch;
     flex-direction: column;
     align-items: stretch;
   }
 
-  .levels-exam-module-nav__exercise-pair,
-  .levels-exam-module-nav__part-pair,
-  .levels-exam-module-nav__next-exercise-wrap {
+  .levels-exam-module-nav__part-pair {
     display: flex;
     flex-direction: column;
     align-items: stretch;
     width: 100%;
     min-width: 0;
     max-width: 100%;
+    gap: 0.55rem;
+  }
+
+  /* Previous + Next side by side; Back stays full width above. */
+  .levels-exam-module-nav__exercise-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: stretch;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    gap: 0.55rem;
+  }
+
+  .levels-exam-module-nav__next-exercise-wrap {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    min-width: 0;
   }
 
   .levels-exam-module-nav__start,
@@ -6405,12 +6425,18 @@ button.exam-practice-level-strip__pill {
     margin-left: 0;
   }
 
-  .levels-exam-module-nav__btn {
-    width: fit-content;
+  .levels-exam-module-nav__btn,
+  .levels-exam-module-nav--skill[data-skill-theme] .levels-exam-module-nav__btn--back,
+  .levels-exam-module-nav--with-check .levels-exam-module-nav__btn--back,
+  .levels-exam-module-nav--with-check .levels-exam-module-nav__btn--check,
+  .levels-exam-module-nav--with-check .levels-exam-module-nav__btn--continue {
+    width: 100%;
     max-width: 100%;
-    align-self: center;
+    align-self: stretch;
+    justify-self: stretch;
     justify-content: center;
-    white-space: nowrap;
+    box-sizing: border-box;
+    white-space: normal;
     text-align: center;
   }
 
@@ -6433,13 +6459,6 @@ button.exam-practice-level-strip__pill {
     display: flex;
     flex-direction: column;
     align-items: stretch;
-  }
-
-  .levels-exam-module-nav--with-check .levels-exam-module-nav__btn--back,
-  .levels-exam-module-nav--with-check .levels-exam-module-nav__btn--check,
-  .levels-exam-module-nav--with-check .levels-exam-module-nav__btn--continue {
-    justify-self: center;
-    width: fit-content;
   }
 }
 

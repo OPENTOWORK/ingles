@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import PlanUpgradeModal from '@/components/subscriptions/PlanUpgradeModal';
 import TrainingGuestPrompt from '@/components/training/TrainingGuestPrompt';
+import { usePlanEntitlements } from '@/hooks/usePlanEntitlements';
 import {
   buildTrainingCatalog,
   groupTrainingLessons,
@@ -12,7 +14,7 @@ import {
   trainingExerciseRowLabel,
   visibleTrainingExercises,
 } from '@/lib/trainingCatalog';
-import { isTrainingFreeSample } from '@/lib/trainingGuestSample';
+import { canAccessTrainingCatalogExercise } from '@/lib/trainingPlanAccess';
 import styles from './TrainingCatalog.module.css';
 
 const CATALOG = buildTrainingCatalog();
@@ -33,12 +35,24 @@ function Chevron() {
 }
 
 export default function TrainingCatalog({ skillId = '', onOpenSkill, guest = false }) {
+  const { applyLimits, planSlug, loading: planLoading } = usePlanEntitlements();
   const requested = parseTrainingSkillQuery(skillId);
   const located = locateTrainingSkill(requested);
   const [groupId, setGroupId] = useState(located?.groupId || CATALOG.groups[0].id);
   const [openId, setOpenId] = useState(located?.skill?.skillId || null);
   const [openLessons, setOpenLessons] = useState({});
   const [prompt, setPrompt] = useState(null);
+  const [upgradeOpen, setUpgradeOpen] = useState(false);
+
+  const shouldCap =
+    guest || (!planLoading && applyLimits) || (planLoading && planSlug === 'free');
+
+  const exerciseOpen = (exercise) =>
+    canAccessTrainingCatalogExercise(exercise, {
+      guest,
+      applyLimits: shouldCap,
+      planSlug,
+    });
 
   useEffect(() => {
     const next = locateTrainingSkill(requested);
@@ -146,20 +160,34 @@ export default function TrainingCatalog({ skillId = '', onOpenSkill, guest = fal
                                 <Chevron />
                               </button>
                               {lessonOpen ? lesson.exercises.map((exercise) => {
-                                const sample = isTrainingFreeSample(skill.skillId, exercise.exerciseId);
+                                const allowed = exerciseOpen(exercise);
                                 const label = (
                                   <>
                                     <span>{trainingExerciseRowLabel(exercise)}</span>
-                                    {sample ? <span className={styles.free}>Try for free</span> : null}
+                                    {!allowed && !guest ? (
+                                      <span className={styles.free}>Plus</span>
+                                    ) : null}
                                   </>
                                 );
-                                if (guest && !sample) {
+                                if (!allowed) {
+                                  if (guest) {
+                                    return (
+                                      <button
+                                        key={exercise.exerciseId}
+                                        type="button"
+                                        className={styles.resource}
+                                        onClick={() => setPrompt({ destination: exercise.href })}
+                                      >
+                                        {label}
+                                      </button>
+                                    );
+                                  }
                                   return (
                                     <button
                                       key={exercise.exerciseId}
                                       type="button"
                                       className={styles.resource}
-                                      onClick={() => setPrompt({ destination: exercise.href })}
+                                      onClick={() => setUpgradeOpen(true)}
                                     >
                                       {label}
                                     </button>
@@ -190,6 +218,13 @@ export default function TrainingCatalog({ skillId = '', onOpenSkill, guest = fal
         reason="locked"
         destination={prompt?.destination || '/training/'}
         onClose={() => setPrompt(null)}
+      />
+      <PlanUpgradeModal
+        open={upgradeOpen}
+        onClose={() => setUpgradeOpen(false)}
+        variant="paid_place"
+        lang="es"
+        message="Este ejercicio de Training está incluido en el plan Plus. Con el plan gratuito no puedes entrar."
       />
     </div>
   );

@@ -26,7 +26,7 @@ export default function HomePricingTeaser() {
           Planes para cada etapa
         </h2>
         <p className={styles.desc}>
-          Empieza gratis o elige Plus, con exámenes, correcciones y Dralo AI incluidos.
+          Empieza gratis o elige Plus, con exámenes, correcciones y Tracking error incluidos.
         </p>
       </div>
 
