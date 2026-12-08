@@ -525,7 +525,7 @@ function B2ReadingExamsPageInner({
     hideFeedback,
     answersRevealed: readingSession.answersRevealed,
     skillPracticeMode: isSkillPracticeSession,
-    instantFeedback: false,
+    instantFeedback: readingSession.instantFeedback,
   });
 
   const tabPartsData = useMemo(() => {
@@ -2739,7 +2739,7 @@ function B2ReadingExamsPageInner({
     skillPracticeMode: isSkillPracticeSession,
     hideFeedback,
     answersRevealed: readingSession.answersRevealed,
-    instantFeedback: false,
+    instantFeedback: readingSession.instantFeedback,
   }) && (
     <button
       type="button"
@@ -3256,7 +3256,7 @@ function B2ReadingExamsPageInner({
           skillPracticeMode: isSkillPracticeSession,
           hideFeedback,
           answersRevealed: readingSession.answersRevealed,
-          instantFeedback: false,
+          instantFeedback: readingSession.instantFeedback,
         })}
         onCheckAnswers={handleCheckAllAnswers}
         checkAnswersDisabled={!hasCheckableAnswers}
@@ -3329,7 +3329,7 @@ function B2ReadingExamsPageInner({
 export default function ExamReadingPracticeClient(props) {
   return (
     <Suspense fallback={<RuoePracticeSkeleton />}>
-      <ReadingPracticeSessionProvider defaultInstantFeedback={false}>
+      <ReadingPracticeSessionProvider defaultInstantFeedback>
         <B2ReadingExamsPageInner {...props} />
       </ReadingPracticeSessionProvider>
     </Suspense>

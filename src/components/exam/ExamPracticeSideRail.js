@@ -14,6 +14,7 @@ export default function ExamPracticeSideRail({
   progress = null,
   tools = null,
   dictionary = null,
+  instantFeedback = null,
   finishNotice = null,
 }) {
   const { compactToolbar, portSideRailToToolbar, menuHeaderTools, menuTimerTools, menuExerciseStars, lang } = useExamPracticeSidebarSlots();
@@ -24,6 +25,7 @@ export default function ExamPracticeSideRail({
     return (
       <ExamPracticeSideColumnAnchor>
         <div className="practice-compact-actions">
+          {instantFeedback}
           {leading}
           {topRail}
           {strategy}

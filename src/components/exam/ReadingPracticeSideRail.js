@@ -1,6 +1,7 @@
 'use client';
 
 import ExamPracticeSideRail from '@/components/exam/ExamPracticeSideRail';
+import ReadingInstantFeedbackToggle from '@/components/exam/ReadingInstantFeedbackToggle';
 import B2ReadingStrategyPanel from '@/components/b2/B2ReadingStrategyPanel';
 import ReadingPracticeProgressPanel from '@/components/exam/ReadingPracticeProgressPanel';
 import ReadingPracticeToolsPanel from '@/components/exam/ReadingPracticeToolsPanel';
@@ -79,6 +80,7 @@ export default function ReadingPracticeSideRail({
       }
       tools={hideTools ? null : <ReadingPracticeToolsPanel lang={lang} />}
       dictionary={hideTools ? null : <ReadingPracticeDictionary lang={lang} />}
+      instantFeedback={hideTools ? null : <ReadingInstantFeedbackToggle lang={lang} />}
       finishNotice={finishNotice}
     />
   );

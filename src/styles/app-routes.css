@@ -22376,6 +22376,7 @@ body.reading-night-mode .levels-b2-practice--compact-toolbar[data-skill-theme] .
 .levels-b2-practice--compact-toolbar .practice-paper-level { font-size: 12px; font-weight: 600; }
 .levels-b2-practice--compact-toolbar .practice-change-part,
 .levels-b2-practice--compact-toolbar .practice-more-tools > summary,
+.levels-b2-practice--compact-toolbar .practice-instant-feedback,
 .levels-b2-practice--compact-toolbar .practice-compact-actions .exam-notes-popover__trigger,
 .levels-b2-practice--compact-toolbar .practice-compact-actions > .exam-practice-rail-disclosure > button {
   display: inline-flex;
@@ -22402,6 +22403,8 @@ body.reading-night-mode .levels-b2-practice--compact-toolbar[data-skill-theme] .
 
 .levels-b2-practice--compact-toolbar[data-skill-theme] .practice-change-part:hover,
 .levels-b2-practice--compact-toolbar[data-skill-theme] .practice-more-tools > summary:hover,
+.levels-b2-practice--compact-toolbar[data-skill-theme] .practice-instant-feedback:hover,
+.levels-b2-practice--compact-toolbar[data-skill-theme] .practice-instant-feedback:hover strong,
 .levels-b2-practice--compact-toolbar[data-skill-theme] .practice-compact-actions .exam-notes-popover__trigger:hover,
 .levels-b2-practice--compact-toolbar[data-skill-theme] .practice-compact-actions > .exam-practice-rail-disclosure > button:hover {
   background: var(--skill-btn-hover);
@@ -22475,6 +22478,7 @@ body.reading-night-mode .practice-simple-timer__play { background: #c4b5fd; colo
 body.reading-night-mode .levels-b2-practice--compact-toolbar[data-skill-theme] .levels-b2-practice__category-icon,
 body.reading-night-mode .levels-b2-practice--compact-toolbar .practice-change-part,
 body.reading-night-mode .levels-b2-practice--compact-toolbar .practice-more-tools > summary,
+body.reading-night-mode .levels-b2-practice--compact-toolbar .practice-instant-feedback,
 body.reading-night-mode .levels-b2-practice--compact-toolbar .practice-compact-actions .exam-notes-popover__trigger,
 body.reading-night-mode .levels-b2-practice--compact-toolbar .practice-compact-actions > .exam-practice-rail-disclosure > button,
 body.reading-night-mode .practice-timer-menu-actions > button {

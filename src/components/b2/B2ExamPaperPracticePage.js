@@ -828,10 +828,14 @@ function B2ExamPaperPracticePageInner({
       />
     ) : null;
   const readingSession = useReadingPracticeSession();
+  const listeningInstantFeedback =
+    (skillRoute === 'exam-listening' || skillRoute === 'listening') &&
+    readingSession.instantFeedback;
   const hideFeedbackResolved = resolvePracticeHideFeedback({
     hideFeedback,
     answersRevealed: readingSession.answersRevealed,
     skillPracticeMode: isSkillPracticeSession,
+    instantFeedback: listeningInstantFeedback,
   });
   const examModeParam = searchParams.get('examMode');
   /** Strict listening audio only in full exam simulation / review — not skill practice. */
@@ -3458,6 +3462,7 @@ function B2ExamPaperPracticePageInner({
         skillPracticeMode: isSkillPracticeSession,
         hideFeedback,
         answersRevealed: readingSession.answersRevealed,
+        instantFeedback: listeningInstantFeedback,
       })}
       onCheckAnswers={handleCheckAllAnswers}
       checkAnswersDisabled={!hasCheckableAnswers}
@@ -4405,6 +4410,7 @@ function B2ExamPaperPracticePageInner({
               </div>
               {showPracticeSideRail ? (
                 <ExamPracticeSessionSideRail
+                  showInstantFeedback={skillRoute === 'exam-listening' || skillRoute === 'listening'}
                   topRail={
                     <ExamPracticeSideRailTop
                       studyNotes={

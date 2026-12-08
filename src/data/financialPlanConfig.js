@@ -814,7 +814,7 @@ export const PLAN_COMPARISON_ROWS = [
     id: 'writing-correction',
     label: 'Writing Correction',
     type: 'text',
-    values: { free: '1/mes', premium: false, pro: false },
+    values: { free: '1/mes', premium: true, pro: true },
   },
   {
     id: 'speaking-correction',
