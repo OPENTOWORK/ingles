@@ -64,11 +64,27 @@ workflows:
       - name: Firma
         script: |
           set -euo pipefail
+          # Tras añadir Sign in with Apple hace falta un perfil App Store nuevo
+          # que incluya com.apple.developer.applesignin (el antiguo queda inválido).
+          keychain initialize
+          app-store-connect fetch-signing-files "$BUNDLE_ID" \
+            --platform IOS \
+            --type IOS_APP_STORE \
+            --create
           xcode-project use-profiles --archive-method app-store
       - name: IPA
         script: |
           set -euo pipefail
-          xcode-project build-ipa --project "$XCODE_PROJECT" --scheme "$XCODE_SCHEME"
+          if ! xcode-project build-ipa --project "$XCODE_PROJECT" --scheme "$XCODE_SCHEME"; then
+            echo "=== Cola del log de xcodebuild ==="
+            ls -la /tmp/xcodebuild_logs/ 2>/dev/null || true
+            for f in /tmp/xcodebuild_logs/*.log; do
+              [ -f "$f" ] || continue
+              echo "--- $f ---"
+              tail -n 120 "$f" || true
+            done
+            exit 65
+          fi
     artifacts:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log

@@ -105,6 +105,6 @@ public class DraloAppleAuthPlugin: CAPPlugin, CAPBridgedPlugin, ASAuthorizationC
             return
         }
 
-        call.reject("No se pudo completar el acceso con Apple.", "failed", error)
+        call.reject("No se pudo completar el acceso con Apple.", "failed")
     }
 }
