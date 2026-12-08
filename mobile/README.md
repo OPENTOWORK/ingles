@@ -51,3 +51,20 @@ Speaking usa el micrófono. La ficha de la tienda debe decirlo. El avatar del pe
 ## Login con Google
 
 El correo y la contraseña funcionan igual que en la web. El botón de Google a veces lo bloquea el propio Google dentro de una app, porque no quiere el inicio de sesión en un WebView. Si pasa, el acceso con correo sigue siendo el de la web.
+
+## Continuar con Apple (solo app iOS)
+
+En iPhone e iPad, login y registro muestran **Continuar con Apple** junto a Google. Android, la web y Safari en iPhone no lo ven.
+
+La app usa Sign in with Apple nativo (`DraloAppleAuthPlugin`) y Supabase `signInWithIdToken` (`provider: 'apple'`). Con «Ocultar mi correo» Apple da un relay (`…@privaterelay.appleid.com`); el `sub` del token identifica la misma cuenta al volver a entrar.
+
+### Pasos manuales que faltan fuera del repo
+
+1. **Apple Developer** → Identifiers → App ID `es.dralo.academy` → activa **Sign in with Apple** → Save.
+2. Regenera el **perfil de distribución App Store** (o deja que Codemagic vuelva a emitir perfiles con la capacidad).
+3. **Supabase** → Authentication → Providers → **Apple**:
+   - Enabled
+   - Client IDs: `es.dralo.academy` (Bundle ID nativo; sin Services ID si solo es app iOS)
+   - Secret Key / Key ID / Team ID según el asistente de Supabase (JWT de Apple)
+4. **Codemagic**: lanza el workflow **Dralo iOS** en la rama `mobile/ios-android`. El número de build iOS arranca como mínimo en **7**.
+5. En TestFlight, prueba en un **iPad Air 11"** (y un iPhone): primer acceso (con Hide My Email), cerrar sesión, segundo acceso a la misma cuenta.

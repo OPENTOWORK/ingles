@@ -15,7 +15,9 @@ import { clearLogoutPending } from '@/utils/logout';
 import toast from 'react-hot-toast';
 import SiteMascot from '@/components/SiteMascot';
 import PasswordInput from '@/components/PasswordInput';
+import AppleIdentityButton from '@/components/auth/AppleIdentityButton';
 import GoogleIdentityButton from '@/components/auth/GoogleIdentityButton';
+import { appleSignInFullName } from '@/lib/nativeAppleAuth';
 import { readAttributionFromSearch } from '@/lib/abExperiment';
 import { trackRegistrationStart } from '@/lib/abExperimentTrack';
 import { landingFont } from '@/components/home/landing/landingFont';
@@ -285,6 +287,26 @@ function LoginPageInner() {
     }
   };
 
+  const finishSocialLogin = async (data, provider) => {
+    const result = await completeSignIn(data);
+    if (!result.ok) {
+      console.error('completeSignIn failed:', result.reason, result.error);
+      reportLoginAttempt({
+        email: data?.user?.email || '',
+        code: 'session_not_saved',
+        provider,
+      });
+      toast.error('No se pudo guardar la sesión. Inténtalo de nuevo.');
+      return false;
+    }
+
+    toast.success('Inicio de sesión exitoso');
+    void ensureAppUserProfile().catch(() => {});
+    const path = await resolvePostLoginPath(result.user, searchParams);
+    router.replace(path);
+    return true;
+  };
+
   const handleGoogleIdToken = async ({ credential, nonce }) => {
     if (!credential || googleLoading) return;
     setGoogleLoading(true);
@@ -306,25 +328,48 @@ function LoginPageInner() {
       return;
     }
 
-    const result = await completeSignIn(data);
     toast.dismiss(loadingToast);
     setGoogleLoading(false);
+    await finishSocialLogin(data, 'google');
+  };
 
-    if (!result.ok) {
-      console.error('completeSignIn failed:', result.reason, result.error);
-      reportLoginAttempt({
-        email: data?.user?.email || '',
-        code: 'session_not_saved',
-        provider: 'google',
-      });
-      toast.error('No se pudo guardar la sesión. Inténtalo de nuevo.');
+  const handleAppleCredential = async ({ identityToken, nonce, givenName, familyName }) => {
+    if (!identityToken || googleLoading) return;
+    setGoogleLoading(true);
+    const loadingToast = toast.loading('Iniciando sesión con Apple...');
+    clearLogoutPending();
+
+    const { data, error } = await supabase.auth.signInWithIdToken({
+      provider: 'apple',
+      token: identityToken,
+      nonce,
+    });
+
+    if (error) {
+      toast.dismiss(loadingToast);
+      setGoogleLoading(false);
+      console.error('[login] apple id token', error);
+      reportLoginAttempt({ code: 'oauth_failed', provider: 'apple' });
+      toast.error('No se pudo iniciar sesión con Apple. Inténtalo de nuevo.');
       return;
     }
 
-    toast.success('Inicio de sesión exitoso');
-    void ensureAppUserProfile().catch(() => {});
-    const path = await resolvePostLoginPath(result.user, searchParams);
-    router.replace(path);
+    const fullName = appleSignInFullName({ givenName, familyName });
+    if (fullName) {
+      void supabase.auth
+        .updateUser({
+          data: {
+            full_name: fullName,
+            given_name: givenName || undefined,
+            family_name: familyName || undefined,
+          },
+        })
+        .catch(() => {});
+    }
+
+    toast.dismiss(loadingToast);
+    setGoogleLoading(false);
+    await finishSocialLogin(data, 'apple');
   };
 
   return (
@@ -412,12 +457,21 @@ function LoginPageInner() {
         <span>o</span>
       </p>
 
-      <GoogleIdentityButton
-        key={googleRetry}
-        disabled={googleLoading}
-        onCredential={handleGoogleIdToken}
-        onUnavailable={() => setGoogleUnavailable(true)}
-      />
+      <div className="login-page__social">
+        <AppleIdentityButton
+          disabled={googleLoading}
+          onCredential={handleAppleCredential}
+          onUnavailable={() => {
+            toast.error('No se pudo abrir el acceso con Apple. Inténtalo de nuevo.');
+          }}
+        />
+        <GoogleIdentityButton
+          key={googleRetry}
+          disabled={googleLoading}
+          onCredential={handleGoogleIdToken}
+          onUnavailable={() => setGoogleUnavailable(true)}
+        />
+      </div>
       {googleUnavailable ? (
         <p className="login-page__google-note">
           No se ha podido cargar Google.{' '}

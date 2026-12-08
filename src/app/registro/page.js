@@ -12,15 +12,18 @@ import {
 import { mapSignupErrorMessage } from '@/utils/authSignupErrors';
 import SiteMascot from '@/components/SiteMascot';
 import PasswordInput from '@/components/PasswordInput';
+import AppleIdentityButton from '@/components/auth/AppleIdentityButton';
 import GoogleIdentityButton from '@/components/auth/GoogleIdentityButton';
 import { FORM_LEGAL_SNIPPETS } from '@/lib/legal/legalDocuments';
 import { detectClientDeviceType } from '@/lib/clientDeviceType';
+import { appleSignInFullName } from '@/lib/nativeAppleAuth';
 import { readAttributionFromSearch } from '@/lib/abExperiment';
 import { PRO_LAUNCH_COPY } from '@/lib/proLaunchOffer.rules';
 import { trackRegistrationComplete, trackRegistrationStart } from '@/lib/abExperimentTrack';
 import { trackSignUp } from '@/lib/signupTracking';
 import { readStoredVisitorId } from '@/lib/visitorPresence';
 import { reportLoginAttempt } from '@/utils/reportLoginAttempt';
+import { completeSignIn } from '@/utils/completeSignIn';
 import { ensureAppUserProfile } from '@/utils/ensureAppUserProfile';
 import { clearLogoutPending } from '@/utils/logout';
 import { landingFont } from '@/components/home/landing/landingFont';
@@ -305,7 +308,7 @@ export default function RegistroPage() {
     }
   };
 
-  const enterAfterGoogle = async (user) => {
+  const enterAfterSocial = async (user, method) => {
     const cachedRole = peekCachedRoleName(user?.id);
     const rolePath = cachedRole
       ? getRedirectPathByRoleName(cachedRole)
@@ -316,10 +319,29 @@ export default function RegistroPage() {
     const createdMs = Date.parse(user?.created_at || '');
     if (Number.isFinite(createdMs) && Date.now() - createdMs < 3 * 60 * 1000) {
       trackRegistrationComplete();
-      trackSignUp({ method: 'google', userId: user?.id });
+      trackSignUp({ method, userId: user?.id });
     }
     await persistMarketingConsent(user?.id, user?.email, acceptedMarketing);
     router.replace(path);
+  };
+
+  const finishSocialSignUp = async (data, provider) => {
+    const result = await completeSignIn(data);
+    if (!result.ok) {
+      console.error('completeSignIn failed:', result.reason, result.error);
+      reportLoginAttempt({
+        email: data?.user?.email || '',
+        code: 'session_not_saved',
+        provider,
+      });
+      toast.error('No se pudo guardar la sesión. Inténtalo de nuevo.');
+      return false;
+    }
+
+    toast.success('Cuenta lista');
+    void ensureAppUserProfile().catch(() => {});
+    await enterAfterSocial(result.user, provider);
+    return true;
   };
 
   const handleGoogleIdToken = async ({ credential, nonce }) => {
@@ -343,24 +365,48 @@ export default function RegistroPage() {
       return;
     }
 
-    const result = await completeSignIn(data);
     toast.dismiss(loadingToast);
     setGoogleLoading(false);
+    await finishSocialSignUp(data, 'google');
+  };
 
-    if (!result.ok) {
-      console.error('completeSignIn failed:', result.reason, result.error);
-      reportLoginAttempt({
-        email: data?.user?.email || '',
-        code: 'session_not_saved',
-        provider: 'google',
-      });
-      toast.error('No se pudo guardar la sesión. Inténtalo de nuevo.');
+  const handleAppleCredential = async ({ identityToken, nonce, givenName, familyName }) => {
+    if (!identityToken || googleLoading) return;
+    setGoogleLoading(true);
+    const loadingToast = toast.loading('Creando cuenta con Apple...');
+    clearLogoutPending();
+
+    const { data, error } = await supabase.auth.signInWithIdToken({
+      provider: 'apple',
+      token: identityToken,
+      nonce,
+    });
+
+    if (error) {
+      toast.dismiss(loadingToast);
+      setGoogleLoading(false);
+      console.error('[registro] apple id token', error);
+      reportLoginAttempt({ code: 'oauth_failed', provider: 'apple' });
+      toast.error('No se pudo continuar con Apple. Inténtalo de nuevo.');
       return;
     }
 
-    toast.success('Cuenta lista');
-    void ensureAppUserProfile().catch(() => {});
-    await enterAfterGoogle(result.user);
+    const fullName = appleSignInFullName({ givenName, familyName });
+    if (fullName) {
+      void supabase.auth
+        .updateUser({
+          data: {
+            full_name: fullName,
+            given_name: givenName || undefined,
+            family_name: familyName || undefined,
+          },
+        })
+        .catch(() => {});
+    }
+
+    toast.dismiss(loadingToast);
+    setGoogleLoading(false);
+    await finishSocialSignUp(data, 'apple');
   };
 
   return (
@@ -445,7 +491,14 @@ export default function RegistroPage() {
           <span>o</span>
         </p>
 
-        <div className="login-page__google-slot">
+        <div className="login-page__google-slot login-page__social">
+          <AppleIdentityButton
+            disabled={googleLoading}
+            onCredential={handleAppleCredential}
+            onUnavailable={() => {
+              toast.error('No se pudo abrir el acceso con Apple. Inténtalo de nuevo.');
+            }}
+          />
           <GoogleIdentityButton
             key={googleRetry}
             disabled={googleLoading}

@@ -1,6 +1,8 @@
 # Subidas de la app Dralo (es.dralo.academy), versión de tienda 1.0.1.
 # La app abre https://www.dralo.es. En la UI de Codemagic hace falta:
 #   - iOS: integración de App Store Connect llamada "dralo"
+#   - iOS: el App ID es.dralo.academy debe tener Sign in with Apple; regenera
+#     el perfil de distribución App Store en Codemagic tras activar la capacidad
 #   - Android: code signing "dralo_upload" (android/app/dralo-upload.keystore)
 #   - Android: grupo "google_play" con GOOGLE_PLAY_SERVICE_ACCOUNT_CREDENTIALS
 # Xcode va fijado en 26.6: Capacitor 8 exige 26 o más, y "latest" (27.x) rompe el archive.
@@ -45,7 +47,7 @@ workflows:
           fi
           NEXT=$(( ${LATEST:-0} + 1 ))
           if [ "$NEXT" -lt "${BUILD_NUMBER:-1}" ]; then NEXT="${BUILD_NUMBER:-1}"; fi
-          if [ "$NEXT" -lt 2 ]; then NEXT=2; fi
+          if [ "$NEXT" -lt 7 ]; then NEXT=7; fi
           export IOS_BUILD_NUMBER="$NEXT"
           python3 - <<'PY'
           import os, re, pathlib
