@@ -62,7 +62,7 @@ La app usa Sign in with Apple nativo (`DraloAppleAuthPlugin`) y Supabase `signIn
 
 1. **Apple Developer** → Identifiers → App ID `es.dralo.academy` → activa **Sign in with Apple** → Save.  
    Sin esto, Codemagic falla al archivar (exit 65): el entitlement del repo no coincide con el perfil.
-2. El workflow **Firma** regenera el perfil App Store con `fetch-signing-files --create`. Si usas perfiles subidos a mano en Codemagic, bórralos o vuelve a fetch/upload tras el paso 1.
+2. **Perfil App Store**: en Apple Developer regenera el perfil de distribución de `es.dralo.academy`, o en Codemagic → Team settings → Code signing identities → iOS provisioning profiles → **Fetch profiles** / vuelve a subir el perfil nuevo. El perfil antiguo no incluye `com.apple.developer.applesignin`.
 3. **Supabase** → Authentication → Providers → **Apple**:
    - Enabled
    - Client IDs: `es.dralo.academy` (Bundle ID nativo; sin Services ID si solo es app iOS)
