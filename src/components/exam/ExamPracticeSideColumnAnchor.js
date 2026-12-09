@@ -9,7 +9,7 @@ import { useExamPracticeSidebarSlots } from '@/context/ExamPracticeSidebarSlotsC
  * En modo columna lateral: render normal en el grid.
  */
 export default function ExamPracticeSideColumnAnchor({ children }) {
-  const { sideRailMountRef, portSideRailToToolbar, sideRailToolbarMounted } =
+  const { sideRailMountRef, portSideRailToToolbar, sideRailToolbarMounted, phoneToolsMenu } =
     useExamPracticeSidebarSlots();
   const [mountNode, setMountNode] = useState(null);
 
@@ -19,7 +19,7 @@ export default function ExamPracticeSideColumnAnchor({ children }) {
       return;
     }
     setMountNode(sideRailMountRef?.current ?? null);
-  }, [portSideRailToToolbar, sideRailToolbarMounted, sideRailMountRef]);
+  }, [portSideRailToToolbar, sideRailToolbarMounted, sideRailMountRef, phoneToolsMenu]);
 
   if (!portSideRailToToolbar) {
     return children;

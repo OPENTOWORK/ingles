@@ -6,6 +6,7 @@ import { getRedirectPathByUserId, getRedirectPathByRoleName, peekCachedRoleName 
 import {
   destinationAfterLogin,
   isPhoneViewport,
+  isSiteReviewNext,
   markOpenMainMenuAfterLogin,
 } from '@/utils/postAuthNavigation';
 import { completeSignIn } from '@/utils/completeSignIn';
@@ -20,7 +21,12 @@ import { readAttributionFromSearch } from '@/lib/abExperiment';
 import { trackRegistrationStart } from '@/lib/abExperimentTrack';
 import { landingFont } from '@/components/home/landing/landingFont';
 import { claimRememberedCheckout } from '@/lib/stripe/guestCheckout';
-import { readRememberedLoginNext, rememberLoginNext, sanitizeLoginNext } from '@/lib/loginNext';
+import {
+  clearRememberedLoginNext,
+  readRememberedLoginNext,
+  rememberLoginNext,
+  sanitizeLoginNext,
+} from '@/lib/loginNext';
 import {
   DRALO_APP_DROP_PARAM,
   appSessionShouldPersist,
@@ -93,23 +99,29 @@ function withTimeout(promise, ms, fallback) {
 async function resolvePostLoginPath(user, searchParams) {
   const nextPath = getSafeNextPath(searchParams);
   const phone = isPhoneViewport();
-
   const app = isDraloAppSurface();
-  let path;
-  if (nextPath) {
-    path = destinationAfterLogin({ nextPath, phone, app });
-  } else {
+  const reviewNext = isSiteReviewNext(nextPath);
+
+  let rolePath;
+  if (!nextPath || reviewNext) {
     const cachedRole = peekCachedRoleName(user.id);
-    const rolePath = cachedRole
+    rolePath = cachedRole
       ? getRedirectPathByRoleName(cachedRole)
       : await withTimeout(
           getRedirectPathByUserId(user.id, user.email),
           2500,
           getRedirectPathByRoleName('student'),
         );
-    path = destinationAfterLogin({ rolePath, phone, app });
   }
 
+  const path = destinationAfterLogin({
+    nextPath: nextPath || undefined,
+    rolePath,
+    phone,
+    app,
+  });
+
+  if (reviewNext && !isSiteReviewNext(path)) clearRememberedLoginNext();
   if (path === '/' && phone) markOpenMainMenuAfterLogin();
   return app ? withAppPreviewSearch(path) : path;
 }
@@ -206,10 +218,6 @@ function LoginPageInner() {
       }
       const { data: { session } } = await supabase.auth.getSession();
       if (cancelled || !session?.user) return;
-      if (inApp && !getSafeNextPath(searchParams)) {
-        window.location.assign(withAppPreviewSearch('/'));
-        return;
-      }
       const path = await withTimeout(
         resolvePostLoginPath(session.user, searchParams),
         3000,

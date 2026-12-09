@@ -7,6 +7,7 @@ import { useExamStarGatingBypass } from '@/hooks/useExamStarGatingBypass';
 import { usePlanEntitlements } from '@/hooks/usePlanEntitlements';
 import { useExamSlotPlanGating } from '@/hooks/useExamSlotPlanGating';
 import { clampB2ExamSlot } from '@/utils/b2ResolveExam';
+import { getSessionUserId } from '@/utils/levelsEstadisticas';
 import { getNivelesLevelHub } from '@/data/nivelesLevelHub';
 import { getExamSkillSectionTitle } from '@/data/levelExamPartMap';
 
@@ -53,7 +54,7 @@ function hasLoadedSkillProgress(progressBySlot = {}) {
 }
 
 /**
- * Skill practice: open the selected part and resume at the first exercise with zero stars.
+ * Skill practice: open the selected part and resume at the next test that is not passed.
  */
 export function useSkillPartFirstNavigation({
   enabled = true,
@@ -88,16 +89,13 @@ export function useSkillPartFirstNavigation({
     return bootstrapped ? partMin : null;
   });
   const partBootstrapRef = useRef(Boolean(bootstrapped));
-  const slotBootstrapRef = useRef(Boolean(bootstrapped));
+  const resumeAppliedForPartRef = useRef(null);
+  const freshPartEntryRef = useRef(false);
   const [progressReadyForResume, setProgressReadyForResume] = useState(false);
   const [resumeProgressBySlot, setResumeProgressBySlot] = useState(null);
-  const lastResolvedSlotRef = useRef(null);
+  const [entrySlotReady, setEntrySlotReady] = useState(false);
 
   const active = enabled && !searchParams.get('examMode');
-  const hasExplicitExamQuery = useMemo(() => {
-    const qExam = searchParams.get('examen');
-    return Boolean(qExam && Number.isFinite(Number(qExam)) && Number(qExam) > 0);
-  }, [searchParams]);
 
   const examenCatalogKey = useMemo(
     () =>
@@ -138,12 +136,9 @@ export function useSkillPartFirstNavigation({
     if (!active) {
       setProgressReadyForResume(false);
       setResumeProgressBySlot(null);
-      slotBootstrapRef.current = false;
-      lastResolvedSlotRef.current = null;
-      return;
-    }
-    if (hasExplicitExamQuery) {
-      setProgressReadyForResume(true);
+      setEntrySlotReady(false);
+      resumeAppliedForPartRef.current = null;
+      freshPartEntryRef.current = false;
       return;
     }
     if (!examenCatalogKey) return;
@@ -158,10 +153,23 @@ export function useSkillPartFirstNavigation({
     (async () => {
       try {
         const bySlot = await onRefreshProgress?.();
-        if (!cancelled) {
-          setResumeProgressBySlot(bySlot && typeof bySlot === 'object' ? bySlot : {});
+        if (cancelled) return;
+        let loaded = bySlot && typeof bySlot === 'object' ? bySlot : {};
+        // {} means the session or catalog was not ready yet.
+        if (Object.keys(loaded).length === 0) {
+          const uid = await getSessionUserId();
+          if (cancelled) return;
+          if (uid) {
+            const again = await onRefreshProgress?.();
+            if (cancelled) return;
+            loaded = again && typeof again === 'object' ? again : {};
+          }
         }
-      } finally {
+        if (Object.keys(loaded).length === 0 && (await getSessionUserId())) return;
+        if (cancelled) return;
+        setResumeProgressBySlot(loaded);
+        setProgressReadyForResume(true);
+      } catch {
         if (!cancelled) setProgressReadyForResume(true);
       }
     })();
@@ -169,7 +177,7 @@ export function useSkillPartFirstNavigation({
     return () => {
       cancelled = true;
     };
-  }, [active, hasExplicitExamQuery, examenCatalogKey, onRefreshProgress, progressBySlot]);
+  }, [active, examenCatalogKey, onRefreshProgress, progressBySlot]);
 
   useEffect(() => {
     if (!active || !selectedPartNumber || !progressReadyForResume) return;
@@ -179,25 +187,15 @@ export function useSkillPartFirstNavigation({
       qExam && Number.isFinite(Number(qExam)) ? clampB2ExamSlot(qExam) : null;
     const currentSlot = Number(examSlot);
     const progressForResume = resumeProgressBySlot ?? progressBySlot;
+    const resumeAlreadyApplied = resumeAppliedForPartRef.current === selectedPartNumber;
 
-    if (explicitSlot && currentSlot === explicitSlot && examPracticeOpen) {
-      lastResolvedSlotRef.current = `${selectedPartNumber}:${explicitSlot}`;
-      slotBootstrapRef.current = true;
-      return;
-    }
+    // After the first open of this part, Previous / Next and the test menu own the slot.
+    if (resumeAlreadyApplied && examPracticeOpen && currentSlot >= 1) return;
 
-    // After the first open, Previous / Next own the slot. Do not snap back
-    // to the first test without stars.
-    if (slotBootstrapRef.current && examPracticeOpen && currentSlot >= 1) {
-      lastResolvedSlotRef.current = `${selectedPartNumber}:${currentSlot}`;
-      return;
-    }
-
-    const requestedSlot = slotBootstrapRef.current
-      ? currentSlot
-      : hasExplicitExamQuery
-        ? Number(qExam)
-        : null;
+    const openingAnotherPart = freshPartEntryRef.current;
+    freshPartEntryRef.current = false;
+    // Test 1 in the URL is the automatic default. A later test is a direct link.
+    const requestedSlot = openingAnotherPart ? null : explicitSlot > 1 ? explicitSlot : null;
     const allowedSlot = resolveSkillPracticeExamSlot(
       progressForResume,
       selectedPartNumber,
@@ -206,25 +204,13 @@ export function useSkillPartFirstNavigation({
       slotUnlockOptions,
     );
 
-    const resolutionKey = `${selectedPartNumber}:${allowedSlot}`;
-    if (lastResolvedSlotRef.current === resolutionKey && currentSlot === allowedSlot && examPracticeOpen) {
-      if (!slotBootstrapRef.current) slotBootstrapRef.current = true;
-      return;
-    }
-
-    if (!slotBootstrapRef.current || currentSlot !== allowedSlot || !examPracticeOpen) {
-      if (lastResolvedSlotRef.current !== resolutionKey || currentSlot !== allowedSlot) {
-        lastResolvedSlotRef.current = resolutionKey;
-        planGating.wrapSelectHandler(onSelectExam)(allowedSlot);
-      }
-    }
-
-    slotBootstrapRef.current = true;
+    resumeAppliedForPartRef.current = selectedPartNumber;
+    if (currentSlot !== allowedSlot || !examPracticeOpen) onSelectExam(allowedSlot);
+    setEntrySlotReady(true);
   }, [
     active,
     selectedPartNumber,
     progressReadyForResume,
-    hasExplicitExamQuery,
     searchParams,
     resumeProgressBySlot,
     progressBySlot,
@@ -234,14 +220,24 @@ export function useSkillPartFirstNavigation({
     onSelectExam,
     bypassStarGating,
     slotUnlockOptions,
-    planGating,
   ]);
 
   const selectPartNumber = useCallback(
     (partNumber) => {
       const n = Number(partNumber);
       if (!Number.isFinite(n) || n < partMin || n > partMax) return;
-      lastResolvedSlotRef.current = null;
+      if (n !== selectedPartNumber) {
+        freshPartEntryRef.current = true;
+        resumeAppliedForPartRef.current = null;
+        const nextSlot = resolveSkillPracticeExamSlot(
+          resumeProgressBySlot ?? progressBySlot ?? {},
+          n,
+          examenIdBySlot,
+          null,
+          slotUnlockOptions,
+        );
+        if (Number(examSlot) !== nextSlot) onSelectExam(nextSlot);
+      }
       setSelectedPartNumber(n);
       if (typeof window !== 'undefined') {
         const url = new URL(window.location.href);
@@ -250,16 +246,31 @@ export function useSkillPartFirstNavigation({
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     },
-    [partMin, partMax],
+    [
+      partMin,
+      partMax,
+      selectedPartNumber,
+      resumeProgressBySlot,
+      progressBySlot,
+      examenIdBySlot,
+      slotUnlockOptions,
+      examSlot,
+      onSelectExam,
+    ],
   );
 
   const advanceToNextPart = useCallback(() => {
     const current = selectedPartNumber ?? partMin;
     const next = current >= partMax ? partMin : current + 1;
     selectPartNumber(next);
-    onSelectExam(1);
     return true;
-  }, [selectedPartNumber, partMin, partMax, selectPartNumber, onSelectExam]);
+  }, [selectedPartNumber, partMin, partMax, selectPartNumber]);
+
+  useEffect(() => {
+    if (!active || entrySlotReady) return undefined;
+    const timer = setTimeout(() => setEntrySlotReady(true), 4000);
+    return () => clearTimeout(timer);
+  }, [active, entrySlotReady]);
 
   const practiceReady = active
     ? Boolean(selectedPartNumber && examPracticeOpen)
@@ -269,6 +280,7 @@ export function useSkillPartFirstNavigation({
     active,
     selectedPartNumber,
     practiceReady,
+    entrySlotReady,
     navigation: null,
     hidePartTabs: false,
     selectPartNumber,

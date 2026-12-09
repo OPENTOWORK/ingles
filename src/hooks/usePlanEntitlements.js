@@ -4,12 +4,29 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useUserRole } from '@/context/UserRoleContext';
 import {
   authMetadataPlanSlug,
+  getPlanBySlug,
   resolveClientExamPlan,
 } from '@/data/financialPlanConfig';
+import { IT_PREVIEW_PLAN_PARAM, normalizeItPreviewPlan } from '@/lib/itPreviewRole';
 import { getMaxExamSlotForPlan } from '@/lib/plusExamUnlock';
 import { useSubscription } from '@/hooks/useSubscription';
 import { buildClientApiUrl } from '@/utils/clientApiUrl';
 import { supabase } from '@/utils/supabaseClient';
+
+/** Solo dentro del marco del panel informático. No cambia el plan de la cuenta. */
+function readEmbeddedPreviewPlan() {
+  if (typeof window === 'undefined') return '';
+  let embedded = false;
+  try {
+    embedded = window.self !== window.top;
+  } catch {
+    embedded = true;
+  }
+  if (!embedded) return '';
+  const params = new URLSearchParams(window.location.search);
+  if (!params.has('itPreviewRole') && !params.has('_itPreview')) return '';
+  return normalizeItPreviewPlan(params.get(IT_PREVIEW_PLAN_PARAM));
+}
 
 /**
  * Plan + cuotas del alumno (API /api/subscription/entitlements).
@@ -20,6 +37,11 @@ export function usePlanEntitlements() {
   const mountedRef = useRef(true);
   const { session } = useUserRole();
   const { subscription, isActive: subscriptionIsActive, loading: subscriptionLoading } = useSubscription();
+  const [previewPlan, setPreviewPlan] = useState('');
+
+  useEffect(() => {
+    setPreviewPlan(readEmbeddedPreviewPlan());
+  }, []);
 
   const refresh = useCallback(async () => {
     try {
@@ -67,14 +89,19 @@ export function usePlanEntitlements() {
     ? authMetadataPlanSlug(subscription.plan_id)
     : null;
   const subscriptionEnded = Boolean(subscription) && !subscriptionIsActive && !subscriptionLoading;
-  const planSlug = resolveClientExamPlan({
+  const accountPlanSlug = resolveClientExamPlan({
     apiPlan: data?.planSlug ?? null,
     metadataPlan,
     livePlan,
     subscriptionEnded,
   });
-  const maxExamSlot = getMaxExamSlotForPlan(planSlug);
-  const applyLimits = Boolean(data?.applyLimits);
+  const forcedPlanSlug = previewPlan === 'plus' ? 'premium' : previewPlan === 'free' ? 'free' : '';
+  const planSlug = forcedPlanSlug || accountPlanSlug;
+  const previewEntitlements = forcedPlanSlug ? getPlanBySlug(forcedPlanSlug).entitlements : null;
+  const maxExamSlot = forcedPlanSlug
+    ? getMaxExamSlotForPlan(forcedPlanSlug)
+    : getMaxExamSlotForPlan(accountPlanSlug);
+  const applyLimits = forcedPlanSlug ? forcedPlanSlug === 'free' : Boolean(data?.applyLimits);
 
   const isExamSlotLocked = useCallback(
     (slot) => applyLimits && Number(slot) > maxExamSlot,
@@ -90,11 +117,17 @@ export function usePlanEntitlements() {
     maxExamSlot,
     subscriptionMonths: data?.subscriptionMonths ?? null,
     plusExamUnlock: data?.plusExamUnlock ?? null,
-    entitlements: data?.entitlements ?? null,
+    entitlements: previewEntitlements ?? data?.entitlements ?? null,
     usage: data?.usage ?? null,
-    progressTracking: Boolean(data?.progressTracking),
-    writingAdvanced: Boolean(data?.writingAdvanced),
-    examStrategies: Boolean(data?.examStrategies),
+    progressTracking: previewEntitlements
+      ? previewEntitlements.progressTracking === 'advanced'
+      : Boolean(data?.progressTracking),
+    writingAdvanced: previewEntitlements
+      ? Boolean(previewEntitlements.writingAdvanced)
+      : Boolean(data?.writingAdvanced),
+    examStrategies: previewEntitlements
+      ? Boolean(previewEntitlements.examStrategies)
+      : Boolean(data?.examStrategies),
     isExamSlotLocked,
   };
 }

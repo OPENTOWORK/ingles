@@ -33,6 +33,16 @@ export function rememberLoginNext(value) {
   return safe;
 }
 
+export function clearRememberedLoginNext() {
+  if (typeof window === 'undefined') return;
+  try {
+    sessionStorage.removeItem(LOGIN_NEXT_STORAGE);
+  } catch {
+    /* sessionStorage no disponible */
+  }
+  document.cookie = `${LOGIN_NEXT_COOKIE}=; Path=/; Max-Age=0; SameSite=Lax`;
+}
+
 export function readRememberedLoginNext() {
   if (typeof window === 'undefined') return '';
   try {

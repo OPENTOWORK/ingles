@@ -43,6 +43,34 @@ export function getExerciseScore(progressBySlot = {}, partNumber, slot) {
   return progressBySlot[slot]?.parts?.[partNumber] ?? null;
 }
 
+/** Resultado guardado de un test en esta parte: aprobado, suspenso o sin intento. */
+export function getPartSlotOutcome(progressBySlot = {}, partNumber, slot) {
+  const part = progressBySlot?.[slot]?.parts?.[partNumber];
+  if (!part || !(Number(part.total) > 0)) return null;
+  return part.passed ? 'passed' : 'failed';
+}
+
+/**
+ * First unlocked test in this part that is not passed.
+ * Passed tests are skipped even when they have stars. If every unlocked test
+ * is passed, stay on the last one.
+ */
+export function findNextUnpassedExerciseSlot(
+  progressBySlot = {},
+  partNumber,
+  examenIdBySlot = {},
+  options = {},
+) {
+  const slots = getSortedExamSlots(examenIdBySlot);
+  let lastUnlocked = slots[0] ?? 1;
+  for (const slot of slots) {
+    if (!isExerciseSlotUnlocked(progressBySlot, partNumber, slot, examenIdBySlot, options)) continue;
+    lastUnlocked = slot;
+    if (getPartSlotOutcome(progressBySlot, partNumber, slot) !== 'passed') return slot;
+  }
+  return lastUnlocked;
+}
+
 /**
  * Exercise 1 is always open; later slots need ≥1 star on the previous exercise in the part.
  * `bypassStarGating` opens every slot (see `bypassesExamStarGating`).

@@ -223,6 +223,43 @@
   font-size: .75rem;
 }
 
+.tick {
+  display: block;
+  color: #16a34a;
+}
+
+.option.passed,
+.option.passed:not(:disabled):hover,
+.option.passed[aria-current='true'],
+.writing .option.passed,
+.writing .option.passed:not(:disabled):hover,
+.writing .option.passed[aria-current='true'],
+.listening .option.passed,
+.listening .option.passed:not(:disabled):hover,
+.listening .option.passed[aria-current='true'],
+.speaking .option.passed,
+.speaking .option.passed:not(:disabled):hover,
+.speaking .option.passed[aria-current='true'] {
+  background: #f0fdf4;
+  color: #15803d;
+}
+
+.option.failed,
+.option.failed:not(:disabled):hover,
+.option.failed[aria-current='true'],
+.writing .option.failed,
+.writing .option.failed:not(:disabled):hover,
+.writing .option.failed[aria-current='true'],
+.listening .option.failed,
+.listening .option.failed:not(:disabled):hover,
+.listening .option.failed[aria-current='true'],
+.speaking .option.failed,
+.speaking .option.failed:not(:disabled):hover,
+.speaking .option.failed[aria-current='true'] {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
 :global(body.reading-night-mode) .dialog {
   background: #172132;
   border-color: #475569;
@@ -249,6 +286,22 @@
   background: #0284c7;
   border-color: #38bdf8;
   color: #fff;
+}
+
+:global(body.reading-night-mode) .option.passed,
+:global(body.reading-night-mode) .option.passed[aria-current='true'] {
+  background: #14532d;
+  color: #bbf7d0;
+}
+
+:global(body.reading-night-mode) .tick {
+  color: #4ade80;
+}
+
+:global(body.reading-night-mode) .option.failed,
+:global(body.reading-night-mode) .option.failed[aria-current='true'] {
+  background: #7f1d1d;
+  color: #fecaca;
 }
 
 @media (max-width: 640px) {

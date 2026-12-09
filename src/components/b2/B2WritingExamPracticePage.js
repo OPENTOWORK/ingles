@@ -381,12 +381,17 @@ function B2WritingExamPracticePageInner({ guestPreview = false, onGuestAttemptBl
   }, [skillNav.active, skillNav.selectedPartNumber, tabPartsData, selectedPartId]);
 
   useEffect(() => {
+    if (skillNav.active && !skillNav.entrySlotReady) {
+      return () => {
+        mountedRef.current = false;
+      };
+    }
     mountedRef.current = true;
     void loadData();
     return () => {
       mountedRef.current = false;
     };
-  }, [loadData]);
+  }, [loadData, skillNav.active, skillNav.entrySlotReady]);
 
   const selectedPart =
     tabPartsData.find((p) => p.id === selectedPartId) || tabPartsData[0] || null;
@@ -1135,6 +1140,8 @@ function B2WritingExamPracticePageInner({ guestPreview = false, onGuestAttemptBl
                               skillNav.slotUnlockOptions,
                             )}
                             onSelect={(slot) => skillNav.guardExamSlotSelect(slot, handleSelectExamSlot)}
+                            progressBySlot={scoring.progressBySlot}
+                            partNumber={partNumber}
                           />
                         ) : null
                       }

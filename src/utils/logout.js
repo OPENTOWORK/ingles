@@ -56,10 +56,12 @@ async function performPreviewFrameLogout() {
   const reload = current.get('_itPreview');
   const app = current.get('itPreviewApp');
   const platform = current.get('itPreviewPlatform');
+  const plan = current.get('itPreviewPlan');
   if (role) next.set('itPreviewRole', role);
   if (reload) next.set('_itPreview', reload);
   if (app) next.set('itPreviewApp', app);
   if (platform) next.set('itPreviewPlatform', platform);
+  if (plan) next.set('itPreviewPlan', plan);
   const qs = next.toString();
   window.location.assign(qs ? `/login?${qs}` : '/login');
 }

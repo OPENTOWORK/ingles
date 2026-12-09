@@ -11,7 +11,7 @@ import { isNativeCapacitorApp, prepareGoogleOAuthUrl, startNativeGoogleOAuth } f
 import { useReadingNightMode } from '@/hooks/useReadingNightMode';
 import styles from './GoogleIdentityButton.module.css';
 
-const PREVIEW_QUERY_KEYS = ['itPreviewApp', 'itPreviewPlatform', 'itPreviewRole', '_itPreview', 'next'];
+const PREVIEW_QUERY_KEYS = ['itPreviewApp', 'itPreviewPlatform', 'itPreviewRole', 'itPreviewPlan', '_itPreview', 'next'];
 
 function googleMustStayInThisWindow() {
   if (typeof window === 'undefined') return false;

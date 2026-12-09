@@ -15,6 +15,9 @@ test('the app preview can target Apple or Android', () => {
   assert.match(apple, /itPreviewPlatform=ios/);
   assert.match(android, /itPreviewPlatform=android/);
   assert.match(DRALO_APP_BOOT_SCRIPT, /itPreviewPlatform/);
+  assert.match(DRALO_APP_BOOT_SCRIPT, /itPreviewPlan/);
+  assert.match(appendItPreviewParams('/niveles/b2', { roleId: 'student', plan: 'plus' }), /itPreviewPlan=plus/);
+  assert.match(appendItPreviewParams('/niveles/b2', { roleId: 'student', plan: 'free' }), /itPreviewPlan=free/);
   assert.match(DRALO_APP_BOOT_SCRIPT, /dralo-native-/);
 });
 

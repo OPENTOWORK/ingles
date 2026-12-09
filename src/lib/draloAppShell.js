@@ -3,7 +3,7 @@ export const DRALO_APP_RUN_KEY = 'dralo_app_login_run';
 export const DRALO_APP_DROP_PARAM = 'appDropSession';
 export const DRALO_APP_SURFACE_KEY = 'dralo_app_surface';
 
-const PREVIEW_PARAMS = ['itPreviewApp', 'itPreviewPlatform', 'itPreviewRole', '_itPreview'];
+const PREVIEW_PARAMS = ['itPreviewApp', 'itPreviewPlatform', 'itPreviewRole', 'itPreviewPlan', '_itPreview'];
 
 export function isDraloAppRequest({ userAgent = '', search = '' } = {}) {
   if (String(userAgent).includes('DraloApp')) return true;
@@ -135,7 +135,7 @@ export const DRALO_APP_BOOT_SCRIPT = `(function(){try{
   if(signedIn&&!drop)return;
   var next=new URL('/login/',location.origin);
   var cur=new URLSearchParams(q);
-  ['itPreviewApp','itPreviewPlatform','itPreviewRole','_itPreview'].forEach(function(key){var value=cur.get(key);if(value)next.searchParams.set(key,value);});
+  ['itPreviewApp','itPreviewPlatform','itPreviewRole','itPreviewPlan','_itPreview'].forEach(function(key){var value=cur.get(key);if(value)next.searchParams.set(key,value);});
   if(drop)next.searchParams.set('${DRALO_APP_DROP_PARAM}','1');
   location.replace(next.pathname+next.search);
 }catch(e){}})();`;

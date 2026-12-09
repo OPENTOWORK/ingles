@@ -8,6 +8,7 @@ const ExamPracticeSidebarSlotsContext = createContext({
   overlayContainerRef: null,
   portSideRailToToolbar: false,
   sideRailToolbarMounted: true,
+  phoneToolsMenu: false,
 });
 
 export function ExamPracticeSidebarSlotsProvider({
@@ -22,6 +23,7 @@ export function ExamPracticeSidebarSlotsProvider({
   sideRailMountRef = null,
   portSideRailToToolbar = false,
   sideRailToolbarMounted = true,
+  phoneToolsMenu = false,
   children,
 }) {
   const value = useMemo(
@@ -37,8 +39,9 @@ export function ExamPracticeSidebarSlotsProvider({
       overlayContainerRef,
       portSideRailToToolbar,
       sideRailToolbarMounted,
+      phoneToolsMenu,
     }),
-    [exerciseStars, compactToolbar, testLabel, menuHeaderTools, menuTimerTools, menuExerciseStars, lang, sideRailMountRef, overlayContainerRef, portSideRailToToolbar, sideRailToolbarMounted],
+    [exerciseStars, compactToolbar, testLabel, menuHeaderTools, menuTimerTools, menuExerciseStars, lang, sideRailMountRef, overlayContainerRef, portSideRailToToolbar, sideRailToolbarMounted, phoneToolsMenu],
   );
 
   return (

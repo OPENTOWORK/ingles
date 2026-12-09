@@ -22,6 +22,7 @@ export const IT_PREVIEW_ROLE_PARAM = 'itPreviewRole';
 export const IT_PREVIEW_RELOAD_PARAM = '_itPreview';
 export const IT_PREVIEW_APP_PARAM = 'itPreviewApp';
 export const IT_PREVIEW_PLATFORM_PARAM = 'itPreviewPlatform';
+export const IT_PREVIEW_PLAN_PARAM = 'itPreviewPlan';
 
 /** Roles disponibles en el panel informático (solo UI; no cambia permisos reales). */
 export const IT_PREVIEW_ROLE_OPTIONS = [
@@ -203,7 +204,14 @@ export function getItPreviewNavSummary(roleId = 'student') {
   return items;
 }
 
-export function appendItPreviewParams(url, { roleId, reloadToken = 0, app = false, platform = '' } = {}) {
+export function normalizeItPreviewPlan(value = '') {
+  const raw = String(value || '').trim().toLowerCase();
+  if (raw === 'free') return 'free';
+  if (raw === 'plus' || raw === 'premium') return 'plus';
+  return '';
+}
+
+export function appendItPreviewParams(url, { roleId, reloadToken = 0, app = false, platform = '', plan = '' } = {}) {
   const base = String(url || '');
   const sep = base.includes('?') ? '&' : '?';
   const parts = [`${IT_PREVIEW_RELOAD_PARAM}=${reloadToken}`];
@@ -212,5 +220,7 @@ export function appendItPreviewParams(url, { roleId, reloadToken = 0, app = fals
   if (app && (platform === 'ios' || platform === 'android')) {
     parts.push(`${IT_PREVIEW_PLATFORM_PARAM}=${platform}`);
   }
+  const previewPlan = normalizeItPreviewPlan(plan);
+  if (previewPlan) parts.push(`${IT_PREVIEW_PLAN_PARAM}=${previewPlan}`);
   return `${base}${sep}${parts.join('&')}`;
 }

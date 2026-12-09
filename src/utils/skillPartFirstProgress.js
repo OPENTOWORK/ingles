@@ -1,5 +1,9 @@
 import { starsFromLevelsEarnedMax } from '@/lib/levelsStars';
-import { getExerciseStars, isExerciseSlotUnlocked } from '@/utils/b2StarsWayProgress';
+import {
+  findNextUnpassedExerciseSlot,
+  getExerciseStars,
+  isExerciseSlotUnlocked,
+} from '@/utils/b2StarsWayProgress';
 import { getSortedExamSlots } from '@/utils/skillPracticeNavigation';
 
 /** User-facing label for a skill-practice exam variant (slot 1 → "Test 1"). */
@@ -65,7 +69,7 @@ export function findFirstExerciseSlotWithoutStars(
   return slots[0] ?? 1;
 }
 
-/** Keep requested slot when unlocked; otherwise fall back to the first available exercise. */
+/** Keep an explicit unlocked slot; otherwise open the next test that is not passed. */
 export function resolveSkillPracticeExamSlot(
   progressBySlot = {},
   partNumber,
@@ -81,7 +85,7 @@ export function resolveSkillPracticeExamSlot(
   ) {
     return slot;
   }
-  return findFirstExerciseSlotWithoutStars(progressBySlot, partNumber, examenIdBySlot, options);
+  return findNextUnpassedExerciseSlot(progressBySlot, partNumber, examenIdBySlot, options);
 }
 
 /**

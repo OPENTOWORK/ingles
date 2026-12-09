@@ -8,7 +8,8 @@ import { supabase } from '@/utils/supabaseClient';
 import styles from './resena.module.css';
 
 const EMPTY = { name: '', text: '', stars: 0, company: '' };
-const LOGIN_HREF = '/login/?next=%2Fresena%2F';
+const LOGIN_HREF = '/login/';
+const REGISTER_HREF = '/registro/';
 
 function accountName(user) {
   const meta = user?.user_metadata || {};
@@ -178,9 +179,14 @@ export default function ResenaPage() {
 
       {mode === 'guest' ? (
         <section className={styles.card}>
-          <p className={styles.lead}>Para dejar tu reseña necesitas iniciar sesión.</p>
+          <p className={styles.lead}>
+            Una reseña solo se puede publicar con una cuenta. Si no has iniciado sesión, no se guarda.
+          </p>
           <Link className={styles.primary} href={LOGIN_HREF}>
             Iniciar sesión
+          </Link>
+          <Link className={styles.primary} href={REGISTER_HREF}>
+            Crear cuenta
           </Link>
         </section>
       ) : null}

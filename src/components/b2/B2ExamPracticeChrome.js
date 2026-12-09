@@ -313,9 +313,9 @@ export function B2ExamPracticeChrome({
   const compactPracticeToolbar = compactSkillHeader && !isExamSimulation;
   const phoneViewport = usePhoneViewport();
   /**
-   * Práctica de skill en móvil: solo el ejercicio. Sin cabecera de skill, sin
-   * «Partes y navegación» y sin «Herramientas y temporizador». El examen real
-   * (exam-simulation) mantiene su cronómetro y su barra.
+   * Práctica de skill en móvil: solo el ejercicio. Sin cabecera de skill y sin
+   * «Partes y navegación». Las herramientas van en un solo desplegable, junto
+   * al selector de test. El examen real mantiene su cronómetro y su barra.
    */
   const phoneSkillChrome = phoneViewport && compactSkillHeader && !isExamSimulation;
   const effectiveShowStudyNotes = showStudyNotes && !isExamSimulation;
@@ -850,9 +850,10 @@ export function B2ExamPracticeChrome({
               lang={lang}
               overlayContainerRef={workPanelRef}
               sideRailMountRef={sideRailMountRef}
-              portSideRailToToolbar={showSidebarTopRail}
+              portSideRailToToolbar={showSidebarTopRail || phoneSkillChrome}
+              phoneToolsMenu={phoneSkillChrome}
               sideRailToolbarMounted={
-                !phoneSkillChrome && (!useFoldableToolbar || toolbarOpen)
+                phoneSkillChrome || !useFoldableToolbar || toolbarOpen
               }
             >
           {(() => {

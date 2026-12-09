@@ -825,6 +825,8 @@ function B2ExamPaperPracticePageInner({
           skillNav.slotUnlockOptions,
         )}
         onSelect={(slot) => skillNav.guardExamSlotSelect(slot, handleSelectExamSlot)}
+        progressBySlot={scoring.progressBySlot}
+        partNumber={partNumber}
       />
     ) : null;
   const readingSession = useReadingPracticeSession();
@@ -874,7 +876,7 @@ function B2ExamPaperPracticePageInner({
 
   useEffect(() => {
     mountedRef.current = true;
-    if (skillNav.active && !skillNav.practiceReady) {
+    if (skillNav.active && (!skillNav.practiceReady || !skillNav.entrySlotReady)) {
       return () => {
         mountedRef.current = false;
       };
@@ -883,7 +885,7 @@ function B2ExamPaperPracticePageInner({
     return () => {
       mountedRef.current = false;
     };
-  }, [loadData, skillNav.active, skillNav.practiceReady]);
+  }, [loadData, skillNav.active, skillNav.practiceReady, skillNav.entrySlotReady]);
 
   useEffect(() => {
     const qPart = searchParams.get('part');

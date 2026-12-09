@@ -552,13 +552,13 @@ function B2ReadingExamsPageInner({
 
   useEffect(() => {
     mountedRef.current = true;
-    if (skipInitialLoadRef.current) {
-      skipInitialLoadRef.current = false;
+    if (skillNav.active && (!skillNav.practiceReady || !skillNav.entrySlotReady)) {
       return () => {
         mountedRef.current = false;
       };
     }
-    if (skillNav.active && !skillNav.practiceReady) {
+    if (skipInitialLoadRef.current) {
+      skipInitialLoadRef.current = false;
       return () => {
         mountedRef.current = false;
       };
@@ -567,7 +567,7 @@ function B2ReadingExamsPageInner({
     return () => {
       mountedRef.current = false;
     };
-  }, [loadReadingData, skillNav.active, skillNav.practiceReady]);
+  }, [loadReadingData, skillNav.active, skillNav.practiceReady, skillNav.entrySlotReady]);
 
   useEffect(() => {
     const qPart = searchParams.get('part');
@@ -2889,6 +2889,8 @@ function B2ReadingExamsPageInner({
                       onSelect={(slot) => {
                         skillNav.guardExamSlotSelect(slot, handleSelectExamSlot);
                       }}
+                      progressBySlot={skillProgressForNav}
+                      partNumber={partNumberReading}
                     />
                   ) : null
                 }

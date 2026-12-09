@@ -123,8 +123,11 @@ export async function middleware(request: NextRequest) {
     loginUrl.pathname = '/login';
     loginUrl.search = '';
     const redirect = NextResponse.redirect(loginUrl);
-    const next = sanitizeLoginNext(`${pathname}${request.nextUrl.search}`);
-    if (next) {
+    const prefetch = request.headers.get('next-router-prefetch')
+      || request.headers.get('purpose') === 'prefetch'
+      || request.headers.get('sec-purpose') === 'prefetch';
+    const next = prefetch ? '' : sanitizeLoginNext(`${pathname}${request.nextUrl.search}`);
+    if (next && !next.startsWith('/resena')) {
       redirect.cookies.set(LOGIN_NEXT_COOKIE, next, {
         path: '/',
         maxAge: 600,

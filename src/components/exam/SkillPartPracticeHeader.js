@@ -16,15 +16,21 @@ export default function SkillPartPracticeHeader({
   headingAs = 'h1',
 }) {
   const TitleTag = headingAs === 'h2' ? 'h2' : 'h1';
-  const { compactToolbar, testLabel } = useExamPracticeSidebarSlots();
+  const { compactToolbar, testLabel, phoneToolsMenu, sideRailMountRef } = useExamPracticeSidebarSlots();
   if (compactToolbar) {
+    const testLine = testSelector || (exerciseLabel || testLabel ? (
+      <p className="practice-exercise-test-label" title={unlockHint || undefined}>{exerciseLabel || testLabel}</p>
+    ) : null);
     return (
       <div className="levels-exam-split-card__title-row levels-exam-split-card__title-row--title-mode">
         <div className="levels-exam-split-card__part-title-block">
           <TitleTag className="levels-exam-split-card__part-title">{[title, subtitle].filter(Boolean).join(' - ')}</TitleTag>
-          {testSelector || (exerciseLabel || testLabel ? (
-            <p className="practice-exercise-test-label" title={unlockHint || undefined}>{exerciseLabel || testLabel}</p>
-          ) : null)}
+          {phoneToolsMenu ? (
+            <div className="practice-phone-test-row">
+              {testLine}
+              <div ref={sideRailMountRef} className="practice-phone-tools-mount" />
+            </div>
+          ) : testLine}
         </div>
         {titleActions}
       </div>

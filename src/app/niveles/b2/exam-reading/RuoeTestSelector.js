@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 import Link from 'next/link';
+import { getPartSlotOutcome } from '@/utils/b2StarsWayProgress';
 import styles from './RuoeTestSelector.module.css';
 
 function LockMark() {
@@ -9,6 +10,14 @@ function LockMark() {
     <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
       <rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor" />
       <path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" strokeWidth="1.6" />
+    </svg>
+  );
+}
+
+function PassMark() {
+  return (
+    <svg className={styles.tick} width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M3.2 8.4 6.3 11.5 12.8 4.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -22,6 +31,8 @@ export default function RuoeTestSelector({
   onSelect,
   accent = 'purple',
   lockedStatusLabel = 'Locked',
+  progressBySlot = null,
+  partNumber = null,
 }) {
   const dialogId = useId();
   const anchorRef = useRef(null);
@@ -122,10 +133,18 @@ export default function RuoeTestSelector({
                 const lockLabel = lockHref
                   ? (lockHref.includes('/registro') ? 'Regístrate' : 'Plan Plus')
                   : lockedStatusLabel;
+                const outcome = planLocked || progressLocked
+                  ? null
+                  : getPartSlotOutcome(progressBySlot, partNumber, slotNumber);
+                const outcomeLabel = outcome === 'passed' ? 'Passed' : outcome === 'failed' ? 'Not passed' : '';
                 const row = (
                   <>
                     <span>Test {slotNumber}</span>
-                    {current || planLocked || progressLocked ? (
+                    {outcome === 'passed' ? (
+                      <span className={styles.status}>
+                        <PassMark />
+                      </span>
+                    ) : current || planLocked || progressLocked ? (
                       <span className={styles.status}>
                         {planLocked ? <LockMark /> : null}
                         {current ? 'Current' : lockLabel}
@@ -133,18 +152,20 @@ export default function RuoeTestSelector({
                     ) : null}
                   </>
                 );
+                const optionClass = `${styles.option}${outcome ? ` ${styles[outcome]}` : ''}`;
                 return (
                   <li key={slot}>
                     {lockHref ? (
-                      <Link href={lockHref} className={styles.option} aria-label={`Test ${slotNumber}. ${lockLabel}`}>
+                      <Link href={lockHref} className={optionClass} aria-label={`Test ${slotNumber}. ${lockLabel}`}>
                         {row}
                       </Link>
                     ) : (
                       <button
                         ref={current ? currentOptionRef : undefined}
                         type="button"
-                        className={styles.option}
+                        className={optionClass}
                         aria-current={current ? 'true' : undefined}
+                        aria-label={outcomeLabel ? `Test ${slotNumber}. ${outcomeLabel}` : undefined}
                         disabled={progressLocked}
                         onClick={() => void selectSlot(slotNumber)}
                       >

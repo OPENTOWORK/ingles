@@ -1157,6 +1157,35 @@ body.reading-night-mode .levels-b2-practice--compact-toolbar[data-skill-theme] .
   display: inline-flex; gap: 6px; align-items: center; align-self: flex-start;
   margin: 0 0 10px; padding: 6px 0; border: 0; background: transparent; color: #475569; font: inherit; font-size: 12px;
 }
+.practice-phone-test-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.practice-phone-test-row > * { margin-top: 0; }
+.practice-phone-test-row button { margin-top: 0; }
+.practice-phone-tools-mount { position: relative; flex: 0 0 auto; }
+.levels-b2-practice--compact-toolbar .practice-phone-tools-mount .practice-more-tools > summary {
+  min-height: 32px;
+  padding: 0.4rem 0.85rem;
+}
+.practice-phone-tools-mount .practice-more-tools__menu {
+  left: 0;
+  right: auto;
+  width: min(280px, calc(100vw - 2.5rem));
+  max-height: min(70dvh, 26rem);
+  overflow: auto;
+}
+.practice-phone-tools-mount .practice-more-tools__menu .practice-instant-feedback,
+.practice-phone-tools-mount .practice-more-tools__menu .exam-notes-popover,
+.practice-phone-tools-mount .practice-more-tools__menu .exam-notes-popover__trigger,
+.practice-phone-tools-mount .practice-more-tools__menu .levels-listening-practice-side__top {
+  width: 100%;
+  margin: 0;
+  box-sizing: border-box;
+}
 body.reading-night-mode .levels-b2-practice--choosing-part .phone-practice-step__title { color: #eeeaff; }
 body.reading-night-mode .levels-b2-practice--choosing-part .phone-practice-step__item { background: #192132; border-color: #394458; }
 body.reading-night-mode .levels-b2-practice--choosing-part .phone-practice-step__item--current { border-color: var(--skill-accent); }

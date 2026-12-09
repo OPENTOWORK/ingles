@@ -8,6 +8,7 @@ import { getRedirectPathByUserId } from '@/utils/authRoles';
 import {
   destinationAfterLogin,
   isPhoneViewport,
+  isSiteReviewNext,
   normalizePostAuthPath,
 } from '@/utils/postAuthNavigation';
 import SiteMascot from '@/components/SiteMascot';
@@ -126,11 +127,13 @@ function AuthConfirmInner() {
       }
 
       let destination = next;
-      if (linkType !== 'recovery' && normalizePostAuthPath(next) === '/perfil/') {
+      const reviewNext = isSiteReviewNext(next);
+      if (linkType !== 'recovery' && (normalizePostAuthPath(next) === '/perfil/' || reviewNext)) {
         const { data } = await supabase.auth.getSession();
         const user = data?.session?.user;
         if (user) {
           destination = destinationAfterLogin({
+            nextPath: reviewNext ? next : undefined,
             rolePath: await getRedirectPathByUserId(user.id, user.email),
             phone: isPhoneViewport(),
           });

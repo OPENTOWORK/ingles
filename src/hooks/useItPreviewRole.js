@@ -5,6 +5,7 @@ import { useMountedSearchParams } from '@/hooks/useMountedSearchParams';
 import { isDraloAppSurface } from '@/lib/draloAppShell';
 import {
   IT_PREVIEW_APP_PARAM,
+  IT_PREVIEW_PLAN_PARAM,
   IT_PREVIEW_PLATFORM_PARAM,
   IT_PREVIEW_ROLE_PARAM,
   resolveItPreviewState,
@@ -34,6 +35,10 @@ function preservePreviewParams(url) {
   const platform = current.get(IT_PREVIEW_PLATFORM_PARAM);
   if (platform && !next.searchParams.has(IT_PREVIEW_PLATFORM_PARAM)) {
     next.searchParams.set(IT_PREVIEW_PLATFORM_PARAM, platform);
+  }
+  const plan = current.get(IT_PREVIEW_PLAN_PARAM);
+  if (plan && !next.searchParams.has(IT_PREVIEW_PLAN_PARAM)) {
+    next.searchParams.set(IT_PREVIEW_PLAN_PARAM, plan);
   }
   if (!next.searchParams.has(IT_PREVIEW_RELOAD_PARAM)) {
     next.searchParams.set(IT_PREVIEW_RELOAD_PARAM, reload);

@@ -319,8 +319,9 @@ function B2SpeakingExamPracticeInner({ title, subtitle, loadingLabel, refreshLab
   }, [skillNav.active, skillNav.selectedPartNumber, tabPartsData, selectedPartId]);
 
   useEffect(() => {
+    if (skillNav.active && !skillNav.entrySlotReady) return;
     void loadParts();
-  }, [loadParts]);
+  }, [loadParts, skillNav.active, skillNav.entrySlotReady]);
 
   useEffect(() => {
     const qPart = searchParams.get('part');
@@ -911,6 +912,8 @@ function B2SpeakingExamPracticeInner({ title, subtitle, loadingLabel, refreshLab
                         skillNav.slotUnlockOptions,
                       )}
                       onSelect={(slot) => skillNav.guardExamSlotSelect(slot, handleSelectExamSlot)}
+                      progressBySlot={scoring.progressBySlot}
+                      partNumber={partNumber}
                     />
                   ) : null
                 }

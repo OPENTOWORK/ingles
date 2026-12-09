@@ -34,16 +34,28 @@ export function clearOpenMainMenuAfterLogin() {
   }
 }
 
+/** La página de reseñas no es el destino de un alumno al entrar. */
+export function isSiteReviewNext(path = '') {
+  const raw = String(path || '').trim();
+  if (!raw) return false;
+  const queryIndex = raw.indexOf('?');
+  const pathname = (queryIndex >= 0 ? raw.slice(0, queryIndex) : raw).replace(/\/+$/, '') || '/';
+  return pathname === '/resena';
+}
+
 /**
- * Destino tras login. Con `next` se respeta la página pedida.
- * Un estudiante va a Exam Practice (Reading and Use of English) en cualquier
- * tamaño de pantalla. En la app, el administrador entra en su panel. En el
- * móvil web, el resto de roles sigue entrando por la home.
+ * Destino tras login. Con `next` se respeta la página pedida, salvo que sea
+ * la de reseñas y el rol sea el de alumno: en ese caso entra en Reading and
+ * Use of English. Un estudiante va ahí en cualquier tamaño de pantalla. En
+ * la app, el administrador entra en su panel. En el móvil web, el resto de
+ * roles sigue entrando por la home.
  */
 export function destinationAfterLogin({ nextPath, rolePath, phone, app = false }) {
-  if (nextPath) return normalizePostAuthPath(nextPath);
-  const resolved = normalizePostAuthPath(rolePath || '/perfil/');
   const studentEntry = normalizePostAuthPath(APP_ROUTES.examPracticeStudentEntry);
+  const resolvedRole = rolePath ? normalizePostAuthPath(rolePath) : '';
+  const skipReviewNext = resolvedRole === studentEntry && isSiteReviewNext(nextPath);
+  if (nextPath && !skipReviewNext) return normalizePostAuthPath(nextPath);
+  const resolved = normalizePostAuthPath(rolePath || '/perfil/');
   if (resolved === studentEntry) return studentEntry;
   // En la app, el administrador entra en su panel. En el móvil web, el resto sigue por la home.
   if (app && resolved.startsWith('/admin')) return resolved;

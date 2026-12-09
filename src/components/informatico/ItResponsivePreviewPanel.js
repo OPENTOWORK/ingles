@@ -88,7 +88,37 @@ function normalizePath(input = '') {
   return trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
 }
 
-function DevicePreview({ device, src, reloadToken }) {
+const PLAN_VIEWS = [
+  { id: 'plus', label: 'Vista plan Plus' },
+  { id: 'free', label: 'Vista plan Free' },
+];
+
+function PlanViewButtons({ value, onChange }) {
+  return (
+    <div className="flex flex-wrap justify-end gap-1.5" role="group" aria-label="Vista del plan">
+      {PLAN_VIEWS.map((option) => {
+        const active = value === option.id;
+        return (
+          <button
+            key={option.id}
+            type="button"
+            aria-pressed={active}
+            onClick={() => onChange(option.id)}
+            className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+              active
+                ? 'border-slate-800 bg-slate-800 text-white'
+                : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+            }`}
+          >
+            {option.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+function DevicePreview({ device, src, reloadToken, planView = '', onPlanView }) {
   const containerRef = useRef(null);
   const [scale, setScale] = useState(1);
 
@@ -125,6 +155,7 @@ function DevicePreview({ device, src, reloadToken }) {
             {scale < 1 ? ` · escala ${Math.round(scale * 100)}%` : ''}
           </p>
         </div>
+        {onPlanView ? <PlanViewButtons value={planView} onChange={onPlanView} /> : null}
       </div>
 
       <div ref={containerRef} className="flex flex-1 items-start justify-center overflow-auto pb-2">
@@ -173,6 +204,7 @@ export default function ItResponsivePreviewPanel({ variant = 'web' }) {
   const [draftPath, setDraftPath] = useState(appPreview ? '/login' : '/niveles/b2');
   const [reloadToken, setReloadToken] = useState(0);
   const [showTabletLandscape, setShowTabletLandscape] = useState(false);
+  const [previewPlan, setPreviewPlan] = useState('');
 
   const presetRoutes = useMemo(
     () => getItPreviewPresetsForRole(previewRoleId),
@@ -194,9 +226,10 @@ export default function ItResponsivePreviewPanel({ variant = 'web' }) {
         reloadToken,
         app: appPreview,
         platform,
+        plan: previewPlan,
       });
     },
-    [previewPath, previewRoleId, reloadToken, appPreview],
+    [previewPath, previewRoleId, reloadToken, appPreview, previewPlan],
   );
 
   const previewUrl = previewUrlFor(appPreview ? 'ios' : '');
@@ -392,12 +425,26 @@ export default function ItResponsivePreviewPanel({ variant = 'web' }) {
               device={device}
               src={previewUrlFor(device.platform)}
               reloadToken={reloadToken}
+              planView={previewPlan}
+              onPlanView={setPreviewPlan}
             />
           ))
         ) : (
           <>
-            <DevicePreview device={DEVICES[0]} src={previewUrl} reloadToken={reloadToken} />
-            <DevicePreview device={tabletDevice} src={previewUrl} reloadToken={reloadToken} />
+            <DevicePreview
+              device={DEVICES[0]}
+              src={previewUrl}
+              reloadToken={reloadToken}
+              planView={previewPlan}
+              onPlanView={setPreviewPlan}
+            />
+            <DevicePreview
+              device={tabletDevice}
+              src={previewUrl}
+              reloadToken={reloadToken}
+              planView={previewPlan}
+              onPlanView={setPreviewPlan}
+            />
           </>
         )}
       </div>
