@@ -10,8 +10,9 @@ import {
   b2RuoePartPath,
 } from '@/data/b2FirstExerciseRoutes';
 import { guestCanPractice, guestLockKind } from '@/lib/guestExerciseAccess';
-import { stripGuestRuoeParts } from '@/lib/guestExerciseContent';
+import { guestPart1CorrectLetters, stripGuestRuoeParts } from '@/lib/guestExerciseContent';
 import { loadB2RuoeParts } from '@/lib/b2RuoeExerciseLoad';
+import { loadGuestSampleAnswerKey } from '@/lib/guestSampleAnswerKey';
 import { hasPracticeSession } from '@/lib/guestExerciseSession';
 import { clampB2ExamSlot } from '@/utils/b2ResolveExam';
 import { pageMetadata } from '@/lib/siteSeo';
@@ -83,11 +84,13 @@ export default async function B2RuoePartPage({ params, searchParams }) {
     );
   }
 
+  if (!session) void loadGuestSampleAnswerKey().catch(() => {});
   const loaded = await loadB2RuoeParts(open && session ? examSlot : 1);
   const parts = (loaded.parts || []).filter((item) => {
     const number = Number(String(item?.nombre || '').match(/\d+/)?.[0] || 0);
     return number === part.part;
   });
+  const guestCorrectLetters = session ? null : guestPart1CorrectLetters(parts);
   const visible = session ? parts : stripGuestRuoeParts(parts, { exam: 1 });
 
   // Practice chrome (Notes / Strategy / Tools), not the SEO breadcrumbs frame.
@@ -99,6 +102,7 @@ export default async function B2RuoePartPage({ params, searchParams }) {
       headingAs="h2"
       preferStoredSlot={false}
       guestSample={!session}
+      guestCorrectLetters={guestCorrectLetters && Object.keys(guestCorrectLetters).length ? guestCorrectLetters : null}
     />
   );
 }

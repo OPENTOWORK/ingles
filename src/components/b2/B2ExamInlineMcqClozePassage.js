@@ -163,7 +163,7 @@ export default function B2ExamInlineMcqClozePassage({
       : null;
   const bodyStart = titleLine ? startIdx + 1 : startIdx;
 
-  const getTriggerStateClass = (questionKey, isChecked, selectedOption, group) => {
+  const getTriggerStateClass = (questionKey, isChecked, selectedOption) => {
     if (hideFeedback || !isChecked) return '';
     if (selectedOption?.correcta) return 'levels-exam-inline-mcq-gap__trigger--correct';
     return 'levels-exam-inline-mcq-gap__trigger--incorrect';
@@ -267,7 +267,6 @@ export default function B2ExamInlineMcqClozePassage({
                 questionKey,
                 isChecked,
                 selectedOption,
-                group,
               );
               const canReview = !hideFeedback && isChecked && answerReview;
               const isFlagged = hideFeedback && !!session.flaggedQuestions[questionKey];

@@ -53,7 +53,7 @@ export default function ExamPracticeRailDisclosure({
   overlayContainerRef = null,
   children,
 }) {
-  const { compactToolbar } = useExamPracticeSidebarSlots();
+  const { compactToolbar, phoneToolsMenu } = useExamPracticeSidebarSlots();
   const strategyButton = compactToolbar && /^Strategy/.test(title);
   const buttonTitle = strategyButton ? 'Strategy' : title;
   const [open, setOpen] = useState(false);
@@ -149,24 +149,47 @@ export default function ExamPracticeRailDisclosure({
         )
       : null;
 
+  const trigger = (
+    <button
+      ref={triggerRef}
+      type="button"
+      className={toggleClassName}
+      onClick={toggle}
+      aria-expanded={open}
+      aria-controls={panelId}
+    >
+      {strategyButton ? <Lightbulb size={16} strokeWidth={1.5} aria-hidden="true" /> : null}
+      <span>{buttonTitle}</span>
+      {strategyButton && !phoneToolsMenu ? null : <span className="exam-practice-rail-disclosure__chevron" aria-hidden>
+        {phoneToolsMenu ? (open ? '−' : '+') : compactToolbar ? <ChevronDown size={14} /> : open ? '−' : '+'}
+      </span>}
+    </button>
+  );
+
+  if (phoneToolsMenu) {
+    return (
+      <aside
+        className={`${asideClassName} exam-practice-rail-disclosure${open ? ' exam-practice-rail-disclosure--open' : ''}`.trim()}
+      >
+        {trigger}
+        {open ? (
+          <div
+            ref={panelRef}
+            id={panelId}
+            className={`practice-phone-tools-sheet__inline ${panelClassName}`.trim()}
+          >
+            {children}
+          </div>
+        ) : null}
+      </aside>
+    );
+  }
+
   return (
     <aside
       className={`${asideClassName} exam-practice-rail-disclosure${open ? ' exam-practice-rail-disclosure--open' : ''}`.trim()}
     >
-      <button
-        ref={triggerRef}
-        type="button"
-        className={toggleClassName}
-        onClick={toggle}
-        aria-expanded={open}
-        aria-controls={panelId}
-      >
-        {strategyButton ? <Lightbulb size={16} strokeWidth={1.5} aria-hidden="true" /> : null}
-        <span>{buttonTitle}</span>
-        {strategyButton ? null : <span className="exam-practice-rail-disclosure__chevron" aria-hidden>
-          {compactToolbar ? <ChevronDown size={14} /> : open ? '−' : '+'}
-        </span>}
-      </button>
+      {trigger}
       {floatingLayer}
     </aside>
   );

@@ -34,7 +34,7 @@ const srcRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../.
 const readSrc = (rel) => fs.readFileSync(path.join(srcRoot, rel), 'utf8');
 
 describe('student profile navigation', () => {
-  it('keeps the seven sidebar sections and their addresses', () => {
+  it('keeps the sidebar sections and their addresses', () => {
     assert.equal(isStudentSidebarSection('exam-statistics'), true);
     assert.equal(isStudentSidebarSection('error-tracker'), false);
     assert.equal(isStudentSidebarSection('exam-dates'), false);
@@ -104,7 +104,7 @@ describe('student profile navigation', () => {
   it('keeps every student destination addressable and leaves the old tracker alone', () => {
     assert.deepEqual(
       STUDENT_PROFILE_SECTIONS.map((section) => section.label),
-      ['Overview', 'Exam Statistics', 'Error Analytics', 'Training Experience', 'Your Account', 'Subscription', 'Settings'],
+      ['Overview', 'Exam Statistics', 'Error Analytics', 'Training Experience', 'Favourites & notes', 'Your Account', 'Subscription', 'Settings'],
     );
     for (const section of STUDENT_PROFILE_SECTIONS) {
       assert.equal(resolveStudentProfileTab(section.id), section.id);
@@ -195,9 +195,12 @@ describe('student profile navigation', () => {
     assert.match(sidebar, /aria-current=\{current \? 'page' : undefined\}/);
   });
 
-  it('wires the seven sections to existing flows and keeps Night mode on this browser', () => {
+  it('wires the sidebar sections to existing flows and keeps Night mode on this browser', () => {
     const sections = readSrc('components/perfil/ProfileStudentSections.js');
     assert.match(sections, /ErrorAnalyticsPanel/);
+    assert.match(sections, /tabId="favourites-notes"/);
+    assert.match(sections, /ProfileFavouriteExercisesPanel/);
+    assert.match(sections, /ProfileStudyNotesPanel/);
     assert.match(sections, /Learn from your mistakes: discover the skills you need to improve on\./);
     assert.doesNotMatch(sections, /SKILL_ANALYSIS_COMING_SOON/);
     assert.doesNotMatch(sections, /UserErrorTrackerPanel|error-tracker|streak|achievement/i);

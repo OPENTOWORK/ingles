@@ -15,6 +15,8 @@ import {
   useStudentExamSummary,
 } from '@/components/perfil/ProfileStudentOverview';
 import ErrorAnalyticsPanel from '@/components/perfil/ErrorAnalyticsPanel';
+import ProfileFavouriteExercisesPanel from '@/components/perfil/ProfileFavouriteExercisesPanel';
+import ProfileStudyNotesPanel from '@/components/perfil/ProfileStudyNotesPanel';
 import { profileHelpHref, studentProfileHeading } from '@/lib/studentProfileNav';
 import TrainingExperienceSection from '@/components/training/TrainingExperienceSection';
 
@@ -153,6 +155,17 @@ export default function ProfileStudentSections(props) {
         <>
           <SectionHeading tabId="training-experience" detail="Experience points and level from your training." />
           <TrainingExperienceSection accessToken={props.accessToken} lang="en" />
+        </>
+      ) : null}
+
+      {activeTab === 'favourites-notes' ? (
+        <>
+          <SectionHeading
+            tabId="favourites-notes"
+            detail="Exercises you save with the heart, and notes you write while you practise."
+          />
+          <ProfileFavouriteExercisesPanel lang="en" />
+          <ProfileStudyNotesPanel lang="en" />
         </>
       ) : null}
 

@@ -3,6 +3,7 @@
 import { SlidersHorizontal, ChevronDown } from 'lucide-react';
 import { useExamPracticeSidebarSlots } from '@/context/ExamPracticeSidebarSlotsContext';
 import ExamPracticeSideColumnAnchor from '@/components/exam/ExamPracticeSideColumnAnchor';
+import PracticePhoneToolsSheet from '@/components/exam/PracticePhoneToolsSheet';
 
 /**
  * Columna lateral: top (stats + notes) + Strategy + Progress + Tools.
@@ -32,22 +33,19 @@ export default function ExamPracticeSideRail({
   if (compactToolbar && portSideRailToToolbar && phoneToolsMenu) {
     return (
       <ExamPracticeSideColumnAnchor>
-        <details className="practice-more-tools">
-          <summary>{toolsSummary}</summary>
-          <div className="practice-more-tools__menu">
-            {instantFeedback}
-            {leading}
-            {topRail}
-            {strategy}
-            {menuHeaderTools}
-            {menuTimerTools}
-            {menuExerciseStars}
-            {progress}
-            {tools}
-            {dictionary}
-            {finishNotice}
-          </div>
-        </details>
+        <PracticePhoneToolsSheet lang={lang}>
+          {instantFeedback}
+          {leading}
+          {topRail}
+          {strategy}
+          {menuHeaderTools}
+          {menuTimerTools}
+          {menuExerciseStars}
+          {progress}
+          {tools}
+          {dictionary}
+          {finishNotice}
+        </PracticePhoneToolsSheet>
       </ExamPracticeSideColumnAnchor>
     );
   }

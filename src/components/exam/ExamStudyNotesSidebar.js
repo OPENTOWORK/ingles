@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { NotebookPen } from 'lucide-react';
 import { useExamPracticeSidebarSlots } from '@/context/ExamPracticeSidebarSlotsContext';
+import { studentProfileHref } from '@/lib/studentProfileNav';
 import { useFloatingOverlayTransition } from '@/hooks/useFloatingOverlayTransition';
 import { useStudyNotes } from '@/hooks/useStudyNotes';
 import { buildStudyNotesContextKey, formatStudyNoteDate } from '@/lib/studyNotes';
@@ -38,7 +39,7 @@ export default function ExamStudyNotesSidebar({
     return notes.filter((n) => n.contextKey === contextKey && n.id !== scratchNote?.id);
   }, [contextKey, notes, scratchNote?.id]);
 
-  const { overlayContainerRef: overlayFromContext } = useExamPracticeSidebarSlots();
+  const { overlayContainerRef: overlayFromContext, phoneToolsMenu } = useExamPracticeSidebarSlots();
   const overlayRef = overlayContainerRef ?? overlayFromContext;
   const [overlayRoot, setOverlayRoot] = useState(null);
   const { mounted: layerMounted, layerClassName } = useFloatingOverlayTransition(open);
@@ -117,8 +118,8 @@ export default function ExamStudyNotesSidebar({
     toggle: en ? 'Notes' : 'Notas',
     title: en ? 'Study notes' : 'Notas de estudio',
     hint: en
-      ? 'Jot down ideas while you practise. Saved to Profile → Tools.'
-      : 'Apunta ideas mientras practicas. Se guardan en Perfil → Tools.',
+      ? 'Jot down ideas while you practise. Saved to Profile → Favourites & notes.'
+      : 'Apunta ideas mientras practicas. Se guardan en Perfil → Favourites & notes.',
     session: en ? 'This session' : 'Esta sesión',
     save: en ? 'Save note' : 'Guardar nota',
     saving: en ? 'Saving…' : 'Guardando…',
@@ -127,7 +128,7 @@ export default function ExamStudyNotesSidebar({
     signIn: en
       ? 'Sign in to sync notes to your profile (saved locally on this device until then).'
       : 'Inicia sesión para sincronizar notas en tu perfil (se guardan en este dispositivo hasta entonces).',
-    profile: en ? 'Open in Profile → Tools' : 'Abrir en Perfil → Tools',
+    profile: en ? 'Open in Profile → Favourites & notes' : 'Abrir en Perfil → Favourites & notes',
     placeholder: en ? 'Write your ideas here…' : 'Escribe tus ideas aquí…',
     titlePh: en ? 'Note title' : 'Título',
     close: en ? 'Close' : 'Cerrar',
@@ -146,7 +147,7 @@ export default function ExamStudyNotesSidebar({
     <div
       ref={panelRef}
       className="exam-notes-popover__panel"
-      style={overlayRoot && panelStyle ? panelStyle : undefined}
+      style={!phoneToolsMenu && overlayRoot && panelStyle ? panelStyle : undefined}
     >
       <header className="exam-notes-popover__head">
         <div>
@@ -246,7 +247,7 @@ export default function ExamStudyNotesSidebar({
             </ul>
           ) : null}
 
-          <Link href="/perfil?tab=study-tools" className="exam-notes-popover__profile-link">
+          <Link href={studentProfileHref('favourites-notes')} className="exam-notes-popover__profile-link">
             {labels.profile} →
           </Link>
         </>
@@ -270,7 +271,7 @@ export default function ExamStudyNotesSidebar({
         <span className="exam-notes-popover__trigger-label">{labels.toggle}</span>
       </button>
 
-      {layerMounted && overlayRoot
+      {layerMounted && overlayRoot && !phoneToolsMenu
         ? createPortal(
             <div
               className={`exam-notes-popover__layer ${layerClassName}`.trim()}
@@ -283,7 +284,7 @@ export default function ExamStudyNotesSidebar({
           )
         : null}
 
-      {open && !overlayRoot ? (
+      {open && (phoneToolsMenu || !overlayRoot) ? (
         <div className="exam-notes-popover__layer exam-notes-popover__layer--inline" role="dialog">
           {panelContent}
         </div>

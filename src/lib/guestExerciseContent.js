@@ -37,6 +37,21 @@ function shellOnly(part) {
   };
 }
 
+/** Letra correcta por hueco. Sirve para pintar verde o rojo en el mismo clic. */
+export function guestPart1CorrectLetters(parts) {
+  const letters = {};
+  for (const part of parts || []) {
+    for (const question of part?.questions || []) {
+      for (const row of question?.respuestas || []) {
+        const parsed = parsePart1AnswerRow(row);
+        if (!parsed?.correcta || !parsed.letter) continue;
+        letters[parsed.questionNumber] = parsed.letter;
+      }
+    }
+  }
+  return letters;
+}
+
 function stripSampleQuestion(question) {
   return {
     preguntaId: question?.preguntaId,

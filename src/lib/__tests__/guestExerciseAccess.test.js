@@ -17,6 +17,7 @@ import {
   payloadHasLockedAnswers,
   stripAnswerKeyFromText,
   guestRuoePartBoard,
+  guestPart1CorrectLetters,
   stripGuestRuoeParts,
 } from '@/lib/guestExerciseContent';
 import { parseGuestAttempt, writeGuestAttempt } from '@/lib/guestAttemptStore';
@@ -82,6 +83,12 @@ test('el muro pide registro para ver la clave y no menciona aciertos ni errores'
   assert.doesNotMatch(blank.body, /está bien|fueron error|fue error/);
   assert.equal(guestGateCopy('exam_locked').title, 'Este test es de Plan Plus');
   assert.match(guestGateCopy('explanation_locked').body, /regístrate/);
+});
+
+test('las letras correctas salen del ejercicio completo y no del texto recortado', () => {
+  assert.deepEqual(guestPart1CorrectLetters([samplePart]), { 0: 'A', 1: 'B', 2: 'A' });
+  const stripped = stripGuestRuoeParts([samplePart], { exam: 1 });
+  assert.deepEqual(guestPart1CorrectLetters(stripped), { 0: 'A' });
 });
 
 test('el visitante no recibe claves, respuestas abiertas ni partes cerradas', () => {

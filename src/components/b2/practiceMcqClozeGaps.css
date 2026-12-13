@@ -93,7 +93,7 @@
   transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.levels-exam-inline-mcq-gap__trigger:hover:not(:disabled) {
+.levels-exam-inline-mcq-gap__trigger:hover:not(:disabled):not(.levels-exam-inline-mcq-gap__trigger--correct):not(.levels-exam-inline-mcq-gap__trigger--incorrect):not(.levels-exam-inline-mcq-gap__trigger--pending) {
   background: #fef08a;
   border-color: #ca8a04;
   box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
@@ -112,16 +112,29 @@
   color: #334155;
 }
 
-.levels-exam-inline-mcq-gap__trigger--correct {
+.levels-exam-inline-mcq-gap__trigger--correct,
+.levels-exam-inline-mcq-gap__trigger--correct:hover,
+.levels-exam-inline-mcq-gap__trigger--correct:disabled {
   border-color: #16a34a;
   background: #dcfce7;
   color: #14532d;
+  transition: none;
 }
 
-.levels-exam-inline-mcq-gap__trigger--incorrect {
+.levels-exam-inline-mcq-gap__trigger--incorrect,
+.levels-exam-inline-mcq-gap__trigger--incorrect:hover,
+.levels-exam-inline-mcq-gap__trigger--incorrect:disabled {
   border-color: #dc2626;
   background: #fee2e2;
   color: #7f1d1d;
+  transition: none;
+}
+
+.levels-exam-inline-mcq-gap__trigger--pending,
+.levels-exam-inline-mcq-gap__trigger--pending:hover {
+  border-color: #2563eb;
+  background: #dbeafe;
+  color: #1e3a8a;
 }
 
 .levels-exam-inline-mcq-gap__trigger:disabled {

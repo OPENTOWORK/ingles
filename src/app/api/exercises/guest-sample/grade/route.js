@@ -1,13 +1,9 @@
 import { NextResponse } from 'next/server';
-import { FREE_SAMPLE, isFreeSample } from '@/lib/guestExerciseAccess';
+import { isFreeSample } from '@/lib/guestExerciseAccess';
 import { buildGuestGradeResult } from '@/lib/guestExerciseContent';
-import { loadB2RuoeParts } from '@/lib/b2RuoeExerciseLoad';
+import { loadGuestSampleAnswerKey } from '@/lib/guestSampleAnswerKey';
 
 export const dynamic = 'force-dynamic';
-
-function partNumber(nombre) {
-  return Number(String(nombre || '').match(/\d+/)?.[0] || 0);
-}
 
 export async function POST(req) {
   let body = {};
@@ -24,11 +20,15 @@ export async function POST(req) {
   }
 
   const selections = Array.isArray(body?.selections) ? body.selections.slice(0, 20) : [];
-  const loaded = await loadB2RuoeParts(FREE_SAMPLE.exam);
-  const partRow = (loaded.parts || []).find((item) => partNumber(item?.nombre) === FREE_SAMPLE.part);
+  let key = null;
+  try {
+    key = await loadGuestSampleAnswerKey();
+  } catch {
+    key = null;
+  }
   const requestedId = String(body?.preguntaId || '');
-  const question = (partRow?.questions || []).find((item) => item.preguntaId === requestedId)
-    || partRow?.questions?.[0];
+  const question = (key?.questions || []).find((item) => item.preguntaId === requestedId)
+    || key?.questions?.[0];
   if (!question) {
     return NextResponse.json({ error: 'UNAVAILABLE' }, { status: 404 });
   }

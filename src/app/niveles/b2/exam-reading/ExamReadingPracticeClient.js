@@ -197,6 +197,7 @@ function B2ReadingExamsPageInner({
   headingAs = 'h1',
   preferStoredSlot = true,
   guestSample = false,
+  guestCorrectLetters = null,
   openOnPartPicker = false,
 }) {
   const pathname = usePathname();
@@ -275,7 +276,9 @@ function B2ReadingExamsPageInner({
   /** @type {Record<string, { loading?: boolean, error?: string | null, text?: string | null }>} */
   const [aiHintsByKey, setAiHintsByKey] = useState({});
   const [guestGate, setGuestGate] = useState(null);
-  const [guestLetters, setGuestLetters] = useState(null);
+  const [guestLetters, setGuestLetters] = useState(() => (
+    guestCorrectLetters && Object.keys(guestCorrectLetters).length ? guestCorrectLetters : null
+  ));
   const [guestGrading, setGuestGrading] = useState(false);
   const [guestStats, setGuestStats] = useState(null);
   const guestStartedRef = useRef(false);
@@ -1615,7 +1618,13 @@ function B2ReadingExamsPageInner({
   const handlePart1McqOptionSelect = useCallback(
     ({ group, option, questionKey }) => {
       if (guestSample && !readingSession.answersRevealed) {
-        setSelectedOptions((prev) => ({ ...prev, [questionKey]: option.id }));
+        if (readingSession.instantFeedback && checkedQuestions[questionKey]) return;
+        const nextSelected = { ...selectedOptions, [questionKey]: option.id };
+        setSelectedOptions(nextSelected);
+        if (readingSession.instantFeedback) {
+          setCheckedQuestions((prev) => ({ ...prev, [questionKey]: true }));
+          playSkillPracticeAnswerSound(!!option.correcta);
+        }
         return;
       }
       if (!hideInstantFeedback && checkedQuestions[questionKey]) return;
