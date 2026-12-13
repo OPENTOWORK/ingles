@@ -180,10 +180,10 @@ function DevicePreview({ device, src, reloadToken, planView = '', onPlanView }) 
             ) : null}
             <StoreChrome platform={device.platform} />
             <iframe
-              key={`${device.id}-${src}`}
+              key={`${device.id}-${planView ? 'account' : 'visitor'}-${src}`}
               title={`Vista ${device.label}`}
               src={src}
-              credentialless=""
+              {...(planView ? {} : { credentialless: '' })}
               width={device.width}
               height={device.height}
               className="block bg-white"
@@ -239,6 +239,11 @@ export default function ItResponsivePreviewPanel({ variant = 'web' }) {
     if (!showTabletLandscape) return base;
     return { ...base, width: 1024, height: 768, label: 'Tablet (horizontal)' };
   }, [showTabletLandscape]);
+
+  const handlePlanView = useCallback((nextPlan) => {
+    setPreviewPlan(nextPlan);
+    setReloadToken((token) => token + 1);
+  }, []);
 
   const applyPath = useCallback((nextPath) => {
     const normalized = normalizePath(nextPath);
@@ -426,7 +431,7 @@ export default function ItResponsivePreviewPanel({ variant = 'web' }) {
               src={previewUrlFor(device.platform)}
               reloadToken={reloadToken}
               planView={previewPlan}
-              onPlanView={setPreviewPlan}
+              onPlanView={handlePlanView}
             />
           ))
         ) : (
@@ -436,14 +441,14 @@ export default function ItResponsivePreviewPanel({ variant = 'web' }) {
               src={previewUrl}
               reloadToken={reloadToken}
               planView={previewPlan}
-              onPlanView={setPreviewPlan}
+              onPlanView={handlePlanView}
             />
             <DevicePreview
               device={tabletDevice}
               src={previewUrl}
               reloadToken={reloadToken}
               planView={previewPlan}
-              onPlanView={setPreviewPlan}
+              onPlanView={handlePlanView}
             />
           </>
         )}

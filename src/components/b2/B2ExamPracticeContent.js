@@ -104,6 +104,17 @@ export function B2ExamPassageText({ text = '', showTitle = true, renderAfterLine
             />
           );
         }
+        if (/^[_\-–—.\s]{8,}$/.test(line) && /[_—–-]/.test(line)) {
+          return <hr key={`passage-rule-${idx}`} className="levels-exam-passage-rule" />;
+        }
+        if (/^[A-H]\s*[–—-]\s+\S/.test(line)) {
+          return (
+            <Fragment key={`passage-${idx}`}>
+              <h4 className="levels-exam-passage-profile">{line}</h4>
+              {renderAfterLine?.(line)}
+            </Fragment>
+          );
+        }
         return (
           <Fragment key={`passage-${idx}`}>
             <p style={{ margin: '0.5rem 0', lineHeight: 1.78 }}>{line}</p>
@@ -261,6 +272,7 @@ export function B2ExamPracticeContent({
               panelTitle="Questions"
               openLabel="Open questions"
               questionNumbers={readingQuestions.numbers}
+              questionStates={readingQuestions.questionStates}
               onPanelClose={readingQuestions.onClose}
             />
           ) : useSplit ? (

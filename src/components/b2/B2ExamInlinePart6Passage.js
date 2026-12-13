@@ -133,10 +133,21 @@ export default function B2ExamInlinePart6Passage({
   const bodyStart = titleLine ? startIdx + 1 : startIdx;
   const bodyLines = lines.slice(bodyStart);
 
+  const usedLetters = new Set();
+  mcqGroups.forEach((group) => {
+    if (group?.questionNumber == null) return;
+    const selected = group.options?.find((option) => option.id === selectedOptions[getQuestionKey(group.questionNumber)]);
+    const letter = selected ? getOptionLetter(selected) : '';
+    if (letter) usedLetters.add(letter);
+  });
+
   const sentenceBank = (
     <div className="levels-exam-part6-pool__list">
       {poolEntries.map(({ letter, text: sentenceText }) => (
-        <p key={letter} className="levels-exam-part6-pool__item">
+        <p
+          key={letter}
+          className={`levels-exam-part6-pool__item${usedLetters.has(letter) ? ' levels-exam-part6-pool__item--used' : ''}`}
+        >
           <span className="levels-exam-part6-pool__letter">{letter}</span>
           <span>{sentenceText}</span>
         </p>

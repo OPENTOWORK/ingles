@@ -3,12 +3,22 @@ import PracticeSsrHeading from '@/components/b2/PracticeSsrHeading';
 import { GuestModuleLock } from '@/components/exercises/GuestPracticeShell';
 import B2ExamPaperPracticePage from '@/components/b2/B2ExamPaperPracticePage';
 import { hasPracticeSession } from '@/lib/guestExerciseSession';
+import { normalizeItPreviewPlan } from '@/lib/itPreviewRole';
 
 export const dynamic = 'force-dynamic';
 
-export default async function B2ListeningExamsPage() {
+function queryValue(query, key) {
+  const value = query?.[key];
+  return Array.isArray(value) ? value[0] : value;
+}
+
+export default async function B2ListeningExamsPage({ searchParams }) {
+  const query = await Promise.resolve(searchParams);
+  const previewPlan = normalizeItPreviewPlan(queryValue(query, 'itPreviewPlan'));
+  const previewAccount = queryValue(query, '_itPreview') != null
+    && (previewPlan === 'plus' || previewPlan === 'free');
   const session = await hasPracticeSession();
-  if (!session) {
+  if (!session && !previewAccount) {
     return (
       <GuestModuleLock
         title="Listening"
@@ -38,6 +48,7 @@ export default async function B2ListeningExamsPage() {
           refreshLabel="Refresh Listening (10–13)"
           preferOpenInputs={false}
           showAudioFromEnunciado
+          itPreviewPlan={previewAccount ? previewPlan : ''}
           lang="en"
         />
       </Suspense>

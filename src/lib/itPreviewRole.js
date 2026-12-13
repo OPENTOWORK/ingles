@@ -211,6 +211,29 @@ export function normalizeItPreviewPlan(value = '') {
   return '';
 }
 
+/** Inside a device preview, put the plan back on the URL before the page paints. */
+export const IT_PREVIEW_RESTORE_SCRIPT = `(function(){try{
+  var embedded=false;
+  try{embedded=window.self!==window.top;}catch(e){embedded=true;}
+  if(!embedded)return;
+  var KEY='dralo_it_preview_query';
+  var names=['_itPreview','itPreviewRole','itPreviewApp','itPreviewPlatform','itPreviewPlan'];
+  var cur=new URLSearchParams(location.search);
+  if(cur.get('itPreviewPlan')||cur.get('_itPreview')){
+    var keep=new URLSearchParams();
+    names.forEach(function(name){var value=cur.get(name);if(value)keep.set(name,value);});
+    try{sessionStorage.setItem(KEY,keep.toString());}catch(e){}
+    return;
+  }
+  var raw='';
+  try{raw=sessionStorage.getItem(KEY)||'';}catch(e){return;}
+  if(!raw)return;
+  var saved=new URLSearchParams(raw);
+  if(!saved.get('itPreviewPlan'))return;
+  names.forEach(function(name){var value=saved.get(name);if(value&&!cur.get(name))cur.set(name,value);});
+  location.replace(location.pathname+'?'+cur.toString()+location.hash);
+}catch(e){}})();`;
+
 export function appendItPreviewParams(url, { roleId, reloadToken = 0, app = false, platform = '', plan = '' } = {}) {
   const base = String(url || '');
   const sep = base.includes('?') ? '&' : '?';

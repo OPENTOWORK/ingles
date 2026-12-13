@@ -22,6 +22,17 @@ test('part y examen distintos eligen la parte y conservan el set', () => {
   assert.equal(target, `${b2RuoePartPath(3)}?examen=2`);
 });
 
+test('la vista de plan del panel informático sobrevive el salto a la url nueva', () => {
+  const target = legacyRuoeRedirectTarget(
+    '/niveles/b2/exam-reading-and-use-of-english/',
+    new URLSearchParams('_itPreview=3&itPreviewRole=student&itPreviewPlan=plus'),
+  );
+  assert.equal(
+    target,
+    '/ejercicios-b2-first/reading-and-use-of-english/?_itPreview=3&itPreviewRole=student&itPreviewPlan=plus',
+  );
+});
+
 test('una ruta que no es la práctica no redirige', () => {
   assert.equal(legacyRuoeRedirectTarget('/precios/', new URLSearchParams('src=hero')), null);
 });

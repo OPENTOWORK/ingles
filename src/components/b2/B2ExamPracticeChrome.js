@@ -263,19 +263,21 @@ export function B2ExamPracticeChrome({
   onPhoneStartExercise = null,
   /** Si el ejercicio ya viene en el HTML, ábrelo sin pasar por el selector. */
   openExerciseOnLoad = false,
+  itPreviewPlan = '',
   children,
 }) {
   const { userRole, session } = useUserRole();
   const pathname = usePathname() || '';
   const router = useRouter();
-  const isGuest = !session?.user;
+  const previewAccount = itPreviewPlan === 'plus' || itPreviewPlan === 'free';
+  const isGuest = !session?.user && !previewAccount;
   const guestLinks = useGuestGateLinks('part_locked');
   const guestFreePart = /reading-and-use-of-english/.test(`${skillRoute || ''} ${pathname}`);
   const [skillNavOpen, setSkillNavOpen] = useState(false);
   const [toolbarOpen, setToolbarOpen] = useState(false);
   /** Móvil: 'parts' → 'instructions' → 'exercise'. Con el ejercicio ya renderizado, se abre directo. */
   const [phoneStep, setPhoneStep] = useState(openExerciseOnLoad ? 'exercise' : 'parts');
-  const planGating = useExamSlotPlanGating(progressBySlot);
+  const planGating = useExamSlotPlanGating(progressBySlot, { previewPlan: itPreviewPlan });
 
   useEffect(() => {
     setSkillNavOpen(false);

@@ -17,6 +17,7 @@ import { AccessibilityProvider } from '@/components/AccessibilityProvider';
 import { SITE_URL, SOCIAL_SHARE } from '@/lib/siteSeo';
 import { SESSION_HINT_BOOT_SCRIPT } from '@/lib/sessionHint';
 import { DRALO_APP_BOOT_SCRIPT } from '@/lib/draloAppShell';
+import { IT_PREVIEW_RESTORE_SCRIPT } from '@/lib/itPreviewRole';
 import { SITE_THEME_BOOT_SCRIPT } from '@/lib/siteTheme';
 import { META_PIXEL_GUARD_SCRIPT } from '@/lib/meta/pixelGuard';
 import { landingFont } from '@/components/home/landing/landingFont';
@@ -110,6 +111,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="es" className={landingFont.variable} suppressHydrationWarning>
       <head>
+        <script id="it-preview-restore" dangerouslySetInnerHTML={{ __html: IT_PREVIEW_RESTORE_SCRIPT }} />
         <script id="dom-node-guard" dangerouslySetInnerHTML={{ __html: DOM_NODE_GUARD_SCRIPT }} />
         <script id="meta-pixel-guard" dangerouslySetInnerHTML={{ __html: META_PIXEL_GUARD_SCRIPT }} />
         <script id="session-hint-boot" dangerouslySetInnerHTML={{ __html: SESSION_HINT_BOOT_SCRIPT }} />

@@ -9,10 +9,12 @@ export default function ReadingPassageWorkspace({
   panelTitle,
   openLabel,
   questionNumbers = [],
+  questionStates = {},
   sentenceBank = false,
   onPanelClose,
 }) {
   const [open, setOpen] = useState(false);
+  const [activeNumber, setActiveNumber] = useState(questionNumbers[0] ?? null);
   const panelId = useId();
   const trigger = useRef(null);
   const panelRef = useRef(null);
@@ -42,10 +44,12 @@ export default function ReadingPassageWorkspace({
   }
 
   function goToQuestion(number) {
+    setActiveNumber(number);
+    const narrow = window.matchMedia('(max-width: 899px)').matches;
     const question = panelRef.current?.querySelector(`[data-question-number="${number}"]`);
     if (!question) return;
     question.querySelector('button:not([disabled])')?.focus({ preventScroll: true });
-    question.scrollIntoView({ block: 'start' });
+    if (!narrow) question.scrollIntoView({ block: 'start' });
   }
 
   return (
@@ -73,12 +77,17 @@ export default function ReadingPassageWorkspace({
         <div className={styles.passage} role="region" aria-label="Reading passage" tabIndex={0}>
           {passage}
         </div>
+        {!sentenceBank && activeNumber != null ? (
+          <style>{`@media (max-width:899px){[data-reading-questions][data-active-question="${CSS.escape(String(activeNumber))}"] [data-question-number]:not([data-question-number="${CSS.escape(String(activeNumber))}"]){display:none}}`}</style>
+        ) : null}
         <section
           id={panelId}
           ref={panelRef}
           aria-label={panelTitle}
           tabIndex={-1}
           hidden={!open}
+          data-reading-questions={sentenceBank ? undefined : ''}
+          data-active-question={sentenceBank ? undefined : activeNumber ?? undefined}
           className={`${styles.panel} ${sentenceBank ? styles.sentenceBank : ''}`}
         >
           <header className={styles.panelHeader}>
@@ -89,7 +98,14 @@ export default function ReadingPassageWorkspace({
             {questionNumbers.length > 0 && (
               <nav aria-label="Jump to a question" className={styles.questionNumbers}>
                 {questionNumbers.map((number) => (
-                  <button key={number} type="button" aria-label={`Go to question ${number}`} onClick={() => goToQuestion(number)}>
+                  <button
+                    key={number}
+                    type="button"
+                    aria-label={`Go to question ${number}`}
+                    aria-current={String(number) === String(activeNumber) ? 'true' : undefined}
+                    data-state={questionStates[number] || 'empty'}
+                    onClick={() => goToQuestion(number)}
+                  >
                     {number}
                   </button>
                 ))}

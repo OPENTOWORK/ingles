@@ -1,7 +1,9 @@
 'use client';
 
 
+import { useEffect, useRef } from 'react';
 import { RuoeReviewableInput } from '@/components/exam/RuoeAnchoredReview';
+import { openGapAnswerMatches } from '@/utils/b2ExamPaperShared';
 
 /**
  * Marcadores de hueco:
@@ -33,6 +35,36 @@ export function parseLineWithOpenGaps(line = '') {
     parts.push({ type: 'text', text: line });
   }
   return parts;
+}
+
+/** La palabra correcta pinta el hueco al teclearla. Cualquier otra, al salir o al pulsar Enter. */
+export function openGapCommitHandlers({
+  hideFeedback,
+  locked,
+  questionNumber,
+  questionKey,
+  onCheckGap,
+  openAnswerMap,
+  committed,
+}) {
+  const commit = (value, onlyIfCorrect) => {
+    if (hideFeedback || locked || !onCheckGap) return;
+    const text = String(value || '');
+    if (!text.trim()) return;
+    if (committed?.current.has(questionKey)) return;
+    if (onlyIfCorrect && !openGapAnswerMatches(text, openAnswerMap?.get(questionNumber) || new Set())) return;
+    committed?.current.add(questionKey);
+    onCheckGap(questionNumber, questionKey, text);
+  };
+  return {
+    onBlur: (event) => commit(event.currentTarget.value, false),
+    onKeyDown: (event) => {
+      if (event.key !== 'Enter') return;
+      event.preventDefault();
+      commit(event.currentTarget.value, false);
+    },
+    afterChange: (value) => commit(value, true),
+  };
 }
 
 /**
@@ -76,6 +108,12 @@ export default function B2ExamInlineOpenClozePassage({
 }) {
   const activeSet = new Set(activeQuestionNumbers);
   const checkLabel = labels.check ?? 'Check';
+  const committedGapsRef = useRef(new Set());
+  useEffect(() => {
+    committedGapsRef.current.forEach((key) => {
+      if (typeof openChecks[key] !== 'boolean') committedGapsRef.current.delete(key);
+    });
+  }, [openChecks]);
 
   const lines = text
     .split('\n')
@@ -101,9 +139,6 @@ export default function B2ExamInlineOpenClozePassage({
       return checkResult
         ? 'levels-exam-inline-gap__input--correct'
         : 'levels-exam-inline-gap__input--incorrect';
-    }
-    if (!isAnswerLocked && currentValue.trim()) {
-      return 'levels-exam-inline-gap__input--active';
     }
     return '';
   };
@@ -191,6 +226,15 @@ export default function B2ExamInlineOpenClozePassage({
                 currentValue,
                 isAnswerLocked,
               );
+              const commit = openGapCommitHandlers({
+                hideFeedback,
+                locked: isAnswerLocked,
+                questionNumber,
+                questionKey,
+                onCheckGap,
+                openAnswerMap,
+                committed: committedGapsRef,
+              });
 
               return (
                 <span
@@ -209,17 +253,25 @@ export default function B2ExamInlineOpenClozePassage({
                       value={currentValue}
                       readOnly={isAnswerLocked}
                       placeholder={inputPlaceholder}
-                      aria-label={`Question ${questionNumber}`}
+                      aria-label={
+                        isAnswerLocked
+                          ? `Question ${questionNumber}: ${currentValue || 'No answer'}. ${checkResult ? 'Correct' : 'Incorrect'}.`
+                          : `Question ${questionNumber}`
+                      }
                       onChange={(e) => {
                         if (isAnswerLocked) return;
-                        onInputChange(questionKey, e.target.value);
+                        const value = e.target.value;
+                        onInputChange(questionKey, value);
+                        commit.afterChange(value);
                       }}
+                      onBlur={commit.onBlur}
+                      onKeyDown={commit.onKeyDown}
                     />
                     {!hideFeedback && !isAnswerLocked ? (
                       <button
                         type="button"
                         className="levels-exam-inline-gap__check"
-                        onClick={() => onCheckGap(questionNumber, questionKey, currentValue)}
+                        onClick={() => commit.onBlur({ currentTarget: { value: currentValue } })}
                       >
                         {checkLabel}
                       </button>

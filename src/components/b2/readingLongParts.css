@@ -1,0 +1,219 @@
+.levels-exam-passage-rule {
+  border: 0;
+  border-top: 1px solid #dbe4ee;
+  margin: 1.1rem 0 0.85rem;
+}
+
+.levels-exam-passage-profile {
+  margin: 0.2rem 0 0.35rem;
+  font-size: 1.02rem;
+  line-height: 1.35;
+  color: #0f172a;
+}
+
+/* Reading parts 5–7. Loaded by the practice client so the ejercicios page
+   gets the same cards as the levels page (that route does not load app-routes.css). */
+
+.reading-mcq-question {
+  margin: 0 0 0.85rem;
+  padding: 0.9rem 0.85rem 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.reading-mcq-question:last-child {
+  margin-bottom: 0;
+}
+
+.reading-mcq-question__lead {
+  margin: 0 0 0.75rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #0f172a;
+}
+
+.reading-mcq-options {
+  display: grid;
+  gap: 0.45rem;
+}
+
+button.reading-mcq-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  width: 100%;
+  margin: 0;
+  padding: 0.65rem 0.7rem;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #1e293b;
+  font: inherit;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+  white-space: normal;
+  cursor: pointer;
+}
+
+button.reading-mcq-option:hover:not(:disabled):not(.reading-mcq-option--correct):not(.reading-mcq-option--incorrect) {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+}
+
+.reading-mcq-option__letter {
+  flex: 0 0 auto;
+  width: 1.7rem;
+  height: 1.7rem;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.reading-mcq-option__text {
+  padding-top: 0.15rem;
+}
+
+button.reading-mcq-option.reading-mcq-option--selected {
+  border: 2px solid #ca8a04;
+  background: #fef9c3;
+  color: #713f12;
+  transition: none;
+}
+
+button.reading-mcq-option.reading-mcq-option--selected .reading-mcq-option__letter {
+  background: #fde68a;
+  color: #713f12;
+}
+
+button.reading-mcq-option.reading-mcq-option--correct,
+button.reading-mcq-option.reading-mcq-option--correct:hover,
+button.reading-mcq-option.reading-mcq-option--correct:disabled {
+  border: 2px solid #16a34a;
+  background: #dcfce7;
+  color: #14532d;
+  transition: none;
+}
+
+button.reading-mcq-option.reading-mcq-option--correct .reading-mcq-option__letter {
+  background: #bbf7d0;
+  color: #14532d;
+}
+
+button.reading-mcq-option.reading-mcq-option--incorrect,
+button.reading-mcq-option.reading-mcq-option--incorrect:hover,
+button.reading-mcq-option.reading-mcq-option--incorrect:disabled {
+  border: 2px solid #dc2626;
+  background: #fee2e2;
+  color: #7f1d1d;
+  transition: none;
+}
+
+button.reading-mcq-option.reading-mcq-option--incorrect .reading-mcq-option__letter {
+  background: #fecaca;
+  color: #7f1d1d;
+}
+
+button.reading-mcq-option.reading-mcq-option--dimmed {
+  opacity: 0.55;
+}
+
+/* Part 6 — sentence bank and gap chips */
+.levels-exam-part6-pool__list {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.levels-exam-part6-pool__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #ffffff;
+  line-height: 1.45;
+  color: #1e293b;
+}
+
+.levels-exam-part6-pool__item--used {
+  opacity: 0.55;
+}
+
+.levels-exam-part6-pool__item--used .levels-exam-part6-pool__letter {
+  background: #e2e8f0;
+  color: #64748b;
+}
+
+.levels-exam-part6-pool__letter {
+  flex: 0 0 auto;
+  width: 1.6rem;
+  height: 1.6rem;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: #fef9c3;
+  color: #854d0e;
+  font-weight: 800;
+}
+
+.levels-exam-inline-part6-gap__select,
+button.levels-exam-inline-part6-gap__select {
+  min-width: 3.1rem;
+  padding: 0.12rem 1.35rem 0.12rem 0.45rem;
+  font: inherit;
+  font-weight: 700;
+  color: #713f12;
+  background: #fef9c3;
+  border: 2px solid #eab308;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.levels-exam-inline-part6-gap__select--correct,
+button.levels-exam-inline-part6-gap__select.levels-exam-inline-part6-gap__select--correct {
+  border-color: #16a34a;
+  background: #dcfce7;
+  color: #14532d;
+  transition: none;
+}
+
+.levels-exam-inline-part6-gap__select--incorrect,
+button.levels-exam-inline-part6-gap__select.levels-exam-inline-part6-gap__select--incorrect {
+  border-color: #dc2626;
+  background: #fee2e2;
+  color: #7f1d1d;
+  transition: none;
+}
+
+body.reading-night-mode .reading-mcq-question {
+  border-color: #334155;
+  background: #0f172a;
+}
+
+body.reading-night-mode .reading-mcq-question__lead,
+body.reading-night-mode button.reading-mcq-option {
+  color: #e2e8f0;
+}
+
+body.reading-night-mode button.reading-mcq-option {
+  border-color: #334155;
+  background: #1e293b;
+}
+
+body.reading-night-mode .reading-mcq-option__letter {
+  background: #334155;
+  color: #e2e8f0;
+}
+
+body.reading-night-mode .levels-exam-part6-pool__item {
+  border-color: #334155;
+  background: #0f172a;
+  color: #e2e8f0;
+}

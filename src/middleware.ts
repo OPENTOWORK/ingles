@@ -53,7 +53,9 @@ export async function middleware(request: NextRequest) {
     const [path, query = ''] = legacyExercise.split('?');
     destination.pathname = path;
     destination.search = query ? `?${query}` : '';
-    return NextResponse.redirect(destination, 301);
+    const previewHop = request.nextUrl.searchParams.has('itPreviewPlan')
+      || request.nextUrl.searchParams.has('_itPreview');
+    return NextResponse.redirect(destination, previewHop ? 307 : 301);
   }
 
   const manifest = discoveryManifestResponse(pathname);

@@ -336,6 +336,7 @@ function B2ExamPaperPracticePageInner({
   refreshLabel,
   preferOpenInputs = false,
   showAudioFromEnunciado = false,
+  itPreviewPlan = '',
   longFormWritingWithAi = false,
   writingWordMin = 140,
   writingWordMax = 190,
@@ -807,28 +808,6 @@ function B2ExamPaperPracticePageInner({
 
   const layoutPracticeOpen = skillNav.active ? skillNav.practiceReady : scoring.examPracticeOpen;
   const isSkillPracticeSession = skillNav.active && layoutPracticeOpen;
-  const listeningTestSelector =
-    skillRoute === 'exam-listening' &&
-    isSkillPracticeSession &&
-    examSlotPickerProps.availableSlots.length > 1 ? (
-      <RuoeTestSelector
-        accent="listening"
-        currentSlot={Number(examSlot)}
-        slots={examSlotPickerProps.availableSlots}
-        planLockedSlots={skillNav.planLockedSlots}
-        planLockHref={skillNav.lockedSlotHref}
-        isSlotUnlocked={(slot) => isExerciseSlotUnlocked(
-          scoring.progressBySlot,
-          partNumber,
-          slot,
-          examSlotPickerProps.availableSlots,
-          skillNav.slotUnlockOptions,
-        )}
-        onSelect={(slot) => skillNav.guardExamSlotSelect(slot, handleSelectExamSlot)}
-        progressBySlot={scoring.progressBySlot}
-        partNumber={partNumber}
-      />
-    ) : null;
   const readingSession = useReadingPracticeSession();
   const listeningInstantFeedback =
     (skillRoute === 'exam-listening' || skillRoute === 'listening') &&
@@ -1084,6 +1063,29 @@ function B2ExamPaperPracticePageInner({
     () => Number(selectedPart?.nombre.match(/\d+/)?.[0] || 0),
     [selectedPart?.nombre],
   );
+
+  const listeningTestSelector =
+    skillRoute === 'exam-listening' &&
+    isSkillPracticeSession &&
+    examSlotPickerProps.availableSlots.length > 1 ? (
+      <RuoeTestSelector
+        accent="listening"
+        currentSlot={Number(examSlot)}
+        slots={examSlotPickerProps.availableSlots}
+        planLockedSlots={skillNav.planLockedSlots}
+        planLockHref={skillNav.lockedSlotHref}
+        isSlotUnlocked={(slot) => isExerciseSlotUnlocked(
+          scoring.progressBySlot,
+          partNumber,
+          slot,
+          examSlotPickerProps.availableSlots,
+          skillNav.slotUnlockOptions,
+        )}
+        onSelect={(slot) => skillNav.guardExamSlotSelect(slot, handleSelectExamSlot)}
+        progressBySlot={scoring.progressBySlot}
+        partNumber={partNumber}
+      />
+    ) : null;
 
   const handleKeepPracticing = useCallback(() => {
     runKeepPracticingSkillFlow({
@@ -3511,6 +3513,7 @@ function B2ExamPaperPracticePageInner({
         showLevelPicker={isSkillPracticeSession}
         levelSlug={slug}
         skillRoute={skillRoute}
+        itPreviewPlan={itPreviewPlan}
         partMinForTabLabels={
           isSkillPracticeSession || isExamSimulationMode(practiceMode) ? partMin : null
         }

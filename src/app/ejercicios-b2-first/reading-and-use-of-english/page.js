@@ -1,8 +1,10 @@
 import { GuestRuoeBoard } from '@/components/exercises/GuestPracticeShell';
 import ExamReadingPracticeClient from '@/app/niveles/b2/exam-reading/ExamReadingPracticeClient';
 import { b2FirstExerciseMeta } from '@/data/b2FirstExerciseRoutes';
+import { FREE_SAMPLE } from '@/lib/guestExerciseAccess';
 import { loadB2RuoeParts } from '@/lib/b2RuoeExerciseLoad';
 import { hasPracticeSession } from '@/lib/guestExerciseSession';
+import { normalizeItPreviewPlan } from '@/lib/itPreviewRole';
 import { clampB2ExamSlot } from '@/utils/b2ResolveExam';
 import { pageMetadata } from '@/lib/siteSeo';
 
@@ -17,11 +19,19 @@ export const metadata = pageMetadata({
   robots: { index: true, follow: true },
 });
 
+function queryValue(query, key) {
+  const value = query?.[key];
+  return Array.isArray(value) ? value[0] : value;
+}
+
 export default async function B2RuoePaperPage({ searchParams }) {
   const params = await Promise.resolve(searchParams);
+  const previewPlan = normalizeItPreviewPlan(queryValue(params, 'itPreviewPlan'));
+  const previewAccount = queryValue(params, '_itPreview') != null
+    && (previewPlan === 'plus' || previewPlan === 'free');
   const session = await hasPracticeSession();
 
-  if (!session) {
+  if (!session && !previewAccount) {
     const query = new URLSearchParams();
     for (const [key, value] of Object.entries(params || {})) {
       if (typeof value === 'string') query.set(key, value);
@@ -29,7 +39,9 @@ export default async function B2RuoePaperPage({ searchParams }) {
     return <GuestRuoeBoard search={query.toString()} />;
   }
 
-  const examSlot = clampB2ExamSlot(params?.examen || params?.exam || 1);
+  const examSlot = previewAccount && !session
+    ? FREE_SAMPLE.exam
+    : clampB2ExamSlot(params?.examen || params?.exam || 1);
   const loaded = await loadB2RuoeParts(examSlot);
 
   return (
@@ -39,6 +51,7 @@ export default async function B2RuoePaperPage({ searchParams }) {
       headingAs="h2"
       preferStoredSlot={false}
       openOnPartPicker
+      itPreviewPlan={previewAccount ? previewPlan : ''}
     />
   );
 }

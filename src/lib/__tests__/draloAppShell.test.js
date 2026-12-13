@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DRALO_APP_BOOT_SCRIPT, isDraloAppRequest, shouldOpenAppAtLogin } from '@/lib/draloAppShell';
-import { appendItPreviewParams } from '@/lib/itPreviewRole';
+import { appendItPreviewParams, IT_PREVIEW_RESTORE_SCRIPT } from '@/lib/itPreviewRole';
 
 test('detects the native app and the app preview', () => {
   assert.equal(isDraloAppRequest({ userAgent: 'Mozilla DraloApp', search: '' }), true);
@@ -19,6 +19,8 @@ test('the app preview can target Apple or Android', () => {
   assert.match(appendItPreviewParams('/niveles/b2', { roleId: 'student', plan: 'plus' }), /itPreviewPlan=plus/);
   assert.match(appendItPreviewParams('/niveles/b2', { roleId: 'student', plan: 'free' }), /itPreviewPlan=free/);
   assert.match(DRALO_APP_BOOT_SCRIPT, /dralo-native-/);
+  assert.match(IT_PREVIEW_RESTORE_SCRIPT, /itPreviewPlan/);
+  assert.match(IT_PREVIEW_RESTORE_SCRIPT, /window\.self!==window\.top/);
 });
 
 test('the app home opens on login until a session is kept', () => {

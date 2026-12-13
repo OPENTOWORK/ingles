@@ -138,6 +138,11 @@ const PRESERVED_QUERY_KEYS = new Set([
   'msclkid',
   'examMode',
   'repeatPart',
+  'itPreviewPlan',
+  'itPreviewRole',
+  'itPreviewApp',
+  'itPreviewPlatform',
+  '_itPreview',
 ]);
 
 function normalizePathname(pathname = '') {

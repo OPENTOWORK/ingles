@@ -5,6 +5,7 @@ import { useSkillPartFirstNavigation } from '@/hooks/useSkillPartFirstNavigation
 import A2ExamGenerationStatus from '@/components/niveles/A2ExamGenerationStatus';
 import { usePathname, useRouter } from 'next/navigation';
 import { useMountedSearchParams } from '@/hooks/useMountedSearchParams';
+import '@/components/b2/readingLongParts.css';
 import { useB2ExamPracticeSlot } from '@/hooks/useB2ExamPracticeSlot';
 import { useB2AutoOpenExamFromUrl } from '@/hooks/useB2AutoOpenExamFromUrl';
 import { B2ExamPracticeChrome, B2ExamPracticeLayout } from '@/components/b2/B2ExamPracticeChrome';
@@ -169,6 +170,13 @@ function splitEnunciadoAndTextFallback(rawText = '') {
   };
 }
 
+function splitReadingOption(text) {
+  const raw = String(text || '').trim();
+  const match = raw.match(/^([A-H])[.)]\s*([\s\S]*)$/i);
+  if (!match) return { letter: '', body: raw };
+  return { letter: match[1].toUpperCase(), body: match[2].trim() };
+}
+
 function getFormattedEnunciado(rawText = '') {
   const normalized = rawText.replace(/\r\n/g, '\n').trim();
   if (!normalized) return [];
@@ -199,6 +207,7 @@ function B2ReadingExamsPageInner({
   guestSample = false,
   guestCorrectLetters = null,
   openOnPartPicker = false,
+  itPreviewPlan = '',
 }) {
   const pathname = usePathname();
   const router = useRouter();
@@ -263,6 +272,7 @@ function B2ReadingExamsPageInner({
   const [checkedQuestions, setCheckedQuestions] = useState({});
   const [openInputs, setOpenInputs] = useState({});
   const [openChecks, setOpenChecks] = useState({});
+  const committedOpenGapsRef = useRef(new Set());
   const [answerReviewSelection, setAnswerReviewSelection] = useState(null);
   const closeAnswerReview = useCallback((key) => {
     setAnswerReviewSelection(null);
@@ -313,6 +323,7 @@ function B2ReadingExamsPageInner({
     setCheckedQuestions({});
     setOpenInputs({});
     setOpenChecks({});
+    committedOpenGapsRef.current.clear();
     setOpenGrades({});
     setAiHintsByKey({});
 
@@ -774,6 +785,7 @@ function B2ReadingExamsPageInner({
     if (!examModeActive && !reviewMode) {
       setOpenInputs({});
       setOpenChecks({});
+      committedOpenGapsRef.current.clear();
       setOpenGrades({});
       setSelectedOptions({});
       setCheckedQuestions({});
@@ -819,6 +831,7 @@ function B2ReadingExamsPageInner({
         setCheckedQuestions({});
       }
       setOpenChecks({});
+      committedOpenGapsRef.current.clear();
       setOpenGrades({});
       setAiHintsByKey({});
       prevExamPartRef.current = pn;
@@ -1731,8 +1744,10 @@ function B2ReadingExamsPageInner({
 
   const handleOpenGapCheck = useCallback(
     (questionNumber, questionKey, currentValue) => {
+      if (committedOpenGapsRef.current.has(questionKey)) return;
       if (scoringV2Part4) {
         if (openGrades[questionKey] && typeof openGrades[questionKey].score === 'number') return;
+        committedOpenGapsRef.current.add(questionKey);
         const grade = gradeB2Part4Gap(currentValue, part4ParsedKeys, questionNumber);
         const nextOpenGrades = { ...openGrades, [questionKey]: grade };
         setOpenGrades(nextOpenGrades);
@@ -1774,6 +1789,7 @@ function B2ReadingExamsPageInner({
       }
 
       if (typeof openChecks[questionKey] === 'boolean') return;
+      committedOpenGapsRef.current.add(questionKey);
       const expectedAnswers = openAnswerMap.get(questionNumber) || new Set();
       const isCorrect = openGapAnswerMatches(currentValue, expectedAnswers);
       const nextOpenChecks = { ...openChecks, [questionKey]: isCorrect };
@@ -2763,6 +2779,14 @@ function B2ReadingExamsPageInner({
     ? {
         exerciseKey: `${examSlot}-${selectedQuestion?.preguntaId}`,
         numbers: [...new Set(mcqGroupsForCheck.map((group) => group.questionNumber).filter(Boolean))],
+        questionStates: Object.fromEntries(mcqGroupsForCheck.map((group, groupIndex) => {
+          if (!group.questionNumber) return null;
+          const key = getQuestionKey(selectedPart.id, group.questionNumber, `extra-${groupIndex}`);
+          if (!selectedOptions[key]) return null;
+          if (hideInstantFeedback || !checkedQuestions[key]) return [group.questionNumber, 'chosen'];
+          const option = group.options?.find((item) => item.id === selectedOptions[key]);
+          return [group.questionNumber, option?.correcta ? 'correct' : 'incorrect'];
+        }).filter(Boolean)),
         footer: manualCheckButton,
         onClose: () => setAnswerReviewSelection(null),
       }
@@ -2805,6 +2829,7 @@ function B2ReadingExamsPageInner({
         showLevelPicker={isSkillPracticeSession}
         levelSlug="b2"
         skillRoute={skillRoute}
+        itPreviewPlan={itPreviewPlan}
         skillPracticeTheme={skillNav.skillTheme}
         practiceMode={practiceMode}
         timerVariant={isSkillPracticeSession && !examModeActive ? 'session' : 'prominent'}
@@ -3125,6 +3150,7 @@ function B2ReadingExamsPageInner({
                       <div
                         key={`group-${selectedQuestion.preguntaId}-${group.questionNumber ?? 'extra'}-${groupIndex}`}
                         id={group.questionNumber ? `question-${group.questionNumber}` : undefined}
+                        className="reading-mcq-question"
                         data-question-number={group.questionNumber ?? undefined}
                       >
                       <B2ExamQuestionItem>
@@ -3165,13 +3191,13 @@ function B2ReadingExamsPageInner({
                                   ? 'reading-mcq-option--selected'
                                   : '';
 
+                            const optionLabel = splitReadingOption(option.formattedText || option.respuesta);
                             return (
                               <button
                                 key={option.id}
                                 type="button"
                                 className={[
                                   'question-option',
-                                  'tool-button',
                                   'reading-mcq-option',
                                   optionStateClass,
                                   isLocked && !isSelected ? 'reading-mcq-option--dimmed' : '',
@@ -3190,7 +3216,10 @@ function B2ReadingExamsPageInner({
                                 }}
                                 {...reviewTrigger}
                               >
-                                {option.formattedText || option.respuesta}
+                                {optionLabel.letter ? (
+                                  <span className="reading-mcq-option__letter" aria-hidden="true">{optionLabel.letter}</span>
+                                ) : null}
+                                <span className="reading-mcq-option__text">{optionLabel.body || option.formattedText || option.respuesta}</span>
                               </button>
                             );
                           })}

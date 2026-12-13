@@ -75,7 +75,26 @@
   margin-top: 0.45rem;
 }
 
-.questionNumbers button { min-width: 2rem; min-height: 2rem; }
+.questionNumbers button { min-width: 2.15rem; min-height: 2.15rem; padding: 0 0.35rem; }
+.questionNumbers button[data-state="chosen"] {
+  border-color: #ca8a04;
+  background: #fef9c3;
+  color: #713f12;
+}
+.questionNumbers button[data-state="correct"] {
+  border-color: #16a34a;
+  background: #dcfce7;
+  color: #14532d;
+}
+.questionNumbers button[data-state="incorrect"] {
+  border-color: #dc2626;
+  background: #fee2e2;
+  color: #7f1d1d;
+}
+.questionNumbers button[aria-current="true"] {
+  outline: 2px solid #0f172a;
+  outline-offset: 1px;
+}
 .panelBody { padding: 0.75rem; }
 .panelBody [data-question-number] { scroll-margin-top: 8rem; }
 
