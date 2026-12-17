@@ -178,7 +178,7 @@ test('the interaction type does not decide the linguistic skill', () => {
   assert.equal(resolveTrainingItemSkill({ itemId: 'level-12' }).skillId, null);
 });
 
-test('Next follows the catalog order of the same skill', () => {
+test('Next follows the catalog order inside the same lesson', () => {
   const nn = skills.find((skill) => skill.skillId === 'NN');
   const heroes = nn.exercises.find((exercise) => exercise.exerciseId === 'pilot-nn-agent-suffixes');
   const heroesIndex = nn.exercises.indexOf(heroes);
@@ -186,7 +186,8 @@ test('Next follows the catalog order of the same skill', () => {
   assert.equal(nn.exercises[heroesIndex - 1].exerciseId, 'pdf-nn-a-1-1-1-1-exercise3');
   assert.equal(nextTrainingExercise('NN', 'pdf-nn-a-1-1-1-1-exercise2'), nn.exercises[heroesIndex - 1].href);
   assert.equal(nextTrainingExercise('NN', 'pdf-nn-a-1-1-1-1-exercise3'), heroes.href);
-  assert.equal(nextTrainingExercise('NN', heroes.exerciseId), nn.exercises[heroesIndex + 1].href);
+  assert.equal(nextTrainingExercise('NN', heroes.exerciseId), null);
+  assert.equal(nn.exercises[heroesIndex + 1].lessonCode !== heroes.lessonCode, true);
   assert.equal(nextTrainingExercise('NN', nn.exercises.at(-1).exerciseId), null);
   const rs = skills.find((skill) => skill.skillId === 'RS');
   const passive = rs.exercises.find((exercise) => exercise.exerciseId === 'pilot-rs-reporting-passives');
@@ -231,13 +232,16 @@ test('exercises are grouped by the PDF lesson and keep that lesson number', () =
   ]);
   assert.equal(trainingExerciseRowLabel(suffixes.exercises[0]), 'Exercise 1');
   assert.equal(trainingExerciseRowLabel(suffixes.exercises[2]), 'Exercise 3');
-  assert.equal(trainingExerciseRowLabel(suffixes.exercises[3]), 'Exercise 4 · Community Heroes');
+  assert.equal(trainingExerciseRowLabel(suffixes.exercises[3]), 'Exercise 4');
   assert.deepEqual(
     states.exercises.map((exercise) => trainingExerciseRowLabel(exercise)),
     ['Exercise 1', 'Exercise 2', 'Exercise 3', 'Exercise 4'],
   );
   assert.ok(disciplines.exercises.length > 0);
   assert.equal(lessons.some((lesson) => lesson.exercises.some((exercise) => /Pilot/.test(trainingExerciseRowLabel(exercise)))), false);
+  for (const exercise of nn.exercises) {
+    assert.match(trainingExerciseRowLabel(exercise), /^Exercise \d+$/, exercise.exerciseId);
+  }
   const seen = new Set();
   for (const exercise of nn.exercises) {
     assert.equal(seen.has(exercise.exerciseId), false);

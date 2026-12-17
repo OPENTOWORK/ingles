@@ -86,12 +86,9 @@ function compareTrainingExercises(a, b) {
 
 /** One visible label. The number is the PDF number inside the lesson. */
 export function trainingExerciseRowLabel(exercise) {
-  if (exercise?.rowLabel) return exercise.rowLabel;
   const number = exerciseNumber(exercise);
-  const kind = /(?:^|-)set\d+$/i.test(exercise?.exerciseId || '') ? 'set' : 'exercise';
-  const numberLabel = number < 1000 ? `${kind === 'set' ? 'Set' : 'Exercise'} ${number}` : '';
-  const difficulty = exercise?.difficulty || '';
-  return [numberLabel, difficulty].filter(Boolean).join(' · ') || exercise?.setLabel || '';
+  if (number < 1000) return `Exercise ${number}`;
+  return exercise?.setLabel || '';
 }
 
 /** Consecutive exercises that share a lesson, in catalog order. */
@@ -180,12 +177,19 @@ export function visibleTrainingExercises(exercises) {
   return Array.isArray(exercises) ? exercises : [];
 }
 
-/** Next published exercise of the same skill, in catalog order. Null on the last one. */
-export function nextTrainingExercise(skillId, exerciseId) {
+/** Next published exercise in the same lesson, in catalog order. Null on the last one. */
+export function nextTrainingCatalogExercise(skillId, exerciseId) {
   const exercises = locateTrainingSkill(skillId)?.skill?.exercises || [];
   const index = exercises.findIndex((exercise) => exercise.exerciseId === exerciseId);
   if (index < 0) return null;
-  return exercises[index + 1]?.href || null;
+  const current = exercises[index];
+  const next = exercises[index + 1];
+  if (!current || !next || next.lessonCode !== current.lessonCode) return null;
+  return next;
+}
+
+export function nextTrainingExercise(skillId, exerciseId) {
+  return nextTrainingCatalogExercise(skillId, exerciseId)?.href || null;
 }
 
 export function locateTrainingSkill(skillId) {

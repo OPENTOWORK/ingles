@@ -161,4 +161,26 @@ test('published exercises use the design-guide format and keep their keys', () =
   }
   assert.equal(PILOT_TRAINING_SETS[0].instruction, 'Transform the word in brackets.');
   assert.equal(PILOT_TRAINING_SETS[1].instruction, 'Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.');
+  assert.equal(/\([A-Z]{2,}/.test(JSON.stringify(PILOT_TRAINING_SETS[0].segments)), false);
+
+  const titles = new Map(TRAINING_PDF_BANK.lessons.map((lesson) => [lesson.code, lesson.title]));
+  assert.equal(titles.get('A.2.1.4'), 'Dual-Pattern Verbs with Meaning Changes');
+  assert.equal(titles.get('A.1.1.2.3'), 'Irregular Verb-to-Noun Forms');
+  assert.equal(titles.get('A.1.1.3.2'), 'Irregular Adjective-to-Noun Forms');
+  assert.equal(titles.get('A.1.1.3.1'), 'Abstract Nouns');
+  assert.equal(titles.get('A.1.3.3'), 'Adjective-to-Adverb Formations');
+  const community = TRAINING_PDF_BANK.exercises.find((row) => row.exerciseId === 'pdf-nn-a-1-1-1-1-exercise3');
+  assert.equal(community.setLabel, 'Exercise 3');
+  for (const exercise of TRAINING_PDF_BANK.exercises) {
+    assert.match(exercise.setLabel, /^Exercise \d+$/, exercise.exerciseId);
+    assert.equal(/\b(?:Foundation|Intermediate|Upper B2|FCE exam simulation|A2A|A2N)\b/.test(`${exercise.setLabel} ${exercise.lessonTitle}`), false, exercise.exerciseId);
+    if (exercise.format !== 'formation') continue;
+    exercise.segments.forEach((part, index) => {
+      if (!part?.gapId) return;
+      const item = exercise.items.find((entry) => entry.itemId === part.gapId);
+      const following = exercise.segments[index + 1];
+      if (typeof following !== 'string' || !item?.base) return;
+      assert.equal(new RegExp(`^\\s*\\(\\s*${item.base}\\s*\\)`).test(following), false, item.itemId);
+    });
+  }
 });

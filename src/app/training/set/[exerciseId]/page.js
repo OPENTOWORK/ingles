@@ -5,7 +5,7 @@ import TrainingPilotSet from '@/components/training/TrainingPilotSet';
 import { getTrainingExercise } from '@/data/trainingExercises';
 import { getStudentPlanContext } from '@/lib/planAccess';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
-import { nextTrainingExercise } from '@/lib/trainingCatalog';
+import { nextTrainingCatalogExercise } from '@/lib/trainingCatalog';
 import { canAccessTrainingCatalogExercise } from '@/lib/trainingPlanAccess';
 
 export default async function TrainingSetPage({ params }) {
@@ -13,6 +13,9 @@ export default async function TrainingSetPage({ params }) {
   if (!set) notFound();
 
   const href = `/training/set/${set.exerciseId}/?skill=${set.skillId}`;
+  const next = nextTrainingCatalogExercise(set.skillId, set.exerciseId);
+  const nextHref = next?.href || null;
+  const nextRequiresAccount = Boolean(next) && !canAccessTrainingCatalogExercise(next, { guest: true });
   const supabase = await createSupabaseServerClient();
   const { data: userData } = await supabase.auth.getUser();
   const user = userData?.user || null;
@@ -23,7 +26,8 @@ export default async function TrainingSetPage({ params }) {
     return (
       <TrainingPilotSet
         set={set}
-        nextHref={nextTrainingExercise(set.skillId, set.exerciseId)}
+        nextHref={nextHref}
+        nextRequiresAccount={nextRequiresAccount}
         guest
       />
     );
@@ -48,7 +52,8 @@ export default async function TrainingSetPage({ params }) {
   return (
     <TrainingPilotSet
       set={set}
-      nextHref={nextTrainingExercise(set.skillId, set.exerciseId)}
+      nextHref={nextHref}
+      nextRequiresAccount={false}
       guest={false}
     />
   );

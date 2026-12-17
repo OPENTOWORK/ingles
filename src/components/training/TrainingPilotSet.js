@@ -10,7 +10,7 @@ import {
   pilotSetReady,
   pilotStars,
 } from '@/data/trainingPilotSets';
-import { currentTrainingAttemptId, recordTrainingSetCompletion, startNewTrainingAttempt } from '@/lib/learningItemResults/client';
+import { currentTrainingAttemptId, recordTrainingSetCompletion } from '@/lib/learningItemResults/client';
 import { recordTrainingItemResult } from '@/lib/learningItemResults/trainingAdapter';
 import TrainingGuestPrompt from '@/components/training/TrainingGuestPrompt';
 import { trainingCatalogHref } from '@/lib/trainingCatalog';
@@ -30,7 +30,7 @@ function answeredCount(set, answers) {
   return set.items.filter((item) => gradeItem(item, answers[item.itemId]).answered).length;
 }
 
-export default function TrainingPilotSet({ set, nextHref = null, guest = false }) {
+export default function TrainingPilotSet({ set, nextHref = null, nextRequiresAccount = false, guest = false }) {
   const accent = pilotAccent(set.skillId);
   const exerciseRef = useRef(null);
   const [answers, setAnswers] = useState({});
@@ -58,7 +58,7 @@ export default function TrainingPilotSet({ set, nextHref = null, guest = false }
     }
     sendingRef.current = true;
     setChecked(true);
-    setHint('Read the explanations, or start again to practise this set once more.');
+    setHint('Read the explanations below.');
     if (guest) setPrompt({ reason: 'result', destination: nextHref || trainingCatalogHref(set.skillId) });
     const { data } = await supabase.auth.getUser();
     const userId = data?.user?.id || null;
@@ -92,22 +92,6 @@ export default function TrainingPilotSet({ set, nextHref = null, guest = false }
       exerciseId: set.exerciseId,
       skillId: set.skillId,
       itemKeys: set.items.map((item) => item.itemId),
-    });
-  }
-
-  function startAgain() {
-    sendingRef.current = false;
-    setAnswers({});
-    setChecked(false);
-    setHint('You can change your answers until you check them.');
-    supabase.auth.getUser().then(({ data }) => {
-      const userId = data?.user?.id;
-      if (!userId) return;
-      startNewTrainingAttempt({
-        userId,
-        exerciseId: set.exerciseId,
-        skillId: set.skillId,
-      });
     });
   }
 
@@ -180,10 +164,10 @@ export default function TrainingPilotSet({ set, nextHref = null, guest = false }
           <footer className={styles.footer}>
             <small aria-live="polite">{hint}</small>
             <div className={styles.actions}>
-              <button type="button" className={styles.secondary} onClick={startAgain}>Start again</button>
+              <Link className={styles.secondary} href="/training/">Back to menu</Link>
               <button type="button" className={styles.primary} onClick={checkAnswers} disabled={checked}>Check</button>
-              {checked && nextHref ? (
-                guest ? (
+              {nextHref ? (
+                nextRequiresAccount ? (
                   <button
                     type="button"
                     className={styles.secondary}
@@ -256,6 +240,19 @@ function passageParagraphs(segments) {
   return paragraphs.filter((parts) => parts.length);
 }
 
+function itemForPart(set, part) {
+  if (!part || typeof part === 'string') return null;
+  return part.gapId
+    ? set.items.find((entry) => entry.itemId === part.gapId)
+    : set.items[part.gap - 1];
+}
+
+function textAfterBase(part, item) {
+  if (typeof part !== 'string' || !item?.base) return part;
+  const base = String(item.base).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return part.replace(new RegExp(`^\\s*\\(\\s*${base}\\s*\\)`), '');
+}
+
 function PassageTitle({ set }) {
   return set.heading ? <h3 className={styles.passageTitle}>{set.heading}</h3> : null;
 }
@@ -268,10 +265,12 @@ function WordFormation({ set, answers, checked, onChange }) {
       {paragraphs.map((parts, paragraphIndex) => (
         <p key={paragraphIndex}>
           {parts.map((part, index) => {
-            if (typeof part === 'string') return <span key={index}>{part}</span>;
-            const item = part.gapId
-              ? set.items.find((entry) => entry.itemId === part.gapId)
-              : set.items[part.gap - 1];
+            if (typeof part === 'string') {
+              const previous = parts[index - 1];
+              const text = textAfterBase(part, itemForPart(set, previous));
+              return text ? <span key={index}>{text}</span> : null;
+            }
+            const item = itemForPart(set, part);
             if (!item) return null;
             const grade = gradeItem(item, answers[item.itemId]);
             const state = checked ? (grade.correct ? styles.inputOk : styles.inputNo) : '';
@@ -296,7 +295,7 @@ function WordFormation({ set, answers, checked, onChange }) {
       ))}
       {checked ? set.items.map((item, index) => (
         <article key={item.itemId} className={styles.question}>
-          <span className={styles.qLabel}>Gap {index + 1}{item.base ? ` · ${item.base}` : ''}</span>
+          <span className={styles.qLabel}>Gap {index + 1}</span>
           <Feedback item={item} grade={gradeItem(item, answers[item.itemId])} />
         </article>
       )) : null}

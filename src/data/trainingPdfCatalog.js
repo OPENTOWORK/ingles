@@ -211,7 +211,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   },
   {
     "exerciseId": "pdf-nn-a-1-1-2-3-exercise1",
-    "title": "Irregular & Unique Forms",
+    "title": "Irregular Verb-to-Noun Forms",
     "setLabel": "Exercise 1",
     "skillId": "NN",
     "kind": "exercise",
@@ -222,7 +222,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   },
   {
     "exerciseId": "pdf-nn-a-1-1-2-3-exercise2",
-    "title": "Irregular & Unique Forms",
+    "title": "Irregular Verb-to-Noun Forms",
     "setLabel": "Exercise 2",
     "skillId": "NN",
     "kind": "exercise",
@@ -233,7 +233,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   },
   {
     "exerciseId": "pdf-nn-a-1-1-2-3-exercise3",
-    "title": "Irregular & Unique Forms",
+    "title": "Irregular Verb-to-Noun Forms",
     "setLabel": "Exercise 3",
     "skillId": "NN",
     "kind": "exercise",
@@ -244,7 +244,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   },
   {
     "exerciseId": "pdf-nn-a-1-1-2-3-exercise4",
-    "title": "Irregular & Unique Forms",
+    "title": "Irregular Verb-to-Noun Forms",
     "setLabel": "Exercise 4",
     "skillId": "NN",
     "kind": "exercise",
@@ -255,7 +255,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   },
   {
     "exerciseId": "pdf-nn-a-1-1-3-1-exercise1",
-    "title": "Abstract Nouns (A2N)",
+    "title": "Abstract Nouns",
     "setLabel": "Exercise 1",
     "skillId": "NN",
     "kind": "exercise",
@@ -266,7 +266,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   },
   {
     "exerciseId": "pdf-nn-a-1-1-3-1-exercise2",
-    "title": "Abstract Nouns (A2N)",
+    "title": "Abstract Nouns",
     "setLabel": "Exercise 2",
     "skillId": "NN",
     "kind": "exercise",
@@ -277,7 +277,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   },
   {
     "exerciseId": "pdf-nn-a-1-1-3-1-exercise3",
-    "title": "Abstract Nouns (A2N)",
+    "title": "Abstract Nouns",
     "setLabel": "Exercise 3",
     "skillId": "NN",
     "kind": "exercise",
@@ -288,7 +288,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   },
   {
     "exerciseId": "pdf-nn-a-1-1-3-1-exercise4",
-    "title": "Abstract Nouns (A2N)",
+    "title": "Abstract Nouns",
     "setLabel": "Exercise 4",
     "skillId": "NN",
     "kind": "exercise",
@@ -299,7 +299,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   },
   {
     "exerciseId": "pdf-nn-a-1-1-3-2-exercise1",
-    "title": "Irregular & Unique Forms",
+    "title": "Irregular Adjective-to-Noun Forms",
     "setLabel": "Exercise 1",
     "skillId": "NN",
     "kind": "exercise",
@@ -310,7 +310,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   },
   {
     "exerciseId": "pdf-nn-a-1-1-3-2-exercise2",
-    "title": "Irregular & Unique Forms",
+    "title": "Irregular Adjective-to-Noun Forms",
     "setLabel": "Exercise 2",
     "skillId": "NN",
     "kind": "exercise",
@@ -321,7 +321,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   },
   {
     "exerciseId": "pdf-nn-a-1-1-3-2-exercise3",
-    "title": "Irregular & Unique Forms",
+    "title": "Irregular Adjective-to-Noun Forms",
     "setLabel": "Exercise 3",
     "skillId": "NN",
     "kind": "exercise",
@@ -332,7 +332,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   },
   {
     "exerciseId": "pdf-nn-a-1-1-3-2-exercise4",
-    "title": "Irregular & Unique Forms",
+    "title": "Irregular Adjective-to-Noun Forms",
     "setLabel": "Exercise 4",
     "skillId": "NN",
     "kind": "exercise",
@@ -563,8 +563,8 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   },
   {
     "exerciseId": "pdf-ad-a-1-3-3-set1",
-    "title": "A2A: Adjective-to-Adverb Formations",
-    "setLabel": "Foundation",
+    "title": "Adjective-to-Adverb Formations",
+    "setLabel": "Exercise 1",
     "skillId": "AD",
     "kind": "exercise",
     "itemCount": 5,
@@ -574,8 +574,8 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   },
   {
     "exerciseId": "pdf-ad-a-1-3-3-set2",
-    "title": "A2A: Adjective-to-Adverb Formations",
-    "setLabel": "Intermediate",
+    "title": "Adjective-to-Adverb Formations",
+    "setLabel": "Exercise 2",
     "skillId": "AD",
     "kind": "exercise",
     "itemCount": 5,
@@ -585,8 +585,8 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   },
   {
     "exerciseId": "pdf-ad-a-1-3-3-set3",
-    "title": "A2A: Adjective-to-Adverb Formations",
-    "setLabel": "Upper B2",
+    "title": "Adjective-to-Adverb Formations",
+    "setLabel": "Exercise 3",
     "skillId": "AD",
     "kind": "exercise",
     "itemCount": 5,
@@ -596,8 +596,8 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   },
   {
     "exerciseId": "pdf-ad-a-1-3-3-set4",
-    "title": "A2A: Adjective-to-Adverb Formations",
-    "setLabel": "FCE exam simulation",
+    "title": "Adjective-to-Adverb Formations",
+    "setLabel": "Exercise 4",
     "skillId": "AD",
     "kind": "exercise",
     "itemCount": 5,
@@ -608,7 +608,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-ad-a-1-3-4-set1",
     "title": "Irregular Transformations & Dual Forms",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "AD",
     "kind": "exercise",
     "itemCount": 5,
@@ -619,7 +619,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-ad-a-1-3-4-set2",
     "title": "Irregular Transformations & Dual Forms",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "AD",
     "kind": "exercise",
     "itemCount": 5,
@@ -630,7 +630,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-ad-a-1-3-4-set3",
     "title": "Irregular Transformations & Dual Forms",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "AD",
     "kind": "exercise",
     "itemCount": 5,
@@ -641,7 +641,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-ad-a-1-3-4-set4",
     "title": "Irregular Transformations & Dual Forms",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "AD",
     "kind": "exercise",
     "itemCount": 5,
@@ -652,7 +652,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-qc-a-1-4-1-set1",
     "title": "Basic Quantifiers & Quantity Expressions",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "QC",
     "kind": "exercise",
     "itemCount": 5,
@@ -663,7 +663,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-qc-a-1-4-1-set2",
     "title": "Basic Quantifiers & Quantity Expressions",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "QC",
     "kind": "exercise",
     "itemCount": 5,
@@ -674,7 +674,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-qc-a-1-4-1-set3",
     "title": "Basic Quantifiers & Quantity Expressions",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "QC",
     "kind": "exercise",
     "itemCount": 5,
@@ -685,7 +685,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-qc-a-1-4-1-set4",
     "title": "Basic Quantifiers & Quantity Expressions",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "QC",
     "kind": "exercise",
     "itemCount": 5,
@@ -696,7 +696,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-qc-a-1-4-2-set1",
     "title": "Advanced Quantifiers & Expressions of Degree",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "QC",
     "kind": "exercise",
     "itemCount": 5,
@@ -707,7 +707,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-qc-a-1-4-2-set2",
     "title": "Advanced Quantifiers & Expressions of Degree",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "QC",
     "kind": "exercise",
     "itemCount": 5,
@@ -718,7 +718,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-qc-a-1-4-2-set3",
     "title": "Advanced Quantifiers & Expressions of Degree",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "QC",
     "kind": "exercise",
     "itemCount": 5,
@@ -729,7 +729,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-qc-a-1-4-2-set4",
     "title": "Advanced Quantifiers & Expressions of Degree",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "QC",
     "kind": "exercise",
     "itemCount": 5,
@@ -740,7 +740,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-qc-a-1-4-3-set1",
     "title": "Comparative, Superlative & Equality Structures",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "QC",
     "kind": "exercise",
     "itemCount": 5,
@@ -751,7 +751,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-qc-a-1-4-3-set2",
     "title": "Comparative, Superlative & Equality Structures",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "QC",
     "kind": "exercise",
     "itemCount": 5,
@@ -762,7 +762,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-qc-a-1-4-3-set3",
     "title": "Comparative, Superlative & Equality Structures",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "QC",
     "kind": "exercise",
     "itemCount": 5,
@@ -773,7 +773,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-qc-a-1-4-3-set4",
     "title": "Comparative, Superlative & Equality Structures",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "QC",
     "kind": "exercise",
     "itemCount": 5,
@@ -784,7 +784,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-qc-a-1-4-4-set1",
     "title": "Advanced Comparison & Correlative Structures",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "QC",
     "kind": "exercise",
     "itemCount": 5,
@@ -795,7 +795,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-qc-a-1-4-4-set2",
     "title": "Advanced Comparison & Correlative Structures",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "QC",
     "kind": "exercise",
     "itemCount": 5,
@@ -806,7 +806,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-qc-a-1-4-4-set3",
     "title": "Advanced Comparison & Correlative Structures",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "QC",
     "kind": "exercise",
     "itemCount": 5,
@@ -817,7 +817,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-qc-a-1-4-4-set4",
     "title": "Advanced Comparison & Correlative Structures",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "QC",
     "kind": "exercise",
     "itemCount": 5,
@@ -828,7 +828,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-wh-a-1-5-1-set1",
     "title": "Direct, Indirect & Subject/Object Questions",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "WH",
     "kind": "exercise",
     "itemCount": 5,
@@ -839,7 +839,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-wh-a-1-5-1-set2",
     "title": "Direct, Indirect & Subject/Object Questions",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "WH",
     "kind": "exercise",
     "itemCount": 5,
@@ -850,7 +850,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-wh-a-1-5-1-set3",
     "title": "Direct, Indirect & Subject/Object Questions",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "WH",
     "kind": "exercise",
     "itemCount": 5,
@@ -861,7 +861,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-wh-a-1-5-1-set4",
     "title": "Direct, Indirect & Subject/Object Questions",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "WH",
     "kind": "exercise",
     "itemCount": 5,
@@ -872,7 +872,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-wh-a-1-5-2-set1",
     "title": "Defining & Non-Defining Relative Clauses",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "WH",
     "kind": "exercise",
     "itemCount": 5,
@@ -883,7 +883,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-wh-a-1-5-2-set2",
     "title": "Defining & Non-Defining Relative Clauses",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "WH",
     "kind": "exercise",
     "itemCount": 5,
@@ -894,7 +894,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-wh-a-1-5-2-set3",
     "title": "Defining & Non-Defining Relative Clauses",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "WH",
     "kind": "exercise",
     "itemCount": 5,
@@ -905,7 +905,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-wh-a-1-5-2-set4",
     "title": "Defining & Non-Defining Relative Clauses",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "WH",
     "kind": "exercise",
     "itemCount": 5,
@@ -916,7 +916,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-wh-a-1-5-3-set1",
     "title": "Prepositions with Relatives & Nominal Relatives",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "WH",
     "kind": "exercise",
     "itemCount": 5,
@@ -927,7 +927,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-wh-a-1-5-3-set2",
     "title": "Prepositions with Relatives & Nominal Relatives",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "WH",
     "kind": "exercise",
     "itemCount": 5,
@@ -938,7 +938,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-wh-a-1-5-3-set3",
     "title": "Prepositions with Relatives & Nominal Relatives",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "WH",
     "kind": "exercise",
     "itemCount": 5,
@@ -949,7 +949,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-wh-a-1-5-3-set4",
     "title": "Prepositions with Relatives & Nominal Relatives",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "WH",
     "kind": "exercise",
     "itemCount": 5,
@@ -960,7 +960,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-wh-a-1-5-4-set1",
     "title": "B2 Emphasis: Introductory Cleft Sentences",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "WH",
     "kind": "exercise",
     "itemCount": 5,
@@ -971,7 +971,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-wh-a-1-5-4-set2",
     "title": "B2 Emphasis: Introductory Cleft Sentences",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "WH",
     "kind": "exercise",
     "itemCount": 5,
@@ -982,7 +982,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-wh-a-1-5-4-set3",
     "title": "B2 Emphasis: Introductory Cleft Sentences",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "WH",
     "kind": "exercise",
     "itemCount": 5,
@@ -993,7 +993,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-wh-a-1-5-4-set4",
     "title": "B2 Emphasis: Introductory Cleft Sentences",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "WH",
     "kind": "exercise",
     "itemCount": 5,
@@ -1004,7 +1004,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-no-a-1-6-1-set1",
     "title": "Indefinite Compounds",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "NO",
     "kind": "exercise",
     "itemCount": 5,
@@ -1015,7 +1015,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-no-a-1-6-1-set2",
     "title": "Indefinite Compounds",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "NO",
     "kind": "exercise",
     "itemCount": 5,
@@ -1026,7 +1026,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-no-a-1-6-1-set3",
     "title": "Indefinite Compounds",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "NO",
     "kind": "exercise",
     "itemCount": 5,
@@ -1037,7 +1037,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-no-a-1-6-1-set4",
     "title": "Indefinite Compounds",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "NO",
     "kind": "exercise",
     "itemCount": 5,
@@ -1048,7 +1048,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-no-a-1-6-2-set1",
     "title": "Distributives & Pairs",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "NO",
     "kind": "exercise",
     "itemCount": 5,
@@ -1059,7 +1059,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-no-a-1-6-2-set2",
     "title": "Distributives & Pairs",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "NO",
     "kind": "exercise",
     "itemCount": 5,
@@ -1070,7 +1070,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-no-a-1-6-2-set3",
     "title": "Distributives & Pairs",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "NO",
     "kind": "exercise",
     "itemCount": 5,
@@ -1081,7 +1081,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-no-a-1-6-2-set4",
     "title": "Distributives & Pairs",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "NO",
     "kind": "exercise",
     "itemCount": 5,
@@ -1092,7 +1092,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-no-a-1-6-3-set1",
     "title": "Word Formation: Negative Prefixes & Reversal Suffixes",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "NO",
     "kind": "exercise",
     "itemCount": 5,
@@ -1103,7 +1103,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-no-a-1-6-3-set2",
     "title": "Word Formation: Negative Prefixes & Reversal Suffixes",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "NO",
     "kind": "exercise",
     "itemCount": 5,
@@ -1114,7 +1114,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-no-a-1-6-3-set3",
     "title": "Word Formation: Negative Prefixes & Reversal Suffixes",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "NO",
     "kind": "exercise",
     "itemCount": 5,
@@ -1125,7 +1125,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-no-a-1-6-3-set4",
     "title": "Word Formation: Negative Prefixes & Reversal Suffixes",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "NO",
     "kind": "exercise",
     "itemCount": 5,
@@ -1136,7 +1136,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-no-a-1-6-4-set1",
     "title": "Negative Sentence Turnarounds & Introductory Inversion",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "NO",
     "kind": "exercise",
     "itemCount": 5,
@@ -1147,7 +1147,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-no-a-1-6-4-set2",
     "title": "Negative Sentence Turnarounds & Introductory Inversion",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "NO",
     "kind": "exercise",
     "itemCount": 5,
@@ -1158,7 +1158,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-no-a-1-6-4-set3",
     "title": "Negative Sentence Turnarounds & Introductory Inversion",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "NO",
     "kind": "exercise",
     "itemCount": 5,
@@ -1169,7 +1169,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-no-a-1-6-4-set4",
     "title": "Negative Sentence Turnarounds & Introductory Inversion",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "NO",
     "kind": "exercise",
     "itemCount": 5,
@@ -1180,7 +1180,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-vb-a-2-1-1-set1",
     "title": "Action vs. Stative Verbs & Aspectual Shifts",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "VB",
     "kind": "exercise",
     "itemCount": 5,
@@ -1191,7 +1191,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-vb-a-2-1-1-set2",
     "title": "Action vs. Stative Verbs & Aspectual Shifts",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "VB",
     "kind": "exercise",
     "itemCount": 5,
@@ -1202,7 +1202,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-vb-a-2-1-1-set3",
     "title": "Action vs. Stative Verbs & Aspectual Shifts",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "VB",
     "kind": "exercise",
     "itemCount": 5,
@@ -1213,7 +1213,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-vb-a-2-1-1-set4",
     "title": "Action vs. Stative Verbs & Aspectual Shifts",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "VB",
     "kind": "exercise",
     "itemCount": 5,
@@ -1224,7 +1224,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-vb-a-2-1-2-set1",
     "title": "Verb Patterns: Verbs with Infinitive",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "VB",
     "kind": "exercise",
     "itemCount": 5,
@@ -1235,7 +1235,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-vb-a-2-1-2-set2",
     "title": "Verb Patterns: Verbs with Infinitive",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "VB",
     "kind": "exercise",
     "itemCount": 5,
@@ -1246,7 +1246,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-vb-a-2-1-2-set3",
     "title": "Verb Patterns: Verbs with Infinitive",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "VB",
     "kind": "exercise",
     "itemCount": 5,
@@ -1257,7 +1257,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-vb-a-2-1-2-set4",
     "title": "Verb Patterns: Verbs with Infinitive",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "VB",
     "kind": "exercise",
     "itemCount": 5,
@@ -1268,7 +1268,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-vb-a-2-1-3-set1",
     "title": "Verb Patterns: Verbs with Gerund & Object Structures",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "VB",
     "kind": "exercise",
     "itemCount": 5,
@@ -1279,7 +1279,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-vb-a-2-1-3-set2",
     "title": "Verb Patterns: Verbs with Gerund & Object Structures",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "VB",
     "kind": "exercise",
     "itemCount": 5,
@@ -1290,7 +1290,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-vb-a-2-1-3-set3",
     "title": "Verb Patterns: Verbs with Gerund & Object Structures",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "VB",
     "kind": "exercise",
     "itemCount": 5,
@@ -1301,7 +1301,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-vb-a-2-1-3-set4",
     "title": "Verb Patterns: Verbs with Gerund & Object Structures",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "VB",
     "kind": "exercise",
     "itemCount": 5,
@@ -1311,8 +1311,8 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   },
   {
     "exerciseId": "pdf-vb-a-2-1-4-set1",
-    "title": "Dual-Pattern Verbs with",
-    "setLabel": "Foundation",
+    "title": "Dual-Pattern Verbs with Meaning Changes",
+    "setLabel": "Exercise 1",
     "skillId": "VB",
     "kind": "exercise",
     "itemCount": 5,
@@ -1322,8 +1322,8 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   },
   {
     "exerciseId": "pdf-vb-a-2-1-4-set2",
-    "title": "Dual-Pattern Verbs with",
-    "setLabel": "Intermediate",
+    "title": "Dual-Pattern Verbs with Meaning Changes",
+    "setLabel": "Exercise 2",
     "skillId": "VB",
     "kind": "exercise",
     "itemCount": 5,
@@ -1333,8 +1333,8 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   },
   {
     "exerciseId": "pdf-vb-a-2-1-4-set3",
-    "title": "Dual-Pattern Verbs with",
-    "setLabel": "Upper B2",
+    "title": "Dual-Pattern Verbs with Meaning Changes",
+    "setLabel": "Exercise 3",
     "skillId": "VB",
     "kind": "exercise",
     "itemCount": 5,
@@ -1344,8 +1344,8 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   },
   {
     "exerciseId": "pdf-vb-a-2-1-4-set4",
-    "title": "Dual-Pattern Verbs with",
-    "setLabel": "FCE exam simulation",
+    "title": "Dual-Pattern Verbs with Meaning Changes",
+    "setLabel": "Exercise 4",
     "skillId": "VB",
     "kind": "exercise",
     "itemCount": 5,
@@ -1356,7 +1356,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-ax-a-2-2-1-set1",
     "title": "Core Auxiliaries in Sentence Structure",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "AX",
     "kind": "exercise",
     "itemCount": 5,
@@ -1367,7 +1367,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-ax-a-2-2-1-set2",
     "title": "Core Auxiliaries in Sentence Structure",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "AX",
     "kind": "exercise",
     "itemCount": 5,
@@ -1378,7 +1378,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-ax-a-2-2-1-set3",
     "title": "Core Auxiliaries in Sentence Structure",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "AX",
     "kind": "exercise",
     "itemCount": 5,
@@ -1389,7 +1389,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-ax-a-2-2-1-set4",
     "title": "Core Auxiliaries in Sentence Structure",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "AX",
     "kind": "exercise",
     "itemCount": 5,
@@ -1400,7 +1400,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-ax-a-2-2-2-set1",
     "title": "Emphatic Use of Auxiliaries in Affirmative Sentences",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "AX",
     "kind": "exercise",
     "itemCount": 5,
@@ -1411,7 +1411,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-ax-a-2-2-2-set2",
     "title": "Emphatic Use of Auxiliaries in Affirmative Sentences",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "AX",
     "kind": "exercise",
     "itemCount": 5,
@@ -1422,7 +1422,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-ax-a-2-2-2-set3",
     "title": "Emphatic Use of Auxiliaries in Affirmative Sentences",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "AX",
     "kind": "exercise",
     "itemCount": 5,
@@ -1433,7 +1433,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-ax-a-2-2-2-set4",
     "title": "Emphatic Use of Auxiliaries in Affirmative Sentences",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "AX",
     "kind": "exercise",
     "itemCount": 5,
@@ -1444,7 +1444,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-ax-a-2-2-3-set1",
     "title": "Short Answers, Agreements & Substitutions",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "AX",
     "kind": "exercise",
     "itemCount": 5,
@@ -1455,7 +1455,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-ax-a-2-2-3-set2",
     "title": "Short Answers, Agreements & Substitutions",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "AX",
     "kind": "exercise",
     "itemCount": 5,
@@ -1466,7 +1466,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-ax-a-2-2-3-set3",
     "title": "Short Answers, Agreements & Substitutions",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "AX",
     "kind": "exercise",
     "itemCount": 5,
@@ -1477,7 +1477,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-ax-a-2-2-3-set4",
     "title": "Short Answers, Agreements & Substitutions",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "AX",
     "kind": "exercise",
     "itemCount": 5,
@@ -1488,7 +1488,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-ax-a-2-2-4-set1",
     "title": "Syntactic Ellipsis & Avoiding Redundancy",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "AX",
     "kind": "exercise",
     "itemCount": 5,
@@ -1499,7 +1499,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-ax-a-2-2-4-set2",
     "title": "Syntactic Ellipsis & Avoiding Redundancy",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "AX",
     "kind": "exercise",
     "itemCount": 5,
@@ -1510,7 +1510,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-ax-a-2-2-4-set3",
     "title": "Syntactic Ellipsis & Avoiding Redundancy",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "AX",
     "kind": "exercise",
     "itemCount": 5,
@@ -1521,7 +1521,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-ax-a-2-2-4-set4",
     "title": "Syntactic Ellipsis & Avoiding Redundancy",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "AX",
     "kind": "exercise",
     "itemCount": 5,
@@ -1532,7 +1532,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-pp-a-2-3-1-set1",
     "title": "Present Perfect Simple vs. Past Simple",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "PP",
     "kind": "exercise",
     "itemCount": 5,
@@ -1543,7 +1543,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-pp-a-2-3-1-set2",
     "title": "Present Perfect Simple vs. Past Simple",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "PP",
     "kind": "exercise",
     "itemCount": 5,
@@ -1554,7 +1554,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-pp-a-2-3-1-set3",
     "title": "Present Perfect Simple vs. Past Simple",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "PP",
     "kind": "exercise",
     "itemCount": 5,
@@ -1565,7 +1565,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-pp-a-2-3-1-set4",
     "title": "Present Perfect Simple vs. Past Simple",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "PP",
     "kind": "exercise",
     "itemCount": 5,
@@ -1576,7 +1576,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-pp-a-2-3-2-set1",
     "title": "Present Perfect Continuous & Duration Markers",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "PP",
     "kind": "exercise",
     "itemCount": 5,
@@ -1587,7 +1587,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-pp-a-2-3-2-set2",
     "title": "Present Perfect Continuous & Duration Markers",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "PP",
     "kind": "exercise",
     "itemCount": 5,
@@ -1598,7 +1598,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-pp-a-2-3-2-set3",
     "title": "Present Perfect Continuous & Duration Markers",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "PP",
     "kind": "exercise",
     "itemCount": 5,
@@ -1609,7 +1609,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-pp-a-2-3-2-set4",
     "title": "Present Perfect Continuous & Duration Markers",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "PP",
     "kind": "exercise",
     "itemCount": 5,
@@ -1620,7 +1620,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-pp-a-2-3-3-set1",
     "title": "Past Continuous, Interrupted Actions & Background Narrative",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "PP",
     "kind": "exercise",
     "itemCount": 5,
@@ -1631,7 +1631,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-pp-a-2-3-3-set2",
     "title": "Past Continuous, Interrupted Actions & Background Narrative",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "PP",
     "kind": "exercise",
     "itemCount": 5,
@@ -1642,7 +1642,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-pp-a-2-3-3-set3",
     "title": "Past Continuous, Interrupted Actions & Background Narrative",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "PP",
     "kind": "exercise",
     "itemCount": 5,
@@ -1653,7 +1653,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-pp-a-2-3-3-set4",
     "title": "Past Continuous, Interrupted Actions & Background Narrative",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "PP",
     "kind": "exercise",
     "itemCount": 5,
@@ -1664,7 +1664,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-pp-a-2-3-4-set1",
     "title": "Past Perfect Forms & Historical Habits",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "PP",
     "kind": "exercise",
     "itemCount": 5,
@@ -1675,7 +1675,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-pp-a-2-3-4-set2",
     "title": "Past Perfect Forms & Historical Habits",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "PP",
     "kind": "exercise",
     "itemCount": 5,
@@ -1686,7 +1686,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-pp-a-2-3-4-set3",
     "title": "Past Perfect Forms & Historical Habits",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "PP",
     "kind": "exercise",
     "itemCount": 5,
@@ -1697,7 +1697,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-pp-a-2-3-4-set4",
     "title": "Past Perfect Forms & Historical Habits",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "PP",
     "kind": "exercise",
     "itemCount": 5,
@@ -1708,7 +1708,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-vb-a-2-4-1-set1",
     "title": "Instant Decisions, Promises & Intentions",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "VB",
     "kind": "exercise",
     "itemCount": 5,
@@ -1719,7 +1719,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-vb-a-2-4-1-set2",
     "title": "Instant Decisions, Promises & Intentions",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "VB",
     "kind": "exercise",
     "itemCount": 5,
@@ -1730,7 +1730,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-vb-a-2-4-1-set3",
     "title": "Instant Decisions, Promises & Intentions",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "VB",
     "kind": "exercise",
     "itemCount": 5,
@@ -1741,7 +1741,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-vb-a-2-4-1-set4",
     "title": "Instant Decisions, Promises & Intentions",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "VB",
     "kind": "exercise",
     "itemCount": 5,
@@ -1752,7 +1752,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-vb-a-2-4-2-set1",
     "title": "Present Forms for Future",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "VB",
     "kind": "exercise",
     "itemCount": 5,
@@ -1763,7 +1763,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-vb-a-2-4-2-set2",
     "title": "Present Forms for Future",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "VB",
     "kind": "exercise",
     "itemCount": 5,
@@ -1774,7 +1774,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-vb-a-2-4-2-set3",
     "title": "Present Forms for Future",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "VB",
     "kind": "exercise",
     "itemCount": 5,
@@ -1785,7 +1785,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-vb-a-2-4-2-set4",
     "title": "Present Forms for Future",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "VB",
     "kind": "exercise",
     "itemCount": 5,
@@ -1796,7 +1796,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-vb-a-2-4-3-set1",
     "title": "Future Continuous & Future Perfect",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "VB",
     "kind": "exercise",
     "itemCount": 5,
@@ -1807,7 +1807,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-vb-a-2-4-3-set2",
     "title": "Future Continuous & Future Perfect",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "VB",
     "kind": "exercise",
     "itemCount": 5,
@@ -1818,7 +1818,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-vb-a-2-4-3-set3",
     "title": "Future Continuous & Future Perfect",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "VB",
     "kind": "exercise",
     "itemCount": 5,
@@ -1829,7 +1829,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-vb-a-2-4-3-set4",
     "title": "Future Continuous & Future Perfect",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "VB",
     "kind": "exercise",
     "itemCount": 5,
@@ -1840,7 +1840,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-vb-a-2-4-4-set1",
     "title": "Expressions of Imminence & Probability",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "VB",
     "kind": "exercise",
     "itemCount": 5,
@@ -1851,7 +1851,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-vb-a-2-4-4-set2",
     "title": "Expressions of Imminence & Probability",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "VB",
     "kind": "exercise",
     "itemCount": 5,
@@ -1862,7 +1862,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-vb-a-2-4-4-set3",
     "title": "Expressions of Imminence & Probability",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "VB",
     "kind": "exercise",
     "itemCount": 5,
@@ -1873,7 +1873,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-vb-a-2-4-4-set4",
     "title": "Expressions of Imminence & Probability",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "VB",
     "kind": "exercise",
     "itemCount": 5,
@@ -1884,7 +1884,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-te-a-2-5-1-set1",
     "title": "Temporal Connectors & Prepositional Syntax",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "TE",
     "kind": "exercise",
     "itemCount": 5,
@@ -1895,7 +1895,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-te-a-2-5-1-set2",
     "title": "Temporal Connectors & Prepositional Syntax",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "TE",
     "kind": "exercise",
     "itemCount": 5,
@@ -1906,7 +1906,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-te-a-2-5-1-set3",
     "title": "Temporal Connectors & Prepositional Syntax",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "TE",
     "kind": "exercise",
     "itemCount": 5,
@@ -1917,7 +1917,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-te-a-2-5-1-set4",
     "title": "Temporal Connectors & Prepositional Syntax",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "TE",
     "kind": "exercise",
     "itemCount": 5,
@@ -1928,7 +1928,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-te-a-2-5-2-set1",
     "title": "Present Tenses in Future Time Clauses",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "TE",
     "kind": "exercise",
     "itemCount": 5,
@@ -1939,7 +1939,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-te-a-2-5-2-set2",
     "title": "Present Tenses in Future Time Clauses",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "TE",
     "kind": "exercise",
     "itemCount": 5,
@@ -1950,7 +1950,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-te-a-2-5-2-set3",
     "title": "Present Tenses in Future Time Clauses",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "TE",
     "kind": "exercise",
     "itemCount": 5,
@@ -1961,7 +1961,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-te-a-2-5-2-set4",
     "title": "Present Tenses in Future Time Clauses",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "TE",
     "kind": "exercise",
     "itemCount": 5,
@@ -1972,7 +1972,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-te-a-2-5-3-set1",
     "title": "Narrative Time Markers & Event Sequencing",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "TE",
     "kind": "exercise",
     "itemCount": 5,
@@ -1983,7 +1983,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-te-a-2-5-3-set2",
     "title": "Narrative Time Markers & Event Sequencing",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "TE",
     "kind": "exercise",
     "itemCount": 5,
@@ -1994,7 +1994,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-te-a-2-5-3-set3",
     "title": "Narrative Time Markers & Event Sequencing",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "TE",
     "kind": "exercise",
     "itemCount": 5,
@@ -2005,7 +2005,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-te-a-2-5-3-set4",
     "title": "Narrative Time Markers & Event Sequencing",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "TE",
     "kind": "exercise",
     "itemCount": 5,
@@ -2016,7 +2016,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-te-a-2-5-4-set1",
     "title": "Punctuation & Position of Time Clauses in Writing",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "TE",
     "kind": "exercise",
     "itemCount": 5,
@@ -2027,7 +2027,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-te-a-2-5-4-set2",
     "title": "Punctuation & Position of Time Clauses in Writing",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "TE",
     "kind": "exercise",
     "itemCount": 5,
@@ -2038,7 +2038,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-te-a-2-5-4-set3",
     "title": "Punctuation & Position of Time Clauses in Writing",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "TE",
     "kind": "exercise",
     "itemCount": 5,
@@ -2049,7 +2049,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-te-a-2-5-4-set4",
     "title": "Punctuation & Position of Time Clauses in Writing",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "TE",
     "kind": "exercise",
     "itemCount": 5,
@@ -2060,7 +2060,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-mo-a-3-1-1-set1",
     "title": "Ability, Permission, Obligation & Necessity",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "MO",
     "kind": "exercise",
     "itemCount": 5,
@@ -2071,7 +2071,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-mo-a-3-1-1-set2",
     "title": "Ability, Permission, Obligation & Necessity",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "MO",
     "kind": "exercise",
     "itemCount": 5,
@@ -2082,7 +2082,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-mo-a-3-1-1-set3",
     "title": "Ability, Permission, Obligation & Necessity",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "MO",
     "kind": "exercise",
     "itemCount": 5,
@@ -2093,7 +2093,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-mo-a-3-1-1-set4",
     "title": "Ability, Permission, Obligation & Necessity",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "MO",
     "kind": "exercise",
     "itemCount": 5,
@@ -2104,7 +2104,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-mo-a-3-1-2-set1",
     "title": "Advice, Recommendations & Absence of Obligation",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "MO",
     "kind": "exercise",
     "itemCount": 5,
@@ -2115,7 +2115,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-mo-a-3-1-2-set2",
     "title": "Advice, Recommendations & Absence of Obligation",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "MO",
     "kind": "exercise",
     "itemCount": 5,
@@ -2126,7 +2126,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-mo-a-3-1-2-set3",
     "title": "Advice, Recommendations & Absence of Obligation",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "MO",
     "kind": "exercise",
     "itemCount": 5,
@@ -2137,7 +2137,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-mo-a-3-1-2-set4",
     "title": "Advice, Recommendations & Absence of Obligation",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "MO",
     "kind": "exercise",
     "itemCount": 5,
@@ -2148,7 +2148,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-mo-a-3-1-3-set1",
     "title": "Present Modals of Speculation & Deduction",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "MO",
     "kind": "exercise",
     "itemCount": 5,
@@ -2159,7 +2159,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-mo-a-3-1-3-set2",
     "title": "Present Modals of Speculation & Deduction",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "MO",
     "kind": "exercise",
     "itemCount": 5,
@@ -2170,7 +2170,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-mo-a-3-1-3-set3",
     "title": "Present Modals of Speculation & Deduction",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "MO",
     "kind": "exercise",
     "itemCount": 5,
@@ -2181,7 +2181,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-mo-a-3-1-3-set4",
     "title": "Present Modals of Speculation & Deduction",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "MO",
     "kind": "exercise",
     "itemCount": 5,
@@ -2192,7 +2192,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-mo-a-3-1-4-set1",
     "title": "Perfect Modals for Past Deduction & Criticism",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "MO",
     "kind": "exercise",
     "itemCount": 5,
@@ -2203,7 +2203,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-mo-a-3-1-4-set2",
     "title": "Perfect Modals for Past Deduction & Criticism",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "MO",
     "kind": "exercise",
     "itemCount": 5,
@@ -2214,7 +2214,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-mo-a-3-1-4-set3",
     "title": "Perfect Modals for Past Deduction & Criticism",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "MO",
     "kind": "exercise",
     "itemCount": 5,
@@ -2225,7 +2225,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-mo-a-3-1-4-set4",
     "title": "Perfect Modals for Past Deduction & Criticism",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "MO",
     "kind": "exercise",
     "itemCount": 5,
@@ -2236,7 +2236,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-cd-a-3-2-1-set1",
     "title": "Real & Unreal Conditionals",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "CD",
     "kind": "exercise",
     "itemCount": 5,
@@ -2247,7 +2247,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-cd-a-3-2-1-set2",
     "title": "Real & Unreal Conditionals",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "CD",
     "kind": "exercise",
     "itemCount": 5,
@@ -2258,7 +2258,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-cd-a-3-2-1-set3",
     "title": "Real & Unreal Conditionals",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "CD",
     "kind": "exercise",
     "itemCount": 5,
@@ -2269,7 +2269,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-cd-a-3-2-1-set4",
     "title": "Real & Unreal Conditionals",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "CD",
     "kind": "exercise",
     "itemCount": 5,
@@ -2280,7 +2280,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-cd-a-3-2-2-set1",
     "title": "Mixed Conditionals & Alternative Condition Structures",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "CD",
     "kind": "exercise",
     "itemCount": 5,
@@ -2291,7 +2291,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-cd-a-3-2-2-set2",
     "title": "Mixed Conditionals & Alternative Condition Structures",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "CD",
     "kind": "exercise",
     "itemCount": 5,
@@ -2302,7 +2302,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-cd-a-3-2-2-set3",
     "title": "Mixed Conditionals & Alternative Condition Structures",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "CD",
     "kind": "exercise",
     "itemCount": 5,
@@ -2313,7 +2313,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-cd-a-3-2-2-set4",
     "title": "Mixed Conditionals & Alternative Condition Structures",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "CD",
     "kind": "exercise",
     "itemCount": 5,
@@ -2324,7 +2324,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-cd-a-3-2-3-set1",
     "title": "Expressing Wishes & Regrets",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "CD",
     "kind": "exercise",
     "itemCount": 5,
@@ -2335,7 +2335,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-cd-a-3-2-3-set2",
     "title": "Expressing Wishes & Regrets",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "CD",
     "kind": "exercise",
     "itemCount": 5,
@@ -2346,7 +2346,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-cd-a-3-2-3-set3",
     "title": "Expressing Wishes & Regrets",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "CD",
     "kind": "exercise",
     "itemCount": 5,
@@ -2357,7 +2357,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-cd-a-3-2-3-set4",
     "title": "Expressing Wishes & Regrets",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "CD",
     "kind": "exercise",
     "itemCount": 5,
@@ -2368,7 +2368,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-cd-a-3-2-4-set1",
     "title": "Unfulfilled Preferences & Time Shifts",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "CD",
     "kind": "exercise",
     "itemCount": 5,
@@ -2379,7 +2379,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-cd-a-3-2-4-set2",
     "title": "Unfulfilled Preferences & Time Shifts",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "CD",
     "kind": "exercise",
     "itemCount": 5,
@@ -2390,7 +2390,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-cd-a-3-2-4-set3",
     "title": "Unfulfilled Preferences & Time Shifts",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "CD",
     "kind": "exercise",
     "itemCount": 5,
@@ -2401,7 +2401,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-cd-a-3-2-4-set4",
     "title": "Unfulfilled Preferences & Time Shifts",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "CD",
     "kind": "exercise",
     "itemCount": 5,
@@ -2412,7 +2412,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-pc-a-3-3-1-set1",
     "title": "Standard Passive Structures Across Tenses & Modals",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "PC",
     "kind": "exercise",
     "itemCount": 5,
@@ -2423,7 +2423,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-pc-a-3-3-1-set2",
     "title": "Standard Passive Structures Across Tenses & Modals",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "PC",
     "kind": "exercise",
     "itemCount": 5,
@@ -2434,7 +2434,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-pc-a-3-3-1-set3",
     "title": "Standard Passive Structures Across Tenses & Modals",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "PC",
     "kind": "exercise",
     "itemCount": 5,
@@ -2445,7 +2445,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-pc-a-3-3-1-set4",
     "title": "Standard Passive Structures Across Tenses & Modals",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "PC",
     "kind": "exercise",
     "itemCount": 5,
@@ -2456,7 +2456,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-pc-a-3-3-2-set1",
     "title": "Dual-Object Passives & Verb",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "PC",
     "kind": "exercise",
     "itemCount": 5,
@@ -2467,7 +2467,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-pc-a-3-3-2-set2",
     "title": "Dual-Object Passives & Verb",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "PC",
     "kind": "exercise",
     "itemCount": 5,
@@ -2478,7 +2478,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-pc-a-3-3-2-set3",
     "title": "Dual-Object Passives & Verb",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "PC",
     "kind": "exercise",
     "itemCount": 5,
@@ -2489,7 +2489,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-pc-a-3-3-2-set4",
     "title": "Dual-Object Passives & Verb",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "PC",
     "kind": "exercise",
     "itemCount": 5,
@@ -2500,7 +2500,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-pc-a-3-3-3-set1",
     "title": "Causative Constructions",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "PC",
     "kind": "exercise",
     "itemCount": 5,
@@ -2511,7 +2511,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-pc-a-3-3-3-set2",
     "title": "Causative Constructions",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "PC",
     "kind": "exercise",
     "itemCount": 5,
@@ -2522,7 +2522,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-pc-a-3-3-3-set3",
     "title": "Causative Constructions",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "PC",
     "kind": "exercise",
     "itemCount": 5,
@@ -2533,7 +2533,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-pc-a-3-3-3-set4",
     "title": "Causative Constructions",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "PC",
     "kind": "exercise",
     "itemCount": 5,
@@ -2544,7 +2544,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-pc-a-3-3-4-set1",
     "title": "Passive with Verbs of Change",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "PC",
     "kind": "exercise",
     "itemCount": 5,
@@ -2555,7 +2555,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-pc-a-3-3-4-set2",
     "title": "Passive with Verbs of Change",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "PC",
     "kind": "exercise",
     "itemCount": 5,
@@ -2566,7 +2566,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-pc-a-3-3-4-set3",
     "title": "Passive with Verbs of Change",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "PC",
     "kind": "exercise",
     "itemCount": 5,
@@ -2577,7 +2577,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-pc-a-3-3-4-set4",
     "title": "Passive with Verbs of Change",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "PC",
     "kind": "exercise",
     "itemCount": 5,
@@ -2588,7 +2588,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-rs-a-3-4-1-set1",
     "title": "Tense Shifts, Pronouns & Time/ Place Transformations",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "RS",
     "kind": "exercise",
     "itemCount": 5,
@@ -2599,7 +2599,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-rs-a-3-4-1-set2",
     "title": "Tense Shifts, Pronouns & Time/ Place Transformations",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "RS",
     "kind": "exercise",
     "itemCount": 5,
@@ -2610,7 +2610,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-rs-a-3-4-1-set3",
     "title": "Tense Shifts, Pronouns & Time/ Place Transformations",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "RS",
     "kind": "exercise",
     "itemCount": 5,
@@ -2621,7 +2621,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-rs-a-3-4-1-set4",
     "title": "Tense Shifts, Pronouns & Time/ Place Transformations",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "RS",
     "kind": "exercise",
     "itemCount": 5,
@@ -2632,7 +2632,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-rs-a-3-4-2-set1",
     "title": "Indirect Questions, Commands & Requests",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "RS",
     "kind": "exercise",
     "itemCount": 5,
@@ -2643,7 +2643,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-rs-a-3-4-2-set2",
     "title": "Indirect Questions, Commands & Requests",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "RS",
     "kind": "exercise",
     "itemCount": 5,
@@ -2654,7 +2654,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-rs-a-3-4-2-set3",
     "title": "Indirect Questions, Commands & Requests",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "RS",
     "kind": "exercise",
     "itemCount": 5,
@@ -2665,7 +2665,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-rs-a-3-4-2-set4",
     "title": "Indirect Questions, Commands & Requests",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "RS",
     "kind": "exercise",
     "itemCount": 5,
@@ -2676,7 +2676,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-rs-a-3-4-3-set1",
     "title": "Advanced Reporting Verbs &",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "RS",
     "kind": "exercise",
     "itemCount": 5,
@@ -2687,7 +2687,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-rs-a-3-4-3-set2",
     "title": "Advanced Reporting Verbs &",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "RS",
     "kind": "exercise",
     "itemCount": 5,
@@ -2698,7 +2698,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-rs-a-3-4-3-set3",
     "title": "Advanced Reporting Verbs &",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "RS",
     "kind": "exercise",
     "itemCount": 5,
@@ -2709,7 +2709,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-rs-a-3-4-3-set4",
     "title": "Advanced Reporting Verbs &",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "RS",
     "kind": "exercise",
     "itemCount": 5,
@@ -2720,7 +2720,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-rs-a-3-4-4-set1",
     "title": "Impersonal & Personal Passive Reporting Constructions",
-    "setLabel": "Foundation",
+    "setLabel": "Exercise 1",
     "skillId": "RS",
     "kind": "exercise",
     "itemCount": 5,
@@ -2731,7 +2731,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-rs-a-3-4-4-set2",
     "title": "Impersonal & Personal Passive Reporting Constructions",
-    "setLabel": "Intermediate",
+    "setLabel": "Exercise 2",
     "skillId": "RS",
     "kind": "exercise",
     "itemCount": 5,
@@ -2742,7 +2742,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-rs-a-3-4-4-set3",
     "title": "Impersonal & Personal Passive Reporting Constructions",
-    "setLabel": "Upper B2",
+    "setLabel": "Exercise 3",
     "skillId": "RS",
     "kind": "exercise",
     "itemCount": 4,
@@ -2753,7 +2753,7 @@ export const PDF_TRAINING_RESOURCES = Object.freeze([
   {
     "exerciseId": "pdf-rs-a-3-4-4-set4",
     "title": "Impersonal & Personal Passive Reporting Constructions",
-    "setLabel": "FCE exam simulation",
+    "setLabel": "Exercise 4",
     "skillId": "RS",
     "kind": "exercise",
     "itemCount": 1,

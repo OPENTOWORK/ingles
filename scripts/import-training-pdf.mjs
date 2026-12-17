@@ -119,7 +119,7 @@ function lessonStart(text) {
 
 function titleFragment(text) {
   if (!text || text.length > 60 || /[.!?]/.test(text) || text.includes(' / ') || text.includes('→') || text.includes('●')) return false;
-  if (/Example|Meaning|Function|Pattern/.test(text)) return false;
+  if (/Example|Function|Pattern/.test(text)) return false;
   if (/^(Exercise |Set \d|Cambridge|Practice|Word |There |1\.)/.test(text)) return false;
   const words = text.split(' ').filter(Boolean);
   if (!words.length || words.length > 6) return false;
@@ -130,6 +130,22 @@ function continuesTitle(previous, text) {
   if (!text || isNoise(text) || lessonStart(text) || isSkillHeader(text)) return false;
   if (/[&–-]\s*$/.test(previous)) return titleFragment(text) || /^&/.test(text);
   return titleFragment(text);
+}
+
+/** The PDF gives two different noun lessons the same title. The names follow the parent section. */
+const LESSON_TITLE_OVERRIDES = {
+  'A.1.1.2.3': 'Irregular Verb-to-Noun Forms',
+  'A.1.1.3.2': 'Irregular Adjective-to-Noun Forms',
+};
+
+function displayLessonTitle(code, title) {
+  if (LESSON_TITLE_OVERRIDES[code]) return LESSON_TITLE_OVERRIDES[code];
+  return String(title || '')
+    .replace(/\bA2A:\s*/g, '')
+    .replace(/\bA2N:\s*/g, '')
+    .replace(/\s*\((?:A2A|A2N)\)/g, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
 }
 
 function isExerciseHead(text) {
@@ -384,9 +400,23 @@ function attachTrailingBases(parsed) {
       segments.push(part);
       continue;
     }
-    if (typeof part !== 'string' || !pending || pending.base) {
-      if (typeof part === 'string' && part.trim()) segments.push(part);
-      else if (part?.break) segments.push(part);
+    if (typeof part !== 'string') {
+      if (part?.break) segments.push(part);
+      continue;
+    }
+    if (pending?.base) {
+      const duplicate = part.match(new RegExp(`^\\s*\\(\\s*${pending.base}\\s*\\)`));
+      if (!duplicate) {
+        if (part.trim()) segments.push(part);
+        continue;
+      }
+      pending = null;
+      const cleaned = part.replace(duplicate[0], ' ').replace(/\s+/g, ' ').replace(/\s+([.,;:!?])/g, '$1').trim();
+      if (cleaned) segments.push(cleaned);
+      continue;
+    }
+    if (!pending) {
+      if (part.trim()) segments.push(part);
       continue;
     }
     const match = part.match(/\(\s*([A-Z][A-Z-]{1,})\s*\)/);
@@ -920,7 +950,7 @@ function parseLesson(lesson) {
       kind,
       title: lesson.title,
       difficulty: difficultyOf(entry.head),
-      setLabel: difficultyOf(entry.head) || 'B2',
+      setLabel: `Exercise ${number}`,
       format: parsed.format,
       heading: parsed.heading || '',
       instruction: instructionFor(parsed.format),
@@ -1066,7 +1096,7 @@ for (let index = 0; index < lines.length; index += 1) {
   }
   lessons.push({
     code: start.code,
-    title,
+    title: displayLessonTitle(start.code, title),
     titleExtra,
     skillId: skillFor(start.code) || skill,
     page: lines[index].page,
@@ -1087,7 +1117,7 @@ for (const exercise of exercises) {
 const catalog = published.map((exercise) => ({
   exerciseId: exercise.exerciseId,
   title: exercise.lessonTitle,
-  setLabel: exercise.difficulty || (exercise.kind === 'set' ? `Set ${exercise.number}` : `Exercise ${exercise.number}`),
+  setLabel: `Exercise ${exercise.number}`,
   skillId: exercise.skillId,
   kind: 'exercise',
   itemCount: exercise.items.length,
