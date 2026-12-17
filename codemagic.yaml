@@ -82,4 +82,8 @@ workflows:
     publishing:
       app_store_connect:
         auth: integration
-        submit_to_testflight: true
+        # Sube el IPA a TestFlight para testers internos.
+        # submit_to_testflight pide la revisión beta externa y Apple responde 422
+        # ("try again later") si faltan datos de contacto o la API falla.
+        # La revisión externa se lanza a mano en App Store Connect cuando haga falta.
+        submit_to_testflight: false
