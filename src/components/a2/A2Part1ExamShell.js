@@ -17,10 +17,12 @@ export default function A2Part1ExamShell({
   checkedQuestions,
   hideFeedback,
   onOptionSelect,
+  onRequestExplanation,
   aiHintsByKey = {},
+  illustrated = false,
 }) {
   return (
-    <div className="a2-p1-exam-frame">
+    <div className={`a2-p1-exam-frame${illustrated ? ' a2-p1-exam-frame--illustrated' : ''}`}>
       {showDemoNote ? (
         <p className="a2-p1-paper__demo-note" role="status">
           Official Cambridge sample text (no images yet). An admin can save this to Supabase
@@ -31,13 +33,14 @@ export default function A2Part1ExamShell({
         directions={directions}
         example={example}
         groups={groups}
-        textOnlyStimulus
+        textOnlyStimulus={!illustrated}
         getQuestionKey={getQuestionKey}
         selectedPart={selectedPart}
         selectedOptions={selectedOptions}
         checkedQuestions={checkedQuestions}
         hideFeedback={hideFeedback}
         onOptionSelect={onOptionSelect}
+        onRequestExplanation={onRequestExplanation}
         aiHintsByKey={aiHintsByKey}
       />
     </div>

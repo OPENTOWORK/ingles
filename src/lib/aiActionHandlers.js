@@ -438,6 +438,7 @@ export async function handleExplainCorrectAnswer(userId, body, ctx = {}) {
       respuestaAbiertaId,
       preguntaId,
       itemNum,
+      cacheKey: body.cacheKey,
       justificacion: explanation,
     });
 

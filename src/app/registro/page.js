@@ -13,6 +13,8 @@ import { mapSignupErrorMessage } from '@/utils/authSignupErrors';
 import SiteMascot from '@/components/SiteMascot';
 import PasswordInput from '@/components/PasswordInput';
 import GoogleIdentityButton from '@/components/auth/GoogleIdentityButton';
+import AppleSignInButton from '@/components/auth/AppleSignInButton';
+import { isAppleSignInCancelled, signInWithNativeApple } from '@/lib/nativeAppleAuth';
 import { FORM_LEGAL_SNIPPETS } from '@/lib/legal/legalDocuments';
 import { detectClientDeviceType } from '@/lib/clientDeviceType';
 import { readAttributionFromSearch } from '@/lib/abExperiment';
@@ -23,6 +25,7 @@ import { pushExerciseEvent } from '@/lib/guestExerciseAnalytics';
 import { readMetaBrowserContext, trackCompleteRegistration } from '@/lib/meta/browser';
 import { claimRememberedCheckout, readPaidCheckout, rememberPaidCheckoutFromSearch } from '@/lib/stripe/guestCheckout';
 import { readStoredVisitorId } from '@/lib/visitorPresence';
+import { completeSignIn } from '@/utils/completeSignIn';
 import { reportLoginAttempt } from '@/utils/reportLoginAttempt';
 import { ensureAppUserProfile } from '@/utils/ensureAppUserProfile';
 import { clearLogoutPending } from '@/utils/logout';
@@ -78,6 +81,7 @@ export default function RegistroPage() {
   const [googleUnavailable, setGoogleUnavailable] = useState(false);
   const [googleRetry, setGoogleRetry] = useState(0);
   const [googleLoading, setGoogleLoading] = useState(false);
+  const [appleLoading, setAppleLoading] = useState(false);
   const router = useRouter();
   useEffect(() => {
     const attribution = readAttributionFromSearch(window.location.search);
@@ -354,7 +358,7 @@ export default function RegistroPage() {
     }
   };
 
-  const enterAfterGoogle = async (user) => {
+  const enterAfterGoogle = async (user, method = 'google') => {
     const cachedRole = peekCachedRoleName(user?.id);
     const rolePath = cachedRole
       ? getRedirectPathByRoleName(cachedRole)
@@ -367,7 +371,7 @@ export default function RegistroPage() {
     const createdMs = Date.parse(user?.created_at || '');
     if (Number.isFinite(createdMs) && Date.now() - createdMs < 3 * 60 * 1000) {
       trackRegistrationComplete();
-      trackSignUp({ method: 'google', userId: user?.id });
+      trackSignUp({ method, userId: user?.id });
       trackGateSignupCompleted();
       trackCompleteRegistration({ userId: user?.id, email: user?.email });
     }
@@ -419,6 +423,43 @@ export default function RegistroPage() {
       toast.error(claimError?.message || 'El pago está hecho, pero no se pudo activar el plan.');
     }
     await enterAfterGoogle(result.user);
+  };
+
+  const handleAppleSignIn = async () => {
+    if (appleLoading || googleLoading || submitting) return;
+    setAppleLoading(true);
+    const loadingToast = toast.loading('Creando cuenta con Apple...');
+    clearLogoutPending();
+    try {
+      const data = await signInWithNativeApple();
+      const result = await completeSignIn(data);
+      toast.dismiss(loadingToast);
+      if (!result.ok) {
+        reportLoginAttempt({ code: 'session_not_saved', provider: 'apple' });
+        toast.error('No se pudo guardar la sesión. Inténtalo de nuevo.');
+        return;
+      }
+      toast.success('Cuenta lista');
+      void ensureAppUserProfile().catch(() => {});
+      try {
+        await claimRememberedCheckout();
+      } catch (claimError) {
+        toast.error(claimError?.message || 'El pago está hecho, pero no se pudo activar el plan.');
+      }
+      await enterAfterGoogle(result.user, 'apple');
+    } catch (error) {
+      toast.dismiss(loadingToast);
+      if (isAppleSignInCancelled(error)) return;
+      reportLoginAttempt({ code: 'oauth_failed', provider: 'apple' });
+      const message = String(error?.message || '').toLowerCase();
+      if (message.includes('already') || message.includes('registered')) {
+        toast.error('Ese correo ya tiene cuenta. Entra con el método que usaste la primera vez.');
+        return;
+      }
+      toast.error('No se pudo continuar con Apple. Inténtalo de nuevo.');
+    } finally {
+      setAppleLoading(false);
+    }
   };
 
   return (
@@ -511,9 +552,14 @@ export default function RegistroPage() {
         <div className="login-page__google-slot">
           <GoogleIdentityButton
             key={googleRetry}
-            disabled={googleLoading}
+            disabled={googleLoading || appleLoading}
             onCredential={handleGoogleIdToken}
             onUnavailable={() => setGoogleUnavailable(true)}
+          />
+          <AppleSignInButton
+            disabled={googleLoading || submitting}
+            busy={appleLoading}
+            onPress={handleAppleSignIn}
           />
         </div>
         {googleUnavailable ? (

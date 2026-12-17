@@ -44,7 +44,7 @@ export function useLevelExamScoringSession({
 
     const promise = (async () => {
       const uid = await getSessionUserId();
-      if (!uid || !Object.keys(examenIdBySlot).length) return;
+      if (!uid || !Object.keys(examenIdBySlot).length) return {};
       const { bySlot } = await fetchB2PuntuacionesProgress(supabase, {
         userId: uid,
         examenIdBySlot,
@@ -54,11 +54,12 @@ export function useLevelExamScoringSession({
         scoreSource,
       });
       setProgressBySlot(bySlot);
+      return bySlot || {};
     })();
 
     refreshInFlightRef.current = promise;
     try {
-      await promise;
+      return await promise;
     } finally {
       if (refreshInFlightRef.current === promise) {
         refreshInFlightRef.current = null;

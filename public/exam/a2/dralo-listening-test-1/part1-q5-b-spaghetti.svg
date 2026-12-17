@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<defs>
+    <pattern id="cloth" width="36" height="36" patternUnits="userSpaceOnUse">
+      <rect width="36" height="36" fill="#f6f8fb"/>
+      <rect width="18" height="36" fill="#dce8f4" opacity="0.7"/>
+      <rect width="36" height="18" fill="#dce8f4" opacity="0.7"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="300" fill="#f6ead7"/>
+  <rect x="140" y="0" width="120" height="50" fill="#c9e6f5"/>
+  <path d="M140 0v50h120V0M200 0v50" fill="none" stroke="#ffffff" stroke-width="7"/>
+  <path d="M132 0q10 30 2 52h-14V0zM268 0q-10 30-2 52h14V0z" fill="#e57f6b"/>
+  <rect y="56" width="400" height="6" fill="#e2cfb3"/>
+  <rect y="62" width="400" height="238" fill="url(#cloth)"/>
+  <ellipse cx="206" cy="196" rx="156" ry="80" fill="#000000" opacity="0.1"/>
+  <ellipse cx="200" cy="186" rx="156" ry="80" fill="#ffffff"/>
+  <ellipse cx="200" cy="186" rx="156" ry="80" fill="none" stroke="#e2e8f0" stroke-width="3"/>
+  <ellipse cx="200" cy="184" rx="122" ry="60" fill="#f1f5f9"/>
+  <g fill="#b8c1ca">
+    <rect x="18" y="132" width="7" height="136" rx="3.5"/>
+    <path d="M11 100h21v32q0 8-8 8h-5q-8 0-8-8z"/>
+    <rect x="376" y="142" width="8" height="126" rx="4"/>
+    <path d="M376 96q14 6 14 32v22h-14z"/>
+  </g>
+  <path d="M16 102v20M21.5 102v20M27 102v20" stroke="#f6f8fb" stroke-width="2"/>
+  <path d="M232 150L306 86" stroke="#b8c1ca" stroke-width="8" stroke-linecap="round"/>
+  <path d="M112 196Q118 152 200 144Q282 152 288 196Q250 222 200 222Q150 222 112 196z" fill="#f0c96a"/>
+  <path d="M132 184Q142 134 200 128Q258 134 268 184Q234 196 200 196Q166 196 132 184z" fill="#f6dc98"/>
+  <g fill="none" stroke="#dcab47" stroke-width="2.6" stroke-linecap="round"><path d="M128 196q24-22 66-16t70 10"/><path d="M134 208q34-20 78-12t50 6"/><path d="M146 186q30-18 64-12t42 16"/><path d="M150 214q44-12 90-4"/><path d="M130 198q20 16 58 16t74-12"/><path d="M156 168q26-12 56-6t36 20"/><path d="M144 204q26-30 62-26t48 20"/><path d="M168 222q34-6 68 0"/><path d="M152 178q-10 18 6 30"/><path d="M250 180q12 14-2 30"/><path d="M180 160q22-6 44 2"/><path d="M138 190q10-20 36-26"/></g>
+  <path d="M120 200q-4 14 6 22M282 198q4 14-6 22M200 222q2 10-4 16" fill="none" stroke="#e8bf5f" stroke-width="3" stroke-linecap="round"/>
+  <path d="M158 150q12-20 44-18q34-2 42 16q4 14-12 20q-22 10-50 4q-30-6-24-22z" fill="#d9534f"/>
+  <path d="M174 146q10-9 24-7M214 142q9 1 16 8" fill="none" stroke="#e8736c" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="186" cy="156" r="11" fill="#8a4b2a"/><circle cx="214" cy="154" r="11" fill="#8a4b2a"/>
+  <circle cx="183" cy="152" r="3.5" fill="#b06a3f"/><circle cx="211" cy="150" r="3.5" fill="#b06a3f"/>
+  <g fill="#3f9a63">
+    <ellipse cx="200" cy="140" rx="9" ry="4.5" transform="rotate(-20 200 140)"/>
+    <ellipse cx="216" cy="138" rx="8" ry="4" transform="rotate(30 216 138)"/>
+  </g>
+  <g fill="#fff7e0"><circle cx="172" cy="160" r="2"/><circle cx="230" cy="160" r="2"/><circle cx="200" cy="166" r="2"/><circle cx="196" cy="150" r="1.6"/></g>
+  <path d="M234 150l-8 7M240 154l-8 7M228 146l-8 7" stroke="#b8c1ca" stroke-width="3" stroke-linecap="round"/>
+</svg>

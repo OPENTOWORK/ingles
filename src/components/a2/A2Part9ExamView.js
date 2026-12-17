@@ -122,7 +122,7 @@ export function A2Part9ExamView({
                 className={`a2-p9-answers__row ${result ? 'a2-p9-answers__row--ok' : 'a2-p9-answers__row--ko'}`}
               >
                 <strong>Question {num}:</strong> {result ? 'Correct' : 'Incorrect'} — answer:{' '}
-                {(list || []).join(' / ') || 'Not available'}
+                {list?.[0] || 'Not available'}
               </p>
             );
           })}

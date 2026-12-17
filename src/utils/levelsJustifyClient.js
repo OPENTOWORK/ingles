@@ -31,6 +31,7 @@ export async function postLevelsAnswerJustification(body) {
       correctChoiceText: body.correctChoiceText,
       userChoiceText: body.userChoiceText,
       isCorrect: body.isCorrect,
+      cacheKey: body.cacheKey,
     }),
   });
 

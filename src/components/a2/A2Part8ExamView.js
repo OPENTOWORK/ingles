@@ -2,6 +2,7 @@
 
 import { A2McqFeedback } from '@/components/a2/A2ExamReadingUi';
 import { A2_LISTENING_DIRECTIONS } from '@/data/a2-key-official-spec';
+import { sitePublicPath } from '@/utils/sitePublicPath';
 
 /**
  * A2 Key Listening Part 1 (parte global 8) — cabecera Part 1 + 5 preguntas,
@@ -16,6 +17,7 @@ export function A2Part8ExamView({
   checkedQuestions,
   hideFeedback,
   onOptionSelect,
+  onRequestExplanation,
   lockChosenAnswer = false,
   aiHintsByKey = {},
 }) {
@@ -31,9 +33,10 @@ export function A2Part8ExamView({
   const sortedGroups = [...groups].sort(
     (a, b) => Number(a.questionNumber) - Number(b.questionNumber),
   );
+  const illustrated = sortedGroups.some((g) => g.options?.some((o) => o.imageUrl));
 
   return (
-    <div className="a2-p8-paper">
+    <div className={`a2-p8-paper${illustrated ? ' a2-p8-paper--illustrated' : ''}`}>
       <header className="a2-p8-paper__header">
         <h3 className="a2-p8-paper__part-title">{partTitle}</h3>
         <div className="a2-p8-paper__directions">
@@ -116,9 +119,11 @@ export function A2Part8ExamView({
                         {imageUrl ? (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img
-                            src={imageUrl}
+                            src={imageUrl.startsWith('/') ? sitePublicPath(imageUrl) : imageUrl}
                             alt={caption || `Option ${letter}`}
                             className="a2-p8-choice__img"
+                            loading="lazy"
+                            decoding="async"
                           />
                         ) : (
                           <span className="a2-p8-choice__placeholder" aria-hidden="true">
@@ -136,6 +141,11 @@ export function A2Part8ExamView({
                     show
                     correctText={correct?.formattedText || correct?.respuesta}
                     hint={hint}
+                    onRequestExplanation={
+                      onRequestExplanation
+                        ? () => onRequestExplanation({ questionKey, group })
+                        : undefined
+                    }
                   />
                 </div>
               ) : null}

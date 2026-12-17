@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+  <defs>
+    <pattern id="stripes" width="80" height="120" patternUnits="userSpaceOnUse">
+      <rect width="40" height="120" fill="#f3e3c3"/>
+      <rect x="40" width="40" height="120" fill="#b5532f"/>
+    </pattern>
+    <linearGradient id="warm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fcedcb"/>
+      <stop offset="1" stop-color="#f0c98a"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="336" fill="#2f5d50"/>
+  <rect x="24" y="86" width="552" height="244" fill="#efe8da"/>
+  <rect x="36" y="98" width="528" height="220" fill="url(#warm)"/>
+  <path d="M80 98v40M520 98v40" stroke="#5b4636" stroke-width="2"/>
+  <circle cx="80" cy="160" r="26" fill="#fff6d8" opacity="0.85"/>
+  <circle cx="520" cy="160" r="26" fill="#fff6d8" opacity="0.85"/>
+  <path d="M62 152a18 14 0 0 1 36 0z" fill="#2f5d50"/>
+  <path d="M502 152a18 14 0 0 1 36 0z" fill="#2f5d50"/>
+  <rect x="40" y="196" width="92" height="5" fill="#a7774b"/>
+  <rect x="468" y="196" width="92" height="5" fill="#a7774b"/>
+  <g fill="#ffffff">
+    <rect x="50" y="182" width="14" height="14" rx="2"/>
+    <rect x="72" y="182" width="14" height="14" rx="2"/>
+    <rect x="94" y="182" width="14" height="14" rx="2"/>
+    <rect x="478" y="182" width="14" height="14" rx="2"/>
+    <rect x="500" y="182" width="14" height="14" rx="2"/>
+    <rect x="522" y="182" width="14" height="14" rx="2"/>
+  </g>
+  <rect x="36" y="258" width="528" height="8" fill="#8d5a32"/>
+  <rect x="36" y="266" width="528" height="52" fill="#a7774b"/>
+  <rect x="62" y="232" width="30" height="26" rx="3" fill="#c96f4a"/>
+  <ellipse cx="70" cy="214" rx="7" ry="20" transform="rotate(-20 70 214)" fill="#4f9a52"/>
+  <ellipse cx="78" cy="208" rx="7" ry="24" fill="#3f8a45"/>
+  <ellipse cx="86" cy="216" rx="7" ry="18" transform="rotate(22 86 216)" fill="#4f9a52"/>
+  <rect x="490" y="214" width="56" height="44" rx="4" fill="#5b6670"/>
+  <rect x="500" y="226" width="20" height="10" rx="2" fill="#3c444c"/>
+  <circle cx="534" cy="226" r="3.5" fill="#e34b4b"/>
+  <rect x="472" y="244" width="12" height="14" rx="2" fill="#ffffff"/>
+  <rect x="296" y="86" width="8" height="244" fill="#efe8da"/>
+  <path d="M0 56a20 20 0 0 0 40 0a20 20 0 0 0 40 0a20 20 0 0 0 40 0a20 20 0 0 0 40 0a20 20 0 0 0 40 0a20 20 0 0 0 40 0a20 20 0 0 0 40 0a20 20 0 0 0 40 0a20 20 0 0 0 40 0a20 20 0 0 0 40 0a20 20 0 0 0 40 0a20 20 0 0 0 40 0a20 20 0 0 0 40 0a20 20 0 0 0 40 0a20 20 0 0 0 40 0z" fill="#000000" opacity="0.14"/>
+  <rect width="600" height="50" fill="url(#stripes)"/>
+  <path d="M0 50a20 20 0 0 0 40 0a20 20 0 0 0 40 0a20 20 0 0 0 40 0a20 20 0 0 0 40 0a20 20 0 0 0 40 0a20 20 0 0 0 40 0a20 20 0 0 0 40 0a20 20 0 0 0 40 0a20 20 0 0 0 40 0a20 20 0 0 0 40 0a20 20 0 0 0 40 0a20 20 0 0 0 40 0a20 20 0 0 0 40 0a20 20 0 0 0 40 0a20 20 0 0 0 40 0z" fill="url(#stripes)"/>
+  <rect y="330" width="600" height="70" fill="#c4c7cc"/>
+  <rect y="330" width="600" height="6" fill="#a9adb3"/>
+  <path d="M0 366H600M70 336V366M210 336V366M350 336V366M490 336V366M140 366V400M280 366V400M420 366V400M560 366V400" stroke="#b3b7bd" stroke-width="2"/>
+  <ellipse cx="300" cy="392" rx="176" ry="8" fill="#000000" opacity="0.18"/>
+  <rect x="136" y="352" width="16" height="40" fill="#6b4423"/>
+  <rect x="448" y="352" width="16" height="40" fill="#6b4423"/>
+  <rect x="270" y="28" width="60" height="16" rx="4" fill="#6b4423"/>
+  <path d="M154 40H446L466 364H134z" fill="#8d5a32"/>
+  <path d="M168 54H432L450 350H150z" fill="#2e3b35"/>
+  <ellipse cx="236" cy="150" rx="70" ry="26" fill="#ffffff" opacity="0.04"/>
+  <ellipse cx="360" cy="280" rx="80" ry="30" fill="#ffffff" opacity="0.04"/>
+  <text x="300" y="106" text-anchor="middle" font-family="'Trebuchet MS', Arial, Helvetica, sans-serif" font-size="42" font-weight="700" fill="#ffd76a" letter-spacing="2">OAK CAFE</text>
+  <path d="M222 122q78-12 156 0" fill="none" stroke="#ffd76a" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+  <g font-family="'Trebuchet MS', Arial, Helvetica, sans-serif" text-anchor="middle">
+    <text x="300" y="166" font-size="27" fill="#fffdf5">Today's soup and</text>
+    <text x="300" y="202" font-size="29" font-weight="700" fill="#fffdf5">a sandwich: £6</text>
+    <text x="300" y="268" font-size="27" fill="#fffdf5">Free tea with any</text>
+    <text x="300" y="304" font-size="28" font-weight="700" fill="#ffd76a">lunch before 12.</text>
+  </g>
+  <path d="M196 230H404" stroke="#fffdf5" stroke-width="2.5" stroke-dasharray="8 8" opacity="0.7"/>
+  <g fill="none" stroke="#fffdf5" stroke-width="2.5" stroke-linecap="round" opacity="0.9">
+    <path d="M284 320h32v5a14 14 0 0 1-14 14h-4a14 14 0 0 1-14-14z"/>
+    <path d="M316 324a6 6 0 0 1 0 12"/>
+    <path d="M278 343h44"/>
+  </g>
+</svg>

@@ -1405,6 +1405,13 @@
   box-sizing: border-box;
 }
 
+.levels-exam-practice-opening {
+  margin: 0;
+  text-align: center;
+  color: #3d3560;
+  font-size: 1.05rem;
+}
+
 body.study-session-active .levels-exam-practice-root {
   padding-bottom: calc(var(--levels-b2-page-padding-y, 1.25rem) + 0.5rem);
 }
@@ -9186,6 +9193,43 @@ body.reading-night-mode .practice-answer-correction {
   }
 }
 
+/* Part 1 con ilustraciones a sangre (Test 1 DRALO) */
+.a2-p1-exam-frame--illustrated .a2-p1-paper__item {
+  grid-template-columns: 2rem minmax(0, 340px) minmax(0, 1fr);
+}
+
+.a2-p1-exam-frame--illustrated .a2-p1-paper__example-stimulus {
+  max-width: 340px;
+  border: none;
+}
+
+.a2-p1-exam-frame--illustrated .a2-p1-stimulus .a2-p1-stimulus__img-frame {
+  aspect-ratio: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  background: none;
+}
+
+.a2-p1-exam-frame--illustrated .a2-p1-stimulus .a2-p1-stimulus__img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+}
+
+@media (max-width: 768px) {
+  .a2-p1-exam-frame--illustrated .a2-p1-paper__item {
+    grid-template-columns: 1fr;
+  }
+
+  .a2-p1-exam-frame--illustrated .a2-p1-stimulus,
+  .a2-p1-exam-frame--illustrated .a2-p1-paper__example-stimulus {
+    width: 100%;
+    max-width: 420px;
+  }
+}
+
 /* ——— A2 Key Reading: layout oficial partes 2–4 ——— */
 .a2-rw-part1 {
   display: flex;
@@ -9420,6 +9464,21 @@ body.reading-night-mode .practice-answer-correction {
   letter-spacing: 0.04em;
 }
 
+.a2-p3-passage-box__photo--image {
+  width: 260px;
+  max-width: 42%;
+  aspect-ratio: 4 / 3;
+  background: #fff;
+  overflow: hidden;
+}
+
+.a2-p3-passage-box__photo--image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
 .a2-p3-passage-box__title {
   margin: 0 0 0.85rem;
   font-size: 1.05rem;
@@ -9543,6 +9602,11 @@ body.reading-night-mode .practice-answer-correction {
     float: none;
     max-width: 140px;
     margin: 0 auto 0.75rem;
+  }
+
+  .a2-p3-passage-box__photo--image {
+    width: 100%;
+    max-width: 360px;
   }
 
   .a2-p3-passage-box__title {
@@ -9767,6 +9831,27 @@ body.reading-night-mode .practice-answer-correction {
 
   .a2-p8-choice__picture {
     aspect-ratio: 16 / 9;
+  }
+
+  /* With real pictures, keep A B C side by side so all three stay visible while listening. */
+  .a2-p8-paper--illustrated .a2-p8-question {
+    padding: 0.75rem 0.6rem 0.8rem;
+  }
+
+  .a2-p8-paper--illustrated .a2-p8-question__options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+
+  .a2-p8-paper--illustrated .a2-p8-choice {
+    gap: 0.3rem;
+    padding: 0.35rem 0.3rem 0.4rem;
+    border-radius: 8px;
+  }
+
+  .a2-p8-paper--illustrated .a2-p8-choice__picture {
+    aspect-ratio: 4 / 3;
+    border-radius: 4px;
   }
 }
 
@@ -11027,6 +11112,231 @@ body.reading-night-mode .practice-answer-correction {
   margin: 0.85rem 0 1rem;
 }
 
+.a2-writing-task__picture--image {
+  padding: 0;
+  overflow: hidden;
+  background: #fff;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.a2-writing-task__picture--image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.a2-reading-test-selector {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 0 0.85rem;
+}
+
+.a2-reading-practice-head {
+  margin-bottom: 0.9rem;
+}
+
+.a2-reading-practice-head .levels-exam-split-card__title-row {
+  margin-bottom: 0;
+}
+
+.a2-listening-practice-head {
+  margin-bottom: 0.9rem;
+}
+
+.a2-listening-practice-head .levels-exam-split-card__title-row {
+  margin-bottom: 0;
+}
+
+.a2-listening-practice-head .levels-exam-split__enunciado {
+  margin-top: 0.85rem;
+}
+
+/* A2 Key Speaking — recorded examiner session (reuses the B2 speaking session styles). */
+.a2-speaking-practice {
+  margin-bottom: 0.9rem;
+}
+
+.a2-speaking-practice .levels-exam-split-card__title-row {
+  margin-bottom: 0;
+}
+
+.a2-speaking-practice .levels-exam-split__body {
+  margin-top: 0.85rem;
+}
+
+.a2-speaking-pictures {
+  margin: 0.25rem 0 1rem;
+  padding: 0.85rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.a2-speaking-pictures__question {
+  margin: 0 0 0.75rem;
+  color: #1f2937;
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.a2-speaking-pictures__grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.a2-speaking-pictures__item {
+  flex: 0 1 calc((100% - 1.5rem) / 3);
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.a2-speaking-pictures__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.a2-speaking-session__step {
+  margin-top: 0.9rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid #fbcfe8;
+  border-radius: 10px;
+  background: #fffbfd;
+}
+
+.a2-speaking-session__progress {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  margin: 0;
+  color: #9d174d;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.a2-speaking-session__question-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.a2-speaking-session__question-actions .levels-b2-speaking-session__secondary-btn {
+  min-height: 2.1rem;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.82rem;
+}
+
+.a2-speaking-session__question {
+  margin: 0.65rem 0 0;
+  color: #1f2937;
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.a2-speaking-session__help {
+  margin: 0.35rem 0 0;
+  color: #475569;
+  font-size: 0.92rem;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.a2-speaking-session__target {
+  margin: 0.55rem 0 0;
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+.a2-speaking-session__answer + .a2-speaking-session__answer {
+  margin-top: 0.65rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.a2-speaking-session__answer-question {
+  margin: 0;
+  color: #9d174d;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.a2-speaking-session__answer .levels-b2-speaking-session__response-line {
+  margin-top: 0.15rem;
+}
+
+body.reading-night-mode .a2-speaking-pictures,
+.reading-area--night .a2-speaking-pictures {
+  border-color: #475569;
+  background: #0f172a;
+}
+
+body.reading-night-mode .a2-speaking-pictures__question,
+.reading-area--night .a2-speaking-pictures__question,
+body.reading-night-mode .a2-speaking-session__question,
+.reading-area--night .a2-speaking-session__question {
+  color: #e2e8f0;
+}
+
+body.reading-night-mode .a2-speaking-session__step,
+.reading-area--night .a2-speaking-session__step {
+  border-color: #6b2148;
+  background: #1e1b2e;
+}
+
+body.reading-night-mode .a2-speaking-session__progress,
+.reading-area--night .a2-speaking-session__progress,
+body.reading-night-mode .a2-speaking-session__answer-question,
+.reading-area--night .a2-speaking-session__answer-question {
+  color: #f9a8d4;
+}
+
+body.reading-night-mode .a2-speaking-session__help,
+.reading-area--night .a2-speaking-session__help,
+body.reading-night-mode .a2-speaking-session__target,
+.reading-area--night .a2-speaking-session__target {
+  color: #94a3b8;
+}
+
+body.reading-night-mode .a2-speaking-session__answer + .a2-speaking-session__answer,
+.reading-area--night .a2-speaking-session__answer + .a2-speaking-session__answer {
+  border-top-color: #334155;
+}
+
+@media (max-width: 640px) {
+  .a2-speaking-pictures {
+    padding: 0.6rem;
+  }
+
+  .a2-speaking-pictures__question {
+    font-size: 0.95rem;
+  }
+
+  .a2-speaking-pictures__grid {
+    gap: 0.45rem;
+  }
+
+  .a2-speaking-pictures__item {
+    flex-basis: calc((100% - 0.9rem) / 3);
+    border-radius: 8px;
+  }
+}
+
 .a2-writing-task__picture {
   aspect-ratio: 1;
   display: flex;
@@ -11508,6 +11818,20 @@ body.reading-night-mode .practice-answer-correction {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
+}
+
+.a2-p2-profile-card__photo--image {
+  max-width: 320px;
+  aspect-ratio: 4 / 3;
+  background: #fff;
+  overflow: hidden;
+}
+
+.a2-p2-profile-card__photo--image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .a2-p2-profile-card__body {

@@ -36,11 +36,13 @@ export function ExamPracticePhonePartPicker({
   onSelect,
   lang = 'en',
   headingAs = 'h1',
+  headerExtra = null,
 }) {
   const isEn = lang !== 'es';
 
   return (
     <StepShell eyebrow={eyebrow} headingAs={headingAs} title={isEn ? 'Choose a part' : 'Elige una parte'}>
+      {headerExtra}
       <ul className="phone-practice-step__list">
         {items.map((item) => {
           const locked = Boolean(item.lockHref);

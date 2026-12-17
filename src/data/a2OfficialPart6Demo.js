@@ -1,3 +1,5 @@
+import { A2_DRALO_TEST1_PART6, A2_DRALO_TEST1_PART7 } from '@/data/a2DraloReadingTest1';
+
 /**
  * A2 Key Reading & Writing Part 6 — tarea oficial de muestra (Question 31).
  */
@@ -49,12 +51,18 @@ export function buildA2WritingInstructionsText(demo) {
     ...bulletLines,
     picturesLine,
     demo.wordCountNote,
+    demo.scoringGuide,
   ].filter(Boolean);
   return lines.join('\n');
 }
 
-export function getA2WritingDemoByPart(partNumber) {
-  if (Number(partNumber) === 6) return A2_OFFICIAL_PART6_DEMO;
-  if (Number(partNumber) === 7) return A2_OFFICIAL_PART7_DEMO;
+export function getA2WritingDemoByPart(partNumber, examSlot = null) {
+  const part = Number(partNumber);
+  if (Number(examSlot) === 1) {
+    if (part === 6) return A2_DRALO_TEST1_PART6;
+    if (part === 7) return A2_DRALO_TEST1_PART7;
+  }
+  if (part === 6) return A2_OFFICIAL_PART6_DEMO;
+  if (part === 7) return A2_OFFICIAL_PART7_DEMO;
   return null;
 }

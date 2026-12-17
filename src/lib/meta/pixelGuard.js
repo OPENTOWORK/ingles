@@ -2,6 +2,7 @@
 export const META_PIXEL_GUARD_SCRIPT = `(function(){
   var ALLOWED={PageView:1,CompleteRegistration:1,Subscribe:1,ExerciseStarted:1,ExerciseCompleted:1};
   function adsAllowed(){
+    if(window.__DRALO_IOS_NATIVE_APP)return false;
     try{
       var raw=localStorage.getItem('dralo_cookie_consent');
       if(!raw)return false;

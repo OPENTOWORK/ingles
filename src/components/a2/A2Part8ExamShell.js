@@ -13,6 +13,7 @@ export default function A2Part8ExamShell({
   checkedQuestions,
   hideFeedback,
   onOptionSelect,
+  onRequestExplanation,
   lockChosenAnswer = false,
   aiHintsByKey = {},
 }) {
@@ -33,6 +34,7 @@ export default function A2Part8ExamShell({
         checkedQuestions={checkedQuestions}
         hideFeedback={hideFeedback}
         onOptionSelect={onOptionSelect}
+        onRequestExplanation={onRequestExplanation}
         lockChosenAnswer={lockChosenAnswer}
         aiHintsByKey={aiHintsByKey}
       />

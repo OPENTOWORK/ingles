@@ -85,6 +85,16 @@ import {
   getA2OfficialPart1DemoRespuestas,
   isA2Part1DemoEmpty,
 } from '@/data/a2OfficialPart1Demo';
+import {
+  A2_DRALO_TEST1_PART1,
+  A2_DRALO_TEST1_PART2,
+  A2_DRALO_TEST1_PART3,
+  A2_DRALO_TEST1_PART4,
+  A2_DRALO_TEST1_PART5,
+  a2ReadingDemoForSlot,
+  getA2DraloTest1Part1Respuestas,
+  isA2DraloReadingTest1,
+} from '@/data/a2DraloReadingTest1';
 import A2Part1ExamShell from '@/components/a2/A2Part1ExamShell';
 import A2Part2ExamShell from '@/components/a2/A2Part2ExamShell';
 import {
@@ -128,10 +138,26 @@ import {
 } from '@/data/a2OfficialPart11Demo';
 import A2Part12ExamShell from '@/components/a2/A2Part12ExamShell';
 import { A2_OFFICIAL_PART12_DEMO } from '@/data/a2OfficialPart12Demo';
+import {
+  A2_DRALO_LISTENING_TEST1_PART8,
+  A2_DRALO_LISTENING_TEST1_PART9,
+  A2_DRALO_LISTENING_TEST1_PART10,
+  A2_DRALO_LISTENING_TEST1_PART11,
+  A2_DRALO_LISTENING_TEST1_PART12,
+  a2ListeningDemoForSlot,
+  getA2DraloListeningExplainContext,
+  getA2DraloListeningTest1Part,
+  isA2DraloListeningTest1,
+} from '@/data/a2DraloListeningTest1';
+import { getA2ListeningStrategyPack } from '@/data/a2ListeningPracticeStrategies';
 import A2Part13ExamShell from '@/components/a2/A2Part13ExamShell';
 import { A2_OFFICIAL_PART13_DEMO } from '@/data/a2OfficialPart13Demo';
 import A2Part14ExamShell from '@/components/a2/A2Part14ExamShell';
 import { A2_OFFICIAL_PART14_DEMO } from '@/data/a2OfficialPart14Demo';
+import A2SpeakingPracticeSession from '@/components/a2/A2SpeakingPracticeSession';
+import { getA2DraloSpeakingTest1Part, isA2DraloSpeakingTest1 } from '@/data/a2DraloSpeakingTest1';
+import { getA2SpeakingStrategyPack } from '@/data/a2SpeakingPracticeStrategies';
+import B2SpeakingStrategyPanel from '@/components/b2/B2SpeakingStrategyPanel';
 import { A2WritingTaskCard } from '@/components/a2/A2WritingTaskCard';
 import {
   getA2WritingDemoByPart,
@@ -809,14 +835,21 @@ function B2ExamPaperPracticePageInner({
   const layoutPracticeOpen = skillNav.active ? skillNav.practiceReady : scoring.examPracticeOpen;
   const isSkillPracticeSession = skillNav.active && layoutPracticeOpen;
   const readingSession = useReadingPracticeSession();
-  const listeningInstantFeedback =
-    (skillRoute === 'exam-listening' || skillRoute === 'listening') &&
+  const a2ReadingSkill =
+    levelSlug === 'a2' &&
+    (skillRoute === 'exam-reading' ||
+      skillRoute === 'exam-writing' ||
+      skillRoute === 'exam-useofenglish');
+  const a2ListeningSkill = levelSlug === 'a2' && skillRoute === 'exam-listening';
+  const a2SpeakingSkill = levelSlug === 'a2' && skillRoute === 'exam-speaking';
+  const skillInstantFeedback =
+    ((skillRoute === 'exam-listening' || skillRoute === 'listening') || a2ReadingSkill) &&
     readingSession.instantFeedback;
   const hideFeedbackResolved = resolvePracticeHideFeedback({
     hideFeedback,
     answersRevealed: readingSession.answersRevealed,
     skillPracticeMode: isSkillPracticeSession,
-    instantFeedback: listeningInstantFeedback,
+    instantFeedback: skillInstantFeedback,
   });
   const examModeParam = searchParams.get('examMode');
   /** Strict listening audio only in full exam simulation / review — not skill practice. */
@@ -1087,6 +1120,75 @@ function B2ExamPaperPracticePageInner({
       />
     ) : null;
 
+  const renderA2ReadingTestSelector = () => (
+    a2ReadingSkill &&
+    isSkillPracticeSession &&
+    examSlotPickerProps.availableSlots.length > 0 ? (
+      <RuoeTestSelector
+        currentSlot={Number(examSlot)}
+        slots={examSlotPickerProps.availableSlots}
+        planLockedSlots={skillNav.planLockedSlots}
+        planLockHref={skillNav.lockedSlotHref}
+        isSlotUnlocked={(slot) => isExerciseSlotUnlocked(
+          scoring.progressBySlot,
+          partNumber,
+          slot,
+          examSlotPickerProps.availableSlots,
+          skillNav.slotUnlockOptions,
+        )}
+        onSelect={(slot) => skillNav.guardExamSlotSelect(slot, handleSelectExamSlot)}
+        progressBySlot={scoring.progressBySlot}
+        partNumber={partNumber}
+      />
+    ) : null
+  );
+
+  const a2ListeningTestSelector =
+    a2ListeningSkill &&
+    isSkillPracticeSession &&
+    examSlotPickerProps.availableSlots.length > 0 ? (
+      <RuoeTestSelector
+        accent="listening"
+        currentSlot={Number(examSlot)}
+        slots={examSlotPickerProps.availableSlots}
+        planLockedSlots={skillNav.planLockedSlots}
+        planLockHref={skillNav.lockedSlotHref}
+        isSlotUnlocked={(slot) => isExerciseSlotUnlocked(
+          scoring.progressBySlot,
+          partNumber,
+          slot,
+          examSlotPickerProps.availableSlots,
+          skillNav.slotUnlockOptions,
+        )}
+        onSelect={(slot) => skillNav.guardExamSlotSelect(slot, handleSelectExamSlot)}
+        progressBySlot={scoring.progressBySlot}
+        partNumber={partNumber}
+      />
+    ) : null;
+
+  const a2SpeakingTestSelector =
+    a2SpeakingSkill &&
+    isSkillPracticeSession &&
+    examSlotPickerProps.availableSlots.length > 0 ? (
+      <RuoeTestSelector
+        accent="speaking"
+        currentSlot={Number(examSlot)}
+        slots={examSlotPickerProps.availableSlots}
+        planLockedSlots={skillNav.planLockedSlots}
+        planLockHref={skillNav.lockedSlotHref}
+        isSlotUnlocked={(slot) => isExerciseSlotUnlocked(
+          scoring.progressBySlot,
+          partNumber,
+          slot,
+          examSlotPickerProps.availableSlots,
+          skillNav.slotUnlockOptions,
+        )}
+        onSelect={(slot) => skillNav.guardExamSlotSelect(slot, handleSelectExamSlot)}
+        progressBySlot={scoring.progressBySlot}
+        partNumber={partNumber}
+      />
+    ) : null;
+
   const handleKeepPracticing = useCallback(() => {
     runKeepPracticingSkillFlow({
       examSlot,
@@ -1329,8 +1431,14 @@ function B2ExamPaperPracticePageInner({
   const requestAiJustification = useCallback(
     (storageKey, payload) => {
       setAiHintsByKey((prev) => ({ ...prev, [storageKey]: { loading: true, error: null, text: null } }));
+      const questionNumber = payload.questionNumber;
+      const cacheKey =
+        levelSlug === 'a2' && questionNumber != null && questionNumber !== ''
+          ? `a2:${examSlot}:${partNumber}:${questionNumber}`
+          : payload.cacheKey;
       const enriched = buildLevelsJustificationPayload({
         ...payload,
+        cacheKey,
         preguntaId: payload.preguntaId || selectedQuestion?.preguntaId,
         level: levelTag,
         partNumber,
@@ -1363,6 +1471,8 @@ function B2ExamPaperPracticePageInner({
       selectedQuestion?.preguntaId,
       selectedPart?.nombre,
       levelTag,
+      levelSlug,
+      examSlot,
       partNumber,
       skillRoute,
     ],
@@ -1586,7 +1696,7 @@ function B2ExamPaperPracticePageInner({
         if (isSkillPracticeSession) playSkillPracticeAnswerSound(isCorrect);
         const correctChoiceText = [...expectedAnswers].slice(0, 4).join(' · ') || 'respuesta modelo';
         const answersFromDatabase = [...expectedAnswers].join(' · ');
-        requestAiJustification(questionKey, {
+        if (levelSlug !== 'a2') requestAiJustification(questionKey, {
           partLabel: selectedPart?.nombre || '',
           questionLabel: `Question ${qn}`,
           questionNumber: qn,
@@ -1630,6 +1740,7 @@ function B2ExamPaperPracticePageInner({
       selectedQuestion?.preguntaId,
       selectedQuestion?.respuestasAbiertas,
       selectedQuestion?.respuestas,
+      levelSlug,
     ],
   );
 
@@ -1824,8 +1935,8 @@ function B2ExamPaperPracticePageInner({
     if (levelSlug !== 'a2' || !isLongFormWritingPart) return null;
     const hasRealRowTask = String(selectedQuestion?.enunciado || '').trim().length > 20;
     if (hasRealRowTask) return null;
-    return getA2WritingDemoByPart(partNumber);
-  }, [levelSlug, isLongFormWritingPart, selectedQuestion?.enunciado, partNumber]);
+    return getA2WritingDemoByPart(partNumber, examSlot);
+  }, [levelSlug, isLongFormWritingPart, selectedQuestion?.enunciado, partNumber, examSlot]);
 
   const a2WritingDemoInstructions = useMemo(
     () => (a2WritingDemo ? buildA2WritingInstructionsText(a2WritingDemo) : ''),
@@ -2167,20 +2278,21 @@ function B2ExamPaperPracticePageInner({
     if (levelSlug !== 'a2' || partNumber !== 1) return null;
     const parsed = parseA2Part1Pack(selectedQuestion?.enunciado || '');
     if (useA2Part1OfficialDemo) {
+      const demo = a2ReadingDemoForSlot(examSlot, A2_OFFICIAL_PART1_DEMO, A2_DRALO_TEST1_PART1);
       return {
-        directions: A2_OFFICIAL_PART1_DEMO.directions,
-        example: A2_OFFICIAL_PART1_DEMO.example,
-        items: A2_OFFICIAL_PART1_DEMO.items,
+        directions: demo.directions,
+        example: demo.example,
+        items: demo.items,
       };
     }
     return parsed;
-  }, [levelSlug, partNumber, selectedQuestion?.enunciado, useA2Part1OfficialDemo]);
+  }, [levelSlug, partNumber, selectedQuestion?.enunciado, useA2Part1OfficialDemo, examSlot]);
 
   const a2Part1Groups = useMemo(() => {
     if (levelSlug !== 'a2' || partNumber !== 1) return effectiveMcqGroups;
     const items = a2Part1Pack?.items || [];
     const respuestas = useA2Part1OfficialDemo
-      ? getA2OfficialPart1DemoRespuestas()
+      ? (Number(examSlot) === 1 ? getA2DraloTest1Part1Respuestas() : getA2OfficialPart1DemoRespuestas())
       : selectedQuestion?.respuestas || [];
     if (effectiveMcqGroups.length) {
       return mergeA2Part1Groups(effectiveMcqGroups, items);
@@ -2196,6 +2308,7 @@ function B2ExamPaperPracticePageInner({
     effectiveMcqGroups,
     selectedQuestion?.respuestas,
     useA2Part1OfficialDemo,
+    examSlot,
   ]);
 
   const showA2Part1WithoutSupabaseRow =
@@ -2232,20 +2345,25 @@ function B2ExamPaperPracticePageInner({
   const a2Part2Groups = useMemo(() => {
     if (levelSlug !== 'a2' || partNumber !== 2) return a2Part2McqGroups;
     if (useA2Part2OfficialDemo) {
-      return buildA2Part2GroupsFromDemoItems(A2_OFFICIAL_PART2_DEMO.items);
+      const demo = a2ReadingDemoForSlot(examSlot, A2_OFFICIAL_PART2_DEMO, A2_DRALO_TEST1_PART2);
+      return buildA2Part2GroupsFromDemoItems(demo.items);
     }
     return a2Part2McqGroups;
-  }, [levelSlug, partNumber, a2Part2McqGroups, useA2Part2OfficialDemo]);
+  }, [levelSlug, partNumber, a2Part2McqGroups, useA2Part2OfficialDemo, examSlot]);
 
   const a2Part2PassageText = useMemo(() => {
     if (levelSlug !== 'a2' || partNumber !== 2) return passageTextForPanel;
-    if (useA2Part2OfficialDemo) return A2_OFFICIAL_PART2_DEMO.passageText;
+    if (useA2Part2OfficialDemo) {
+      return a2ReadingDemoForSlot(examSlot, A2_OFFICIAL_PART2_DEMO, A2_DRALO_TEST1_PART2).passageText;
+    }
     return passageTextForPanel;
-  }, [levelSlug, partNumber, passageTextForPanel, useA2Part2OfficialDemo]);
+  }, [levelSlug, partNumber, passageTextForPanel, useA2Part2OfficialDemo, examSlot]);
 
   const a2Part2Directions = useMemo(() => {
     if (levelSlug !== 'a2' || partNumber !== 2) return '';
-    if (useA2Part2OfficialDemo) return A2_OFFICIAL_PART2_DEMO.directions;
+    if (useA2Part2OfficialDemo) {
+      return a2ReadingDemoForSlot(examSlot, A2_OFFICIAL_PART2_DEMO, A2_DRALO_TEST1_PART2).directions;
+    }
     return (
       parseA2Part2Directions(selectedQuestion?.enunciado || '') ||
       selectedPart?.descripcion ||
@@ -2255,6 +2373,7 @@ function B2ExamPaperPracticePageInner({
     levelSlug,
     partNumber,
     useA2Part2OfficialDemo,
+    examSlot,
     selectedQuestion?.enunciado,
     selectedPart?.descripcion,
   ]);
@@ -2298,33 +2417,39 @@ function B2ExamPaperPracticePageInner({
   const a2Part3Groups = useMemo(() => {
     if (levelSlug !== 'a2' || partNumber !== 3) return a2Part3McqGroups;
     if (useA2Part3OfficialDemo) {
-      return buildA2Part3GroupsFromDemoItems(A2_OFFICIAL_PART3_DEMO.items);
+      const demo = a2ReadingDemoForSlot(examSlot, A2_OFFICIAL_PART3_DEMO, A2_DRALO_TEST1_PART3);
+      return buildA2Part3GroupsFromDemoItems(demo.items);
     }
     return a2Part3McqGroups;
-  }, [levelSlug, partNumber, a2Part3McqGroups, useA2Part3OfficialDemo]);
+  }, [levelSlug, partNumber, a2Part3McqGroups, useA2Part3OfficialDemo, examSlot]);
 
   const a2Part3PassageText = useMemo(() => {
     if (levelSlug !== 'a2' || partNumber !== 3) return passageTextForPanel;
-    if (useA2Part3OfficialDemo) return A2_OFFICIAL_PART3_DEMO.passageText;
+    if (useA2Part3OfficialDemo) {
+      return a2ReadingDemoForSlot(examSlot, A2_OFFICIAL_PART3_DEMO, A2_DRALO_TEST1_PART3).passageText;
+    }
     return passageTextForPanel;
-  }, [levelSlug, partNumber, passageTextForPanel, useA2Part3OfficialDemo]);
+  }, [levelSlug, partNumber, passageTextForPanel, useA2Part3OfficialDemo, examSlot]);
 
   const a2Part3PassageMeta = useMemo(() => {
     if (levelSlug !== 'a2' || partNumber !== 3) {
       return { title: '', paragraphs: [] };
     }
     if (useA2Part3OfficialDemo) {
+      const demo = a2ReadingDemoForSlot(examSlot, A2_OFFICIAL_PART3_DEMO, A2_DRALO_TEST1_PART3);
       return {
-        title: A2_OFFICIAL_PART3_DEMO.passageTitle,
-        paragraphs: A2_OFFICIAL_PART3_DEMO.passageParagraphs,
+        title: demo.passageTitle,
+        paragraphs: demo.passageParagraphs,
       };
     }
     return parseA2Part3Passage(a2Part3PassageText);
-  }, [levelSlug, partNumber, useA2Part3OfficialDemo, a2Part3PassageText]);
+  }, [levelSlug, partNumber, useA2Part3OfficialDemo, a2Part3PassageText, examSlot]);
 
   const a2Part3Directions = useMemo(() => {
     if (levelSlug !== 'a2' || partNumber !== 3) return '';
-    if (useA2Part3OfficialDemo) return A2_OFFICIAL_PART3_DEMO.directions;
+    if (useA2Part3OfficialDemo) {
+      return a2ReadingDemoForSlot(examSlot, A2_OFFICIAL_PART3_DEMO, A2_DRALO_TEST1_PART3).directions;
+    }
     return (
       parseA2Part3Directions(selectedQuestion?.enunciado || '') ||
       selectedPart?.descripcion ||
@@ -2334,6 +2459,7 @@ function B2ExamPaperPracticePageInner({
     levelSlug,
     partNumber,
     useA2Part3OfficialDemo,
+    examSlot,
     selectedQuestion?.enunciado,
     selectedPart?.descripcion,
   ]);
@@ -2344,6 +2470,13 @@ function B2ExamPaperPracticePageInner({
     Boolean(selectedPart) &&
     !selectedQuestion &&
     a2Part3Groups.length > 0;
+
+  const a2DraloTest1Paper = levelSlug === 'a2' && isA2DraloReadingTest1(examSlot);
+  const a2Part1Illustrated = a2DraloTest1Paper && useA2Part1OfficialDemo;
+  const a2Part2ProfilePhotos =
+    a2DraloTest1Paper && useA2Part2OfficialDemo ? A2_DRALO_TEST1_PART2.profilePhotos : [];
+  const a2Part3PhotoUrl =
+    a2DraloTest1Paper && useA2Part3OfficialDemo ? A2_DRALO_TEST1_PART3.photoUrl : '';
 
   const a2Part4McqGroups = useMemo(() => {
     if (levelSlug !== 'a2' || partNumber !== 4) return [];
@@ -2372,33 +2505,39 @@ function B2ExamPaperPracticePageInner({
   const a2Part4Groups = useMemo(() => {
     if (levelSlug !== 'a2' || partNumber !== 4) return a2Part4McqGroups;
     if (useA2Part4OfficialDemo) {
-      return buildA2Part4GroupsFromDemoItems(A2_OFFICIAL_PART4_DEMO.items);
+      const demo = a2ReadingDemoForSlot(examSlot, A2_OFFICIAL_PART4_DEMO, A2_DRALO_TEST1_PART4);
+      return buildA2Part4GroupsFromDemoItems(demo.items);
     }
     return a2Part4McqGroups;
-  }, [levelSlug, partNumber, a2Part4McqGroups, useA2Part4OfficialDemo]);
+  }, [levelSlug, partNumber, a2Part4McqGroups, useA2Part4OfficialDemo, examSlot]);
 
   const a2Part4PassageText = useMemo(() => {
     if (levelSlug !== 'a2' || partNumber !== 4) return passageTextForPanel;
-    if (useA2Part4OfficialDemo) return A2_OFFICIAL_PART4_DEMO.passageText;
+    if (useA2Part4OfficialDemo) {
+      return a2ReadingDemoForSlot(examSlot, A2_OFFICIAL_PART4_DEMO, A2_DRALO_TEST1_PART4).passageText;
+    }
     return passageTextForPanel;
-  }, [levelSlug, partNumber, passageTextForPanel, useA2Part4OfficialDemo]);
+  }, [levelSlug, partNumber, passageTextForPanel, useA2Part4OfficialDemo, examSlot]);
 
   const a2Part4PassageMeta = useMemo(() => {
     if (levelSlug !== 'a2' || partNumber !== 4) {
       return { title: '', paragraphs: [] };
     }
     if (useA2Part4OfficialDemo) {
+      const demo = a2ReadingDemoForSlot(examSlot, A2_OFFICIAL_PART4_DEMO, A2_DRALO_TEST1_PART4);
       return {
-        title: A2_OFFICIAL_PART4_DEMO.passageTitle,
-        paragraphs: A2_OFFICIAL_PART4_DEMO.passageParagraphs,
+        title: demo.passageTitle,
+        paragraphs: demo.passageParagraphs,
       };
     }
     return parseA2Part3Passage(a2Part4PassageText);
-  }, [levelSlug, partNumber, useA2Part4OfficialDemo, a2Part4PassageText]);
+  }, [levelSlug, partNumber, useA2Part4OfficialDemo, a2Part4PassageText, examSlot]);
 
   const a2Part4Directions = useMemo(() => {
     if (levelSlug !== 'a2' || partNumber !== 4) return '';
-    if (useA2Part4OfficialDemo) return A2_OFFICIAL_PART4_DEMO.directions;
+    if (useA2Part4OfficialDemo) {
+      return a2ReadingDemoForSlot(examSlot, A2_OFFICIAL_PART4_DEMO, A2_DRALO_TEST1_PART4).directions;
+    }
     return (
       parseA2Part3Directions(selectedQuestion?.enunciado || '') ||
       selectedPart?.descripcion ||
@@ -2408,6 +2547,7 @@ function B2ExamPaperPracticePageInner({
     levelSlug,
     partNumber,
     useA2Part4OfficialDemo,
+    examSlot,
     selectedQuestion?.enunciado,
     selectedPart?.descripcion,
   ]);
@@ -2446,10 +2586,12 @@ function B2ExamPaperPracticePageInner({
   const a2Part8Groups = useMemo(() => {
     if (levelSlug !== 'a2' || partNumber !== 8) return a2Part8McqGroups;
     if (useA2Part8OfficialDemo) {
-      return buildA2Part8GroupsFromDemoItems(A2_OFFICIAL_PART8_DEMO.items);
+      return buildA2Part8GroupsFromDemoItems(
+        a2ListeningDemoForSlot(examSlot, A2_OFFICIAL_PART8_DEMO, A2_DRALO_LISTENING_TEST1_PART8).items,
+      );
     }
     return a2Part8McqGroups;
-  }, [levelSlug, partNumber, a2Part8McqGroups, useA2Part8OfficialDemo]);
+  }, [levelSlug, partNumber, a2Part8McqGroups, useA2Part8OfficialDemo, examSlot]);
 
   const a2Part8Directions = useMemo(() => {
     if (levelSlug !== 'a2' || partNumber !== 8) return '';
@@ -2497,10 +2639,12 @@ function B2ExamPaperPracticePageInner({
   const a2Part10Groups = useMemo(() => {
     if (levelSlug !== 'a2' || partNumber !== 10) return a2Part10McqGroups;
     if (useA2Part10OfficialDemo) {
-      return buildA2Part10GroupsFromDemoItems(A2_OFFICIAL_PART10_DEMO.items);
+      return buildA2Part10GroupsFromDemoItems(
+        a2ListeningDemoForSlot(examSlot, A2_OFFICIAL_PART10_DEMO, A2_DRALO_LISTENING_TEST1_PART10).items,
+      );
     }
     return a2Part10McqGroups;
-  }, [levelSlug, partNumber, a2Part10McqGroups, useA2Part10OfficialDemo]);
+  }, [levelSlug, partNumber, a2Part10McqGroups, useA2Part10OfficialDemo, examSlot]);
 
   const a2Part10Directions = useMemo(() => {
     if (levelSlug !== 'a2' || partNumber !== 10) return '';
@@ -2542,10 +2686,12 @@ function B2ExamPaperPracticePageInner({
   const a2Part11Groups = useMemo(() => {
     if (levelSlug !== 'a2' || partNumber !== 11) return a2Part11McqGroups;
     if (useA2Part11OfficialDemo) {
-      return buildA2Part11GroupsFromDemoItems(A2_OFFICIAL_PART11_DEMO.items);
+      return buildA2Part11GroupsFromDemoItems(
+        a2ListeningDemoForSlot(examSlot, A2_OFFICIAL_PART11_DEMO, A2_DRALO_LISTENING_TEST1_PART11).items,
+      );
     }
     return a2Part11McqGroups;
-  }, [levelSlug, partNumber, a2Part11McqGroups, useA2Part11OfficialDemo]);
+  }, [levelSlug, partNumber, a2Part11McqGroups, useA2Part11OfficialDemo, examSlot]);
 
   const a2Part11Directions = useMemo(() => {
     if (levelSlug !== 'a2' || partNumber !== 11) return '';
@@ -2565,6 +2711,17 @@ function B2ExamPaperPracticePageInner({
     partNumber === 12 &&
     Boolean(selectedPart) &&
     !selectedQuestion;
+
+  const a2Part9Paper = a2ListeningDemoForSlot(
+    examSlot,
+    A2_OFFICIAL_PART9_DEMO,
+    A2_DRALO_LISTENING_TEST1_PART9,
+  );
+  const a2Part12Paper = a2ListeningDemoForSlot(
+    examSlot,
+    A2_OFFICIAL_PART12_DEMO,
+    A2_DRALO_LISTENING_TEST1_PART12,
+  );
 
   const showA2Part13WithoutSupabaseRow =
     levelSlug === 'a2' &&
@@ -2652,7 +2809,11 @@ function B2ExamPaperPracticePageInner({
           .map((o) => (o.formattedText || o.respuesta || '').trim())
           .filter(Boolean)
           .join('\n');
-        requestAiJustification(questionKey, {
+        const listeningExplainContext =
+          a2ListeningSkill && !selectedQuestion && isA2DraloListeningTest1(examSlot)
+            ? getA2DraloListeningExplainContext(partNumber, group.questionNumber)
+            : '';
+        if (levelSlug !== 'a2') requestAiJustification(questionKey, {
           partLabel: selectedPart?.nombre || '',
           questionLabel: group.questionNumber ? `Question ${group.questionNumber}` : 'Item',
           questionNumber: group.questionNumber,
@@ -2662,6 +2823,7 @@ function B2ExamPaperPracticePageInner({
           correctChoiceText: correctOpt?.formattedText || correctOpt?.respuesta || '',
           isCorrect: !!option.correcta,
           answersFromDatabase: answersFromDatabase || undefined,
+          ...(listeningExplainContext ? { questionText: listeningExplainContext } : {}),
         });
         void (async () => {
           const uid = await getSessionUserId();
@@ -2688,8 +2850,13 @@ function B2ExamPaperPracticePageInner({
       requestAiJustification,
       selectedPart?.id,
       selectedPart?.nombre,
+      selectedQuestion,
       selectedQuestion?.preguntaId,
       trySavePartAfterAnswer,
+      a2ListeningSkill,
+      examSlot,
+      partNumber,
+      levelSlug,
     ],
   );
 
@@ -2706,6 +2873,10 @@ function B2ExamPaperPracticePageInner({
         .map((o) => (o.formattedText || o.respuesta || '').trim())
         .filter(Boolean)
         .join('\n');
+      const listeningExplainContext =
+        a2ListeningSkill && !selectedQuestion && isA2DraloListeningTest1(examSlot)
+          ? getA2DraloListeningExplainContext(partNumber, group.questionNumber)
+          : '';
       requestAiJustification(questionKey, {
         partLabel: selectedPart?.nombre || '',
         questionLabel: group.questionNumber ? `Question ${group.questionNumber}` : 'Item',
@@ -2716,6 +2887,7 @@ function B2ExamPaperPracticePageInner({
         correctChoiceText: correctOpt?.formattedText || correctOpt?.respuesta || '',
         isCorrect: !!option.correcta,
         answersFromDatabase: answersFromDatabase || undefined,
+        ...(listeningExplainContext ? { questionText: listeningExplainContext } : {}),
       });
     },
     [
@@ -2724,6 +2896,10 @@ function B2ExamPaperPracticePageInner({
       selectedOptions,
       requestAiJustification,
       selectedPart?.nombre,
+      a2ListeningSkill,
+      selectedQuestion,
+      examSlot,
+      partNumber,
     ],
   );
 
@@ -2958,6 +3134,9 @@ function B2ExamPaperPracticePageInner({
               show={!hideFeedbackResolved && isChecked}
               correctText={correct?.formattedText || correct?.respuesta}
               hint={aiHintsByKey[questionKey]}
+              onRequestExplanation={() =>
+                handleSidePanelMcqExplanationRequest({ questionKey, group })
+              }
             />
           }
         />
@@ -2968,6 +3147,7 @@ function B2ExamPaperPracticePageInner({
       checkedQuestions,
       getQuestionKey,
       handleA2McqOptionSelect,
+      handleSidePanelMcqExplanationRequest,
       hideFeedbackResolved,
       selectedOptions,
       selectedPart,
@@ -3184,6 +3364,48 @@ function B2ExamPaperPracticePageInner({
   const showPracticeSideRail =
     isSkillPracticeSession && isPartPracticeMode(practiceMode) && scoring.examPracticeOpen;
 
+  const showA2ReadingToolsRail =
+    showPracticeSideRail && a2ReadingSkill && !useListeningItemLayout;
+
+  const showA2ListeningToolsRail =
+    showPracticeSideRail && a2ListeningSkill && !useListeningItemLayout;
+
+  const a2ListeningStrategyPack = useMemo(
+    () => (showA2ListeningToolsRail ? getA2ListeningStrategyPack(partNumber) : null),
+    [showA2ListeningToolsRail, partNumber],
+  );
+
+  const showA2ListeningPracticeHead =
+    a2ListeningSkill &&
+    Boolean(selectedPart) &&
+    !selectedQuestion &&
+    partNumber >= 8 &&
+    partNumber <= 12;
+
+  const a2ListeningTest1Part =
+    showA2ListeningPracticeHead && isA2DraloListeningTest1(examSlot)
+      ? getA2DraloListeningTest1Part(partNumber)
+      : null;
+
+  const showA2SpeakingToolsRail =
+    showPracticeSideRail && a2SpeakingSkill && !useListeningItemLayout;
+
+  const a2SpeakingStrategyPack = useMemo(
+    () => (showA2SpeakingToolsRail ? getA2SpeakingStrategyPack(partNumber) : null),
+    [showA2SpeakingToolsRail, partNumber],
+  );
+
+  const showA2SpeakingPracticeHead =
+    a2SpeakingSkill &&
+    Boolean(selectedPart) &&
+    !selectedQuestion &&
+    (partNumber === 13 || partNumber === 14);
+
+  const a2SpeakingTest1Part =
+    showA2SpeakingPracticeHead && isA2DraloSpeakingTest1(examSlot)
+      ? getA2DraloSpeakingTest1Part(partNumber)
+      : null;
+
   const showListeningBriefing =
     Boolean(b2Exam1ListeningUx) && useListeningItemLayout && isB2ListeningPartPractice;
   const hideListeningDirectionsDup = showListeningBriefing;
@@ -3264,13 +3486,97 @@ function B2ExamPaperPracticePageInner({
       />
     ) : null;
 
+  const a2ListeningBriefingEl = a2ListeningTest1Part?.briefing ? (
+    <B2ListeningPracticeBriefing
+      whatYouWillHear={a2ListeningTest1Part.briefing.whatYouWillHear}
+      whatYouNeedToDo={a2ListeningTest1Part.briefing.whatYouNeedToDo}
+      practiceNote={a2ListeningTest1Part.briefing.practiceNote}
+      examSimulation={isExamSimulationMode(practiceMode)}
+    />
+  ) : null;
+
+  const a2SpeakingInstructionsEl = a2SpeakingTest1Part ? (
+    <SkillPartInstructionsPanel
+      label={lang === 'es' ? 'Instrucciones' : 'Instructions'}
+      blocks={a2SpeakingTest1Part.instructions.map((text) => ({ type: 'paragraph', text }))}
+    />
+  ) : null;
+
   const phoneInstructionsEl =
-    phoneSkillSteps && (listeningBriefingEl || partInstructionsEl) ? (
+    phoneSkillSteps &&
+    (listeningBriefingEl || a2ListeningBriefingEl || a2SpeakingInstructionsEl || partInstructionsEl) ? (
       <>
         {listeningBriefingEl}
+        {a2ListeningBriefingEl}
+        {a2SpeakingInstructionsEl}
         {partInstructionsEl}
       </>
     ) : null;
+
+  const a2ListeningTitleParts = showA2ListeningPracticeHead
+    ? getSkillPartPracticeTitle(levelSlug, partNumber, lang === 'es' ? 'es' : 'en')
+    : null;
+
+  const a2ListeningPracticeHeadEl = a2ListeningTitleParts ? (
+    <div className="levels-exam-split-card a2-listening-practice-head">
+      <SkillPartPracticeHeader
+        title={a2ListeningTitleParts.heading}
+        subtitle={a2ListeningTitleParts.subtitle}
+        testSelector={a2ListeningTestSelector}
+      />
+      {a2ListeningBriefingEl}
+      {a2ListeningTest1Part?.audio?.url ? (
+        <div className="levels-listening-audio-card">
+          <p className="levels-listening-audio-card__title">Audio</p>
+          {a2ListeningTest1Part.audio.title ? (
+            <p
+              style={{
+                margin: '0 0 0.35rem',
+                fontSize: '0.9rem',
+                color: '#334155',
+                fontWeight: 600,
+              }}
+            >
+              {a2ListeningTest1Part.audio.title}
+            </p>
+          ) : null}
+          <ExamListeningAudioPlayer
+            src={resolvePublicOrSiteAudioSrc(a2ListeningTest1Part.audio.url)}
+            examMode={examListeningAudioStrict}
+            clipKey={`a2-dralo-listening-1-${partNumber}`}
+            lang={lang}
+          />
+        </div>
+      ) : null}
+    </div>
+  ) : null;
+
+  const a2SpeakingTitleParts = showA2SpeakingPracticeHead
+    ? getSkillPartPracticeTitle(levelSlug, partNumber, lang === 'es' ? 'es' : 'en')
+    : null;
+
+  const a2SpeakingPracticeEl = a2SpeakingTitleParts ? (
+    <div className="levels-exam-practice-page levels-exam-practice-page--speaking a2-speaking-practice">
+      <div className="levels-exam-split-card">
+        <SkillPartPracticeHeader
+          title={a2SpeakingTitleParts.heading}
+          subtitle={a2SpeakingTitleParts.subtitle}
+          testSelector={a2SpeakingTestSelector}
+        />
+        {a2SpeakingTest1Part ? (
+          <div className="levels-exam-split__body levels-exam-split__body--stacked">
+            {phoneSkillSteps ? null : a2SpeakingInstructionsEl}
+            <A2SpeakingPracticeSession
+              key={`a2-speaking-${examSlot}-${partNumber}`}
+              part={a2SpeakingTest1Part}
+              lang={lang}
+              examMode={isExamSimulationMode(practiceMode)}
+            />
+          </div>
+        ) : null}
+      </div>
+    </div>
+  ) : null;
 
   const showExerciseFavorite =
     isSkillPracticeSession &&
@@ -3462,12 +3768,15 @@ function B2ExamPaperPracticePageInner({
       onContinueModule={
         examModeActive && !reviewMode ? handleContinueModuleInExamMode : undefined
       }
-      showCheckAnswersButton={shouldShowCheckAnswersButton({
-        skillPracticeMode: isSkillPracticeSession,
-        hideFeedback,
-        answersRevealed: readingSession.answersRevealed,
-        instantFeedback: listeningInstantFeedback,
-      })}
+      showCheckAnswersButton={
+        !a2SpeakingSkill &&
+        shouldShowCheckAnswersButton({
+          skillPracticeMode: isSkillPracticeSession,
+          hideFeedback,
+          answersRevealed: readingSession.answersRevealed,
+          instantFeedback: skillInstantFeedback,
+        })
+      }
       onCheckAnswers={handleCheckAllAnswers}
       checkAnswersDisabled={!hasCheckableAnswers}
       lang={lang}
@@ -3504,6 +3813,12 @@ function B2ExamPaperPracticePageInner({
         suppressExamSlotPicker={skillNav.active}
         partTabsVariant={skillNav.active ? 'excel' : 'default'}
         practiceReady={layoutPracticeOpen}
+        partPickerExtra={(() => {
+          const selector = renderA2ReadingTestSelector();
+          return selector ? (
+            <div className="a2-reading-test-selector">{selector}</div>
+          ) : null;
+        })()}
         {...(skillNav.active ? {} : examSlotPickerProps)}
         title={chromeTitle}
         subtitle={chromeSubtitleResolved}
@@ -3574,13 +3889,74 @@ function B2ExamPaperPracticePageInner({
 
         {!loading && !error && (
           <>
+            {showA2ReadingToolsRail || showA2ListeningToolsRail || showA2SpeakingToolsRail ? (
+              <ExamPracticeSessionSideRail
+                showInstantFeedback={!showA2SpeakingToolsRail}
+                strategy={
+                  a2ListeningStrategyPack ? (
+                    <B2ListeningStrategyPanel pack={a2ListeningStrategyPack} />
+                  ) : a2SpeakingStrategyPack ? (
+                    <B2SpeakingStrategyPanel pack={a2SpeakingStrategyPack} />
+                  ) : null
+                }
+                topRail={
+                  <ExamPracticeSideRailTop
+                    studyNotes={
+                      <ExamStudyNotesSidebar
+                        context={{
+                          slug: levelSlug,
+                          skillRoute,
+                          examMode: examModeActive,
+                          partNumber,
+                          examSlot,
+                        }}
+                        contextLabel={title}
+                        lang={lang === 'es' ? 'es' : 'en'}
+                      />
+                    }
+                  />
+                }
+                progress={
+                  <ExamPracticeProgressPanel
+                    slug={levelSlug}
+                    examSlot={examSlot}
+                    partMin={partMin}
+                    partMax={partMax}
+                    progressSlot={scoring.progressBySlot[examSlot]}
+                    progressBySlot={scoring.progressBySlot}
+                    examLabelsBySlot={examLabelsBySlot}
+                    focusPartNumber={partNumber}
+                    passing={partScoringCfg?.passing}
+                    skillRoute={skillRoute}
+                    examLabel={examLabelsBySlot[examSlot]}
+                    lang={lang === 'es' ? 'es' : 'en'}
+                    enabled={scoring.examPracticeOpen}
+                  />
+                }
+                finishNotice={null}
+                lang={lang === 'es' ? 'es' : 'en'}
+              />
+            ) : null}
+            {selectedPart && partNumber >= 1 && partNumber <= 7 && renderA2ReadingTestSelector() ? (
+              <div className="levels-exam-split-card a2-reading-practice-head">
+                <SkillPartPracticeHeader
+                  title={getSkillPartPracticeTitle(levelSlug, partNumber, lang === 'es' ? 'es' : 'en').heading}
+                  subtitle={getSkillPartPracticeTitle(levelSlug, partNumber, lang === 'es' ? 'es' : 'en').subtitle}
+                  testSelector={renderA2ReadingTestSelector()}
+                />
+              </div>
+            ) : null}
+            {a2ListeningPracticeHeadEl}
+            {a2SpeakingPracticeEl}
             {showA2WritingDemoWithoutRow ? (
               <div className="levels-exam-split-page levels-exam-a2-writing">
                 <div className="a2-writing-frame">
-                  <p className="a2-writing-frame__demo-note" role="status">
-                    Official Cambridge sample task. An admin can save this to Supabase by
-                    regenerating Exam {examSlot} with DRALO AI.
-                  </p>
+                  {Number(examSlot) !== 1 ? (
+                    <p className="a2-writing-frame__demo-note" role="status">
+                      Official Cambridge sample task. An admin can save this to Supabase by
+                      regenerating Exam {examSlot} with DRALO AI.
+                    </p>
+                  ) : null}
                   <A2WritingTaskCard
                     partTitle={a2WritingDemo.partTitle}
                     questionLabel={a2WritingDemo.questionLabel}
@@ -3610,13 +3986,13 @@ function B2ExamPaperPracticePageInner({
             {showA2Part5WithoutSupabaseRow ? (
               <div className="levels-exam-split-page levels-exam-a2-part5">
                 <A2Part5ExamShell
-                  showDemoNote
+                  showDemoNote={Number(examSlot) !== 1}
                   examSlot={examSlot}
-                  directions={A2_OFFICIAL_PART5_DEMO.directions}
-                  email={A2_OFFICIAL_PART5_DEMO.email}
-                  example={A2_OFFICIAL_PART5_DEMO.example}
-                  bodyParagraphs={A2_OFFICIAL_PART5_DEMO.bodyParagraphs}
-                  answers={A2_OFFICIAL_PART5_DEMO.answers}
+                  directions={a2ReadingDemoForSlot(examSlot, A2_OFFICIAL_PART5_DEMO, A2_DRALO_TEST1_PART5).directions}
+                  email={a2ReadingDemoForSlot(examSlot, A2_OFFICIAL_PART5_DEMO, A2_DRALO_TEST1_PART5).email}
+                  example={a2ReadingDemoForSlot(examSlot, A2_OFFICIAL_PART5_DEMO, A2_DRALO_TEST1_PART5).example}
+                  bodyParagraphs={a2ReadingDemoForSlot(examSlot, A2_OFFICIAL_PART5_DEMO, A2_DRALO_TEST1_PART5).bodyParagraphs}
+                  answers={a2ReadingDemoForSlot(examSlot, A2_OFFICIAL_PART5_DEMO, A2_DRALO_TEST1_PART5).answers}
                   hideFeedback={hideFeedbackResolved}
                 />
               </div>
@@ -3625,7 +4001,7 @@ function B2ExamPaperPracticePageInner({
             {showA2Part4WithoutSupabaseRow ? (
               <div className="levels-exam-split-page levels-exam-a2-part4">
                 <A2Part4ExamShell
-                  showDemoNote
+                  showDemoNote={Number(examSlot) !== 1}
                   examSlot={examSlot}
                   directions={a2Part4Directions}
                   passageTitle={a2Part4PassageMeta.title}
@@ -3638,6 +4014,7 @@ function B2ExamPaperPracticePageInner({
                   checkedQuestions={checkedQuestions}
                   hideFeedback={hideFeedbackResolved}
                   onOptionSelect={handleA2McqOptionSelect}
+                  onRequestExplanation={handleSidePanelMcqExplanationRequest}
                   aiHintsByKey={aiHintsByKey}
                 />
               </div>
@@ -3646,7 +4023,7 @@ function B2ExamPaperPracticePageInner({
             {showA2Part8WithoutSupabaseRow ? (
               <div className="levels-exam-split-page levels-exam-a2-part8">
                 <A2Part8ExamShell
-                  showDemoNote={useA2Part8OfficialDemo}
+                  showDemoNote={useA2Part8OfficialDemo && !isA2DraloListeningTest1(examSlot)}
                   examSlot={examSlot}
                   directions={a2Part8Directions}
                   groups={a2Part8Groups}
@@ -3656,6 +4033,7 @@ function B2ExamPaperPracticePageInner({
                   checkedQuestions={checkedQuestions}
                   hideFeedback={hideFeedbackResolved}
                   onOptionSelect={handleA2McqOptionSelect}
+                  onRequestExplanation={handleSidePanelMcqExplanationRequest}
                   aiHintsByKey={aiHintsByKey}
                 />
               </div>
@@ -3664,13 +4042,14 @@ function B2ExamPaperPracticePageInner({
             {showA2Part9WithoutSupabaseRow ? (
               <div className="levels-exam-split-page levels-exam-a2-part9">
                 <A2Part9ExamShell
-                  showDemoNote
+                  key={`a2-p9-${examSlot}`}
+                  showDemoNote={!isA2DraloListeningTest1(examSlot)}
                   examSlot={examSlot}
-                  directions={A2_OFFICIAL_PART9_DEMO.directions}
-                  intro={A2_OFFICIAL_PART9_DEMO.intro}
-                  noteTitle={A2_OFFICIAL_PART9_DEMO.noteTitle}
-                  rows={A2_OFFICIAL_PART9_DEMO.rows}
-                  answers={A2_OFFICIAL_PART9_DEMO.answers}
+                  directions={a2Part9Paper.directions}
+                  intro={a2Part9Paper.intro}
+                  noteTitle={a2Part9Paper.noteTitle}
+                  rows={a2Part9Paper.rows}
+                  answers={a2Part9Paper.answers}
                   hideFeedback={hideFeedbackResolved}
                 />
               </div>
@@ -3679,10 +4058,14 @@ function B2ExamPaperPracticePageInner({
             {showA2Part10WithoutSupabaseRow ? (
               <div className="levels-exam-split-page levels-exam-a2-part10">
                 <A2Part10ExamShell
-                  showDemoNote={useA2Part10OfficialDemo}
+                  showDemoNote={useA2Part10OfficialDemo && !isA2DraloListeningTest1(examSlot)}
                   examSlot={examSlot}
                   directions={a2Part10Directions}
-                  intro={useA2Part10OfficialDemo ? A2_OFFICIAL_PART10_DEMO.intro : ''}
+                  intro={
+                    useA2Part10OfficialDemo
+                      ? a2ListeningDemoForSlot(examSlot, A2_OFFICIAL_PART10_DEMO, A2_DRALO_LISTENING_TEST1_PART10).intro
+                      : ''
+                  }
                   groups={a2Part10Groups}
                   getQuestionKey={getQuestionKey}
                   selectedPart={selectedPart}
@@ -3690,6 +4073,7 @@ function B2ExamPaperPracticePageInner({
                   checkedQuestions={checkedQuestions}
                   hideFeedback={hideFeedbackResolved}
                   onOptionSelect={handleA2McqOptionSelect}
+                  onRequestExplanation={handleSidePanelMcqExplanationRequest}
                   aiHintsByKey={aiHintsByKey}
                 />
               </div>
@@ -3698,7 +4082,7 @@ function B2ExamPaperPracticePageInner({
             {showA2Part11WithoutSupabaseRow ? (
               <div className="levels-exam-split-page levels-exam-a2-part11">
                 <A2Part11ExamShell
-                  showDemoNote={useA2Part11OfficialDemo}
+                  showDemoNote={useA2Part11OfficialDemo && !isA2DraloListeningTest1(examSlot)}
                   examSlot={examSlot}
                   directions={a2Part11Directions}
                   groups={a2Part11Groups}
@@ -3708,6 +4092,7 @@ function B2ExamPaperPracticePageInner({
                   checkedQuestions={checkedQuestions}
                   hideFeedback={hideFeedbackResolved}
                   onOptionSelect={handleA2McqOptionSelect}
+                  onRequestExplanation={handleSidePanelMcqExplanationRequest}
                   aiHintsByKey={aiHintsByKey}
                 />
               </div>
@@ -3716,20 +4101,22 @@ function B2ExamPaperPracticePageInner({
             {showA2Part12WithoutSupabaseRow ? (
               <div className="levels-exam-split-page levels-exam-a2-part12">
                 <A2Part12ExamShell
-                  showDemoNote
+                  key={`a2-p12-${examSlot}`}
+                  showDemoNote={!isA2DraloListeningTest1(examSlot)}
                   examSlot={examSlot}
-                  directions={A2_OFFICIAL_PART12_DEMO.directions}
-                  introLines={A2_OFFICIAL_PART12_DEMO.introLines}
-                  example={A2_OFFICIAL_PART12_DEMO.example}
-                  people={A2_OFFICIAL_PART12_DEMO.people}
-                  optionPool={A2_OFFICIAL_PART12_DEMO.optionPool}
-                  answers={A2_OFFICIAL_PART12_DEMO.answers}
+                  directions={a2Part12Paper.directions}
+                  introLines={a2Part12Paper.introLines}
+                  example={a2Part12Paper.example}
+                  people={a2Part12Paper.people}
+                  optionsTitle={a2Part12Paper.optionsTitle}
+                  optionPool={a2Part12Paper.optionPool}
+                  answers={a2Part12Paper.answers}
                   hideFeedback={hideFeedbackResolved}
                 />
               </div>
             ) : null}
 
-            {showA2Part13WithoutSupabaseRow ? (
+            {showA2Part13WithoutSupabaseRow && !a2SpeakingTest1Part ? (
               <div className="levels-exam-split-page levels-exam-a2-part13">
                 <A2Part13ExamShell
                   showDemoNote
@@ -3743,7 +4130,7 @@ function B2ExamPaperPracticePageInner({
               </div>
             ) : null}
 
-            {showA2Part14WithoutSupabaseRow ? (
+            {showA2Part14WithoutSupabaseRow && !a2SpeakingTest1Part ? (
               <div className="levels-exam-split-page levels-exam-a2-part14">
                 <A2Part14ExamShell
                   showDemoNote
@@ -3761,12 +4148,13 @@ function B2ExamPaperPracticePageInner({
             {showA2Part3WithoutSupabaseRow ? (
               <div className="levels-exam-split-page levels-exam-a2-part3">
                 <A2Part3ExamShell
-                  showDemoNote
+                  showDemoNote={Number(examSlot) !== 1}
                   examSlot={examSlot}
                   directions={a2Part3Directions}
                   passageTitle={a2Part3PassageMeta.title}
                   passageParagraphs={a2Part3PassageMeta.paragraphs}
                   passageText={a2Part3PassageText}
+                  photoUrl={a2Part3PhotoUrl}
                   groups={a2Part3Groups}
                   getQuestionKey={getQuestionKey}
                   selectedPart={selectedPart}
@@ -3774,6 +4162,7 @@ function B2ExamPaperPracticePageInner({
                   checkedQuestions={checkedQuestions}
                   hideFeedback={hideFeedbackResolved}
                   onOptionSelect={handleA2McqOptionSelect}
+                  onRequestExplanation={handleSidePanelMcqExplanationRequest}
                   aiHintsByKey={aiHintsByKey}
                 />
               </div>
@@ -3782,11 +4171,12 @@ function B2ExamPaperPracticePageInner({
             {showA2Part2WithoutSupabaseRow ? (
               <div className="levels-exam-split-page levels-exam-a2-part2">
                 <A2Part2ExamShell
-                  showDemoNote
+                  showDemoNote={Number(examSlot) !== 1}
                   examSlot={examSlot}
                   directions={a2Part2Directions}
                   passageText={a2Part2PassageText}
                   profileNames={a2Part2ProfileNames}
+                  profilePhotos={a2Part2ProfilePhotos}
                   groups={a2Part2Groups}
                   getQuestionKey={getQuestionKey}
                   selectedPart={selectedPart}
@@ -3794,6 +4184,7 @@ function B2ExamPaperPracticePageInner({
                   checkedQuestions={checkedQuestions}
                   hideFeedback={hideFeedbackResolved}
                   onOptionSelect={handleA2McqOptionSelect}
+                  onRequestExplanation={handleSidePanelMcqExplanationRequest}
                   aiHintsByKey={aiHintsByKey}
                 />
               </div>
@@ -3802,7 +4193,7 @@ function B2ExamPaperPracticePageInner({
             {showA2Part1WithoutSupabaseRow ? (
               <div className="levels-exam-split-page levels-exam-a2-part1">
                 <A2Part1ExamShell
-                  showDemoNote
+                  showDemoNote={Number(examSlot) !== 1}
                   examSlot={examSlot}
                   directions={a2Part1Pack?.directions || selectedPart?.descripcion || ''}
                   example={a2Part1Pack?.example}
@@ -3813,7 +4204,9 @@ function B2ExamPaperPracticePageInner({
                   checkedQuestions={checkedQuestions}
                   hideFeedback={hideFeedbackResolved}
                   onOptionSelect={handleA2McqOptionSelect}
+                  onRequestExplanation={handleSidePanelMcqExplanationRequest}
                   aiHintsByKey={aiHintsByKey}
+                  illustrated={a2Part1Illustrated}
                 />
               </div>
             ) : null}
@@ -4185,7 +4578,7 @@ function B2ExamPaperPracticePageInner({
                               .map((o) => (o.formattedText || o.respuesta || '').trim())
                               .filter(Boolean)
                               .join('\n');
-                            requestAiJustification(questionKey, {
+                            if (levelSlug !== 'a2') requestAiJustification(questionKey, {
                               partLabel: selectedPart?.nombre || '',
                               questionLabel: group.questionNumber
                                 ? `Question ${group.questionNumber}`
@@ -4248,7 +4641,7 @@ function B2ExamPaperPracticePageInner({
                             const correctPoolLine = listeningMatchingSelectOptions.find(
                               (o) => o.letter === correctLetter,
                             );
-                            requestAiJustification(questionKey, {
+                            if (levelSlug !== 'a2') requestAiJustification(questionKey, {
                               partLabel: selectedPart?.nombre || '',
                               questionLabel: group.questionNumber
                                 ? `Question ${group.questionNumber}`
@@ -4730,7 +5123,7 @@ function B2ExamPaperPracticePageInner({
                                     const correctChoiceText =
                                       [...expectedAnswers].slice(0, 4).join(' · ') || 'respuesta modelo';
                                     const answersFromDatabase = [...expectedAnswers].join(' · ');
-                                    requestAiJustification(questionKey, {
+                                    if (levelSlug !== 'a2') requestAiJustification(questionKey, {
                                       partLabel: selectedPart?.nombre || '',
                                       questionLabel: `Question ${questionNumber}`,
                                       questionNumber,
@@ -4806,7 +5199,7 @@ function B2ExamPaperPracticePageInner({
                       ) : null}
                       {useA2OfficialReadingUi && partNumber === 1 && a2Part1Groups.length > 0 ? (
                         <A2Part1ExamShell
-                          showDemoNote={useA2Part1OfficialDemo}
+                          showDemoNote={useA2Part1OfficialDemo && Number(examSlot) !== 1}
                           examSlot={examSlot}
                           directions={
                             a2Part1Pack?.directions ||
@@ -4821,16 +5214,19 @@ function B2ExamPaperPracticePageInner({
                           checkedQuestions={checkedQuestions}
                           hideFeedback={hideFeedbackResolved}
                           onOptionSelect={handleA2McqOptionSelect}
+                          onRequestExplanation={handleSidePanelMcqExplanationRequest}
                           aiHintsByKey={aiHintsByKey}
+                          illustrated={a2Part1Illustrated}
                         />
                       ) : null}
                       {useA2OfficialReadingUi && partNumber === 2 && a2Part2Groups.length > 0 ? (
                         <A2Part2ExamShell
-                          showDemoNote={useA2Part2OfficialDemo}
+                          showDemoNote={useA2Part2OfficialDemo && Number(examSlot) !== 1}
                           examSlot={examSlot}
                           directions={a2Part2Directions}
                           passageText={a2Part2PassageText}
                           profileNames={a2Part2ProfileNames}
+                          profilePhotos={a2Part2ProfilePhotos}
                           groups={a2Part2Groups}
                           getQuestionKey={getQuestionKey}
                           selectedPart={selectedPart}
@@ -4838,17 +5234,19 @@ function B2ExamPaperPracticePageInner({
                           checkedQuestions={checkedQuestions}
                           hideFeedback={hideFeedbackResolved}
                           onOptionSelect={handleA2McqOptionSelect}
+                          onRequestExplanation={handleSidePanelMcqExplanationRequest}
                           aiHintsByKey={aiHintsByKey}
                         />
                       ) : null}
                       {useA2OfficialReadingUi && partNumber === 3 && a2Part3Groups.length > 0 ? (
                         <A2Part3ExamShell
-                          showDemoNote={useA2Part3OfficialDemo}
+                          showDemoNote={useA2Part3OfficialDemo && Number(examSlot) !== 1}
                           examSlot={examSlot}
                           directions={a2Part3Directions}
                           passageTitle={a2Part3PassageMeta.title}
                           passageParagraphs={a2Part3PassageMeta.paragraphs}
                           passageText={a2Part3PassageText}
+                          photoUrl={a2Part3PhotoUrl}
                           groups={a2Part3Groups}
                           getQuestionKey={getQuestionKey}
                           selectedPart={selectedPart}
@@ -4856,12 +5254,13 @@ function B2ExamPaperPracticePageInner({
                           checkedQuestions={checkedQuestions}
                           hideFeedback={hideFeedbackResolved}
                           onOptionSelect={handleA2McqOptionSelect}
+                          onRequestExplanation={handleSidePanelMcqExplanationRequest}
                           aiHintsByKey={aiHintsByKey}
                         />
                       ) : null}
                       {useA2OfficialReadingUi && partNumber === 4 && a2Part4Groups.length > 0 ? (
                         <A2Part4ExamShell
-                          showDemoNote={useA2Part4OfficialDemo}
+                          showDemoNote={useA2Part4OfficialDemo && Number(examSlot) !== 1}
                           examSlot={examSlot}
                           directions={a2Part4Directions}
                           passageTitle={a2Part4PassageMeta.title}
@@ -4874,12 +5273,13 @@ function B2ExamPaperPracticePageInner({
                           checkedQuestions={checkedQuestions}
                           hideFeedback={hideFeedbackResolved}
                           onOptionSelect={handleA2McqOptionSelect}
+                          onRequestExplanation={handleSidePanelMcqExplanationRequest}
                           aiHintsByKey={aiHintsByKey}
                         />
                       ) : null}
                       {useA2ListeningPictureUi && a2Part8Groups.length > 0 ? (
                         <A2Part8ExamShell
-                          showDemoNote={useA2Part8OfficialDemo}
+                          showDemoNote={useA2Part8OfficialDemo && !isA2DraloListeningTest1(examSlot)}
                           examSlot={examSlot}
                           directions={a2Part8Directions}
                           groups={a2Part8Groups}
@@ -4889,6 +5289,7 @@ function B2ExamPaperPracticePageInner({
                           checkedQuestions={checkedQuestions}
                           hideFeedback={hideFeedbackResolved}
                           onOptionSelect={handleA2McqOptionSelect}
+                          onRequestExplanation={handleSidePanelMcqExplanationRequest}
                           lockChosenAnswer={phoneViewport}
                           aiHintsByKey={aiHintsByKey}
                         />

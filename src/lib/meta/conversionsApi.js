@@ -1,5 +1,6 @@
 import { hashMetaEmail, hashMetaPhone } from '@/lib/meta/hash';
 import { META_PIXEL_ID } from '@/lib/meta/events';
+import { isIosNativeAppUserAgent } from '@/lib/iosNativeApp';
 
 function pixelId() {
   return String(process.env.NEXT_PUBLIC_META_PIXEL_ID || META_PIXEL_ID).trim();
@@ -25,7 +26,11 @@ export async function sendMetaConversion({
   clientUserAgent,
   eventSourceUrl,
   consent,
+  iosApp = false,
 }) {
+  if (iosApp === true || isIosNativeAppUserAgent(clientUserAgent)) {
+    return { ok: false, skipped: true, reason: 'ios-app' };
+  }
   if (!consent) return { ok: false, skipped: true, reason: 'no-consent' };
   if (!eventName || !eventId) return { ok: false, skipped: true, reason: 'missing-event' };
   const token = accessToken();

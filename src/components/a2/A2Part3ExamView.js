@@ -3,6 +3,7 @@
 import { A2McqFeedback } from '@/components/a2/A2ExamReadingUi';
 import { A2_RW_DIRECTIONS } from '@/data/a2-key-official-spec';
 import { parseA2Part3Passage } from '@/utils/a2Part3Parser';
+import { sitePublicPath } from '@/utils/sitePublicPath';
 
 /**
  * Parte 3 A2 Key — texto en marco (foto a la derecha) + preguntas 14–18.
@@ -12,6 +13,7 @@ export function A2Part3ExamView({
   passageTitle = '',
   passageParagraphs = [],
   passageText = '',
+  photoUrl = '',
   groups = [],
   getQuestionKey,
   selectedPart,
@@ -19,6 +21,7 @@ export function A2Part3ExamView({
   checkedQuestions,
   hideFeedback,
   onOptionSelect,
+  onRequestExplanation,
   aiHintsByKey = {},
 }) {
   const parsed = parseA2Part3Passage(passageText);
@@ -62,9 +65,15 @@ export function A2Part3ExamView({
 
       <section className="a2-p3-passage-box" aria-label="Reading text">
         <div className="a2-p3-passage-box__inner">
-          <div className="a2-p3-passage-box__photo" aria-hidden="true">
-            <span>Photo</span>
-          </div>
+          {photoUrl ? (
+            <div className="a2-p3-passage-box__photo a2-p3-passage-box__photo--image">
+              <img src={sitePublicPath(photoUrl)} alt="" loading="lazy" decoding="async" />
+            </div>
+          ) : (
+            <div className="a2-p3-passage-box__photo" aria-hidden="true">
+              <span>Photo</span>
+            </div>
+          )}
           {title ? <h4 className="a2-p3-passage-box__title">{title}</h4> : null}
           <div className="a2-p3-passage-box__text">
             {paragraphs.length ? (
@@ -148,6 +157,11 @@ export function A2Part3ExamView({
                     show
                     correctText={correct?.formattedText || correct?.respuesta}
                     hint={hint}
+                    onRequestExplanation={
+                      onRequestExplanation
+                        ? () => onRequestExplanation({ questionKey, group })
+                        : undefined
+                    }
                   />
                 </div>
               ) : null}

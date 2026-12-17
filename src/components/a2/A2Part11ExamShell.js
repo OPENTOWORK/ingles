@@ -13,6 +13,7 @@ export default function A2Part11ExamShell({
   checkedQuestions,
   hideFeedback,
   onOptionSelect,
+  onRequestExplanation,
   aiHintsByKey = {},
 }) {
   return (
@@ -32,6 +33,7 @@ export default function A2Part11ExamShell({
         checkedQuestions={checkedQuestions}
         hideFeedback={hideFeedback}
         onOptionSelect={onOptionSelect}
+        onRequestExplanation={onRequestExplanation}
         aiHintsByKey={aiHintsByKey}
       />
     </div>

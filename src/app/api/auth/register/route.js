@@ -11,6 +11,7 @@ import { markReferralRegistered } from '@/lib/referrals';
 import { isValidVisitorId } from '@/lib/marketing/crm/constants';
 import { registrationEventId } from '@/lib/meta/events';
 import { sendMetaConversion } from '@/lib/meta/conversionsApi';
+import { isIosNativeAppUserAgent } from '@/lib/iosNativeApp';
 import {
   inferDeviceTypeFromUserAgent,
   normalizeRegistrationDeviceType,
@@ -390,7 +391,10 @@ export async function POST(req) {
       console.error('api/auth/register confirmation email:', err);
     }
 
-    const metaConsent = body?.meta?.consent === true;
+    const registrationUserAgent = req.headers.get('user-agent') || '';
+    const iosRegistration =
+      body?.meta?.iosApp === true || isIosNativeAppUserAgent(registrationUserAgent);
+    const metaConsent = !iosRegistration && body?.meta?.consent === true;
     const metaEventId = metaConsent ? registrationEventId(userId) : '';
     let metaSent = false;
     if (metaEventId) {
@@ -404,7 +408,8 @@ export async function POST(req) {
         fbp: body?.meta?.fbp,
         fbc: body?.meta?.fbc,
         clientIpAddress: forwarded ? forwarded.split(',')[0].trim() : req.headers.get('x-real-ip') || '',
-        clientUserAgent: req.headers.get('user-agent') || '',
+        clientUserAgent: registrationUserAgent,
+        iosApp: iosRegistration,
         eventSourceUrl: 'https://www.dralo.es/registro/',
         consent: true,
       }).catch(() => ({ ok: false }));

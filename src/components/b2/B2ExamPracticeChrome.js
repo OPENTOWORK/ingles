@@ -242,6 +242,7 @@ export function B2ExamPracticeChrome({
   hideSubtitle = false,
   compactSkillHeader = false,
   showLevelPicker = false,
+  partPickerExtra = null,
   levelSlug = null,
   skillRoute = null,
   skillPracticeTheme = null,
@@ -636,6 +637,12 @@ export function B2ExamPracticeChrome({
 
   return (
     <>
+      {!showPractice && suppressExamSlotPicker ? (
+        <p className="levels-exam-practice-opening" role="status">
+          {lang === 'en' ? 'Opening the practice…' : 'Abriendo la práctica…'}
+        </p>
+      ) : null}
+
       {!showPractice && !suppressExamSlotPicker
         ? navigationOverride ?? (
         <B2ExamSlotProgressPicker
@@ -771,6 +778,7 @@ export function B2ExamPracticeChrome({
           {phoneStepView === 'parts' ? (
             <ExamPracticePhonePartPicker
               headingAs={headingAs}
+              headerExtra={partPickerExtra}
               items={phonePartItems}
               selectedPartId={selectedPartId}
               lang={lang}

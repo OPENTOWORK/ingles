@@ -1,0 +1,21 @@
+{
+	"appId": "es.dralo.academy",
+	"appName": "Dralo Academy",
+	"webDir": "public",
+	"server": {
+		"url": "https://www.dralo.es",
+		"errorPath": "offline.html",
+		"allowNavigation": ["www.dralo.es", "dralo.es"]
+	},
+	"ios": {
+		"appendUserAgent": "DraloApp"
+	},
+	"plugins": {
+		"SplashScreen": {
+			"launchShowDuration": 1200,
+			"backgroundColor": "#ffffff",
+			"showSpinner": false
+		}
+	},
+	"packageClassList": ["AppPlugin", "CAPBrowserPlugin", "SplashScreenPlugin"]
+}

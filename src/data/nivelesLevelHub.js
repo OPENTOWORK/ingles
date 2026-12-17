@@ -346,11 +346,11 @@ export const NIVELES_LEVEL_HUB = {
     sections: {
       'Reading and Writing': [
         {
-          text: 'Part 1: Matching (signs and messages)',
+          text: 'Part 1: Multiple Choice',
           href: '/niveles/a2/reading-and-use-of-english/part-1',
         },
         {
-          text: 'Part 2: Multiple choice (factual text)',
+          text: 'Part 2: Multiple Matching',
           href: '/niveles/a2/reading-and-use-of-english/part-2',
         },
         {
@@ -366,33 +366,33 @@ export const NIVELES_LEVEL_HUB = {
           href: '/niveles/a2/reading-and-use-of-english/part-5',
         },
         {
-          text: 'Part 6: Writing a short message',
+          text: 'Part 6: Guided Writing',
           href: '/niveles/a2/reading-and-use-of-english/part-6',
         },
         {
-          text: 'Part 7: Writing a short story',
+          text: 'Part 7: Picture Story',
           href: '/niveles/a2/reading-and-use-of-english/part-7',
         },
       ],
       Listening: [
         {
-          text: 'Part 8: Multiple choice (pictures)',
+          text: 'Part 8: Multiple Choice (Pictures)',
           href: '/niveles/a2/listening/8',
         },
         {
-          text: 'Part 9: Gap-fill (monologue)',
+          text: 'Part 9: Gap Fill',
           href: '/niveles/a2/listening/9',
         },
         {
-          text: 'Part 10: Multiple choice (conversation)',
+          text: 'Part 10: Multiple Choice',
           href: '/niveles/a2/listening/10',
         },
         {
-          text: 'Part 11: Multiple choice (short extracts)',
+          text: 'Part 11: Multiple Choice (Short Extracts)',
           href: '/niveles/a2/listening/11',
         },
         {
-          text: 'Part 12: Matching (long conversation)',
+          text: 'Part 12: Matching',
           href: '/niveles/a2/listening/12',
         },
       ],
@@ -402,11 +402,11 @@ export const NIVELES_LEVEL_HUB = {
           href: '/niveles/speaking-lab/a2/',
         },
         {
-          text: 'Part 13: Personal information interview',
+          text: 'Part 13: Interview',
           href: '/niveles/a2/speaking/13',
         },
         {
-          text: 'Part 14: Simulated situation task',
+          text: 'Part 14: Discussion',
           href: '/niveles/a2/speaking/14',
         },
       ],

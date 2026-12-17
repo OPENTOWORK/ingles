@@ -57,6 +57,7 @@ export function buildLevelsJustificationPayload({
   correctChoiceText,
   userChoiceText,
   isCorrect,
+  cacheKey,
 }) {
   const itemNum =
     questionNumber != null && questionNumber !== '' ? Number(questionNumber) : null;
@@ -77,5 +78,6 @@ export function buildLevelsJustificationPayload({
     correctChoiceText: correctChoiceText || undefined,
     userChoiceText: userChoiceText || undefined,
     isCorrect: typeof isCorrect === 'boolean' ? isCorrect : undefined,
+    cacheKey: cacheKey ? String(cacheKey).slice(0, 180) : undefined,
   };
 }

@@ -91,6 +91,10 @@ export function useSkillPartFirstNavigation({
   const partBootstrapRef = useRef(Boolean(bootstrapped));
   const resumeAppliedForPartRef = useRef(null);
   const freshPartEntryRef = useRef(false);
+  const onSelectExamRef = useRef(onSelectExam);
+  const examPracticeOpenRef = useRef(examPracticeOpen);
+  onSelectExamRef.current = onSelectExam;
+  examPracticeOpenRef.current = examPracticeOpen;
   const [progressReadyForResume, setProgressReadyForResume] = useState(false);
   const [resumeProgressBySlot, setResumeProgressBySlot] = useState(null);
   const [entrySlotReady, setEntrySlotReady] = useState(false);
@@ -141,7 +145,7 @@ export function useSkillPartFirstNavigation({
       freshPartEntryRef.current = false;
       return;
     }
-    if (!examenCatalogKey) return;
+    if (progressReadyForResume || !examenCatalogKey) return;
 
     if (hasLoadedSkillProgress(progressBySlot)) {
       setResumeProgressBySlot(progressBySlot);
@@ -165,7 +169,6 @@ export function useSkillPartFirstNavigation({
             loaded = again && typeof again === 'object' ? again : {};
           }
         }
-        if (Object.keys(loaded).length === 0 && (await getSessionUserId())) return;
         if (cancelled) return;
         setResumeProgressBySlot(loaded);
         setProgressReadyForResume(true);
@@ -177,7 +180,7 @@ export function useSkillPartFirstNavigation({
     return () => {
       cancelled = true;
     };
-  }, [active, examenCatalogKey, onRefreshProgress, progressBySlot]);
+  }, [active, examenCatalogKey, onRefreshProgress, progressBySlot, progressReadyForResume]);
 
   useEffect(() => {
     if (!active || !selectedPartNumber || !progressReadyForResume) return;
@@ -268,7 +271,10 @@ export function useSkillPartFirstNavigation({
 
   useEffect(() => {
     if (!active || entrySlotReady) return undefined;
-    const timer = setTimeout(() => setEntrySlotReady(true), 4000);
+    const timer = setTimeout(() => {
+      setEntrySlotReady(true);
+      if (!examPracticeOpenRef.current) onSelectExamRef.current?.(1);
+    }, 4000);
     return () => clearTimeout(timer);
   }, [active, entrySlotReady]);
 

@@ -6,12 +6,13 @@ import {
   exerciseScorePercent,
   registrationEventId,
 } from '@/lib/meta/events';
+import { isIosNativeAppClient } from '@/lib/iosNativeApp';
 
 const REGISTRATION_MARK = 'dralo_meta_registration';
 const EXERCISE_MARK = 'dralo_meta_exercise';
 
 export function metaAdsConsentGranted() {
-  if (typeof window === 'undefined') return false;
+  if (typeof window === 'undefined' || isIosNativeAppClient()) return false;
   try {
     const raw = window.localStorage.getItem('dralo_cookie_consent');
     if (!raw) return false;
@@ -43,10 +44,20 @@ function rememberFacebookClick() {
 
 export function readMetaBrowserContext() {
   if (typeof window === 'undefined') {
-    return { consent: false, fbp: '', fbc: '', eventSourceUrl: '' };
+    return { consent: false, iosApp: false, fbp: '', fbc: '', eventSourceUrl: '' };
+  }
+  if (isIosNativeAppClient()) {
+    return {
+      consent: false,
+      iosApp: true,
+      fbp: '',
+      fbc: '',
+      eventSourceUrl: window.location.href.split('#')[0],
+    };
   }
   return {
     consent: metaAdsConsentGranted(),
+    iosApp: false,
     fbp: readCookie('_fbp'),
     fbc: rememberFacebookClick(),
     eventSourceUrl: window.location.href.split('#')[0],

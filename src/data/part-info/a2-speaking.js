@@ -1,20 +1,20 @@
 export const partInfo = {
   13: {
-    title: 'Part 1: Personal interview',
+    title: 'Part 1: Interview',
     description:
-      'The examiner asks you and your partner questions about everyday topics (friends, home, hobbies, school). There are main questions, back-up prompts if you need help, and one extended answer per topic.',
+      'The examiner asks you questions about yourself and your everyday life (3–4 minutes). Phase 1: short questions about you, such as your name and where you live. Phase 2: questions about two everyday topics, with one longer answer per topic (“Please tell me something about…”). If you need help, the examiner uses a simpler back-up question.',
     tips:
-      'Listen to the whole question. Give short answers with a detail or example. If you do not understand, the examiner will use a simpler back-up question.',
+      'Listen to the whole question. Answer with a full sentence and one more detail. For “Please tell me something about…”, say three or four sentences.',
     commonErrors:
-      'One-word answers, answering the partner’s question, or stopping after the first sentence on extended tasks',
+      'One-word answers, learned speeches that do not answer the question, or stopping after the first sentence in the longer answers',
   },
   14: {
-    title: 'Part 2: Collaborative task',
+    title: 'Part 2: Discussion',
     description:
-      'You discuss a task using picture prompts with your partner, then answer follow-up questions about opinions, preferences and comparison.',
+      'You look at five pictures and say what you think about them (5–6 minutes). Phase 1: say if you like the things in the pictures and why, then answer the examiner’s questions about them. Phase 2: the examiner asks you what you prefer and why. In the real exam you discuss the pictures with another candidate.',
     tips:
-      'Look at all the pictures first. Take turns and respond to your partner. In Phase 2, explain your opinion and give a reason.',
+      'Talk about all the pictures. Give your opinion and a reason (I like… because…). In Phase 2, choose one option and explain why.',
     commonErrors:
-      'Describing pictures without interacting, speaking only to the examiner, or giving very short opinions in Phase 2',
+      'Describing the pictures without giving an opinion, answering yes or no without a reason, or talking about only one picture',
   },
 };

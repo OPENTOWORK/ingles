@@ -108,6 +108,17 @@ describe('meta measurement', () => {
     assert.equal(annual.customData.value, 34.99);
 
     assert.equal(buildPlusSubscribeEvent({ ...paid, metadata: { ...paid.metadata, meta_consent: '0' } }), null);
+    assert.equal(buildPlusSubscribeEvent({ ...paid, metadata: { ...paid.metadata, meta_ios_app: '1' } }), null);
+    assert.equal(
+      buildPlusSubscribeEvent({
+        ...paid,
+        metadata: {
+          ...paid.metadata,
+          meta_ua: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) DraloApp',
+        },
+      }),
+      null,
+    );
     assert.equal(buildPlusSubscribeEvent({ ...paid, metadata: { ...paid.metadata, plan_slug: 'pro' } }), null);
     assert.equal(buildPlusSubscribeEvent({ ...paid, payment_status: 'unpaid' }), null);
     assert.equal(buildPlusSubscribeEvent({ ...paid, mode: 'payment' }), null);

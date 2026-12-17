@@ -1,3 +1,5 @@
+import { isIosNativeAppUserAgent } from '@/lib/iosNativeApp';
+
 export const META_PIXEL_ID = '1072019078553453';
 
 /** Eventos que el píxel puede enviar. El resto (scroll, click, gtag.config…) se queda en GA4. */
@@ -47,12 +49,14 @@ export function exerciseScorePercent(progress) {
   return Math.max(0, Math.min(100, Math.round((correct / total) * 100)));
 }
 
-export function metaCheckoutMetadata({ consent, fbp, fbc, ip, userAgent, billingCycle }) {
+export function metaCheckoutMetadata({ consent, fbp, fbc, ip, userAgent, billingCycle, iosApp = false }) {
   const annual = billingCycle === 'annual' || billingCycle === 'year';
+  const nativeIos = iosApp === true || isIosNativeAppUserAgent(userAgent);
   return {
-    meta_consent: consent ? '1' : '0',
-    meta_fbp: String(fbp || '').slice(0, 200),
-    meta_fbc: String(fbc || '').slice(0, 200),
+    meta_consent: consent && !nativeIos ? '1' : '0',
+    meta_ios_app: nativeIos ? '1' : '0',
+    meta_fbp: nativeIos ? '' : String(fbp || '').slice(0, 200),
+    meta_fbc: nativeIos ? '' : String(fbc || '').slice(0, 200),
     meta_ip: String(ip || '').slice(0, 64),
     meta_ua: String(userAgent || '').slice(0, 480),
     billing_cycle: annual ? 'annual' : 'monthly',
@@ -68,6 +72,7 @@ function requestClientIp(req) {
 export function metaCheckoutMetadataFromRequest(req, meta, billingCycle) {
   return metaCheckoutMetadata({
     consent: meta?.consent === true,
+    iosApp: meta?.iosApp === true,
     fbp: meta?.fbp,
     fbc: meta?.fbc,
     ip: requestClientIp(req),
@@ -89,6 +94,8 @@ export function examLabel(level, examSlot) {
 export function buildPlusSubscribeEvent(session) {
   if (!session || session.mode !== 'subscription') return null;
   if (String(session.metadata?.plan_slug || '') !== 'premium') return null;
+  if (session.metadata?.meta_ios_app === '1') return null;
+  if (isIosNativeAppUserAgent(session.metadata?.meta_ua || '')) return null;
   if (session.metadata?.meta_consent !== '1') return null;
   const status = String(session.payment_status || '');
   if (status && status !== 'paid' && status !== 'no_payment_required') return null;

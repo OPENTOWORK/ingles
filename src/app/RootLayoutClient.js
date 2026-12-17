@@ -14,6 +14,7 @@ import { isWritingV3PreviewPath } from '@/utils/writingV3Preview';
 import { nextRoleConfirmation } from '@/lib/userRoleResolution';
 import { SESSION_HINT_CLASS } from '@/lib/sessionHint';
 import { isDraloAppSurface } from '@/lib/draloAppShell';
+import { isIosNativeAppClient } from '@/lib/iosNativeApp';
 import { capturePwaInstallPrompt } from '@/lib/pwaInstallPrompt';
 
 if (typeof window !== 'undefined') capturePwaInstallPrompt();
@@ -175,11 +176,14 @@ function RootLayoutClientInner({ children }) {
   const analyticsCookiesEnabled = Boolean(cookieConsent) && Boolean(cookiePreferences.analytics);
   const personalizationCookiesEnabled =
     Boolean(cookieConsent) && Boolean(cookiePreferences.personalization);
+  const iosNativeApp = isIosNativeAppClient();
   const clarityAnalyticsEnabled =
+    !iosNativeApp &&
     analyticsCookiesEnabled &&
     Boolean(clarityProjectId) &&
     !isClarityExcludedPath(pathname);
   const metaPixelEnabled =
+    !iosNativeApp &&
     personalizationCookiesEnabled &&
     Boolean(metaPixelId) &&
     !isClarityExcludedPath(pathname);
@@ -805,7 +809,7 @@ function RootLayoutClientInner({ children }) {
                   <span className="legal-footer-meta__sep" aria-hidden="true">
                     ·
                   </span>
-                  <span className="legal-footer-version">Versión 1.0.79</span>
+                  <span className="legal-footer-version">Versión 1.0.80</span>
                 </p>
               </div>
             </div>

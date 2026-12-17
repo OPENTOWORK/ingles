@@ -14,6 +14,7 @@ export default function A2Part12ExamShell({
   introLines = [],
   example = null,
   people = [],
+  optionsTitle = 'Food',
   optionPool = [],
   answers = {},
   hideFeedback = false,
@@ -48,6 +49,7 @@ export default function A2Part12ExamShell({
         introLines={introLines}
         example={example}
         people={people}
+        optionsTitle={optionsTitle}
         optionPool={optionPool}
         answers={answers}
         selections={selections}

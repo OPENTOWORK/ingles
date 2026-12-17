@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { deferUntilIdle } from '@/lib/deferUntilIdle';
+import { isIosNativeAppClient } from '@/lib/iosNativeApp';
 
 const META_PIXEL_SCRIPT_ATTR = 'data-meta-pixel';
 
@@ -15,9 +16,10 @@ function trackMetaPageView() {
 export default function MetaPixel({ enabled = false, pixelId = '' }) {
   const pathname = usePathname();
   const skipNextPathViewRef = useRef(true);
+  const allowPixel = enabled && Boolean(pixelId) && !isIosNativeAppClient();
 
   useEffect(() => {
-    if (!enabled || !pixelId) return undefined;
+    if (!allowPixel) return undefined;
 
     return deferUntilIdle(() => {
       if (!document.head.querySelector(`script[${META_PIXEL_SCRIPT_ATTR}]`)) {
@@ -51,17 +53,17 @@ export default function MetaPixel({ enabled = false, pixelId = '' }) {
       trackMetaPageView();
       skipNextPathViewRef.current = true;
     });
-  }, [enabled, pixelId]);
+  }, [allowPixel, pixelId]);
 
   useEffect(() => {
-    if (!enabled || !pixelId) return undefined;
+    if (!allowPixel) return undefined;
     if (skipNextPathViewRef.current) {
       skipNextPathViewRef.current = false;
       return undefined;
     }
     trackMetaPageView();
     return undefined;
-  }, [enabled, pixelId, pathname]);
+  }, [allowPixel, pixelId, pathname]);
 
   return null;
 }

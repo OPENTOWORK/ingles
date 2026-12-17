@@ -17,6 +17,8 @@ import toast from 'react-hot-toast';
 import SiteMascot from '@/components/SiteMascot';
 import PasswordInput from '@/components/PasswordInput';
 import GoogleIdentityButton from '@/components/auth/GoogleIdentityButton';
+import AppleSignInButton from '@/components/auth/AppleSignInButton';
+import { isAppleSignInCancelled, signInWithNativeApple } from '@/lib/nativeAppleAuth';
 import { readAttributionFromSearch } from '@/lib/abExperiment';
 import { trackRegistrationStart } from '@/lib/abExperimentTrack';
 import { landingFont } from '@/components/home/landing/landingFont';
@@ -180,6 +182,7 @@ function LoginPageInner() {
   const [googleUnavailable, setGoogleUnavailable] = useState(false);
   const [googleRetry, setGoogleRetry] = useState(0);
   const [googleLoading, setGoogleLoading] = useState(false);
+  const [appleLoading, setAppleLoading] = useState(false);
   const [greeting, setGreeting] = useState('');
   const [entryChoice, setEntryChoice] = useState(null);
 
@@ -436,6 +439,42 @@ function LoginPageInner() {
     });
   };
 
+  const handleAppleSignIn = async () => {
+    if (appleLoading || googleLoading) return;
+    setAppleLoading(true);
+    const loadingToast = toast.loading('Iniciando sesión con Apple...');
+    clearLogoutPending();
+    try {
+      const data = await signInWithNativeApple();
+      const result = await completeSignIn(data);
+      toast.dismiss(loadingToast);
+      if (!result.ok) {
+        reportLoginAttempt({ code: 'session_not_saved', provider: 'apple' });
+        toast.error('No se pudo guardar la sesión. Inténtalo de nuevo.');
+        return;
+      }
+      void ensureAppUserProfile().catch(() => {});
+      toast.success('Inicio de sesión exitoso');
+      await leaveLoginAfterSuccess({
+        user: result.user,
+        searchParams,
+        onAppEntry: (path) => setEntryChoice({ path }),
+      });
+    } catch (error) {
+      toast.dismiss(loadingToast);
+      if (isAppleSignInCancelled(error)) return;
+      reportLoginAttempt({ code: 'oauth_failed', provider: 'apple' });
+      const message = String(error?.message || '').toLowerCase();
+      if (message.includes('already') || message.includes('registered')) {
+        toast.error('Ese correo ya tiene cuenta. Entra con el método que usaste la primera vez.');
+        return;
+      }
+      toast.error('No se pudo iniciar sesión con Apple. Inténtalo de nuevo.');
+    } finally {
+      setAppleLoading(false);
+    }
+  };
+
   const confirmAppEntry = (save) => {
     markAppRemember(save);
     router.replace(withAppPreviewSearch(entryChoice?.path || '/'));
@@ -552,9 +591,14 @@ function LoginPageInner() {
 
       <GoogleIdentityButton
         key={googleRetry}
-        disabled={googleLoading}
+        disabled={googleLoading || appleLoading}
         onCredential={handleGoogleIdToken}
         onUnavailable={() => setGoogleUnavailable(true)}
+      />
+      <AppleSignInButton
+        disabled={googleLoading}
+        busy={appleLoading}
+        onPress={handleAppleSignIn}
       />
       {googleUnavailable ? (
         <p className="login-page__google-note">

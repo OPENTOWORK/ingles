@@ -3,6 +3,7 @@
 import { A2McqFeedback } from '@/components/a2/A2ExamReadingUi';
 import { A2_RW_DIRECTIONS } from '@/data/a2-key-official-spec';
 import { parseA2Part2Profiles, parseA2Part2TextIntro } from '@/utils/a2ExamMatching';
+import { sitePublicPath } from '@/utils/sitePublicPath';
 
 const LETTERS = ['A', 'B', 'C'];
 
@@ -13,6 +14,7 @@ export function A2Part2ExamView({
   directions = '',
   passageText = '',
   profileNames = [],
+  profilePhotos = [],
   groups = [],
   getQuestionKey,
   selectedPart,
@@ -20,6 +22,7 @@ export function A2Part2ExamView({
   checkedQuestions,
   hideFeedback,
   onOptionSelect,
+  onRequestExplanation,
   aiHintsByKey = {},
 }) {
   const profiles = parseA2Part2Profiles(passageText);
@@ -76,11 +79,17 @@ export function A2Part2ExamView({
           </div>
         )}
         <div className="a2-p2-profiles__grid">
-          {people.map((p) => (
+          {people.map((p, i) => (
             <article key={p.letter} className="a2-p2-profile-card">
-              <div className="a2-p2-profile-card__photo" aria-hidden="true">
-                <span>Photo</span>
-              </div>
+              {profilePhotos[i] ? (
+                <div className="a2-p2-profile-card__photo a2-p2-profile-card__photo--image">
+                  <img src={sitePublicPath(profilePhotos[i])} alt="" loading="lazy" decoding="async" />
+                </div>
+              ) : (
+                <div className="a2-p2-profile-card__photo" aria-hidden="true">
+                  <span>Photo</span>
+                </div>
+              )}
               <div className="a2-p2-profile-card__body">
                 <div className="a2-p2-profile-card__head">
                   <span className="a2-p2-profile-card__name">{p.name}</span>
@@ -190,6 +199,11 @@ export function A2Part2ExamView({
               show
               correctText={correct?.formattedText || correct?.respuesta}
               hint={aiHintsByKey[questionKey]}
+              onRequestExplanation={
+                onRequestExplanation
+                  ? () => onRequestExplanation({ questionKey, group })
+                  : undefined
+              }
             />
           </div>
         );

@@ -1,0 +1,13 @@
+{
+  "name": "dralo-academy-ios",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Dependencias nativas de la app iOS. No forma parte del build de Next ni de Vercel.",
+  "dependencies": {
+    "@capacitor/app": "9.0.2",
+    "@capacitor/browser": "9.0.2",
+    "@capacitor/core": "9.2.0",
+    "@capacitor/ios": "9.2.0",
+    "@capacitor/splash-screen": "9.0.2"
+  }
+}

@@ -3517,6 +3517,48 @@ body:not(.reading-night-mode) .precios-page .page-hero__mascot-img {
   flex: 0 0 20px;
 }
 
+.login-page__apple {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 0 16px;
+  border: 1px solid #000;
+  border-radius: 8px;
+  background: #000;
+  color: #fff;
+  font-family: var(--font-landing), 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+}
+
+.login-page__apple:hover {
+  background: #1a1a1a;
+}
+
+.login-page__apple:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 2px;
+}
+
+.login-page__apple:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.login-page__apple-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+}
+
 .login-page__google-slot {
   position: relative;
 }

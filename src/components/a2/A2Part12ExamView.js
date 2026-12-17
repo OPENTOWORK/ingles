@@ -11,6 +11,7 @@ export function A2Part12ExamView({
   introLines = [],
   example = null,
   people = [],
+  optionsTitle = 'Food',
   optionPool = [],
   answers = {},
   selections = {},
@@ -89,7 +90,7 @@ export function A2Part12ExamView({
                   <select
                     className="a2-p12-person__select"
                     value={value}
-                    aria-label={`Choose food for ${person.name}`}
+                    aria-label={`Choose a letter (A–H) for ${person.name}`}
                     onChange={(e) => onSelect?.(person.number, e.target.value)}
                   >
                     <option value="">—</option>
@@ -110,8 +111,8 @@ export function A2Part12ExamView({
           </ul>
         </section>
 
-        <section className="a2-p12-food" aria-label="Food">
-          <h4 className="a2-p12-col-title">Food</h4>
+        <section className="a2-p12-food" aria-label={optionsTitle}>
+          <h4 className="a2-p12-col-title">{optionsTitle}</h4>
           <ul className="a2-p12-food__list">
             {optionPool.map((opt) => (
               <li key={opt.letter} className="a2-p12-food__item">

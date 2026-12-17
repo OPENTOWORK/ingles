@@ -9,6 +9,7 @@ export default function A2Part3ExamShell({
   passageTitle = '',
   passageParagraphs = [],
   passageText = '',
+  photoUrl = '',
   groups = [],
   getQuestionKey,
   selectedPart,
@@ -16,6 +17,7 @@ export default function A2Part3ExamShell({
   checkedQuestions,
   hideFeedback,
   onOptionSelect,
+  onRequestExplanation,
   aiHintsByKey = {},
 }) {
   return (
@@ -31,6 +33,7 @@ export default function A2Part3ExamShell({
         passageTitle={passageTitle}
         passageParagraphs={passageParagraphs}
         passageText={passageText}
+        photoUrl={photoUrl}
         groups={groups}
         getQuestionKey={getQuestionKey}
         selectedPart={selectedPart}
@@ -38,6 +41,7 @@ export default function A2Part3ExamShell({
         checkedQuestions={checkedQuestions}
         hideFeedback={hideFeedback}
         onOptionSelect={onOptionSelect}
+        onRequestExplanation={onRequestExplanation}
         aiHintsByKey={aiHintsByKey}
       />
     </div>

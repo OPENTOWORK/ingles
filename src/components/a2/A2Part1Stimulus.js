@@ -30,9 +30,10 @@ export function A2Part1Stimulus({ stimulusType, message, imageUrl, prompt, textO
 
   const resolvedImageUrl = textOnly ? '' : resolveStimulusImageUrl(imageUrl);
   const showImage = Boolean(resolvedImageUrl);
-  const showHtml = lines.length > 0;
+  const showHtml = lines.length > 0 && !showImage;
   const showImageSlot = !textOnly && !showImage;
-  const alt = STIMULUS_ALT[type] || STIMULUS_ALT.notice;
+  const alt =
+    showImage && lines.length ? lines.join(' ') : STIMULUS_ALT[type] || STIMULUS_ALT.notice;
 
   return (
     <figure

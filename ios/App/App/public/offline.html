@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sin conexión</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #ffffff;
+        color: #1d1857;
+        font-family: "Segoe UI", system-ui, sans-serif;
+      }
+      main { max-width: 22rem; padding: 2rem; text-align: center; }
+      button {
+        margin-top: 1.25rem;
+        border: 0;
+        border-radius: 999px;
+        background: #6a4be8;
+        color: #fff;
+        font: inherit;
+        font-weight: 700;
+        padding: 0.85rem 1.4rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Sin conexión</h1>
+      <p>No se ha podido abrir Dralo Academy. Comprueba la red y vuelve a intentarlo.</p>
+      <button type="button" onclick="location.replace('https://www.dralo.es/')">Reintentar</button>
+    </main>
+  </body>
+</html>

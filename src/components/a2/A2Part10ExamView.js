@@ -16,6 +16,7 @@ export function A2Part10ExamView({
   checkedQuestions,
   hideFeedback,
   onOptionSelect,
+  onRequestExplanation,
   aiHintsByKey = {},
 }) {
   const directionLines = String(directions || `Part 3\n\n${A2_LISTENING_DIRECTIONS[3]}`)
@@ -120,6 +121,11 @@ export function A2Part10ExamView({
                     show
                     correctText={correct?.formattedText || correct?.respuesta}
                     hint={hint}
+                    onRequestExplanation={
+                      onRequestExplanation
+                        ? () => onRequestExplanation({ questionKey, group })
+                        : undefined
+                    }
                   />
                 </div>
               ) : null}

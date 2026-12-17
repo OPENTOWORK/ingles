@@ -5,6 +5,26 @@ function getA2PartDef(partNumber) {
   return A2_EXAM_PARTS.find((p) => p.partNumber === Number(partNumber)) || null;
 }
 
+const A2_PRACTICE_TASK_LABELS = {
+  1: 'Multiple Choice',
+  2: 'Multiple Matching',
+  6: 'Guided Writing',
+  7: 'Picture Story',
+};
+
+const A2_LISTENING_TASK_LABELS = {
+  8: 'Multiple Choice (Pictures)',
+  9: 'Gap Fill',
+  10: 'Multiple Choice',
+  11: 'Multiple Choice (Short Extracts)',
+  12: 'Matching',
+};
+
+const A2_SPEAKING_TASK_LABELS = {
+  13: 'Interview',
+  14: 'Discussion',
+};
+
 const B2_WRITING_LABELS = {
   8: 'Writing Part 1 — Essay',
   9: 'Writing Part 2 — Choose one task',
@@ -20,6 +40,19 @@ export function getExamPartDisplayLabel(slug, partNumber) {
   const def =
     s === 'a2' ? getA2PartDef(pn) : getLevelExamPartDef(s, pn);
   if (!def) return `Part ${pn}`;
+
+  if (s === 'a2' && A2_PRACTICE_TASK_LABELS[pn]) {
+    const paper = pn >= 6 ? 'Writing' : 'Reading';
+    return `${paper} Part ${pn} — ${A2_PRACTICE_TASK_LABELS[pn]}`;
+  }
+
+  if (s === 'a2' && A2_LISTENING_TASK_LABELS[pn]) {
+    return `Listening Part ${pn - 7} — ${A2_LISTENING_TASK_LABELS[pn]}`;
+  }
+
+  if (s === 'a2' && A2_SPEAKING_TASK_LABELS[pn]) {
+    return `Speaking Part ${pn - 12} — ${A2_SPEAKING_TASK_LABELS[pn]}`;
+  }
 
   if (s === 'b1' && def.title) {
     const taskLabel = String(def.title).replace(/^Part\s*\d+:\s*/i, '').trim();

@@ -21,6 +21,7 @@ export function A2Part4ExamView({
   checkedQuestions,
   hideFeedback,
   onOptionSelect,
+  onRequestExplanation,
   aiHintsByKey = {},
 }) {
   const parsed = parseA2Part3Passage(passageText);
@@ -143,6 +144,11 @@ export function A2Part4ExamView({
                     show
                     correctText={correct?.formattedText || correct?.respuesta}
                     hint={hint}
+                    onRequestExplanation={
+                      onRequestExplanation
+                        ? () => onRequestExplanation({ questionKey, group })
+                        : undefined
+                    }
                   />
                 </div>
               ) : null}

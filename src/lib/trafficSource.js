@@ -1,3 +1,5 @@
+import { isIosNativeAppClient, stripAdClickParams } from '@/lib/iosNativeApp';
+
 /** Clasifica de dónde llegó una visita: buscador, red social, IA o anuncio. */
 
 const PAID_MEDIUM = /^(cpc|ppc|paid|paid[_-]?social|ads?|display|cpm|cpa)$/i;
@@ -303,13 +305,17 @@ export function landingLabelFromAcquisitionProfile(profile) {
 export function readBrowserTrafficFields() {
   if (typeof window === 'undefined') return {};
   const params = new URLSearchParams(window.location.search);
+  const iosApp = isIosNativeAppClient();
+  const landing = iosApp
+    ? stripAdClickParams(`${window.location.pathname}${window.location.search}`)
+    : `${window.location.pathname}${window.location.search}`;
   return {
-    landingPage: `${window.location.pathname}${window.location.search}`.slice(0, 500),
+    landingPage: landing.slice(0, 500),
     referrer: String(document.referrer || '').slice(0, 500),
     utmSource: params.get('utm_source') || '',
     utmMedium: params.get('utm_medium') || '',
     utmCampaign: params.get('utm_campaign') || '',
     utmContent: params.get('utm_content') || '',
-    gclid: params.get('gclid') || '',
+    gclid: iosApp ? '' : params.get('gclid') || '',
   };
 }

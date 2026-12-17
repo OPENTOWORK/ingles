@@ -245,14 +245,25 @@ export function A2Part4ClozeOptions({ groups, renderQuestionBlock }) {
   );
 }
 
-export function A2McqFeedback({ show, correctText, hint }) {
+export function A2McqFeedback({ show, correctText, hint, onRequestExplanation }) {
   if (!show) return null;
+  const waiting = !hint?.loading && !hint?.error && !hint?.text;
   return (
     <>
       <p style={{ margin: '0.7rem 0 0', fontWeight: 600, color: '#1f2937' }}>
         Correct answer: {correctText || 'Not available'}
       </p>
-      <LevelsAnswerJustification hint={hint} />
+      {waiting && onRequestExplanation ? (
+        <button
+          type="button"
+          className="levels-answer-justification__translate"
+          onClick={onRequestExplanation}
+        >
+          Explanation
+        </button>
+      ) : (
+        <LevelsAnswerJustification hint={hint} />
+      )}
     </>
   );
 }

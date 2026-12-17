@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect width="400" height="300" fill="#cfeaf6"/>
+  <path d="M22 0V232M66 0V232M110 0V232M154 0V232M198 0V232M242 0V232M286 0V232M330 0V232M374 0V232M418 0V232M0 12H400M0 56H400M0 100H400M0 144H400M0 188H400M0 232H400" stroke="#b5dbeb" stroke-width="2"/>
+  <rect y="230" width="400" height="12" fill="#ffffff"/>
+  <rect y="242" width="400" height="58" fill="#4f9fd0"/>
+  <path d="M10 262q15-6 30 0t30 0M120 276q15-6 30 0t30 0M250 260q15-6 30 0t30 0M320 286q15-6 30 0t30 0" fill="none" stroke="#8fcbea" stroke-width="3" stroke-linecap="round"/>
+  <g><ellipse cx="6" cy="250" rx="11" ry="6" fill="#d64545"/><ellipse cx="36" cy="250" rx="11" ry="6" fill="#ffffff"/><ellipse cx="66" cy="250" rx="11" ry="6" fill="#d64545"/><ellipse cx="96" cy="250" rx="11" ry="6" fill="#ffffff"/><ellipse cx="126" cy="250" rx="11" ry="6" fill="#d64545"/><ellipse cx="156" cy="250" rx="11" ry="6" fill="#ffffff"/><ellipse cx="186" cy="250" rx="11" ry="6" fill="#d64545"/><ellipse cx="216" cy="250" rx="11" ry="6" fill="#ffffff"/><ellipse cx="246" cy="250" rx="11" ry="6" fill="#d64545"/><ellipse cx="276" cy="250" rx="11" ry="6" fill="#ffffff"/><ellipse cx="306" cy="250" rx="11" ry="6" fill="#d64545"/><ellipse cx="336" cy="250" rx="11" ry="6" fill="#ffffff"/><ellipse cx="366" cy="250" rx="11" ry="6" fill="#d64545"/><ellipse cx="396" cy="250" rx="11" ry="6" fill="#ffffff"/></g>
+  <path d="M200 14v14" stroke="#8d99a6" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="206" cy="128" r="96" fill="#000000" opacity="0.12"/>
+  <circle cx="200" cy="122" r="96" fill="#2f6fb0"/>
+  <circle cx="200" cy="122" r="86" fill="#ffffff"/>
+  <circle cx="200" cy="122" r="86" fill="none" stroke="#dbe6ef" stroke-width="3"/>
+  <path d="M200 52L200 40" stroke="#2b2f36" stroke-width="4" stroke-linecap="round"/>
+  <path d="M208 45.4L208.6 40.4" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M216 46.7L217 41.8" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M223.8 48.8L225.3 44" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M231.3 51.7L233.4 47.1" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M235 61.4L241 51" stroke="#2b2f36" stroke-width="4" stroke-linecap="round"/>
+  <path d="M245.3 59.7L248.2 55.7" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M251.5 64.8L254.9 61.1" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M257.2 70.5L260.9 67.1" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M262.3 76.7L266.3 73.8" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M260.6 87L271 81" stroke="#2b2f36" stroke-width="4" stroke-linecap="round"/>
+  <path d="M270.3 90.7L274.9 88.6" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M273.2 98.2L278 96.7" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M275.3 106L280.2 105" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M276.6 114L281.6 113.4" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M270 122L282 122" stroke="#2b2f36" stroke-width="4" stroke-linecap="round"/>
+  <path d="M276.6 130L281.6 130.6" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M275.3 138L280.2 139" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M273.2 145.8L278 147.3" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M270.3 153.3L274.9 155.4" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M260.6 157L271 163" stroke="#2b2f36" stroke-width="4" stroke-linecap="round"/>
+  <path d="M262.3 167.3L266.3 170.2" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M257.2 173.5L260.9 176.9" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M251.5 179.2L254.9 182.9" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M245.3 184.3L248.2 188.3" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M235 182.6L241 193" stroke="#2b2f36" stroke-width="4" stroke-linecap="round"/>
+  <path d="M231.3 192.3L233.4 196.9" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M223.8 195.2L225.3 200" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M216 197.3L217 202.2" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M208 198.6L208.6 203.6" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M200 192L200 204" stroke="#2b2f36" stroke-width="4" stroke-linecap="round"/>
+  <path d="M192 198.6L191.4 203.6" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M184 197.3L183 202.2" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M176.2 195.2L174.7 200" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M168.7 192.3L166.6 196.9" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M165 182.6L159 193" stroke="#2b2f36" stroke-width="4" stroke-linecap="round"/>
+  <path d="M154.7 184.3L151.8 188.3" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M148.5 179.2L145.1 182.9" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M142.8 173.5L139.1 176.9" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M137.7 167.3L133.7 170.2" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M139.4 157L129 163" stroke="#2b2f36" stroke-width="4" stroke-linecap="round"/>
+  <path d="M129.7 153.3L125.1 155.4" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M126.8 145.8L122 147.3" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M124.7 138L119.8 139" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M123.4 130L118.4 130.6" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M130 122L118 122" stroke="#2b2f36" stroke-width="4" stroke-linecap="round"/>
+  <path d="M123.4 114L118.4 113.4" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M124.7 106L119.8 105" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M126.8 98.2L122 96.7" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M129.7 90.7L125.1 88.6" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M139.4 87L129 81" stroke="#2b2f36" stroke-width="4" stroke-linecap="round"/>
+  <path d="M137.7 76.7L133.7 73.8" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M142.8 70.5L139.1 67.1" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M148.5 64.8L145.1 61.1" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M154.7 59.7L151.8 55.7" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M165 61.4L159 51" stroke="#2b2f36" stroke-width="4" stroke-linecap="round"/>
+  <path d="M168.7 51.7L166.6 47.1" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M176.2 48.8L174.7 44" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M184 46.7L183 41.8" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M192 45.4L191.4 40.4" stroke="#a3b1c2" stroke-width="1.6" stroke-linecap="round"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#2b2f36" text-anchor="middle"><text x="228.5" y="78.1">1</text><text x="249.4" y="99">2</text><text x="257" y="127.5">3</text><text x="249.4" y="156">4</text><text x="228.5" y="176.9">5</text><text x="200" y="184.5">6</text><text x="171.5" y="176.9">7</text><text x="150.6" y="156">8</text><text x="143" y="127.5">9</text><text x="150.6" y="99">10</text><text x="171.5" y="78.1">11</text><text x="200" y="70.5">12</text></g>
+  <path d="M192.9 114.9L228.3 150.3" stroke="#2b2f36" stroke-width="9" stroke-linecap="round"/>
+  <path d="M200 108L200 188" stroke="#2b2f36" stroke-width="5.5" stroke-linecap="round"/>
+  <circle cx="200" cy="122" r="7" fill="#d64545"/>
+  <circle cx="200" cy="122" r="2.5" fill="#ffffff"/>
+</svg>

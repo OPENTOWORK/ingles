@@ -3,7 +3,7 @@ import { extendPartInfoWithGlobalKeys } from '@/data/part-info/extendPartInfo';
 /** Partes locales 1–5 = Cambridge A2 Key Listening; globales 8–12 (partMin 8). */
 const localPartInfo = {
   1: {
-    title: 'Part 1: Multiple choice (pictures)',
+    title: 'Part 1: Multiple Choice (Pictures)',
     description:
       'You will hear five short conversations. For each question there are three pictures (A, B and C). Choose the picture that best answers the question. This tests your ability to understand everyday spoken English and connect what you hear to visual information.',
     tips:
@@ -12,7 +12,7 @@ const localPartInfo = {
       'Choosing the first picture that matches a single word, not listening to the whole conversation, or confusing similar-looking pictures',
   },
   2: {
-    title: 'Part 2: Gap-fill (monologue)',
+    title: 'Part 2: Gap Fill',
     description:
       'You will hear a monologue (one speaker), for example an announcement or message. You complete five gaps with one word or a number in each gap. This tests your ability to listen for specific factual information.',
     tips:
@@ -21,7 +21,7 @@ const localPartInfo = {
       'Not reading the gaps first, writing more than one word when only one is required, or putting answers in the wrong gap',
   },
   3: {
-    title: 'Part 3: Multiple choice (conversation)',
+    title: 'Part 3: Multiple Choice',
     description:
       'You will hear a longer conversation between two people. You answer five multiple-choice questions with three options (A, B and C) for each. This tests understanding of opinions, reasons and main points.',
     tips:
@@ -30,7 +30,7 @@ const localPartInfo = {
       'Reading questions too late, choosing an option because of one word only, or ignoring what the second speaker says',
   },
   4: {
-    title: 'Part 4: Multiple choice (short extracts)',
+    title: 'Part 4: Multiple Choice (Short Extracts)',
     description:
       'You will hear five short recordings (dialogues or monologues). There is one multiple-choice question per recording with three options. This tests understanding of gist and detail in short spoken texts.',
     tips:
@@ -39,7 +39,7 @@ const localPartInfo = {
       'Confusing information from a previous extract, not reading the question first, or selecting an answer too quickly',
   },
   5: {
-    title: 'Part 5: Matching (long conversation)',
+    title: 'Part 5: Matching',
     description:
       'You will hear an informal conversation between two people (about 70 seconds). You match five people or items from the left list (questions 21–25) to eight options (A–H) on the right. Three options are not used. There is usually an example at the start. This tests listening for paraphrased information and dealing with distractors.',
     tips:

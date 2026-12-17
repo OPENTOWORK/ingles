@@ -2,12 +2,13 @@
 
 import { useEffect } from 'react';
 import { deferUntilIdle } from '@/lib/deferUntilIdle';
+import { isIosNativeAppClient } from '@/lib/iosNativeApp';
 
 const CLARITY_SCRIPT_ATTR = 'data-microsoft-clarity';
 
 export default function MicrosoftClarity({ enabled = false, projectId = '' }) {
   useEffect(() => {
-    if (!enabled || !projectId) return undefined;
+    if (!enabled || !projectId || isIosNativeAppClient()) return undefined;
 
     return deferUntilIdle(() => {
       if (document.head.querySelector(`script[${CLARITY_SCRIPT_ATTR}]`)) {

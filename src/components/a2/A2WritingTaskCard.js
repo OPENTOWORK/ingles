@@ -1,5 +1,7 @@
 'use client';
 
+import { sitePublicPath } from '@/utils/sitePublicPath';
+
 /**
  * Tarjeta de tarea de Writing A2 (Parte 6/7) con formato hoja de examen.
  */
@@ -51,11 +53,21 @@ export function A2WritingTaskCard({
 
       {pictures.length ? (
         <div className="a2-writing-task__pictures">
-          {pictures.map((label, i) => (
-            <div key={i} className="a2-writing-task__picture">
-              {label}
-            </div>
-          ))}
+          {pictures.map((picture, i) => {
+            const src = picture && typeof picture === 'object' ? picture.src : '';
+            if (src) {
+              return (
+                <div key={i} className="a2-writing-task__picture a2-writing-task__picture--image">
+                  <img src={sitePublicPath(src)} alt="" />
+                </div>
+              );
+            }
+            return (
+              <div key={i} className="a2-writing-task__picture">
+                {picture}
+              </div>
+            );
+          })}
         </div>
       ) : null}
 

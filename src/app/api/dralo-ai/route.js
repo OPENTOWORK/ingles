@@ -164,6 +164,7 @@ export async function POST(request) {
         respuestaAbiertaId,
         preguntaId,
         itemNum,
+        cacheKey: body.cacheKey,
       });
       if (cached?.justificacion && (!isB2ReadingEvidenceRequest(body) || hasReadingEvidence(cached.justificacion))) {
         return aiSuccessJson({

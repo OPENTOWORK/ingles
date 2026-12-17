@@ -1,7 +1,7 @@
 /** A2 Key — Reading and Writing (Parts 1–7, globales 1–7). */
 export const partInfo = {
   1: {
-    title: 'Part 1: Notices and messages',
+    title: 'Part 1: Multiple Choice',
     description:
       'Questions 1–6. For each question you see a short notice, sign, advert or message. Choose which of three statements (A, B or C) is correct.',
     tips:
@@ -10,7 +10,7 @@ export const partInfo = {
       'Choosing an option because of one word only, not reading all three statements, or confusing similar details',
   },
   2: {
-    title: 'Part 2: Multiple choice (people)',
+    title: 'Part 2: Multiple Matching',
     description:
       'Questions 7–13. You read about three people (A, B and C) and answer seven questions by choosing the correct person.',
     tips:
@@ -46,7 +46,7 @@ export const partInfo = {
       'Writing two words, wrong prepositions, or forgetting subject pronouns (I, you, it)',
   },
   6: {
-    title: 'Part 6: Short message',
+    title: 'Part 6: Guided Writing',
     description:
       'Question 31. You write a short email or message to a friend (at least 25 words). Include all three points in the task.',
     tips:
@@ -55,7 +55,7 @@ export const partInfo = {
       'Missing a bullet point, writing too few words, or using overly formal language',
   },
   7: {
-    title: 'Part 7: Short story',
+    title: 'Part 7: Picture Story',
     description:
       'Question 32. You write a short story from three pictures (at least 35 words). Use past tenses.',
     tips:

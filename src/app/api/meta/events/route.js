@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { sendMetaConversion } from '@/lib/meta/conversionsApi';
 import { META_PIXEL_EVENTS } from '@/lib/meta/events';
+import { isIosNativeAppUserAgent } from '@/lib/iosNativeApp';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -15,6 +16,10 @@ export async function POST(req) {
   const body = await req.json().catch(() => null);
   const eventName = String(body?.eventName || '');
   const eventId = String(body?.eventId || '');
+  const userAgent = req.headers.get('user-agent') || '';
+  if (body?.iosApp === true || isIosNativeAppUserAgent(userAgent)) {
+    return NextResponse.json({ ok: false, skipped: true, reason: 'ios-app' });
+  }
   const consent = body?.consent === true;
   if (!META_PIXEL_EVENTS.has(eventName) || eventName === 'PageView' || !eventId.startsWith('dralo-')) {
     return NextResponse.json({ ok: false, error: 'event-not-allowed' }, { status: 400 });
@@ -33,7 +38,7 @@ export async function POST(req) {
     fbp: body?.fbp,
     fbc: body?.fbc,
     clientIpAddress: clientIp(req),
-    clientUserAgent: req.headers.get('user-agent') || '',
+    clientUserAgent: userAgent,
     eventSourceUrl: body?.eventSourceUrl,
     consent: true,
   });

@@ -22,7 +22,7 @@ export const A2_EXAM_PARTS = [
 
     section: 'Reading and Writing',
 
-    title: 'Part 1: Notices and messages',
+    title: 'Part 1: Multiple Choice',
 
     mode: 'reading',
 
@@ -44,7 +44,7 @@ export const A2_EXAM_PARTS = [
 
     section: 'Reading and Writing',
 
-    title: 'Part 2: Multiple choice (people)',
+    title: 'Part 2: Multiple Matching',
 
     mode: 'reading',
 
@@ -124,7 +124,7 @@ export const A2_EXAM_PARTS = [
 
     section: 'Reading and Writing',
 
-    title: 'Part 6: Short message',
+    title: 'Part 6: Guided Writing',
 
     mode: 'writing',
 
@@ -144,7 +144,7 @@ export const A2_EXAM_PARTS = [
 
     section: 'Reading and Writing',
 
-    title: 'Part 7: Short story',
+    title: 'Part 7: Picture Story',
 
     mode: 'writing',
 
@@ -164,7 +164,7 @@ export const A2_EXAM_PARTS = [
 
     section: 'Listening',
 
-    title: 'Part 1: Multiple choice (pictures)',
+    title: 'Part 1: Multiple Choice (Pictures)',
 
     mode: 'listening',
 
@@ -186,7 +186,7 @@ export const A2_EXAM_PARTS = [
 
     section: 'Listening',
 
-    title: 'Part 2: Gap-fill (monologue)',
+    title: 'Part 2: Gap Fill',
 
     mode: 'listening',
 
@@ -208,7 +208,7 @@ export const A2_EXAM_PARTS = [
 
     section: 'Listening',
 
-    title: 'Part 3: Multiple choice (conversation)',
+    title: 'Part 3: Multiple Choice',
 
     mode: 'listening',
 
@@ -230,7 +230,7 @@ export const A2_EXAM_PARTS = [
 
     section: 'Listening',
 
-    title: 'Part 4: Multiple choice (short extracts)',
+    title: 'Part 4: Multiple Choice (Short Extracts)',
 
     mode: 'listening',
 
@@ -252,7 +252,7 @@ export const A2_EXAM_PARTS = [
 
     section: 'Listening',
 
-    title: 'Part 5: Matching (conversation)',
+    title: 'Part 5: Matching',
 
     mode: 'listening',
 
@@ -274,7 +274,7 @@ export const A2_EXAM_PARTS = [
 
     section: 'Speaking',
 
-    title: 'Part 1: Personal interview',
+    title: 'Part 1: Interview',
 
     mode: 'speaking',
 
@@ -294,7 +294,7 @@ export const A2_EXAM_PARTS = [
 
     section: 'Speaking',
 
-    title: 'Part 2: Collaborative task',
+    title: 'Part 2: Discussion',
 
     mode: 'speaking',
 

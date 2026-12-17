@@ -8,6 +8,7 @@ import {
   tryConsumeMarketingIngestRate,
 } from '@/lib/marketing/crm/rateLimit';
 import { classifyTrafficSource } from '@/lib/trafficSource';
+import { omitAdClicksFromIosVisit } from '@/lib/iosNativeApp';
 
 function isBot(userAgent) {
   return /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|headless|lighthouse/i.test(
@@ -35,7 +36,7 @@ export async function POST(req) {
       return NextResponse.json({ error: 'Demasiadas solicitudes.' }, { status: 429 });
     }
 
-    const body = await req.json().catch(() => ({}));
+    const body = omitAdClicksFromIosVisit(await req.json().catch(() => ({})), userAgent);
     const visitorId = String(body?.visitorId || '').trim();
     const heartbeat = Boolean(body?.heartbeat);
     if (!isValidVisitorId(visitorId)) {

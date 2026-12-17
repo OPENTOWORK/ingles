@@ -16,6 +16,7 @@ export function A2Part1ExamView({
   checkedQuestions,
   hideFeedback,
   onOptionSelect,
+  onRequestExplanation,
   aiHintsByKey = {},
   textOnlyStimulus = true,
 }) {
@@ -47,7 +48,16 @@ export function A2Part1ExamView({
           <p className="a2-p1-paper__example-label">Example</p>
           <div className="a2-p1-paper__example-grid">
             <div className="a2-p1-paper__example-stimulus">
-              <div className="a2-p1-paper__example-text">{example.body}</div>
+              {example.imageUrl && !textOnlyStimulus ? (
+                <A2Part1Stimulus
+                  stimulusType={example.stimulusType || 'public_sign'}
+                  message={example.body}
+                  imageUrl={example.imageUrl}
+                  textOnly={false}
+                />
+              ) : (
+                <div className="a2-p1-paper__example-text">{example.body}</div>
+              )}
             </div>
             <div className="a2-p1-paper__example-options">
               {example.options?.map((opt) => (
@@ -144,6 +154,11 @@ export function A2Part1ExamView({
                     show
                     correctText={correct?.formattedText || correct?.respuesta}
                     hint={hint}
+                    onRequestExplanation={
+                      onRequestExplanation
+                        ? () => onRequestExplanation({ questionKey, group })
+                        : undefined
+                    }
                   />
                 </div>
               ) : null}

@@ -22,6 +22,7 @@ import { SITE_THEME_BOOT_SCRIPT } from '@/lib/siteTheme';
 import { META_PIXEL_GUARD_SCRIPT } from '@/lib/meta/pixelGuard';
 import { landingFont } from '@/components/home/landing/landingFont';
 import { ATTRIBUTION_BOOT_SCRIPT, CHUNK_RELOAD_SCRIPT } from '@/lib/attributionBoot';
+import { IOS_NATIVE_APP_BOOT_SCRIPT } from '@/lib/iosNativeApp';
 import {
   DRALO_APP_ICON_SRC,
   DRALO_APPLE_TOUCH_ICON_PATH,
@@ -111,6 +112,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="es" className={landingFont.variable} suppressHydrationWarning>
       <head>
+        <script id="ios-native-app" dangerouslySetInnerHTML={{ __html: IOS_NATIVE_APP_BOOT_SCRIPT }} />
         <script id="it-preview-restore" dangerouslySetInnerHTML={{ __html: IT_PREVIEW_RESTORE_SCRIPT }} />
         <script id="dom-node-guard" dangerouslySetInnerHTML={{ __html: DOM_NODE_GUARD_SCRIPT }} />
         <script id="meta-pixel-guard" dangerouslySetInnerHTML={{ __html: META_PIXEL_GUARD_SCRIPT }} />
@@ -125,28 +127,27 @@ export default function RootLayout({ children }) {
         <link rel="ai-catalog" href="/.well-known/ai-catalog.json" type="application/json" />
         {ENABLE_MARKETING_TAGS ? (
           <Script id="gtm-init" strategy="lazyOnload">
-            {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+            {`if(!window.__DRALO_IOS_NATIVE_APP){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','${GTM_ID}');`}
+})(window,document,'script','dataLayer','${GTM_ID}');}`}
           </Script>
         ) : null}
         {ENABLE_MARKETING_TAGS && GA_MEASUREMENT_ID ? (
-          <>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-              strategy="lazyOnload"
-            />
-            <Script id="google-analytics-gtag" strategy="lazyOnload">
-              {`
-                window.dataLayer = window.dataLayer || [];
-                function gtag(){dataLayer.push(arguments);}
-                gtag('js', new Date());
-                gtag('config', '${GA_MEASUREMENT_ID}');
-              `}
-            </Script>
-          </>
+          <Script id="google-analytics-gtag" strategy="lazyOnload">
+            {`if(!window.__DRALO_IOS_NATIVE_APP){
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              window.gtag = gtag;
+              gtag('js', new Date());
+              gtag('config', '${GA_MEASUREMENT_ID}');
+              var ga=document.createElement('script');
+              ga.async=true;
+              ga.src='https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}';
+              document.head.appendChild(ga);
+            }`}
+          </Script>
         ) : null}
       </head>
       <body className={`${landingFont.className} full-page-layout`}>

@@ -4,6 +4,20 @@ import { draloChatCompletion, getFastModel } from '@/lib/ai/draloAiEngine';
 const SYSTEM_PROMPT =
   'You are an academic English teacher. Write a short explanation in English, maximum two sentences, explaining why the correct answer is correct. Focus only on the correct answer. Use clear academic language. Mention the grammar, vocabulary, context, inference, or exam logic that makes the answer correct. Do not explain mainly why the student\'s answer is wrong. Do not say \'because it is correct\'. Return only the explanation text.';
 
+const UUID_RE =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function asUuid(value) {
+  const text = String(value || '').trim();
+  return UUID_RE.test(text) ? text : null;
+}
+
+function normalizeCacheKey(value) {
+  const text = String(value || '').trim();
+  if (!text || text.length > 180) return null;
+  return text;
+}
+
 function clip(text, max = 4000) {
   const t = String(text || '').trim();
   return t.length > max ? `${t.slice(0, max)}\n[…]` : t;
@@ -40,7 +54,22 @@ export async function findLevelsJustificacion(keys = {}) {
   const db = getSupabaseAdmin();
   if (!db) return null;
 
-  const { respuestaId, respuestaAbiertaId, preguntaId, itemNum } = keys;
+  const respuestaId = asUuid(keys.respuestaId);
+  const respuestaAbiertaId = asUuid(keys.respuestaAbiertaId);
+  const preguntaId = asUuid(keys.preguntaId);
+  const cacheKey = normalizeCacheKey(keys.cacheKey);
+  const { itemNum } = keys;
+
+  if (cacheKey) {
+    const { data, error } = await db
+      .from('levels_justificaciones')
+      .select('id, justificacion')
+      .eq('cache_key', cacheKey)
+      .not('justificacion', 'is', null)
+      .limit(1)
+      .maybeSingle();
+    if (!error && data?.justificacion) return data;
+  }
 
   if (respuestaId) {
     const { data } = await db
@@ -86,13 +115,15 @@ export async function saveLevelsJustificacion(row) {
   const db = getSupabaseAdmin();
   if (!db) return null;
 
+  const cacheKey = normalizeCacheKey(row.cacheKey);
   const payload = {
     justificacion: row.justificacion,
-    id_respuesta: row.respuestaId || null,
-    id_respuesta_abierta: row.respuestaAbiertaId || null,
+    id_respuesta: asUuid(row.respuestaId),
+    id_respuesta_abierta: asUuid(row.respuestaAbiertaId),
   };
 
-  if (row.preguntaId) payload.pregunta_id = row.preguntaId;
+  if (asUuid(row.preguntaId)) payload.pregunta_id = asUuid(row.preguntaId);
+  if (cacheKey) payload.cache_key = cacheKey;
   if (row.itemNum != null && Number.isFinite(Number(row.itemNum))) {
     payload.item_num = Number(row.itemNum);
   }
@@ -129,15 +160,29 @@ export async function saveLevelsJustificacion(row) {
     respuestaAbiertaId: row.respuestaAbiertaId,
     preguntaId: row.preguntaId,
     itemNum: row.itemNum,
+    cacheKey: row.cacheKey,
   });
   if (existing) return existing;
 
   let { data, error } = await tryInsert(payload);
-  if (error && /pregunta_id|item_num|column/i.test(error.message || '')) {
+  if (error && /cache_key|pregunta_id|item_num|column/i.test(error.message || '')) {
     const slim = { ...payload };
-    delete slim.pregunta_id;
-    delete slim.item_num;
+    delete slim.cache_key;
+    if (/pregunta_id|item_num/i.test(error.message || '')) {
+      delete slim.pregunta_id;
+      delete slim.item_num;
+    }
     ({ data, error } = await tryInsert(slim));
+  }
+
+  if (error && /duplicate|unique/i.test(error.message || '')) {
+    return findLevelsJustificacion({
+      respuestaId: row.respuestaId,
+      respuestaAbiertaId: row.respuestaAbiertaId,
+      preguntaId: row.preguntaId,
+      itemNum: row.itemNum,
+      cacheKey: row.cacheKey,
+    });
   }
 
   if (error) {
@@ -224,6 +269,7 @@ export async function resolveLevelsAnswerJustification(body) {
     respuestaAbiertaId,
     preguntaId,
     itemNum,
+    cacheKey: body.cacheKey,
   });
 
   if (cached?.justificacion) {
@@ -244,6 +290,7 @@ export async function resolveLevelsAnswerJustification(body) {
     respuestaAbiertaId,
     preguntaId,
     itemNum,
+    cacheKey: body.cacheKey,
     justificacion: explanation,
   });
 

@@ -755,6 +755,16 @@ body.reading-night-mode .login-page__google:hover {
   border-color: #94a3b8;
 }
 
+body.reading-night-mode .login-page__apple {
+  background: #fff;
+  border-color: #fff;
+  color: #000;
+}
+
+body.reading-night-mode .login-page__apple:hover {
+  background: #f3f4f6;
+}
+
 body.reading-night-mode .login-page__google-note {
   color: #94a3b8;
 }

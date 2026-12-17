@@ -8,6 +8,7 @@ export default function A2Part2ExamShell({
   directions = '',
   passageText = '',
   profileNames = [],
+  profilePhotos = [],
   groups = [],
   getQuestionKey,
   selectedPart,
@@ -15,6 +16,7 @@ export default function A2Part2ExamShell({
   checkedQuestions,
   hideFeedback,
   onOptionSelect,
+  onRequestExplanation,
   aiHintsByKey = {},
 }) {
   return (
@@ -29,6 +31,7 @@ export default function A2Part2ExamShell({
         directions={directions}
         passageText={passageText}
         profileNames={profileNames}
+        profilePhotos={profilePhotos}
         groups={groups}
         getQuestionKey={getQuestionKey}
         selectedPart={selectedPart}
@@ -36,6 +39,7 @@ export default function A2Part2ExamShell({
         checkedQuestions={checkedQuestions}
         hideFeedback={hideFeedback}
         onOptionSelect={onOptionSelect}
+        onRequestExplanation={onRequestExplanation}
         aiHintsByKey={aiHintsByKey}
       />
     </div>

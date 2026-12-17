@@ -1,3 +1,5 @@
+import { isIosNativeAppClient } from '@/lib/iosNativeApp';
+
 /** Parámetros de anuncio que deben sobrevivir al pasar de la home a /registro/. */
 export const SIGNUP_ACQUISITION_KEYS = [
   'utm_source',
@@ -91,7 +93,7 @@ export function pushSignUpEvent({
 }
 
 export function trackSignUp({ method = 'email', userId, search } = {}) {
-  if (typeof window === 'undefined') return false;
+  if (typeof window === 'undefined' || isIosNativeAppClient()) return false;
   window.dataLayer = window.dataLayer || [];
   return pushSignUpEvent({
     method,

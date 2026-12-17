@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">
+  <rect width="640" height="480" fill="#e4ecf5"/>
+  <rect y="372" width="640" height="108" fill="#c9a77c"/>
+  <path d="M0 410h640M0 448h640" stroke="#b8935f" stroke-width="3"/>
+  <path d="M120 372v38M330 410v38M520 372v38M60 448v32M430 448v32" stroke="#b8935f" stroke-width="3"/>
+  <rect y="364" width="640" height="10" fill="#f6f8fb"/>
+  <ellipse cx="300" cy="428" rx="230" ry="34" fill="#f2b84b"/>
+  <ellipse cx="300" cy="428" rx="196" ry="24" fill="none" stroke="#e39f2f" stroke-width="4"/>
+
+  <rect x="150" y="56" width="132" height="94" rx="4" fill="#ffffff"/>
+  <rect x="160" y="66" width="112" height="74" fill="#a7d3e8"/>
+  <circle cx="246" cy="88" r="10" fill="#ffd76a"/>
+  <path d="M160 140l34-38 26 26 18-16 34 28z" fill="#5fae4e"/>
+
+  <rect x="22" y="150" width="6" height="216" fill="#6b4423"/>
+  <ellipse cx="25" cy="368" rx="22" ry="6" fill="#6b4423"/>
+  <path d="M0 150h50l-10-46H10z" fill="#f4c542"/>
+
+  <rect x="60" y="214" width="300" height="100" rx="24" fill="#3d6cb3"/>
+  <rect x="96" y="232" width="74" height="60" rx="16" fill="#f4c542"/>
+  <rect x="70" y="284" width="280" height="42" rx="12" fill="#5584cc"/>
+  <rect x="66" y="318" width="288" height="44" rx="10" fill="#2f5a99"/>
+  <rect x="38" y="250" width="46" height="112" rx="18" fill="#2f5a99"/>
+  <rect x="336" y="250" width="46" height="112" rx="18" fill="#2f5a99"/>
+  <rect x="58" y="360" width="12" height="12" fill="#6b4423"/>
+  <rect x="350" y="360" width="12" height="12" fill="#6b4423"/>
+
+  <rect x="214" y="310" width="22" height="54" rx="9" fill="#33415c"/>
+  <rect x="248" y="310" width="22" height="54" rx="9" fill="#33415c"/>
+  <rect x="206" y="358" width="34" height="14" rx="6" fill="#f6f8fb"/>
+  <rect x="244" y="358" width="34" height="14" rx="6" fill="#f6f8fb"/>
+  <path d="M210 366h26M248 366h26" stroke="#d64545" stroke-width="3"/>
+  <rect x="204" y="288" width="78" height="30" rx="12" fill="#33415c"/>
+  <rect x="204" y="216" width="76" height="84" rx="18" fill="#d64545"/>
+  <circle cx="212" cy="192" r="7" fill="#b9784d"/>
+  <circle cx="240" cy="188" r="30" fill="#c68a5e"/>
+  <path d="M210 186c-4-34 58-40 60-6-8-10-22-14-34-12-12 2-20 8-26 18z" fill="#24180f"/>
+  <circle cx="258" cy="190" r="3.4" fill="#24180f"/>
+  <path d="M252 204q8 5 14-1" fill="none" stroke="#24180f" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M212 232l-8 20" stroke="#d64545" stroke-width="18" stroke-linecap="round"/>
+  <path d="M272 232l8 20" stroke="#d64545" stroke-width="18" stroke-linecap="round"/>
+  <path d="M204 252l22 16M280 252l-20 16" stroke="#c68a5e" stroke-width="14" stroke-linecap="round"/>
+  <rect x="218" y="256" width="50" height="24" rx="11" fill="#37474f"/>
+  <path d="M231 262v12M225 268h12" stroke="#cfd8e3" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="254" cy="264" r="3" fill="#f4c542"/>
+  <circle cx="260" cy="271" r="3" fill="#d64545"/>
+  <circle cx="222" cy="270" r="8" fill="#c68a5e"/>
+  <circle cx="264" cy="270" r="8" fill="#c68a5e"/>
+
+  <rect x="430" y="300" width="180" height="72" rx="6" fill="#8d5a32"/>
+  <rect x="442" y="312" width="74" height="48" rx="4" fill="#a86b38"/>
+  <rect x="524" y="312" width="74" height="48" rx="4" fill="#a86b38"/>
+  <circle cx="508" cy="336" r="3" fill="#6b4423"/>
+  <circle cx="532" cy="336" r="3" fill="#6b4423"/>
+  <rect x="510" y="272" width="20" height="20" fill="#263238"/>
+  <rect x="488" y="290" width="64" height="10" rx="4" fill="#263238"/>
+  <rect x="440" y="168" width="160" height="106" rx="8" fill="#263238"/>
+  <rect x="450" y="178" width="140" height="86" rx="3" fill="#7cc4e8"/>
+  <rect x="450" y="238" width="140" height="26" fill="#5fae4e"/>
+  <rect x="450" y="238" width="140" height="5" fill="#4a9440"/>
+  <rect x="490" y="216" width="14" height="22" rx="2" fill="#d64545"/>
+  <rect x="490" y="214" width="14" height="6" rx="2" fill="#24180f"/>
+  <circle cx="530" cy="204" r="7" fill="#f4c542"/>
+  <circle cx="552" cy="198" r="7" fill="#f4c542"/>
+  <rect x="558" y="218" width="24" height="20" fill="#a86b38"/>
+  <path d="M558 228h24M570 218v10" stroke="#8d5a32" stroke-width="2"/>
+  <ellipse cx="470" cy="196" rx="12" ry="5" fill="#ffffff"/>
+</svg>

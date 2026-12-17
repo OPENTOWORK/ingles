@@ -2,12 +2,13 @@
 
 import { useEffect } from 'react';
 import { deferUntilIdle } from '@/lib/deferUntilIdle';
+import { isIosNativeAppClient } from '@/lib/iosNativeApp';
 
 const GA_SCRIPT_ATTR = 'data-google-analytics-gtag';
 
 export default function GoogleAnalytics({ enabled = false, measurementId = '' }) {
   useEffect(() => {
-    if (!enabled || !measurementId) return undefined;
+    if (!enabled || !measurementId || isIosNativeAppClient()) return undefined;
 
     return deferUntilIdle(() => {
       window.dataLayer = window.dataLayer || [];

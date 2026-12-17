@@ -22,3 +22,10 @@ CREATE UNIQUE INDEX IF NOT EXISTS levels_justificaciones_pregunta_item_uidx
 CREATE INDEX IF NOT EXISTS levels_justificaciones_pregunta_id_idx
   ON public.levels_justificaciones (pregunta_id)
   WHERE pregunta_id IS NOT NULL;
+
+ALTER TABLE public.levels_justificaciones
+  ADD COLUMN IF NOT EXISTS cache_key text;
+
+CREATE UNIQUE INDEX IF NOT EXISTS levels_justificaciones_cache_key_uidx
+  ON public.levels_justificaciones (cache_key)
+  WHERE cache_key IS NOT NULL;
