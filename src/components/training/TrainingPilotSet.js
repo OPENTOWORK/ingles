@@ -123,7 +123,6 @@ export default function TrainingPilotSet({ set, nextHref = null, nextRequiresAcc
                   lessonTitle={set.lessonTitle}
                   accent={accent.accent}
                   accentSoft={accent.soft}
-                  exerciseRef={exerciseRef}
                 />
               </span>
               <span className={styles.count}>{filled} of {total} answered</span>

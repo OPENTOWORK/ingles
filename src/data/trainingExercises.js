@@ -1,5 +1,6 @@
 import { TRAINING_PDF_BANK } from '@/data/trainingPdfBank';
 import { getPilotTrainingSet } from '@/data/trainingPilotSets';
+import { trainingStrategyBlocks } from '@/lib/trainingStrategies';
 
 const PILOT_LESSONS = {
   'pilot-nn-agent-suffixes': 'A.1.1.1.1',
@@ -12,7 +13,7 @@ function withTheory(exercise, lessonCode) {
     ...exercise,
     lessonCode,
     lessonTitle: lesson?.title || exercise.lessonTitle || exercise.title,
-    theory: TRAINING_PDF_BANK.strategies[lessonCode] || [],
+    theory: trainingStrategyBlocks(lessonCode),
   };
 }
 

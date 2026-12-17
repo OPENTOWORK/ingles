@@ -5,22 +5,7 @@ import { createPortal } from 'react-dom';
 import { Lightbulb } from 'lucide-react';
 import styles from './TrainingStrategies.module.css';
 
-function placeBeside(exercise) {
-  const rect = exercise?.getBoundingClientRect();
-  const room = rect ? rect.left : 0;
-  if (typeof window !== 'undefined' && window.innerWidth >= 1100 && room >= 348) {
-    return {
-      mode: 'dock',
-      top: 12,
-      left: 12,
-      width: Math.min(360, room - 24),
-      maxHeight: window.innerHeight - 24,
-    };
-  }
-  return { mode: 'overlay' };
-}
-
-function theoryBlocks(theory) {
+function visibleBlocks(theory) {
   const source = Array.isArray(theory) ? theory : [];
   return source.filter((block) => {
     if (!block) return false;
@@ -29,13 +14,69 @@ function theoryBlocks(theory) {
   });
 }
 
-export default function TrainingStrategies({ theory, lessonTitle, accent, accentSoft, exerciseRef }) {
+function entryCount(blocks) {
+  return blocks.reduce((sum, block) => sum + (block?.type === 'table' ? block.rows.length : 0), 0);
+}
+
+function StrategyTable({ block }) {
+  return (
+    <div className={styles.tableWrap}>
+      <table className={styles.table}>
+        <thead>
+          <tr>
+            {block.headers.map((header, index) => <th key={index} scope="col">{header}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {block.rows.map((row, rowIndex) => (
+            <tr key={rowIndex}>
+              {row.map((cell, cellIndex) => <td key={cellIndex}>{cell}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div className={styles.cards}>
+        {block.rows.map((row, rowIndex) => (
+          <article key={rowIndex} className={styles.card}>
+            {row.map((cell, cellIndex) => (
+              cell ? <p key={cellIndex} className={cellIndex === 0 ? styles.cardTerm : undefined}>{cell}</p> : null
+            ))}
+          </article>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function TheoryBlock({ block }) {
+  if (typeof block === 'string' || block.type === 'paragraph') {
+    return <p>{typeof block === 'string' ? block : block.text}</p>;
+  }
+  if (block.type === 'heading') return <h3 className={styles.subtitle}>{block.text}</h3>;
+  if (block.type === 'table') return <StrategyTable block={block} />;
+  if (block.type === 'list' && block.items) {
+    return (
+      <ul className={styles.rules}>
+        {block.items.map((item, itemIndex) => (
+          <li key={`${item.term}-${itemIndex}`}>
+            {item.term ? <strong>{item.term}</strong> : null}
+            {item.text ? <span>{item.term ? ` ${item.text}` : item.text}</span> : null}
+            {item.example ? <span className={styles.example}>{item.example}</span> : null}
+          </li>
+        ))}
+      </ul>
+    );
+  }
+  return null;
+}
+
+export default function TrainingStrategies({ theory, lessonTitle, accent, accentSoft }) {
   const [open, setOpen] = useState(false);
-  const [placement, setPlacement] = useState(null);
   const buttonRef = useRef(null);
   const panelRef = useRef(null);
   const titleId = useId();
-  const blocks = theoryBlocks(theory);
+  const blocks = visibleBlocks(theory);
+  const entries = entryCount(blocks);
 
   function close() {
     setOpen(false);
@@ -44,11 +85,6 @@ export default function TrainingStrategies({ theory, lessonTitle, accent, accent
 
   useEffect(() => {
     if (!open) return undefined;
-    function place() {
-      setPlacement(placeBeside(exerciseRef.current));
-    }
-    place();
-    window.addEventListener('resize', place);
     function onKey(event) {
       if (event.key !== 'Escape') return;
       event.preventDefault();
@@ -60,27 +96,17 @@ export default function TrainingStrategies({ theory, lessonTitle, accent, accent
     const focusPanel = window.requestAnimationFrame(() => panelRef.current?.focus());
     return () => {
       window.cancelAnimationFrame(focusPanel);
-      window.removeEventListener('resize', place);
       document.removeEventListener('keydown', onKey);
     };
-  }, [open, exerciseRef]);
+  }, [open]);
 
-  const panel = placement ? (
+  const panel = (
     <section
       ref={panelRef}
-      className={placement.mode === 'dock' ? `${styles.panel} ${styles.dock}` : styles.panel}
-      style={{
-        '--accent': accent,
-        '--accent-soft': accentSoft,
-        ...(placement.mode === 'dock' ? {
-          top: placement.top,
-          left: placement.left,
-          width: placement.width,
-          maxHeight: placement.maxHeight,
-        } : null),
-      }}
+      className={styles.panel}
+      style={{ '--accent': accent, '--accent-soft': accentSoft }}
       role="dialog"
-      aria-modal={placement.mode === 'overlay' ? 'true' : undefined}
+      aria-modal="true"
       aria-labelledby={titleId}
       tabIndex={-1}
     >
@@ -92,25 +118,13 @@ export default function TrainingStrategies({ theory, lessonTitle, accent, accent
       </header>
       <div className={styles.body}>
         {lessonTitle ? <p className={styles.lessonTitle}>{lessonTitle}</p> : null}
-        {blocks.length ? blocks.map((block, index) => {
-          if (typeof block === 'string') return <p key={index}>{block}</p>;
-          if (block.type === 'heading') return <h3 key={index} className={styles.subtitle}>{block.text}</h3>;
-          if (block.type === 'paragraph') return <p key={index}>{block.text}</p>;
-          return (
-            <ul key={index} className={styles.rules}>
-              {block.items.map((item, itemIndex) => (
-                <li key={`${item.term}-${itemIndex}`}>
-                  {item.term ? <strong>{item.term}</strong> : null}
-                  {item.text ? <span>{item.term ? ` ${item.text}` : item.text}</span> : null}
-                  {item.example ? <span className={styles.example}>{item.example}</span> : null}
-                </li>
-              ))}
-            </ul>
-          );
-        }) : <p>This lesson has no review text before the exercises.</p>}
+        {entries ? <p className={styles.count}>{entries} {entries === 1 ? 'entry' : 'entries'}</p> : null}
+        {blocks.length ? blocks.map((block, index) => <TheoryBlock key={index} block={block} />) : (
+          <p>This lesson has no review text before the exercises.</p>
+        )}
       </div>
     </section>
-  ) : null;
+  );
 
   return (
     <>
@@ -125,12 +139,10 @@ export default function TrainingStrategies({ theory, lessonTitle, accent, accent
         <Lightbulb size={16} strokeWidth={1.5} aria-hidden="true" />
         <span>Strategies</span>
       </button>
-      {open && placement && typeof document !== 'undefined' ? createPortal(
-        placement.mode === 'overlay' ? (
-          <div className={styles.overlay} onMouseDown={(event) => { if (event.target === event.currentTarget) close(); }}>
-            {panel}
-          </div>
-        ) : panel,
+      {open && typeof document !== 'undefined' ? createPortal(
+        <div className={styles.overlay} onMouseDown={(event) => { if (event.target === event.currentTarget) close(); }}>
+          {panel}
+        </div>,
         document.body,
       ) : null}
     </>

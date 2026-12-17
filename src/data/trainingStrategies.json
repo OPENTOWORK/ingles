@@ -1,0 +1,5248 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "title": "Training Exercises DRALO",
+    "url": "https://docs.google.com/document/d/1KQyPjDzN9SPEPXAzKRmBF2ytOWY_ifXbbTNZ2WFKl8o/edit?tab=t.0#heading=h.9qtjh2yif1c5",
+    "tabId": "t.0",
+    "revisionId": "AIABs5-9vtFS7aePdkhi6okkYMzq1IQ45SKhyTJ7AOzk95K17lY6bBckIv7_2B2ZuoI-a1HhUUNOUfO30LXuRdX8uoaQhINx1CrPNpQ-wa4"
+  },
+  "stats": {
+    "lessons": 63,
+    "nativeTables": 57,
+    "convertedTables": 10,
+    "totalRows": 594,
+    "proseBlocks": 295,
+    "removedPracticeHeadings": 36
+  },
+  "lessons": [
+    {
+      "sourceLessonId": "A.1.1.1.1",
+      "title": "Agent, Profession & Human Role Suffixes",
+      "sourceFormat": "arrowTriples",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Suffix",
+            "General meaning",
+            "Examples"
+          ],
+          "rows": [
+            [
+              "-er",
+              "person associated with a place or activity",
+              "villager"
+            ],
+            [
+              "-ist",
+              "profession, belief, specialist",
+              "artist, scientist, journalist"
+            ],
+            [
+              "-ian",
+              "academic field, nationality, profession",
+              "musician, historian, politician, mathematician"
+            ],
+            [
+              "-ess",
+              "female title or role",
+              "hostess, waitress"
+            ],
+            [
+              "-man/woman",
+              "occupational or service role",
+              "postman, spokesman, policewoman"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Irregular words: engineer, mountaineer, historian, politician, scientist"
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.1.1.1.2",
+      "title": "States, Relationships & Collectives",
+      "sourceFormat": "arrowTriples",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Suffix",
+            "General meaning",
+            "Examples"
+          ],
+          "rows": [
+            [
+              "-hood",
+              "state, condition, stage of life",
+              "childhood, adulthood, neighbourhood"
+            ],
+            [
+              "-ship",
+              "relationship, status, position, skill",
+              "friendship, leadership, partnership"
+            ],
+            [
+              "-dom",
+              "state, condition, domain",
+              "kingdom, freedom, boredom"
+            ],
+            [
+              "-age",
+              "process, result, collective concept",
+              "marriage, pilgrimage, package"
+            ],
+            [
+              "-ry",
+              "place, institution or state",
+              "bakery, brewery, slavery"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Irregular words: childhood, marriage, pilgrimage, bakery, brewery, slavery"
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.1.1.1.3",
+      "title": "Disciplines, Beliefs & Status",
+      "sourceFormat": "arrowTriples",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Suffix",
+            "General meaning",
+            "Examples"
+          ],
+          "rows": [
+            [
+              "-ology",
+              "field of study or science",
+              "biology, psychology, technology"
+            ],
+            [
+              "-ics",
+              "academic subject or field of knowledge",
+              "economics, mathematics, politics"
+            ],
+            [
+              "-ism",
+              "belief, ideology or system",
+              "heroism, patriotism, capitalism"
+            ],
+            [
+              "ex-",
+              "former position or status",
+              "ex-director, ex-president"
+            ],
+            [
+              "vice-",
+              "deputy or second-ranking position",
+              "vice-president, vice-chairman"
+            ],
+            [
+              "co-",
+              "shared or joint status",
+              "co-founder, co-author, co-owner"
+            ],
+            [
+              "sub-",
+              "lower rank or subordinate position",
+              "sub-editor, subcommittee"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Recognition families: psychology/psychologist, biology/biologist, economy/economics/economist, politics/politician, director/ex-director, president/vice-president, founder/co-founder, editor/sub-editor"
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.1.1.2.1",
+      "title": "Abstract Actions & Processes",
+      "sourceFormat": "arrowTriples",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Suffix",
+            "General meaning",
+            "Examples"
+          ],
+          "rows": [
+            [
+              "-tion / -sion / -ation",
+              "abstract actions, processes and results",
+              "information, communication, education, organisation, decision, discussion"
+            ],
+            [
+              "-ment",
+              "result, process or development of an action",
+              "achievement, development, improvement, environment"
+            ],
+            [
+              "-ance / -ence",
+              "state, quality or condition",
+              "performance, attendance, confidence, existence, difference"
+            ],
+            [
+              "-al",
+              "result or outcome of an action, often irregular and highly testable",
+              "arrival, refusal, approval, survival"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Must-memorise irregulars: decision, permission, expansion, existence, arrival, refusal, approval, survival."
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.1.1.2.2",
+      "title": "People, Activities & Results",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Suffix",
+            "General Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "-er",
+              "person who performs an action",
+              "teach → teacher"
+            ],
+            [
+              "-or",
+              "person who performs an action",
+              "act → actor"
+            ],
+            [
+              "-ee",
+              "person who receives an action",
+              "employ → employee"
+            ],
+            [
+              "-ing",
+              "activity, process, subject",
+              "train → training"
+            ],
+            [
+              "-ure",
+              "result, process, state",
+              "fail → failure"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.1.1.2.3",
+      "title": "Irregular & Unique Forms",
+      "sourceFormat": "groupedPairs",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "-th"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Base word",
+            "Noun"
+          ],
+          "rows": [
+            [
+              "grow",
+              "growth"
+            ],
+            [
+              "die",
+              "death"
+            ],
+            [
+              "warm",
+              "warmth"
+            ],
+            [
+              "wide",
+              "width"
+            ],
+            [
+              "long",
+              "length"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Vowel-change nouns"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Base word",
+            "Noun"
+          ],
+          "rows": [
+            [
+              "choose",
+              "choice"
+            ],
+            [
+              "lose",
+              "loss"
+            ],
+            [
+              "sell",
+              "sale"
+            ],
+            [
+              "prove",
+              "proof"
+            ],
+            [
+              "fly",
+              "flight"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Unique"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Base word",
+            "Noun"
+          ],
+          "rows": [
+            [
+              "live",
+              "life"
+            ],
+            [
+              "think",
+              "thought"
+            ],
+            [
+              "weigh",
+              "weight"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.1.1.3.1",
+      "title": "Abstract Nouns (A2N)",
+      "sourceFormat": "arrowTriples",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Suffix",
+            "General meaning",
+            "Examples"
+          ],
+          "rows": [
+            [
+              "-ness",
+              "general state or quality",
+              "happiness, kindness, awareness"
+            ],
+            [
+              "-ity / -ty",
+              "abstract concepts and formal qualities",
+              "ability, activity, reality, responsibility, flexibility"
+            ],
+            [
+              "-ence",
+              "state or condition, often after adjectives ending in -ent or -ant",
+              "confidence, difference, independence, patience"
+            ],
+            [
+              "-ance",
+              "state or condition, often after adjectives ending in -ant",
+              "importance, performance, appearance"
+            ],
+            [
+              "-cy",
+              "specialised abstract qualities",
+              "efficiency, accuracy, privacy, fluency"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Must-memorise irregulars: difference, confidence, independence, patience, efficiency, accuracy, privacy, fluency, relevance, importance."
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.1.1.3.2",
+      "title": "Irregular & Unique Forms",
+      "sourceFormat": "groupedPairs",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "There is a change in the steam:"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Base word",
+            "Noun"
+          ],
+          "rows": [
+            [
+              "proud",
+              "pride"
+            ],
+            [
+              "poor",
+              "poverty"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "The -th family:"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Base word",
+            "Noun"
+          ],
+          "rows": [
+            [
+              "strong",
+              "strength"
+            ],
+            [
+              "long",
+              "length"
+            ],
+            [
+              "deep",
+              "depth"
+            ],
+            [
+              "wide",
+              "width"
+            ],
+            [
+              "broad",
+              "breadth"
+            ],
+            [
+              "high",
+              "height"
+            ],
+            [
+              "young",
+              "youth"
+            ],
+            [
+              "true",
+              "truth"
+            ],
+            [
+              "warm",
+              "warmth"
+            ],
+            [
+              "grow",
+              "growth"
+            ],
+            [
+              "healthy",
+              "health"
+            ],
+            [
+              "wealthy",
+              "wealth"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.1.2.1",
+      "title": "Definite, Indefinite & Zero Article",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Word",
+            "General Case",
+            "Example"
+          ],
+          "rows": [
+            [
+              "a",
+              "Singular countable noun mentioned for the first time",
+              "I saw a film yesterday."
+            ],
+            [
+              "an",
+              "Singular countable noun beginning with a vowel sound",
+              "She is an engineer."
+            ],
+            [
+              "the",
+              "Specific noun known to speaker and listener",
+              "I enjoyed the film you recommended."
+            ],
+            [
+              "the",
+              "Unique things, musical instruments, a specific group: the rich, the elderly",
+              "The sun was shining.\nThey play the piano"
+            ],
+            [
+              "the",
+              "Rivers, seas, oceans, mountain ranges",
+              "The Nile river is the longest in the world"
+            ],
+            [
+              "the",
+              "Superlatives and ordinal numbers",
+              "It was the best result."
+            ],
+            [
+              "Ø (zero article)",
+              "General plural or uncountable noun",
+              "Books are useful."
+            ],
+            [
+              "Ø (zero article)",
+              "Most subjects, languages and sports",
+              "I study history and play tennis."
+            ],
+            [
+              "Ø",
+              "Meals, days and months (general use)",
+              "We had lunch on Monday."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.1.2.2",
+      "title": "Demonstratives, Possession & Substitution",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Word",
+            "General Case",
+            "Example"
+          ],
+          "rows": [
+            [
+              "this",
+              "Singular noun near the speaker / present situation",
+              "This book is interesting."
+            ],
+            [
+              "these",
+              "Plural noun near the speaker",
+              "These exercises are useful."
+            ],
+            [
+              "that",
+              "Singular noun distant from the speaker / previous reference",
+              "That idea sounds great."
+            ],
+            [
+              "those",
+              "Plural noun distant from the speaker",
+              "Those buildings are very old."
+            ],
+            [
+              "my / your / his / her / its / our / their",
+              "Possession before a noun",
+              "My teacher is very helpful."
+            ],
+            [
+              "mine / yours / his / hers / ours / theirs",
+              "Possession without repeating the noun",
+              "This book is mine."
+            ],
+            [
+              "one",
+              "Substitute for a singular countable noun",
+              "I'd like the blue one."
+            ],
+            [
+              "ones",
+              "Substitute for a plural countable noun",
+              "The red ones are cheaper."
+            ],
+            [
+              "one / ones",
+              "Avoid repetition of a noun",
+              "The first solution was better than the second one."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.1.2.3",
+      "title": "Pronouns, Indefinite Forms & Impersonal Structures",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Word",
+            "General Case",
+            "Example"
+          ],
+          "rows": [
+            [
+              "someone / somebody",
+              "Unspecified person",
+              "Someone left a message."
+            ],
+            [
+              "anyone / anybody",
+              "Any person; also common in questions and negatives",
+              "Does anyone know the answer?"
+            ],
+            [
+              "everyone / everybody",
+              "All people in a group",
+              "Everyone enjoyed the event."
+            ],
+            [
+              "no one / nobody",
+              "No person",
+              "Nobody was absent."
+            ],
+            [
+              "something",
+              "Unspecified thing",
+              "I need something to eat."
+            ],
+            [
+              "anything",
+              "Any thing; negatives and questions",
+              "I couldn't find anything."
+            ],
+            [
+              "everything",
+              "All things",
+              "Everything was organised well."
+            ],
+            [
+              "nothing",
+              "No thing",
+              "There was nothing interesting."
+            ],
+            [
+              "somewhere",
+              "Unspecified place",
+              "Let's go somewhere quiet."
+            ],
+            [
+              "anywhere",
+              "Any place; negatives and questions",
+              "I can't find it anywhere."
+            ],
+            [
+              "everywhere",
+              "All places",
+              "The advertisement was everywhere."
+            ],
+            [
+              "nowhere",
+              "No place",
+              "He had nowhere to sit."
+            ],
+            [
+              "one",
+              "Generic person (formal)",
+              "One should be careful."
+            ],
+            [
+              "you",
+              "Generic person (informal/general)",
+              "You never know."
+            ],
+            [
+              "it",
+              "Impersonal subject",
+              "It is important to revise."
+            ],
+            [
+              "there",
+              "Existential structure",
+              "There are many options."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.1.3.1",
+      "title": "N2A - Noun-to-Adjective Formations",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Word Formation",
+            "General Case",
+            "Example"
+          ],
+          "rows": [
+            [
+              "-ful",
+              "Full of / having the quality of",
+              "care → careful"
+            ],
+            [
+              "-less",
+              "Without",
+              "hope → hopeless"
+            ],
+            [
+              "-ous",
+              "Having a quality or characteristic",
+              "danger → dangerous"
+            ],
+            [
+              "-al",
+              "Related to",
+              "nature → natural"
+            ],
+            [
+              "-ic",
+              "Connected with",
+              "history → historic"
+            ],
+            [
+              "-ical",
+              "Related to / having characteristics of",
+              "economy → economical"
+            ],
+            [
+              "-y",
+              "Having the nature of",
+              "cloud → cloudy"
+            ],
+            [
+              "-ly",
+              "Having the appearance or qualities of",
+              "friend → friendly"
+            ],
+            [
+              "-ish",
+              "Somewhat / characteristic of",
+              "child → childish"
+            ],
+            [
+              "-ive",
+              "Having a tendency or quality",
+              "effect → effective"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.1.3.2",
+      "title": "V2A - Verb-to-Adjective Formations",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Word Formation",
+            "General Case",
+            "Example"
+          ],
+          "rows": [
+            [
+              "-ed",
+              "Describes how a person feels",
+              "interest → interested"
+            ],
+            [
+              "-ing",
+              "Describes the thing/person causing the feeling",
+              "interest → interesting"
+            ],
+            [
+              "-able",
+              "Can be done / worthy of",
+              "rely → reliable"
+            ],
+            [
+              "-ible",
+              "Can be done / capable of",
+              "access → accessible"
+            ],
+            [
+              "-ive",
+              "Tending to / having the quality of",
+              "attract → attractive"
+            ],
+            [
+              "-ent",
+              "Showing a quality or tendency",
+              "depend → dependent"
+            ],
+            [
+              "-ant",
+              "Performing an action or showing tendency",
+              "hesitate → hesitant"
+            ],
+            [
+              "-ory",
+              "Serving a function / having a purpose",
+              "satisfy → satisfactory"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.1.3.3",
+      "title": "A2A: Adjective-to-Adverb Formations",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cambridge B2 First – Grammar & Use of English"
+        },
+        {
+          "type": "heading",
+          "text": "1. Grammar pattern recognition"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "adjective + -ly",
+              "Forms an adverb of manner",
+              "careful → carefully"
+            ],
+            [
+              "adjective ending in -y → -ily",
+              "Changes the final y to i",
+              "easy → easily"
+            ],
+            [
+              "adjective ending in -le → -ly",
+              "Replaces final e with y",
+              "probable → probably"
+            ],
+            [
+              "adjective ending in -ic → -ically",
+              "Forms an adverb",
+              "automatic → automatically"
+            ],
+            [
+              "adjective ending in -ue → -uly",
+              "Forms an adverb",
+              "true → truly"
+            ],
+            [
+              "adjective + -ly",
+              "Describes how an action is performed",
+              "She spoke quietly."
+            ],
+            [
+              "adverb of degree",
+              "Modifies an adjective or another adverb",
+              "extremely useful; remarkably well"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "2. Important note"
+        },
+        {
+          "type": "paragraph",
+          "text": "Not every word ending in -ly is an adverb. For example, friendly and lovely are adjectives."
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.1.3.4",
+      "title": "Irregular Transformations & Dual Forms",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cambridge B2 First – Grammar & Use of English"
+        },
+        {
+          "type": "heading",
+          "text": "1. Grammar pattern recognition"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "good → well",
+              "Irregular adverb",
+              "She sings well."
+            ],
+            [
+              "fast → fast",
+              "Same adjective and adverb form",
+              "He drives fast."
+            ],
+            [
+              "hard → hard",
+              "Means with effort",
+              "She works hard."
+            ],
+            [
+              "hardly",
+              "Means almost not",
+              "I hardly know him."
+            ],
+            [
+              "late → late",
+              "Means not on time / after the expected time",
+              "He arrived late."
+            ],
+            [
+              "lately",
+              "Means recently",
+              "I haven't seen her lately."
+            ],
+            [
+              "near → near",
+              "Means close to",
+              "Come near me."
+            ],
+            [
+              "nearly",
+              "Means almost",
+              "I've nearly finished."
+            ],
+            [
+              "high → high",
+              "Refers to physical height or position",
+              "The bird flew high."
+            ],
+            [
+              "highly",
+              "Means very / to a great degree",
+              "She is highly respected."
+            ],
+            [
+              "deep → deep",
+              "Refers to physical depth or distance",
+              "The submarine sank deep."
+            ],
+            [
+              "deeply",
+              "Refers to emotional intensity or degree",
+              "He was deeply affected."
+            ],
+            [
+              "wide → wide",
+              "Refers to physical distance or opening",
+              "Open your eyes wide."
+            ],
+            [
+              "widely",
+              "Means by many people or in many places",
+              "The book is widely available."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "2. Important note"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pay particular attention to pairs with different meanings: hard / hardly, late / lately, and near / nearly. They are common sources of errors."
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.1.4.1",
+      "title": "Basic Quantifiers & Quantity Expressions",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cambridge B2 First – Grammar & Use of English"
+        },
+        {
+          "type": "heading",
+          "text": "1. Grammar pattern recognition"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "many + plural countable noun",
+              "Refers to a large number",
+              "There aren't many students here."
+            ],
+            [
+              "much + uncountable noun",
+              "Refers to a large amount",
+              "We don't have much time."
+            ],
+            [
+              "a lot of / lots of + both",
+              "Refers to a large quantity or number",
+              "She has a lot of friends and a lot of work."
+            ],
+            [
+              "some + both",
+              "Used mainly in affirmative sentences and offers or requests",
+              "I bought some apples."
+            ],
+            [
+              "any + both",
+              "Common in negatives and questions",
+              "We haven't got any milk."
+            ],
+            [
+              "no + noun",
+              "Expresses absence",
+              "There is no evidence."
+            ],
+            [
+              "none (of) + noun phrase",
+              "Replaces a noun phrase",
+              "None of the answers was correct."
+            ],
+            [
+              "few + plural countable noun",
+              "Almost none; negative meaning",
+              "Few people understood the problem."
+            ],
+            [
+              "a few + plural countable noun",
+              "A small but sufficient number",
+              "I have a few questions."
+            ],
+            [
+              "little + uncountable noun",
+              "Almost none; negative meaning",
+              "We have little information."
+            ],
+            [
+              "a little + uncountable noun",
+              "A small but sufficient amount",
+              "There is a little milk left."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "2. Important note"
+        },
+        {
+          "type": "paragraph",
+          "text": "Few / little suggest that something is insufficient; a few / a little suggest that there is at least some."
+        },
+        {
+          "type": "paragraph",
+          "text": "None can stand alone; no must be followed by a noun."
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.1.4.2",
+      "title": "Advanced Quantifiers & Expressions of Degree",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cambridge B2 First – Grammar & Use of English"
+        },
+        {
+          "type": "heading",
+          "text": "1. Grammar pattern recognition"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "plenty of + countable / uncountable noun",
+              "More than enough",
+              "We have plenty of time."
+            ],
+            [
+              "a large number of + plural countable noun",
+              "A high number",
+              "A large number of people attended."
+            ],
+            [
+              "a great deal of + uncountable noun",
+              "A large amount",
+              "She has a great deal of experience."
+            ],
+            [
+              "a large amount of + uncountable noun",
+              "A considerable quantity",
+              "The project requires a large amount of money."
+            ],
+            [
+              "all / most / some / none of + determiner + noun",
+              "Refers to a proportion of a group",
+              "Most of the students passed."
+            ],
+            [
+              "enough + noun",
+              "The required quantity",
+              "We have enough chairs."
+            ],
+            [
+              "adjective / adverb + enough",
+              "The required degree",
+              "She isn't old enough to drive."
+            ],
+            [
+              "too much / too many + noun",
+              "More than necessary or desirable",
+              "There are too many people here."
+            ],
+            [
+              "too + adjective / adverb",
+              "Excessive degree",
+              "The room is too small."
+            ],
+            [
+              "too little / too few + noun",
+              "Less than necessary",
+              "We have too little information."
+            ],
+            [
+              "so + adjective / adverb + that",
+              "Expresses a result",
+              "It was so cold that we stayed inside."
+            ],
+            [
+              "such + (a/an) + adjective + noun + that",
+              "Expresses a result",
+              "It was such a difficult exam that many students failed."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "2. Important note"
+        },
+        {
+          "type": "paragraph",
+          "text": "Enough comes before a noun but after an adjective or adverb: enough money, good enough."
+        },
+        {
+          "type": "paragraph",
+          "text": "So modifies adjectives and adverbs; such modifies noun phrases."
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.1.4.3",
+      "title": "Comparative, Superlative & Equality Structures",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cambridge B2 First – Grammar & Use of English"
+        },
+        {
+          "type": "heading",
+          "text": "1. Grammar pattern recognition"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "adjective + -er + than",
+              "Compares two things using short adjectives",
+              "This car is faster than mine."
+            ],
+            [
+              "more + adjective + than",
+              "Compares using longer adjectives",
+              "This exercise is more difficult than the last one."
+            ],
+            [
+              "less + adjective + than",
+              "Expresses a lower degree",
+              "The film was less interesting than the book."
+            ],
+            [
+              "the + adjective + -est",
+              "Forms the superlative of short adjectives",
+              "It was the cheapest option."
+            ],
+            [
+              "the most / the least + adjective",
+              "Forms superlatives with longer adjectives",
+              "It was the most expensive restaurant."
+            ],
+            [
+              "as + adjective / adverb + as",
+              "Expresses equality",
+              "She is as tall as her brother."
+            ],
+            [
+              "not as / so + adjective + as",
+              "Expresses inequality",
+              "This test isn't as difficult as the previous one."
+            ],
+            [
+              "the same as",
+              "Expresses equality or identity",
+              "My result was the same as yours."
+            ],
+            [
+              "much / far / a lot + comparative",
+              "Emphasises a difference",
+              "This book is much better."
+            ],
+            [
+              "slightly / a little + comparative",
+              "Indicates a small difference",
+              "The new model is slightly cheaper."
+            ],
+            [
+              "the + comparative ..., the + comparative ...",
+              "Shows that one change causes another",
+              "The harder you work, the better you perform."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "2. Important note"
+        },
+        {
+          "type": "paragraph",
+          "text": "Use than after comparatives and the before superlatives."
+        },
+        {
+          "type": "paragraph",
+          "text": "Avoid double comparatives: more easier is incorrect; use easier."
+        },
+        {
+          "type": "paragraph",
+          "text": "Much, far and slightly can modify comparatives, but very normally cannot: much better, not very better."
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.1.4.4",
+      "title": "Advanced Comparison & Correlative Structures",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cambridge B2 First – Grammar & Use of English"
+        },
+        {
+          "type": "heading",
+          "text": "1. Grammar pattern recognition"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "the + comparative ..., the + comparative ...",
+              "Shows that two changes are connected",
+              "The more you practise, the better you become."
+            ],
+            [
+              "comparative + and + comparative",
+              "Describes a continuous increase or decrease",
+              "The weather is getting colder and colder."
+            ],
+            [
+              "more and more + adjective",
+              "Describes a growing degree",
+              "The situation is becoming more and more difficult."
+            ],
+            [
+              "less and less + adjective / noun",
+              "Describes a decreasing degree or quantity",
+              "He has less and less time."
+            ],
+            [
+              "twice / three times as + adjective + as",
+              "Expresses a multiple comparison",
+              "This room is twice as large as mine."
+            ],
+            [
+              "half as + adjective + as",
+              "Expresses half the degree",
+              "This bag is half as heavy as that one."
+            ],
+            [
+              "the same as",
+              "Expresses equality or identity",
+              "My answer is the same as yours."
+            ],
+            [
+              "different from",
+              "Expresses a difference",
+              "This version is different from the original."
+            ],
+            [
+              "similar to",
+              "Expresses similarity",
+              "Her ideas are similar to mine."
+            ],
+            [
+              "as much / many ... as",
+              "Compares quantities",
+              "He earns as much money as his brother."
+            ],
+            [
+              "more / fewer / less ... than",
+              "Compares quantities",
+              "We have fewer opportunities than before."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "2. Important note"
+        },
+        {
+          "type": "paragraph",
+          "text": "Use as much as with uncountable nouns and as many as with plural countable nouns."
+        },
+        {
+          "type": "paragraph",
+          "text": "Use twice as ... as, not twice more ... than, in standard comparison structures."
+        },
+        {
+          "type": "paragraph",
+          "text": "Remember: different from and similar to."
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.1.5.1",
+      "title": "Direct, Indirect & Subject/Object Questions",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cambridge B2 First – Grammar & Use of English"
+        },
+        {
+          "type": "heading",
+          "text": "1. Grammar pattern recognition"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "Wh-word + auxiliary + subject + verb?",
+              "Direct questions about information",
+              "Where do you live?"
+            ],
+            [
+              "Wh-word + verb + complement?",
+              "Questions where the Wh-word is the subject",
+              "Who called you?"
+            ],
+            [
+              "Wh-word + auxiliary + subject + verb?",
+              "Questions about the object",
+              "Who did you invite?"
+            ],
+            [
+              "Wh-word + preposition + auxiliary + subject + verb?",
+              "Questions about people or things involving prepositions",
+              "Who are you talking to?"
+            ],
+            [
+              "Preposition + Whom / Which + auxiliary + subject + verb?",
+              "More formal question structure",
+              "To whom did you speak?"
+            ],
+            [
+              "Wh-word + subject + verb",
+              "Indirect questions with statement word order",
+              "Could you tell me where the station is?"
+            ],
+            [
+              "Do you know / Could you tell me + if / whether + subject + verb",
+              "Indirect yes/no questions",
+              "Do you know if she is coming?"
+            ],
+            [
+              "How + adjective / adverb",
+              "Asks about degree, measurement or manner",
+              "How long have you lived here?"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "2. Important note"
+        },
+        {
+          "type": "paragraph",
+          "text": "In indirect questions, do not use question word order: say Could you tell me where he lives?, not where does he live?"
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.1.5.2",
+      "title": "Defining & Non-Defining Relative Clauses",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cambridge B2 First – Grammar & Use of English"
+        },
+        {
+          "type": "heading",
+          "text": "1. Grammar pattern recognition"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "noun + who + verb",
+              "Identifies a person",
+              "The woman who lives next door is a doctor."
+            ],
+            [
+              "noun + which + verb",
+              "Identifies a thing or animal",
+              "The book which won the prize is excellent."
+            ],
+            [
+              "noun + that + verb",
+              "Identifies people or things in defining clauses",
+              "The film that we watched was fascinating."
+            ],
+            [
+              "noun + whose + noun",
+              "Expresses possession",
+              "The man whose car was stolen called the police."
+            ],
+            [
+              "noun + where + subject + verb",
+              "Refers to a place",
+              "This is the village where I grew up."
+            ],
+            [
+              "noun + when + subject + verb",
+              "Refers to a time",
+              "I remember the day when we met."
+            ],
+            [
+              "defining relative clause",
+              "Gives essential information; no commas",
+              "The students who passed received certificates."
+            ],
+            [
+              "non-defining relative clause",
+              "Adds extra information; commas are necessary",
+              "My brother, who lives in London, is visiting."
+            ],
+            [
+              ", which + verb",
+              "Refers to the whole preceding clause",
+              "He missed the train, which annoyed him."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "2. Important note"
+        },
+        {
+          "type": "paragraph",
+          "text": "Do not use that in non-defining relative clauses."
+        },
+        {
+          "type": "paragraph",
+          "text": "In defining clauses, the relative pronoun can be omitted when it is the object: The book (that) I bought."
+        },
+        {
+          "type": "paragraph",
+          "text": "It cannot be omitted when it is the subject: The woman who called me."
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.1.5.3",
+      "title": "Prepositions with Relatives & Nominal Relatives",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cambridge B2 First – Grammar & Use of English"
+        },
+        {
+          "type": "heading",
+          "text": "1. Grammar pattern recognition"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "noun + who / which / that + preposition at the end",
+              "Informal relative structure",
+              "The colleague who I worked with was very helpful."
+            ],
+            [
+              "noun + preposition + whom / which",
+              "Formal relative structure",
+              "The colleague with whom I worked was very helpful."
+            ],
+            [
+              "noun + to whom / with whom / for which",
+              "Formal prepositional relative clause",
+              "The person to whom I spoke was very polite."
+            ],
+            [
+              "what + subject + verb",
+              "Means the thing(s) that",
+              "I understood what you meant."
+            ],
+            [
+              "whatever + subject + verb",
+              "Means anything that / no matter what",
+              "You can choose whatever you like."
+            ],
+            [
+              "whoever + verb",
+              "Means the person who / anyone who",
+              "Whoever finishes first can leave."
+            ],
+            [
+              "whichever + noun / subject + verb",
+              "Means any one of a limited group",
+              "Choose whichever option suits you."
+            ],
+            [
+              "wherever + subject + verb",
+              "Means in any place that",
+              "You can sit wherever you want."
+            ],
+            [
+              "whenever + subject + verb",
+              "Means at any time that",
+              "Call me whenever you need help."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "2. Important note"
+        },
+        {
+          "type": "paragraph",
+          "text": "After a preposition in a formal relative clause, use whom for people and which for things. Do not use that directly after a preposition."
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.1.5.4",
+      "title": "B2 Emphasis: Introductory Cleft Sentences",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cambridge B2 First – Grammar & Use of English"
+        },
+        {
+          "type": "heading",
+          "text": "1. Grammar pattern recognition"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "It + be + emphasised element + who / that + clause",
+              "Emphasises a person or thing",
+              "It was Sarah who solved the problem."
+            ],
+            [
+              "It + be + time expression + when + clause",
+              "Emphasises when something happened",
+              "It was yesterday when I received the news."
+            ],
+            [
+              "It + be + place + where + clause",
+              "Emphasises where something happened",
+              "It was in London where they first met."
+            ],
+            [
+              "What + clause + be + emphasised element",
+              "Emphasises the thing or action that matters",
+              "What I need is a holiday."
+            ],
+            [
+              "What + subject + verb + be + noun phrase",
+              "Highlights a particular result or fact",
+              "What surprised me was his reaction."
+            ],
+            [
+              "All + subject + verb + be + noun / infinitive",
+              "Emphasises the only thing needed or wanted",
+              "All I want is some peace and quiet."
+            ],
+            [
+              "The reason why + clause + be + that-clause",
+              "Introduces an explanation",
+              "The reason why I left was that I felt ill."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "2. Important note"
+        },
+        {
+          "type": "paragraph",
+          "text": "In It-cleft structures, the verb be agrees with the emphasised element: It was my friends who helped me. In What-cleft structures, the verb is usually singular: What I need is more time."
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.1.6.1",
+      "title": "Indefinite Compounds",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cambridge B2 First – Grammar & Use of English"
+        },
+        {
+          "type": "heading",
+          "text": "1. Grammar pattern recognition"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "some + -one / -body",
+              "Refers to an unspecified person, usually in affirmative sentences",
+              "Someone is waiting outside."
+            ],
+            [
+              "any + -one / -body",
+              "Refers to an unspecified person, often in questions and negatives",
+              "I haven't told anyone."
+            ],
+            [
+              "no + -one / -body",
+              "Expresses absence of people",
+              "Nobody knew the answer."
+            ],
+            [
+              "every + -one / -body",
+              "Refers to all people individually",
+              "Everyone enjoyed the concert."
+            ],
+            [
+              "some / any / no / every + -thing",
+              "Refers to unspecified things",
+              "Is there anything I can do?"
+            ],
+            [
+              "some / any / no / every + -where",
+              "Refers to places",
+              "We couldn't find it anywhere."
+            ],
+            [
+              "compound + singular verb",
+              "Indefinite compounds are generally grammatically singular",
+              "Everybody is ready."
+            ],
+            [
+              "compound + else",
+              "Refers to another person or thing",
+              "Would you like something else?"
+            ],
+            [
+              "possessive + compound + else",
+              "Expresses possession",
+              "It must be somebody else's bag."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "2. Important note"
+        },
+        {
+          "type": "paragraph",
+          "text": "Some- is common in offers and requests: Would you like something to drink?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Any- is common in negatives and questions, but also means it doesn't matter which: Anyone can join."
+        },
+        {
+          "type": "paragraph",
+          "text": "Avoid double negatives: say Nobody came, not Nobody didn't come."
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.1.6.2",
+      "title": "Distributives & Pairs",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cambridge B2 First – Grammar & Use of English"
+        },
+        {
+          "type": "heading",
+          "text": "1. Grammar pattern recognition"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "each + singular noun + singular verb",
+              "Considers members individually",
+              "Each student has a textbook."
+            ],
+            [
+              "every + singular noun + singular verb",
+              "Refers to all members of a group",
+              "Every employee is responsible."
+            ],
+            [
+              "each of + determiner / pronoun + plural noun",
+              "Refers to individuals within a group",
+              "Each of the students has a locker."
+            ],
+            [
+              "every one of + determiner / pronoun + plural noun",
+              "Refers to all members individually",
+              "Every one of them is invited."
+            ],
+            [
+              "either + singular noun",
+              "One of two possibilities",
+              "You can take either route."
+            ],
+            [
+              "neither + singular noun",
+              "Not one or the other",
+              "Neither answer is correct."
+            ],
+            [
+              "either of / neither of + plural noun or pronoun",
+              "Refers to one or neither of two people or things",
+              "Neither of us is available."
+            ],
+            [
+              "both + plural noun",
+              "Refers to two people or things together",
+              "Both candidates are qualified."
+            ],
+            [
+              "both ... and ...",
+              "Connects two elements",
+              "She speaks both French and German."
+            ],
+            [
+              "neither ... nor ...",
+              "Connects two negative alternatives",
+              "Neither John nor Peter is here."
+            ],
+            [
+              "either ... or ...",
+              "Presents two alternatives",
+              "You can either stay or leave."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "2. Important note"
+        },
+        {
+          "type": "paragraph",
+          "text": "Each / every take a singular noun and normally a singular verb."
+        },
+        {
+          "type": "paragraph",
+          "text": "Both takes a plural verb."
+        },
+        {
+          "type": "paragraph",
+          "text": "With either ... or and neither ... nor, the verb generally agrees with the subject closest to it."
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.1.6.3",
+      "title": "Word Formation: Negative Prefixes & Reversal Suffixes",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cambridge B2 First – Grammar & Use of English"
+        },
+        {
+          "type": "heading",
+          "text": "1. Grammar pattern recognition"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "un- + adjective",
+              "Expresses the opposite or absence of a quality",
+              "happy → unhappy"
+            ],
+            [
+              "in- + adjective",
+              "Forms a negative adjective",
+              "accurate → inaccurate"
+            ],
+            [
+              "im- + adjective beginning with m / p",
+              "Forms a negative adjective",
+              "possible → impossible"
+            ],
+            [
+              "il- + adjective beginning with l",
+              "Forms a negative adjective",
+              "legal → illegal"
+            ],
+            [
+              "ir- + adjective beginning with r",
+              "Forms a negative adjective",
+              "responsible → irresponsible"
+            ],
+            [
+              "dis- + adjective / verb",
+              "Expresses opposition or negation",
+              "honest → dishonest; agree → disagree"
+            ],
+            [
+              "non- + noun / adjective",
+              "Indicates absence or lack of something",
+              "smoker → non-smoker"
+            ],
+            [
+              "mis- + verb / noun",
+              "Expresses an incorrect or mistaken action",
+              "understand → misunderstand"
+            ],
+            [
+              "de- + verb",
+              "Indicates reversal, removal or reduction",
+              "activate → deactivate"
+            ],
+            [
+              "un- + verb",
+              "Indicates reversal of an action",
+              "lock → unlock"
+            ],
+            [
+              "dis- + verb",
+              "Indicates reversal or removal",
+              "connect → disconnect"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "2. Important note"
+        },
+        {
+          "type": "paragraph",
+          "text": "Negative prefixes are not always interchangeable. Learn the correct form with each word: for example, impossible, illegal, irregular and dishonest."
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.1.6.4",
+      "title": "Negative Sentence Turnarounds & Introductory Inversion",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cambridge B2 First – Grammar & Use of English"
+        },
+        {
+          "type": "heading",
+          "text": "1. Grammar pattern recognition"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "not ... until",
+              "Emphasises that something happens only after a particular time or event",
+              "I didn't realise the truth until later."
+            ],
+            [
+              "not only ... but also",
+              "Emphasises two related facts",
+              "She is not only intelligent but also hardworking."
+            ],
+            [
+              "neither ... nor",
+              "Connects two negative alternatives",
+              "Neither John nor Peter attended."
+            ],
+            [
+              "hardly / scarcely + auxiliary + subject + when",
+              "Expresses that one event happened immediately before another",
+              "Hardly had I arrived when it started raining."
+            ],
+            [
+              "no sooner + auxiliary + subject + than",
+              "Expresses two events happening in quick succession",
+              "No sooner had she left than the phone rang."
+            ],
+            [
+              "never + auxiliary + subject + verb",
+              "Emphasises that something has never happened",
+              "Never have I seen such a beautiful place."
+            ],
+            [
+              "rarely / seldom + auxiliary + subject + verb",
+              "Emphasises how unusual something is",
+              "Rarely do we get this opportunity."
+            ],
+            [
+              "little + auxiliary + subject + verb",
+              "Emphasises that someone did not know or realise something",
+              "Little did he know what would happen next."
+            ],
+            [
+              "not until + time / clause + auxiliary + subject + verb",
+              "Inversion in the main clause after a fronted negative expression",
+              "Not until midnight did they arrive."
+            ],
+            [
+              "under no circumstances + auxiliary + subject + verb",
+              "Expresses a strong prohibition",
+              "Under no circumstances should you open that door."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "2. Important note"
+        },
+        {
+          "type": "paragraph",
+          "text": "When a negative or restrictive expression begins a sentence, inversion is usually required: place the auxiliary before the subject. If there is no auxiliary, use do / does / did."
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.2.1.1",
+      "title": "Action vs. Stative Verbs & Aspectual Shifts",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "1. Grammar pattern recognition"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "Action verb + present simple",
+              "Describes habits, routines and repeated actions",
+              "She works in a bank."
+            ],
+            [
+              "Action verb + present continuous",
+              "Describes actions happening now or around the present",
+              "She is working from home this week."
+            ],
+            [
+              "Stative verb + present simple",
+              "Describes states, feelings, opinions, possession or perception",
+              "I believe you."
+            ],
+            [
+              "Stative verb + present continuous",
+              "Some stative verbs can become dynamic when their meaning changes",
+              "I am considering your proposal."
+            ],
+            [
+              "Stative verb with dynamic meaning",
+              "Describes a temporary action or behaviour",
+              "He is being unusually quiet."
+            ],
+            [
+              "Action verb with stative meaning",
+              "Describes a state rather than an activity",
+              "This soup tastes delicious."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "2. Special cases and common pitfalls"
+        },
+        {
+          "type": "paragraph",
+          "text": "Some verbs can be either stative or dynamic, depending on their meaning."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Verb",
+            "Stative meaning",
+            "Dynamic meaning"
+          ],
+          "rows": [
+            [
+              "think",
+              "opinion: I think it's useful.",
+              "mental activity: I'm thinking about it."
+            ],
+            [
+              "have",
+              "possession: She has a car.",
+              "activity: She's having lunch."
+            ],
+            [
+              "see",
+              "understand: I see your point.",
+              "meet: I'm seeing my tutor."
+            ],
+            [
+              "taste",
+              "have a particular flavour: It tastes sweet.",
+              "test the flavour: He's tasting the sauce."
+            ],
+            [
+              "be",
+              "permanent characteristic: He is rude.",
+              "temporary behaviour: He's being rude."
+            ],
+            [
+              "feel",
+              "opinion/state: I feel this is wrong.",
+              "physical sensation: I'm feeling the fabric."
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Remember: verbs such as know, believe, belong, own, understand and prefer are not normally used in continuous forms when they express states."
+        },
+        {
+          "type": "paragraph",
+          "text": "Practice activities"
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.2.1.2",
+      "title": "Verb Patterns: Verbs with Infinitive",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "Verb + to-infinitive",
+              "Expresses intentions, decisions, plans or willingness",
+              "She decided to leave early."
+            ],
+            [
+              "Verb + object + to-infinitive",
+              "Shows that someone wants, advises or expects another person to do something",
+              "He encouraged me to apply."
+            ],
+            [
+              "Verb + bare infinitive",
+              "Follows certain verbs, especially make and let",
+              "They made us wait."
+            ],
+            [
+              "Verb + to-infinitive in the passive",
+              "The passive form of certain object structures requires to",
+              "We were made to wait."
+            ],
+            [
+              "Verb + negative infinitive",
+              "Expresses an instruction or decision not to do something",
+              "She promised not to tell anyone."
+            ],
+            [
+              "Verb + object + bare infinitive",
+              "Common with make, let and sometimes help",
+              "My parents let me go."
+            ],
+            [
+              "Adjective + to-infinitive",
+              "Describes ability, willingness, difficulty or reaction",
+              "I'm happy to help."
+            ],
+            [
+              "Noun + to-infinitive",
+              "Expresses purpose, possibility or intention",
+              "I have a lot of work to do."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Special cases and common pitfalls"
+        },
+        {
+          "type": "paragraph",
+          "text": "Some verbs are normally followed by a to-infinitive, including agree, afford, appear, arrange, decide, expect, hope, learn, manage, offer, plan, pretend, promise, refuse, seem and want. When a verb is followed by an object, common examples include advise, allow, encourage, expect, invite, persuade, remind, teach, tell, want and warn."
+        },
+        {
+          "type": "paragraph",
+          "text": "Make and let are followed by an object + bare infinitive: She made me apologise; They let us leave. In the passive, make takes to: I was made to apologise."
+        },
+        {
+          "type": "paragraph",
+          "text": "Help can be followed by either a bare infinitive or a to-infinitive: She helped me (to) understand."
+        },
+        {
+          "type": "paragraph",
+          "text": "Use not to + infinitive for negative forms: He promised not to be late."
+        },
+        {
+          "type": "paragraph",
+          "text": "Do not confuse suggest and recommend with verbs that take a to-infinitive. They are normally followed by a gerund or a that-clause, not to do."
+        },
+        {
+          "type": "paragraph",
+          "text": "Practice activities"
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.2.1.3",
+      "title": "Verb Patterns: Verbs with Gerund & Object Structures",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "Verb + gerund (-ing)",
+              "Follows verbs expressing preferences, avoidance, opinions or completed actions",
+              "She enjoys reading novels."
+            ],
+            [
+              "Verb + object + preposition + gerund",
+              "Describes actions involving another person",
+              "They accused him of cheating."
+            ],
+            [
+              "Verb + preposition + gerund",
+              "Follows verbs that require a specific preposition",
+              "He succeeded in passing the exam."
+            ],
+            [
+              "Adjective + preposition + gerund",
+              "Describes feelings, abilities or attitudes towards an activity",
+              "She's interested in learning French."
+            ],
+            [
+              "Preposition + gerund",
+              "Uses the gerund after any preposition",
+              "I'm tired of waiting."
+            ],
+            [
+              "Fixed expression + gerund",
+              "Forms common expressions with an -ing verb",
+              "I can't help laughing."
+            ],
+            [
+              "Object + possessive/object pronoun + gerund",
+              "Identifies who performs the action",
+              "I dislike his interrupting me."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Special cases and common pitfalls"
+        },
+        {
+          "type": "paragraph",
+          "text": "Common verbs followed by a gerund include admit, avoid, consider, deny, enjoy, finish, imagine, mind, miss, postpone, practise, recommend, risk and suggest."
+        },
+        {
+          "type": "paragraph",
+          "text": "After a preposition, use a gerund: interested in doing, succeed in doing, apologise for doing. This also applies when to is a preposition: look forward to seeing you."
+        },
+        {
+          "type": "paragraph",
+          "text": "Some verbs require an object and a preposition before the gerund: accuse someone of doing something, prevent someone from doing something, thank someone for doing something."
+        },
+        {
+          "type": "paragraph",
+          "text": "Use suggest doing or suggest that someone do something, not suggest to do."
+        },
+        {
+          "type": "paragraph",
+          "text": "A possessive form before a gerund (his arriving late) is more formal; an object pronoun (him arriving late) is common in everyday English."
+        },
+        {
+          "type": "paragraph",
+          "text": "Practice activities"
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.2.1.4",
+      "title": "Dual-Pattern Verbs with Meaning Changes",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Some verbs can be followed by either a gerund or a to-infinitive, but the meaning changes depending on the structure."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "remember + gerund",
+              "Recall something that happened in the past",
+              "I remember meeting her at university."
+            ],
+            [
+              "remember + to-infinitive",
+              "Remember that something needs to be done",
+              "Remember to lock the door."
+            ],
+            [
+              "forget + gerund",
+              "Fail to remember a past experience",
+              "I'll never forget visiting Rome."
+            ],
+            [
+              "forget + to-infinitive",
+              "Fail to do something that should be done",
+              "I forgot to call him."
+            ],
+            [
+              "regret + gerund",
+              "Feel sorry about something already done",
+              "I regret telling her the truth."
+            ],
+            [
+              "regret + to-infinitive",
+              "Formally announce or report something unpleasant",
+              "We regret to inform you that your application was unsuccessful."
+            ],
+            [
+              "stop + gerund",
+              "End an activity or habit",
+              "He stopped smoking last year."
+            ],
+            [
+              "stop + to-infinitive",
+              "Interrupt an activity in order to do something else",
+              "He stopped to answer the phone."
+            ],
+            [
+              "try + gerund",
+              "Experiment with a method or solution",
+              "Try adding some salt."
+            ],
+            [
+              "try + to-infinitive",
+              "Make an effort to achieve something",
+              "I tried to open the window."
+            ],
+            [
+              "mean + gerund",
+              "Involve or result in something",
+              "This job means travelling frequently."
+            ],
+            [
+              "mean + to-infinitive",
+              "Intend to do something",
+              "I meant to tell you yesterday."
+            ],
+            [
+              "go on + gerund",
+              "Continue doing the same activity",
+              "She went on talking for hours."
+            ],
+            [
+              "go on + to-infinitive",
+              "Move on to a different activity",
+              "He went on to become a successful writer."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Special cases and common pitfalls"
+        },
+        {
+          "type": "paragraph",
+          "text": "Remember / forget: The gerund looks backwards to an experience; the infinitive looks forwards to a task."
+        },
+        {
+          "type": "paragraph",
+          "text": "Stop: Stop doing means end an activity, whereas stop to do means pause another activity for a purpose."
+        },
+        {
+          "type": "paragraph",
+          "text": "Try: Try doing suggests testing a possible solution; try to do emphasises the effort involved."
+        },
+        {
+          "type": "paragraph",
+          "text": "Regret: Regret doing refers to something already done; regret to say/inform/announce is common in formal communication."
+        },
+        {
+          "type": "paragraph",
+          "text": "Go on: The gerund indicates continuation; the infinitive introduces the next stage or a different activity."
+        },
+        {
+          "type": "paragraph",
+          "text": "Practice activities"
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.2.2.1",
+      "title": "Core Auxiliaries in Sentence Structure",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "Be + -ing form",
+              "Forms continuous tenses",
+              "She is studying for her exam."
+            ],
+            [
+              "Be + past participle",
+              "Forms passive constructions",
+              "The documents were sent yesterday."
+            ],
+            [
+              "Have + past participle",
+              "Forms perfect tenses",
+              "They have finished their work."
+            ],
+            [
+              "Do / does / did + infinitive",
+              "Forms questions and negatives in present and past simple",
+              "Did you see him?"
+            ],
+            [
+              "Do / does / did for emphasis",
+              "Adds emphasis to an affirmative statement",
+              "I do understand your concerns."
+            ],
+            [
+              "Modal + bare infinitive",
+              "Expresses ability, possibility, obligation, advice or prediction",
+              "You should study more."
+            ],
+            [
+              "Auxiliary inversion",
+              "Places the auxiliary before the subject in questions",
+              "Have you finished?"
+            ],
+            [
+              "Auxiliary + not",
+              "Forms negative structures",
+              "She hasn't arrived yet."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Special cases and common pitfalls"
+        },
+        {
+          "type": "paragraph",
+          "text": "Be is used in continuous and passive constructions, but the following verb form determines which structure is being used: is working (continuous) versus is repaired (passive)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Have is an auxiliary when it forms perfect tenses (has left), but a main verb when it expresses possession (has a car)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Do is used to form questions and negatives in the present and past simple when there is no other auxiliary: Do you work? / She doesn't work."
+        },
+        {
+          "type": "paragraph",
+          "text": "Do not use do with another auxiliary or modal: Are you coming?, not Do you are coming?"
+        },
+        {
+          "type": "paragraph",
+          "text": "After do, does and did, always use the base form of the main verb: Did she go?, not Did she went?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Modal verbs such as can, must, should and might are followed by the bare infinitive."
+        },
+        {
+          "type": "paragraph",
+          "text": "Practice activities"
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.2.2.2",
+      "title": "Emphatic Use of Auxiliaries in Affirmative Sentences",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "do / does + bare infinitive",
+              "Emphasises a present simple statement",
+              "I do understand your concerns."
+            ],
+            [
+              "did + bare infinitive",
+              "Emphasises a past simple statement",
+              "She did call you yesterday."
+            ],
+            [
+              "auxiliary + stress",
+              "Emphasises an action or state in a continuous or perfect tense",
+              "I have finished the report."
+            ],
+            [
+              "modal auxiliary + stress",
+              "Emphasises certainty, obligation or insistence",
+              "You must listen carefully."
+            ],
+            [
+              "do / does / did + contrast",
+              "Corrects or contradicts a negative assumption",
+              "He does like classical music."
+            ],
+            [
+              "do + imperative",
+              "Makes an invitation or request warmer and more encouraging",
+              "Do come and visit us soon."
+            ],
+            [
+              "auxiliary + short affirmative response",
+              "Confirms or reinforces information",
+              "I have, actually."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Special cases and common pitfalls"
+        },
+        {
+          "type": "paragraph",
+          "text": "Use do, does or did for emphasis with the present or past simple: I do want to help; She did tell me."
+        },
+        {
+          "type": "paragraph",
+          "text": "The main verb stays in the bare infinitive after do, does and did: He did finish, not He did finished."
+        },
+        {
+          "type": "paragraph",
+          "text": "Do not add do when another auxiliary or modal is already present: I have finished, not I do have finished."
+        },
+        {
+          "type": "paragraph",
+          "text": "Emphatic auxiliaries are usually stressed in speech. In writing, they often express contradiction, reassurance, insistence or strong feeling."
+        },
+        {
+          "type": "paragraph",
+          "text": "Do + imperative can make an invitation more enthusiastic: Do sit down."
+        },
+        {
+          "type": "paragraph",
+          "text": "Practice activities"
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.2.2.3",
+      "title": "Short Answers, Agreements & Substitutions",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cambridge B2 First – Grammar & Use of English"
+        },
+        {
+          "type": "heading",
+          "text": "1. Grammar pattern recognition"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "Yes / No + subject + auxiliary",
+              "Gives a short answer without repeating the main verb",
+              "“Have you finished?” “Yes, I have.”"
+            ],
+            [
+              "So + auxiliary + subject",
+              "Expresses agreement with an affirmative statement",
+              "“I love travelling.” “So do I.”"
+            ],
+            [
+              "Neither / Nor + auxiliary + subject",
+              "Expresses agreement with a negative statement",
+              "“I don't eat meat.” “Neither do I.”"
+            ],
+            [
+              "Subject + auxiliary + too",
+              "Expresses agreement with an affirmative statement",
+              "“I enjoy swimming.” “I do too.”"
+            ],
+            [
+              "Subject + negative auxiliary + either",
+              "Expresses agreement with a negative statement",
+              "“I can't drive.” “I can't either.”"
+            ],
+            [
+              "So + subject + auxiliary",
+              "Emphasises that a statement is correct or that something is indeed the case",
+              "“You were right.” “So I was.”"
+            ],
+            [
+              "Neither / Nor + subject + auxiliary",
+              "Confirms that a negative statement applies to the speaker or another person",
+              "“He didn't apologise.” “Neither did I.”"
+            ],
+            [
+              "Auxiliary + do so",
+              "Replaces a previously mentioned action to avoid repetition",
+              "She promised to help, and she did so."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "2. Special cases and common pitfalls"
+        },
+        {
+          "type": "paragraph",
+          "text": "The auxiliary in a short answer must match the tense and structure of the question: Do you...? Yes, I do; Have you...? Yes, I have; Can you...? Yes, I can."
+        },
+        {
+          "type": "paragraph",
+          "text": "Use so + auxiliary + subject and neither + auxiliary + subject for agreement. The auxiliary must match the original statement."
+        },
+        {
+          "type": "paragraph",
+          "text": "Do not confuse So do I (agreement) with So I do (emphasis or confirmation)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Either is used at the end of a negative agreeing statement: I don't like it either."
+        },
+        {
+          "type": "paragraph",
+          "text": "Do so is more formal and is often used to avoid repeating an action: He asked me to leave, so I did so."
+        },
+        {
+          "type": "paragraph",
+          "text": "Practice activities"
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.2.2.4",
+      "title": "Syntactic Ellipsis & Avoiding Redundancy",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cambridge B2 First – Grammar & Use of English"
+        },
+        {
+          "type": "heading",
+          "text": "1. Grammar pattern recognition"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "Auxiliary + infinitive (ellipsis)",
+              "Avoids repeating a verb phrase when its meaning is clear",
+              "She can swim, and I can too."
+            ],
+            [
+              "Auxiliary + past participle",
+              "Replaces a repeated perfect or passive verb phrase",
+              "He hasn't finished, but I have."
+            ],
+            [
+              "Auxiliary + -ing form",
+              "Avoids repeating a continuous verb phrase",
+              "They were working, but we weren't."
+            ],
+            [
+              "To-infinitive without the main verb",
+              "Avoids repeating a previously mentioned infinitive phrase",
+              "I wanted to leave, but I wasn't allowed to."
+            ],
+            [
+              "So / Neither + auxiliary + subject",
+              "Expresses agreement without repeating the main clause",
+              "“I'm tired.” “So am I.”"
+            ],
+            [
+              "Do so",
+              "Replaces a previously mentioned action, often in formal English",
+              "She promised to help and did so."
+            ],
+            [
+              "One / Ones",
+              "Replaces a countable noun to avoid repetition",
+              "I prefer the blue one."
+            ],
+            [
+              "That / Those",
+              "Replaces a previously mentioned noun in comparisons",
+              "The facilities here are better than those in our old school."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Special cases and common pitfalls"
+        },
+        {
+          "type": "paragraph",
+          "text": "Auxiliary verbs can replace an entire verb phrase: She likes jazz, and I do too."
+        },
+        {
+          "type": "paragraph",
+          "text": "When an infinitive is repeated, to can remain while the main verb is omitted: I wanted to go, but I couldn't."
+        },
+        {
+          "type": "paragraph",
+          "text": "Do so usually replaces an action or verb phrase, not a state: He promised to help and did so."
+        },
+        {
+          "type": "paragraph",
+          "text": "One replaces a singular countable noun; ones replaces a plural countable noun. They do not normally replace uncountable nouns."
+        },
+        {
+          "type": "paragraph",
+          "text": "That and those can replace previously mentioned nouns in comparisons, particularly in formal writing: The population of Madrid is larger than that of Bilbao."
+        },
+        {
+          "type": "paragraph",
+          "text": "Avoid unnecessary repetition, but make sure the omitted words are clear from the context."
+        },
+        {
+          "type": "paragraph",
+          "text": "Practice activities"
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.2.3.1",
+      "title": "Present Perfect Simple vs. Past Simple",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "have / has + past participle",
+              "Describes past actions with a connection to the present",
+              "I have lost my keys."
+            ],
+            [
+              "Past simple",
+              "Describes completed actions at a definite time in the past",
+              "She visited Rome last year."
+            ],
+            [
+              "Present perfect + ever / never",
+              "Describes life experiences without specifying when",
+              "Have you ever tried sushi?"
+            ],
+            [
+              "Present perfect + just / already / yet",
+              "Expresses recent events, completion or expectation",
+              "He has just arrived."
+            ],
+            [
+              "Present perfect + for / since",
+              "Describes a situation that began in the past and continues now",
+              "I've lived here for five years."
+            ],
+            [
+              "Present perfect + unfinished time period",
+              "Describes events within a period that is still continuing",
+              "I have had three meetings this morning."
+            ],
+            [
+              "Past simple + ago / last / yesterday",
+              "Places an event at a finished time in the past",
+              "They moved here two years ago."
+            ],
+            [
+              "Present perfect + superlative",
+              "Describes an experience as the most remarkable up to now",
+              "This is the best film I've ever seen."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Special cases and common pitfalls"
+        },
+        {
+          "type": "paragraph",
+          "text": "Use the past simple with finished time expressions such as yesterday, last week, in 2020 and two days ago."
+        },
+        {
+          "type": "paragraph",
+          "text": "Use the present perfect when the exact time is unknown, irrelevant or within an unfinished period: I've seen that film; I've spoken to her this morning (if the morning is not over)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Been to means visited and returned; gone to means someone has gone there and has not yet returned."
+        },
+        {
+          "type": "paragraph",
+          "text": "Use for with a period of time (for three years) and since with a starting point (since 2023)."
+        },
+        {
+          "type": "paragraph",
+          "text": "In British English, the present perfect is common with just, already and yet: I've just finished. The past simple is also possible in some informal varieties of English."
+        },
+        {
+          "type": "paragraph",
+          "text": "Do not use the present perfect with a definite finished past-time expression: I saw him yesterday, not I've seen him yesterday."
+        },
+        {
+          "type": "paragraph",
+          "text": "Practice activities"
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.2.3.2",
+      "title": "Present Perfect Continuous & Duration Markers",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "have / has + been + -ing",
+              "Describes an activity that started in the past and continues now",
+              "She has been studying all morning."
+            ],
+            [
+              "Present perfect continuous + for",
+              "Expresses the duration of an activity",
+              "I've been waiting for two hours."
+            ],
+            [
+              "Present perfect continuous + since",
+              "Identifies the starting point of an activity",
+              "He's been working here since May."
+            ],
+            [
+              "Present perfect continuous + lately / recently",
+              "Describes repeated or ongoing recent activity",
+              "They have been arguing a lot lately."
+            ],
+            [
+              "Present perfect continuous + all day / morning / week",
+              "Emphasises the duration or continuity of an activity",
+              "It has been raining all day."
+            ],
+            [
+              "Present perfect simple + result",
+              "Emphasises completion or the result of an action",
+              "I have written three reports today."
+            ],
+            [
+              "Present perfect continuous + evidence",
+              "Explains visible or noticeable evidence of a recent activity",
+              "Your clothes are wet. Have you been walking in the rain?"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Special cases and common pitfalls"
+        },
+        {
+          "type": "paragraph",
+          "text": "The present perfect continuous emphasises the activity, duration or process; the present perfect simple often emphasises the result or completed amount: I've been writing emails all morning versus I've written ten emails."
+        },
+        {
+          "type": "paragraph",
+          "text": "Stative verbs such as know, believe, own and understand are not normally used in continuous forms. Use the present perfect simple: I've known her for years."
+        },
+        {
+          "type": "paragraph",
+          "text": "For introduces a period (for three weeks); since introduces a starting point (since Monday)."
+        },
+        {
+          "type": "paragraph",
+          "text": "How long commonly introduces questions about duration: How long have you been waiting?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Some activities may have stopped recently but still have present evidence: Your eyes are red. Have you been crying?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Practice activities"
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.2.3.3",
+      "title": "Past Continuous, Interrupted Actions & Background Narrative",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "was / were + -ing",
+              "Describes an action in progress at a particular moment in the past",
+              "I was reading at midnight."
+            ],
+            [
+              "Past continuous + past simple",
+              "Describes an action interrupted by another, usually shorter, action",
+              "I was sleeping when the phone rang."
+            ],
+            [
+              "Past continuous + while",
+              "Describes simultaneous actions in progress",
+              "She was cooking while I was setting the table."
+            ],
+            [
+              "Past simple + when",
+              "Introduces an event that interrupts an ongoing action",
+              "We were walking when it started to rain."
+            ],
+            [
+              "Past continuous for background",
+              "Sets the scene in a narrative",
+              "The sun was shining and the birds were singing."
+            ],
+            [
+              "Past continuous for temporary situations",
+              "Describes temporary circumstances around a past period",
+              "At that time, I was living with my grandparents."
+            ],
+            [
+              "Past continuous for repeated irritating actions",
+              "Expresses annoyance, often with always or constantly",
+              "He was always borrowing my things."
+            ],
+            [
+              "Past simple for completed events",
+              "Describes successive actions in a narrative",
+              "She opened the door, walked in and sat down."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Special cases and common pitfalls"
+        },
+        {
+          "type": "paragraph",
+          "text": "Use the past continuous for an action in progress and the past simple for a completed event or interruption."
+        },
+        {
+          "type": "paragraph",
+          "text": "While commonly introduces an ongoing action: While I was studying, my brother was watching television. When often introduces a shorter event: I was studying when the lights went out."
+        },
+        {
+          "type": "paragraph",
+          "text": "Use the past simple for successive completed events: He got up, had breakfast and left."
+        },
+        {
+          "type": "paragraph",
+          "text": "Stative verbs such as know, believe, understand and own are not normally used in continuous forms."
+        },
+        {
+          "type": "paragraph",
+          "text": "The past continuous with always can express irritation about repeated behaviour: She was always complaining."
+        },
+        {
+          "type": "paragraph",
+          "text": "Practice activities"
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.2.3.4",
+      "title": "Past Perfect Forms & Historical Habits",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "had + past participle",
+              "Describes an action completed before another past event",
+              "She had left before I arrived."
+            ],
+            [
+              "had not + past participle",
+              "Describes something that had not happened before a past moment",
+              "I hadn't finished when the lesson started."
+            ],
+            [
+              "Past perfect + by the time",
+              "Shows that an action was completed before a particular past event",
+              "By the time we arrived, the film had started."
+            ],
+            [
+              "Past perfect + before / after",
+              "Establishes the order of past events",
+              "He had locked the door before he went out."
+            ],
+            [
+              "Past perfect continuous (had been + -ing)",
+              "Emphasises the duration of an activity before a past moment",
+              "She had been studying for hours before the exam."
+            ],
+            [
+              "used to + infinitive",
+              "Describes past habits or states that are no longer true",
+              "I used to play football every weekend."
+            ],
+            [
+              "would + infinitive",
+              "Describes repeated past actions, not normally past states",
+              "Every summer, we would visit our grandparents."
+            ],
+            [
+              "Past simple",
+              "Describes a completed past action or historical fact",
+              "Shakespeare wrote many famous plays."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Special cases and common pitfalls"
+        },
+        {
+          "type": "paragraph",
+          "text": "Use the past perfect simple to emphasise completion or the result before another past event: They had already eaten when I arrived."
+        },
+        {
+          "type": "paragraph",
+          "text": "Use the past perfect continuous to emphasise the duration or process of an activity before a past moment: He had been working for hours."
+        },
+        {
+          "type": "paragraph",
+          "text": "Used to describes past habits and states: I used to live in London. Would generally describes repeated actions: We would go swimming every afternoon. It is not normally used for past states."
+        },
+        {
+          "type": "paragraph",
+          "text": "Do not use the past perfect automatically whenever two past events appear. Use it when the earlier event needs to be made clear or emphasised."
+        },
+        {
+          "type": "paragraph",
+          "text": "Be used to + noun / -ing means being accustomed to something; used to + infinitive describes a past habit or state."
+        },
+        {
+          "type": "paragraph",
+          "text": "Practice activities"
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.2.4.1",
+      "title": "Instant Decisions, Promises & Intentions",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "will + infinitive",
+              "Expresses an instant decision made while speaking",
+              "The phone is ringing. I'll answer it."
+            ],
+            [
+              "will + infinitive",
+              "Makes promises or offers",
+              "I will help you with your homework."
+            ],
+            [
+              "will + infinitive",
+              "Expresses willingness or refusal",
+              "I won't tell anyone your secret."
+            ],
+            [
+              "be going to + infinitive",
+              "Expresses a prior intention or plan",
+              "We are going to move house next year."
+            ],
+            [
+              "be going to + infinitive",
+              "Predicts something based on present evidence",
+              "Look at those clouds! It is going to rain."
+            ],
+            [
+              "present continuous",
+              "Describes a fixed personal arrangement",
+              "I am meeting Sarah tomorrow."
+            ],
+            [
+              "shall + infinitive",
+              "Makes offers or suggestions, especially with I/we",
+              "Shall I carry that bag?"
+            ],
+            [
+              "shall we + infinitive?",
+              "Suggests an activity",
+              "Shall we go out tonight?"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Special cases and common pitfalls"
+        },
+        {
+          "type": "paragraph",
+          "text": "Use will for spontaneous decisions, not usually for arrangements already made."
+        },
+        {
+          "type": "paragraph",
+          "text": "Use going to when an intention existed before the moment of speaking."
+        },
+        {
+          "type": "paragraph",
+          "text": "Use the present continuous when arrangements have been organised, often with a time or place."
+        },
+        {
+          "type": "paragraph",
+          "text": "Will can express willingness, while going to generally describes an intention or prediction."
+        },
+        {
+          "type": "paragraph",
+          "text": "In offers and suggestions, Shall I...? and Shall we...? are common. Do not use shall as a general replacement for will in everyday English."
+        },
+        {
+          "type": "paragraph",
+          "text": "Practice activities"
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.2.4.2",
+      "title": "Present Forms for Future",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "Present simple",
+              "Describes timetables and fixed schedules",
+              "The train leaves at 8.30 tomorrow."
+            ],
+            [
+              "Present continuous",
+              "Describes personal arrangements already organised",
+              "We are having dinner with friends tonight."
+            ],
+            [
+              "Present simple in time clauses",
+              "Refers to future events after time conjunctions",
+              "I'll call you when I arrive."
+            ],
+            [
+              "Present simple in conditional clauses",
+              "Refers to a possible future condition",
+              "If it rains, we'll stay at home."
+            ],
+            [
+              "Present continuous with future time expression",
+              "Emphasises a planned or confirmed arrangement",
+              "She is seeing the dentist on Monday."
+            ],
+            [
+              "Present simple in schedules and programmes",
+              "Refers to official events or organised sequences",
+              "The conference starts next Friday."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Special cases and common pitfalls"
+        },
+        {
+          "type": "paragraph",
+          "text": "Use the present simple for timetables, official programmes and fixed schedules, even when referring to the future."
+        },
+        {
+          "type": "paragraph",
+          "text": "Use the present continuous for personal arrangements, especially when a time, place or other people are involved."
+        },
+        {
+          "type": "paragraph",
+          "text": "After when, as soon as, until, before, after and once, use a present tense rather than will when referring to the future: I'll wait until you arrive."
+        },
+        {
+          "type": "paragraph",
+          "text": "The same rule applies to future conditional clauses beginning with if and unless: If she calls, I'll tell her."
+        },
+        {
+          "type": "paragraph",
+          "text": "Do not confuse a future arrangement (I'm meeting Tom tomorrow) with an action happening now (I'm meeting Tom now)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Practice activities"
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.2.4.3",
+      "title": "Future Continuous & Future Perfect",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cambridge B2 First – Grammar & Use of English"
+        },
+        {
+          "type": "heading",
+          "text": "1. Grammar pattern recognition"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "will be + verb-ing",
+              "Describes an action in progress at a particular future time or planned future activity",
+              "This time tomorrow, I will be flying to Rome."
+            ],
+            [
+              "will have + past participle",
+              "Describes an action completed before a future point",
+              "By Friday, we will have finished the project."
+            ],
+            [
+              "will have + past participle + by",
+              "Specifies the deadline for completion",
+              "They will have arrived by six o'clock."
+            ],
+            [
+              "will have been + verb-ing",
+              "Emphasises the duration of an activity up to a future point",
+              "By June, I will have been living here for ten years."
+            ],
+            [
+              "By this time next year",
+              "Refers to a specific future point",
+              "By this time next year, she will have graduated."
+            ],
+            [
+              "This time tomorrow",
+              "Refers to an action in progress at a future moment",
+              "This time tomorrow, we'll be travelling."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.2.4.4",
+      "title": "Expressions of Imminence & Probability",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cambridge B2 First – Grammar & Use of English"
+        },
+        {
+          "type": "heading",
+          "text": "1. Grammar pattern recognition"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "be about to + infinitive",
+              "Describes something that will happen very soon",
+              "The train is about to leave."
+            ],
+            [
+              "be on the point of + -ing",
+              "Describes something that is just about to happen",
+              "She was on the point of leaving when I called."
+            ],
+            [
+              "be due to + infinitive",
+              "Describes something expected or scheduled to happen",
+              "The plane is due to land at 9.30."
+            ],
+            [
+              "be likely to + infinitive",
+              "Expresses probability",
+              "Prices are likely to increase."
+            ],
+            [
+              "be unlikely to + infinitive",
+              "Expresses low probability",
+              "He is unlikely to accept the offer."
+            ],
+            [
+              "be bound to + infinitive",
+              "Expresses strong certainty or expectation",
+              "You'll be bound to find someone you know there."
+            ],
+            [
+              "be certain / sure to + infinitive",
+              "Expresses confidence that something will happen",
+              "She is certain to succeed."
+            ],
+            [
+              "be expected to + infinitive",
+              "Describes what people generally think will happen",
+              "The new road is expected to open soon."
+            ],
+            [
+              "be supposed to + infinitive",
+              "Describes an expectation, rule or arrangement",
+              "The meeting is supposed to start at ten."
+            ],
+            [
+              "may / might / could + infinitive",
+              "Expresses possibility",
+              "It might rain later."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.2.5.1",
+      "title": "Temporal Connectors & Prepositional Syntax",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cambridge B2 First – Grammar & Use of English"
+        },
+        {
+          "type": "heading",
+          "text": "1. Grammar pattern recognition"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "during + noun / noun phrase",
+              "Indicates when something happens within a period or event",
+              "I fell asleep during the film."
+            ],
+            [
+              "while + subject + verb",
+              "Connects two actions happening at the same time",
+              "She listened to music while she was studying."
+            ],
+            [
+              "throughout + noun / noun phrase",
+              "Indicates that something continues during an entire period",
+              "It rained throughout the night."
+            ],
+            [
+              "for + period of time",
+              "Expresses duration",
+              "We waited for two hours."
+            ],
+            [
+              "since + starting point",
+              "Indicates when an action or situation began",
+              "I've lived here since 2020."
+            ],
+            [
+              "until / till + time or clause",
+              "Indicates the point at which something stops or changes",
+              "We waited until the bus arrived."
+            ],
+            [
+              "by + time / deadline",
+              "Indicates the latest time something happens",
+              "Please finish the report by Friday."
+            ],
+            [
+              "by the time + clause",
+              "Connects two events and establishes a time limit or sequence",
+              "By the time I arrived, they had left."
+            ],
+            [
+              "as soon as + clause",
+              "Indicates that one event happens immediately after another",
+              "I'll call you as soon as I arrive."
+            ],
+            [
+              "before / after + noun or clause",
+              "Establishes the order of events",
+              "Wash your hands before dinner."
+            ],
+            [
+              "no sooner ... than",
+              "Emphasises that one event follows another immediately",
+              "No sooner had I arrived than it started raining."
+            ],
+            [
+              "hardly / scarcely ... when",
+              "Emphasises that one event follows another almost immediately",
+              "Hardly had we sat down when the lights went out."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.2.5.2",
+      "title": "Present Tenses in Future Time Clauses",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cambridge B2 First – Grammar & Use of English"
+        },
+        {
+          "type": "heading",
+          "text": "1. Grammar pattern recognition"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "when + present simple",
+              "Refers to a future event or moment",
+              "I'll call you when I arrive."
+            ],
+            [
+              "as soon as + present simple",
+              "Describes an action that will happen immediately after another",
+              "I'll tell her as soon as I see her."
+            ],
+            [
+              "before + present simple",
+              "Refers to an event that will happen earlier than another future event",
+              "Finish your work before you leave."
+            ],
+            [
+              "after + present simple",
+              "Refers to an event that will happen later than another future event",
+              "We'll go out after the meeting ends."
+            ],
+            [
+              "until / till + present simple",
+              "Describes an action continuing up to a future point",
+              "I'll wait until you come back."
+            ],
+            [
+              "once + present simple",
+              "Describes something that will happen when a condition or event is completed",
+              "Once you finish, you can go home."
+            ],
+            [
+              "whenever + present simple",
+              "Refers to any future occasion when something happens",
+              "Whenever you need help, just call me."
+            ],
+            [
+              "unless + present simple",
+              "Introduces a negative condition referring to the future",
+              "We won't start unless everyone arrives."
+            ],
+            [
+              "when / after / before + present perfect",
+              "Emphasises completion before another future action",
+              "I'll leave after I've finished my work."
+            ],
+            [
+              "main clause with will + infinitive",
+              "Expresses the future result or decision",
+              "I'll call you when I get home."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.2.5.3",
+      "title": "Narrative Time Markers & Event Sequencing",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cambridge B2 First – Grammar & Use of English"
+        },
+        {
+          "type": "heading",
+          "text": "1. Grammar pattern recognition"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "at first",
+              "Introduces the initial situation or impression",
+              "At first, I didn't like the town."
+            ],
+            [
+              "eventually / in the end",
+              "Describes the final result after some time or difficulty",
+              "Eventually, we found the right address."
+            ],
+            [
+              "meanwhile / in the meantime",
+              "Describes something happening at the same time",
+              "I prepared dinner. Meanwhile, Tom set the table."
+            ],
+            [
+              "suddenly / all of a sudden",
+              "Introduces an unexpected event",
+              "Suddenly, the lights went out."
+            ],
+            [
+              "immediately / straight away",
+              "Indicates that something happens without delay",
+              "She recognised me immediately."
+            ],
+            [
+              "shortly afterwards / soon afterwards",
+              "Indicates that something happens a short time later",
+              "Shortly afterwards, the police arrived."
+            ],
+            [
+              "previously / beforehand",
+              "Refers to an earlier time or action",
+              "I had never visited the city beforehand."
+            ],
+            [
+              "by then / by that time",
+              "Refers to a point reached in the past or future",
+              "By then, everyone had left."
+            ],
+            [
+              "later / afterwards",
+              "Refers to a subsequent event",
+              "We went shopping and afterwards had lunch."
+            ],
+            [
+              "no sooner ... than",
+              "Emphasises that one event follows another immediately",
+              "No sooner had I arrived than it started raining."
+            ],
+            [
+              "hardly / scarcely ... when",
+              "Describes two events occurring almost immediately one after another",
+              "Hardly had we sat down when the phone rang."
+            ],
+            [
+              "eventually / finally",
+              "Marks the conclusion of a sequence",
+              "Finally, we reached the summit."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.2.5.4",
+      "title": "Punctuation & Position of Time Clauses in Writing",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cambridge B2 First – Grammar & Use of English"
+        },
+        {
+          "type": "heading",
+          "text": "1. Grammar pattern recognition"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "Time clause + main clause, with a comma",
+              "Places the time information first and separates it from the main clause",
+              "When the lesson ended, we went home."
+            ],
+            [
+              "Main clause + time clause, usually without a comma",
+              "Places the main information first",
+              "We went home when the lesson ended."
+            ],
+            [
+              "Although / even though + clause",
+              "Introduces contrast",
+              "Although it was raining, we went for a walk."
+            ],
+            [
+              "Before / after + clause",
+              "Establishes the order of events",
+              "Before I left, I locked the door."
+            ],
+            [
+              "While + clause",
+              "Describes simultaneous actions or contrast",
+              "While I was studying, my brother was watching television."
+            ],
+            [
+              "As soon as + clause",
+              "Shows that one event follows another immediately",
+              "As soon as she arrived, we started dinner."
+            ],
+            [
+              "Until + clause",
+              "Indicates the point at which an action stops or changes",
+              "We waited until the bus arrived."
+            ],
+            [
+              "By the time + clause",
+              "Establishes a deadline or reference point",
+              "By the time we arrived, the film had started."
+            ],
+            [
+              "Having + past participle",
+              "Introduces an action completed before another action, often in formal writing",
+              "Having finished her work, she went home."
+            ],
+            [
+              "No sooner ... than",
+              "Emphasises the immediate sequence of two events",
+              "No sooner had I arrived than the meeting began."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.3.1.1",
+      "title": "Ability, Permission, Obligation & Necessity",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cambridge B2 First – Grammar & Use of English"
+        },
+        {
+          "type": "heading",
+          "text": "1. Grammar pattern recognition"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "can + infinitive",
+              "Expresses present ability or informal permission",
+              "She can speak three languages."
+            ],
+            [
+              "could + infinitive",
+              "Expresses general ability in the past or polite permission",
+              "I could swim when I was five."
+            ],
+            [
+              "be able to + infinitive",
+              "Expresses ability in different tenses and structures",
+              "We will be able to attend the meeting."
+            ],
+            [
+              "manage to + infinitive",
+              "Describes succeeding in doing something, often despite difficulty",
+              "He managed to escape."
+            ],
+            [
+              "succeed in + -ing",
+              "Describes achieving something after effort",
+              "She succeeded in passing the exam."
+            ],
+            [
+              "must + infinitive",
+              "Expresses strong obligation or personal necessity",
+              "You must wear a seat belt."
+            ],
+            [
+              "have to + infinitive",
+              "Expresses obligation, often imposed by rules or circumstances",
+              "I have to work on Saturdays."
+            ],
+            [
+              "need to + infinitive",
+              "Expresses necessity",
+              "You need to practise regularly."
+            ],
+            [
+              "mustn't + infinitive",
+              "Expresses prohibition",
+              "You mustn't park here."
+            ],
+            [
+              "don't have to + infinitive",
+              "Expresses absence of obligation",
+              "You don't have to come tomorrow."
+            ],
+            [
+              "needn't + infinitive",
+              "Expresses absence of necessity",
+              "You needn't bring anything."
+            ],
+            [
+              "be allowed to + infinitive",
+              "Expresses permission",
+              "We are allowed to use dictionaries."
+            ],
+            [
+              "be supposed to + infinitive",
+              "Expresses an expected rule or obligation",
+              "Students are supposed to arrive on time."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "2. Special cases and common pitfalls"
+        },
+        {
+          "type": "paragraph",
+          "text": "Must and have to both express obligation. Must often reflects the speaker's authority or strong feeling; have to often refers to external rules or circumstances."
+        },
+        {
+          "type": "paragraph",
+          "text": "Mustn't means something is prohibited. Don't have to means something is optional."
+        },
+        {
+          "type": "paragraph",
+          "text": "Could expresses general ability in the past, but for a specific successful achievement, use was/were able to or managed to: She managed to open the door."
+        },
+        {
+          "type": "paragraph",
+          "text": "Can has no infinitive or future form. Use be able to when another verb form is needed: I'll be able to help."
+        },
+        {
+          "type": "paragraph",
+          "text": "Must does not have a normal past form for obligation. Use had to: We had to leave early."
+        },
+        {
+          "type": "paragraph",
+          "text": "Be allowed to is useful for expressing permission in different tenses: We weren't allowed to enter."
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.3.1.2",
+      "title": "Advice, Recommendations & Absence of Obligation",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cambridge B2 First – Grammar & Use of English"
+        },
+        {
+          "type": "heading",
+          "text": "1. Grammar pattern recognition"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "should + infinitive",
+              "Gives advice or makes a recommendation",
+              "You should get more sleep."
+            ],
+            [
+              "ought to + infinitive",
+              "Expresses advice or moral obligation",
+              "You ought to apologise."
+            ],
+            [
+              "had better + infinitive",
+              "Gives strong advice, often with an implied negative consequence",
+              "You had better leave now."
+            ],
+            [
+              "shouldn't + infinitive",
+              "Advises someone not to do something",
+              "You shouldn't spend so much money."
+            ],
+            [
+              "ought not to + infinitive",
+              "Advises against an action",
+              "You ought not to ignore the problem."
+            ],
+            [
+              "could + infinitive",
+              "Suggests a possible course of action",
+              "You could try restarting your computer."
+            ],
+            [
+              "If I were you, I would + infinitive",
+              "Gives personal advice",
+              "If I were you, I'd accept the offer."
+            ],
+            [
+              "It's a good idea to + infinitive",
+              "Makes a recommendation",
+              "It's a good idea to check the details."
+            ],
+            [
+              "needn't + infinitive",
+              "Expresses that something is unnecessary",
+              "You needn't bring any food."
+            ],
+            [
+              "don't need to / don't have to + infinitive",
+              "Expresses absence of obligation or necessity",
+              "You don't have to attend the meeting."
+            ],
+            [
+              "needn't have + past participle",
+              "Describes an unnecessary action that was nevertheless done",
+              "You needn't have bought so much food."
+            ],
+            [
+              "didn't need to + infinitive",
+              "Describes an action that was unnecessary; whether it happened depends on context",
+              "We didn't need to book a taxi."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "2. Special cases and common pitfalls"
+        },
+        {
+          "type": "paragraph",
+          "text": "Should and ought to express advice; ought to can sound slightly more formal."
+        },
+        {
+          "type": "paragraph",
+          "text": "Had better is stronger and often suggests that something unpleasant may happen if the advice is ignored. It is followed by the infinitive without to."
+        },
+        {
+          "type": "paragraph",
+          "text": "Could makes a suggestion less direct than should."
+        },
+        {
+          "type": "paragraph",
+          "text": "Needn't have done means the action happened, but it was unnecessary. Didn't need to do means it was unnecessary, without necessarily stating whether it happened."
+        },
+        {
+          "type": "paragraph",
+          "text": "Should have + past participle expresses past advice, criticism or regret: You should have told me earlier."
+        },
+        {
+          "type": "paragraph",
+          "text": "Do not confuse mustn't (prohibition) with needn't (no obligation)."
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.3.1.3",
+      "title": "Present Modals of Speculation & Deduction",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cambridge B2 First – Grammar & Use of English"
+        },
+        {
+          "type": "heading",
+          "text": "1. Grammar pattern recognition"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "must + infinitive",
+              "Expresses strong certainty based on evidence",
+              "She must be exhausted after that journey."
+            ],
+            [
+              "can't + infinitive",
+              "Expresses strong belief that something is impossible",
+              "He can't be at home; his car isn't there."
+            ],
+            [
+              "couldn't + infinitive",
+              "Expresses strong disbelief or impossibility",
+              "That couldn't be the right answer."
+            ],
+            [
+              "may + infinitive",
+              "Expresses possibility",
+              "They may arrive later."
+            ],
+            [
+              "might + infinitive",
+              "Expresses possibility, often with greater uncertainty",
+              "She might know the answer."
+            ],
+            [
+              "could + infinitive",
+              "Expresses a possible explanation or situation",
+              "It could be a technical problem."
+            ],
+            [
+              "must be + -ing",
+              "Expresses certainty about an action happening now",
+              "They must be waiting outside."
+            ],
+            [
+              "may / might / could be + -ing",
+              "Expresses a possible action in progress",
+              "He might be sleeping."
+            ],
+            [
+              "can't be + -ing",
+              "Expresses disbelief about an action in progress",
+              "She can't be working today; it's a public holiday."
+            ],
+            [
+              "must have + noun / adjective",
+              "Expresses a strong deduction about a present situation",
+              "You must have a lot of work to do."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "2. Special cases and common pitfalls"
+        },
+        {
+          "type": "paragraph",
+          "text": "Must expresses a strong positive deduction; can't expresses a strong negative deduction. Do not normally use mustn't to mean that something is impossible."
+        },
+        {
+          "type": "paragraph",
+          "text": "May, might and could express possibility. They are often interchangeable, although might can suggest greater uncertainty."
+        },
+        {
+          "type": "paragraph",
+          "text": "Use the continuous form (must be doing, might be working) when speculating about an activity in progress."
+        },
+        {
+          "type": "paragraph",
+          "text": "Modals of deduction are followed by the infinitive without to: She must know, not She must to know."
+        },
+        {
+          "type": "paragraph",
+          "text": "Mustn't usually expresses prohibition: You mustn't smoke here. For negative deduction, use can't."
+        },
+        {
+          "type": "paragraph",
+          "text": "The strength of a deduction depends on the evidence and context, not simply on the choice of modal."
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.3.1.4",
+      "title": "Perfect Modals for Past Deduction & Criticism",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cambridge B2 First – Grammar & Use of English"
+        },
+        {
+          "type": "heading",
+          "text": "1. Grammar pattern recognition"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "must have + past participle",
+              "Strong deduction about a past event",
+              "She must have forgotten the appointment."
+            ],
+            [
+              "can't have + past participle",
+              "Strong belief that something did not happen",
+              "He can't have taken the money."
+            ],
+            [
+              "couldn't have + past participle",
+              "Expresses impossibility in the past",
+              "They couldn't have known about the problem."
+            ],
+            [
+              "may / might / could have + past participle",
+              "Expresses possibility about a past event",
+              "She might have missed the bus."
+            ],
+            [
+              "should have + past participle",
+              "Criticises or expresses regret about an action that did not happen",
+              "You should have told me earlier."
+            ],
+            [
+              "shouldn't have + past participle",
+              "Criticises an action that happened but was a mistake",
+              "I shouldn't have said that."
+            ],
+            [
+              "ought to have + past participle",
+              "Expresses criticism or an unfulfilled duty",
+              "He ought to have apologised."
+            ],
+            [
+              "needn't have + past participle",
+              "An action happened, but it was unnecessary",
+              "You needn't have bought any food."
+            ],
+            [
+              "didn't need to + infinitive",
+              "There was no necessity; whether the action happened depends on context",
+              "I didn't need to buy any food."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "2. Special cases and common pitfalls"
+        },
+        {
+          "type": "paragraph",
+          "text": "Must have expresses a strong deduction, not an obligation: She must have left early means the speaker is almost certain she left early."
+        },
+        {
+          "type": "paragraph",
+          "text": "Can't have and couldn't have express strong negative deductions about the past."
+        },
+        {
+          "type": "paragraph",
+          "text": "Should have usually refers to something that did not happen but was advisable; shouldn't have refers to something that happened but was a mistake."
+        },
+        {
+          "type": "paragraph",
+          "text": "Needn't have done means the action was performed unnecessarily. Didn't need to do means it was not necessary, but does not tell us whether it was done."
+        },
+        {
+          "type": "paragraph",
+          "text": "All perfect modal structures use the past participle: must have gone, not must have went."
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.3.2.1",
+      "title": "Real & Unreal Conditionals",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cambridge B2 First – Grammar & Use of English"
+        },
+        {
+          "type": "heading",
+          "text": "1. Grammar pattern recognition"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "If + present simple, present simple",
+              "Zero conditional: general truths and facts",
+              "If you heat ice, it melts."
+            ],
+            [
+              "If + present simple, will + infinitive",
+              "First conditional: real or possible future situations",
+              "If it rains, we will stay at home."
+            ],
+            [
+              "If + present simple, imperative",
+              "Instructions or consequences",
+              "If you need help, call me."
+            ],
+            [
+              "If + past simple, would + infinitive",
+              "Second conditional: imaginary or unlikely present/future situations",
+              "If I had more time, I would travel."
+            ],
+            [
+              "If + past simple, could / might + infinitive",
+              "Possible or hypothetical result",
+              "If she studied harder, she might pass."
+            ],
+            [
+              "If + past perfect, would have + past participle",
+              "Third conditional: imaginary past situations and different past results",
+              "If I had known, I would have helped."
+            ],
+            [
+              "If + past perfect, could / might have + past participle",
+              "Alternative possible past result",
+              "If we had left earlier, we might have caught the train."
+            ],
+            [
+              "Unless + affirmative clause",
+              "Means if ... not",
+              "Unless you hurry, you will miss the bus."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "2. Important note"
+        },
+        {
+          "type": "paragraph",
+          "text": "Do not normally use will directly after if in standard conditional sentences: If I see him, I'll tell him."
+        },
+        {
+          "type": "paragraph",
+          "text": "In second conditional sentences, were is often used instead of was, especially in formal English: If I were you..."
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.3.2.2",
+      "title": "Mixed Conditionals & Alternative Condition Structures",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cambridge B2 First – Grammar & Use of English"
+        },
+        {
+          "type": "heading",
+          "text": "1. Grammar pattern recognition"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "If + past perfect, would + infinitive",
+              "Past condition with a present result",
+              "If I had studied medicine, I would be a doctor now."
+            ],
+            [
+              "If + past simple, would have + past participle",
+              "Present condition with a past result",
+              "If I were more organised, I wouldn't have missed the deadline."
+            ],
+            [
+              "If + past perfect, could / might + infinitive",
+              "Past condition with a possible present result",
+              "If she had accepted the job, she might live abroad now."
+            ],
+            [
+              "If + past simple, could / might have + past participle",
+              "Present condition with a possible past result",
+              "If he were more careful, he might not have made that mistake."
+            ],
+            [
+              "Unless + affirmative clause",
+              "Expresses a negative condition: if ... not",
+              "Unless you hurry, you'll be late."
+            ],
+            [
+              "As long as / Provided (that) / Providing (that)",
+              "Expresses a condition that must be fulfilled",
+              "You can borrow my car as long as you drive carefully."
+            ],
+            [
+              "Even if",
+              "Expresses a condition that will not change the result",
+              "I'll go even if it rains."
+            ],
+            [
+              "Otherwise / Or else",
+              "Introduces the consequence of not doing something",
+              "Leave now; otherwise, you'll miss the bus."
+            ],
+            [
+              "But for + noun",
+              "Means if it were not for or if it had not been for",
+              "But for your help, I would have failed."
+            ],
+            [
+              "In case + clause",
+              "Describes a precaution taken because something may happen",
+              "Take an umbrella in case it rains."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "2. Important note"
+        },
+        {
+          "type": "paragraph",
+          "text": "In mixed conditionals, check the time reference of each clause: the condition and the result do not necessarily refer to the same time."
+        },
+        {
+          "type": "paragraph",
+          "text": "Unless normally means if ... not, so avoid adding another negative unnecessarily."
+        },
+        {
+          "type": "paragraph",
+          "text": "In case expresses precaution, not the same meaning as if: Take a jacket in case it gets cold."
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.3.2.3",
+      "title": "Expressing Wishes & Regrets",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cambridge B2 First – Grammar & Use of English"
+        },
+        {
+          "type": "heading",
+          "text": "1. Grammar pattern recognition"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "wish + past simple",
+              "Expresses dissatisfaction with a present situation",
+              "I wish I had more free time."
+            ],
+            [
+              "wish + past continuous",
+              "Expresses a wish for a present situation or ongoing action to be different",
+              "I wish I were living closer to my family."
+            ],
+            [
+              "wish + past perfect",
+              "Expresses regret about something in the past",
+              "I wish I had studied harder."
+            ],
+            [
+              "wish + would + infinitive",
+              "Expresses annoyance or a desire for someone or something to change",
+              "I wish you would stop interrupting me."
+            ],
+            [
+              "wish + could + infinitive",
+              "Expresses a desire for an ability or possibility",
+              "I wish I could speak Japanese."
+            ],
+            [
+              "if only + past simple",
+              "Emphasises a wish about the present",
+              "If only I knew the answer!"
+            ],
+            [
+              "if only + past perfect",
+              "Emphasises regret about the past",
+              "If only we had booked earlier!"
+            ],
+            [
+              "if only + would + infinitive",
+              "Expresses strong annoyance or desire for change",
+              "If only it would stop raining!"
+            ],
+            [
+              "would rather + subject + past simple",
+              "Expresses a preference about someone else's present or future action",
+              "I'd rather you stayed here."
+            ],
+            [
+              "would rather + subject + past perfect",
+              "Expresses a preference about someone else's past action",
+              "I'd rather you had told me earlier."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "2. Important note"
+        },
+        {
+          "type": "paragraph",
+          "text": "After wish and if only, use a past form for an unreal present situation and the past perfect for a past regret."
+        },
+        {
+          "type": "paragraph",
+          "text": "Wish + would generally expresses a desire for a change in behaviour or circumstances, not simply a personal ability."
+        },
+        {
+          "type": "paragraph",
+          "text": "With would rather, use the past simple for a present or future preference and the past perfect for a past preference."
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.3.2.4",
+      "title": "Unfulfilled Preferences & Time Shifts",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cambridge B2 First – Grammar & Use of English"
+        },
+        {
+          "type": "heading",
+          "text": "1. Grammar pattern recognition"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "would rather + infinitive",
+              "Expresses a preference about what the speaker wants to do",
+              "I'd rather stay at home tonight."
+            ],
+            [
+              "would rather + subject + past simple",
+              "Expresses a preference about someone else's present or future action",
+              "I'd rather you came tomorrow."
+            ],
+            [
+              "would rather + subject + past perfect",
+              "Expresses a preference about someone else's past action",
+              "I'd rather you had told me earlier."
+            ],
+            [
+              "would prefer + to-infinitive",
+              "Expresses the speaker's own preference",
+              "I'd prefer to travel by train."
+            ],
+            [
+              "would prefer + object + to-infinitive",
+              "Expresses a preference about another person's action",
+              "I'd prefer you to wait outside."
+            ],
+            [
+              "it's time + to-infinitive",
+              "Says that the speaker considers the moment appropriate for an action",
+              "It's time to leave."
+            ],
+            [
+              "it's time + subject + past simple",
+              "Suggests that something should already be happening or should happen now",
+              "It's time you went home."
+            ],
+            [
+              "it's high time + subject + past simple",
+              "Strongly suggests that an action is overdue",
+              "It's high time we did something."
+            ],
+            [
+              "would sooner + infinitive",
+              "Expresses a preference about the speaker's own action",
+              "I'd sooner walk than take a taxi."
+            ],
+            [
+              "would sooner + subject + past simple",
+              "Expresses a preference about someone else's action",
+              "I'd sooner you didn't mention it."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "2. Important note"
+        },
+        {
+          "type": "paragraph",
+          "text": "After it's time and it's high time, the past simple refers to the present or future, not the past. With would rather and would sooner, the tense depends on whether the preference concerns the speaker's own action or somebody else's."
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.3.3.1",
+      "title": "Standard Passive Structures Across Tenses & Modals",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cambridge B2 First – Grammar & Use of English"
+        },
+        {
+          "type": "heading",
+          "text": "1. Grammar pattern recognition"
+        },
+        {
+          "type": "paragraph",
+          "text": "The passive is formed with BE + past participle. The auxiliary be changes according to the tense or modal."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "am / is / are + past participle",
+              "Present simple passive",
+              "English is spoken worldwide."
+            ],
+            [
+              "am / is / are being + past participle",
+              "Present continuous passive",
+              "The road is being repaired."
+            ],
+            [
+              "was / were + past participle",
+              "Past simple passive",
+              "The building was constructed in 1920."
+            ],
+            [
+              "was / were being + past participle",
+              "Past continuous passive",
+              "The documents were being checked."
+            ],
+            [
+              "has / have been + past participle",
+              "Present perfect passive",
+              "The invitations have been sent."
+            ],
+            [
+              "had been + past participle",
+              "Past perfect passive",
+              "The room had been cleaned before we arrived."
+            ],
+            [
+              "will be + past participle",
+              "Future simple passive",
+              "The results will be announced tomorrow."
+            ],
+            [
+              "will have been + past participle",
+              "Future perfect passive",
+              "The work will have been completed by Friday."
+            ],
+            [
+              "modal + be + past participle",
+              "Passive with modal verbs",
+              "The form must be signed."
+            ],
+            [
+              "modal + have been + past participle",
+              "Modal perfect passive",
+              "The mistake should have been corrected."
+            ],
+            [
+              "get + past participle",
+              "Informal passive, often for events affecting someone",
+              "He got injured during the match."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "2. Important note"
+        },
+        {
+          "type": "paragraph",
+          "text": "Only verbs that take an object can normally form a passive: They built a house → A house was built."
+        },
+        {
+          "type": "paragraph",
+          "text": "The agent introduced by by is included only when it is relevant or important."
+        },
+        {
+          "type": "paragraph",
+          "text": "Remember that the past participle must be used after be: was written, not was wrote."
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.3.3.2",
+      "title": "Dual-Object Passives & Verb Transformation Patterns",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cambridge B2 First – Grammar & Use of English"
+        },
+        {
+          "type": "heading",
+          "text": "1. Grammar pattern recognition"
+        },
+        {
+          "type": "paragraph",
+          "text": "Some verbs take two objects: an indirect object (the recipient) and a direct object (the thing given, sent, told, etc.). Both objects can sometimes become the subject of a passive sentence."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "Active: subject + verb + indirect object + direct object",
+              "Standard double-object construction",
+              "They gave me a present."
+            ],
+            [
+              "Passive: indirect object + be + past participle + direct object",
+              "Makes the recipient the focus",
+              "I was given a present."
+            ],
+            [
+              "Passive: direct object + be + past participle + to + recipient",
+              "Makes the thing received the focus",
+              "A present was given to me."
+            ],
+            [
+              "give / send / offer / lend + two objects",
+              "Common verbs with two passive possibilities",
+              "She was offered a job. / A job was offered to her."
+            ],
+            [
+              "tell / teach / show + two objects",
+              "Often allows the recipient to become the passive subject",
+              "We were told the truth."
+            ],
+            [
+              "ask + object + question",
+              "Recipient becomes the passive subject",
+              "He was asked a difficult question."
+            ],
+            [
+              "explain + something + to + someone",
+              "Normally keeps the thing as the passive subject",
+              "The rules were explained to us."
+            ],
+            [
+              "report / announce / promise + something + to + someone",
+              "Often uses the to-construction in the passive",
+              "The decision was announced to the staff."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "2. Important note"
+        },
+        {
+          "type": "paragraph",
+          "text": "Not every verb with two complements allows both passive structures. In particular, we say The problem was explained to us, not We were explained the problem. Learn the patterns of individual verbs."
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.3.3.3",
+      "title": "Causative Constructions",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cambridge B2 First – Grammar & Use of English"
+        },
+        {
+          "type": "heading",
+          "text": "1. Grammar pattern recognition"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "have + object + past participle",
+              "Arrange for someone else to do something",
+              "I had my car repaired yesterday."
+            ],
+            [
+              "get + object + past participle",
+              "Same meaning as have something done, often more informal",
+              "She got her hair cut."
+            ],
+            [
+              "have + person + infinitive (without to)",
+              "Instruct or arrange for someone to do something",
+              "I had the technician check the computer."
+            ],
+            [
+              "get + person + to-infinitive",
+              "Persuade or arrange for someone to do something",
+              "We got the manager to approve the request."
+            ],
+            [
+              "have + object + past participle (negative experience)",
+              "Describe something unpleasant that happens to someone",
+              "He had his wallet stolen."
+            ],
+            [
+              "get + object + past participle",
+              "Can describe an event that happens unexpectedly",
+              "She got her phone damaged during the trip."
+            ],
+            [
+              "need + object + past participle",
+              "Expresses that something needs to be done",
+              "The windows need cleaning."
+            ],
+            [
+              "want + object + past participle",
+              "Expresses a desire for something to be done",
+              "I want this report finished today."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "2. Important note"
+        },
+        {
+          "type": "paragraph",
+          "text": "Compare have someone do something (no to) with get someone to do something (to is required)."
+        },
+        {
+          "type": "paragraph",
+          "text": "In have/get something done, the object receives the action: I had my car repaired, not I repaired my car."
+        },
+        {
+          "type": "paragraph",
+          "text": "Have something done can also describe an unpleasant experience: She had her bag stolen."
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.3.3.4",
+      "title": "Passive with Verbs of Change",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cambridge B2 First – Grammar & Use of English"
+        },
+        {
+          "type": "heading",
+          "text": "1. Grammar pattern recognition"
+        },
+        {
+          "type": "paragraph",
+          "text": "These structures describe changes in state, condition or appearance. They are particularly useful in formal writing and Key Word Transformations."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "become + adjective",
+              "Describes a change of state",
+              "The situation became complicated."
+            ],
+            [
+              "become + past participle",
+              "Describes a change into a new condition",
+              "The building became known as a museum."
+            ],
+            [
+              "get + adjective",
+              "Describes a change, often informally",
+              "It's getting dark."
+            ],
+            [
+              "get + past participle",
+              "Describes a change or an event affecting someone",
+              "He got injured during the match."
+            ],
+            [
+              "be + past participle",
+              "Describes a resulting state",
+              "The door was closed."
+            ],
+            [
+              "be turned into + noun",
+              "Describes transformation into something else",
+              "The old factory was turned into a hotel."
+            ],
+            [
+              "be converted into + noun",
+              "Describes a change in function or purpose",
+              "The warehouse was converted into apartments."
+            ],
+            [
+              "be transformed into + noun",
+              "Describes a significant change",
+              "The area was transformed into a public park."
+            ],
+            [
+              "be replaced by + noun",
+              "Describes something taking the place of something else",
+              "Plastic bags were replaced by paper ones."
+            ],
+            [
+              "be known / regarded / considered as",
+              "Describes how something is perceived or classified",
+              "She is regarded as an expert."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "2. Important note"
+        },
+        {
+          "type": "paragraph",
+          "text": "Be + past participle can describe a resulting state, while get + past participle often emphasises the change or event."
+        },
+        {
+          "type": "paragraph",
+          "text": "Do not confuse become with be: The problem became worse describes a change; The problem was serious describes a state."
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.3.4.1",
+      "title": "Tense Shifts, Pronouns & Time/Place Transformations",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cambridge B2 First – Grammar & Use of English"
+        },
+        {
+          "type": "heading",
+          "text": "1. Grammar pattern recognition"
+        },
+        {
+          "type": "paragraph",
+          "text": "Reported speech is used to communicate what someone said without repeating their exact words. When the reporting verb is in the past (said, told, explained), verb tenses, pronouns and time/place expressions often change."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Direct Speech",
+            "Reported Speech",
+            "Example"
+          ],
+          "rows": [
+            [
+              "Present simple → Past simple",
+              "Reports a present statement from a past perspective",
+              "“I work here.” → She said she worked there."
+            ],
+            [
+              "Present continuous → Past continuous",
+              "Reports an ongoing action",
+              "“I'm studying.” → He said he was studying."
+            ],
+            [
+              "Past simple → Past perfect",
+              "Reports a completed past action",
+              "“I lost my keys.” → She said she had lost her keys."
+            ],
+            [
+              "Present perfect → Past perfect",
+              "Reports an experience or completed action",
+              "“I've finished.” → He said he had finished."
+            ],
+            [
+              "Past continuous → Past perfect continuous",
+              "Reports an ongoing past action",
+              "“I was waiting.” → She said she had been waiting."
+            ],
+            [
+              "Will → Would",
+              "Reports a future intention or prediction",
+              "“I'll call you.” → He said he would call me."
+            ],
+            [
+              "Can → Could",
+              "Reports ability or possibility",
+              "“I can swim.” → She said she could swim."
+            ],
+            [
+              "May → Might",
+              "Reports possibility or permission",
+              "“It may rain.” → He said it might rain."
+            ],
+            [
+              "Must → Had to",
+              "Reports an obligation",
+              "“I must leave.” → She said she had to leave."
+            ],
+            [
+              "This / These → That / Those",
+              "Changes demonstratives according to context",
+              "“I like this book.” → He said he liked that book."
+            ],
+            [
+              "Here → There",
+              "Changes the place reference",
+              "“I live here.” → She said she lived there."
+            ],
+            [
+              "Now → Then",
+              "Changes the time reference",
+              "“I'm busy now.” → He said he was busy then."
+            ],
+            [
+              "Today → That day",
+              "Changes the time reference",
+              "“I'm leaving today.” → She said she was leaving that day."
+            ],
+            [
+              "Tomorrow → The following day",
+              "Changes the time reference",
+              "“I'll go tomorrow.” → He said he would go the following day."
+            ],
+            [
+              "Yesterday → The day before",
+              "Changes the time reference",
+              "“I arrived yesterday.” → She said she had arrived the day before."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "2. Important note"
+        },
+        {
+          "type": "paragraph",
+          "text": "Backshifting is not always necessary if the information is still true or relevant: The teacher said that water boils at 100°C. Pronouns and time/place expressions depend on the original situation and who is reporting the words."
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.3.4.2",
+      "title": "Indirect Questions, Commands & Requests",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cambridge B2 First – Grammar & Use of English"
+        },
+        {
+          "type": "heading",
+          "text": "1. Grammar pattern recognition"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "ask + question word + subject + verb",
+              "Reports a Wh-question",
+              "“Where do you live?” → He asked me where I lived."
+            ],
+            [
+              "ask + if / whether + subject + verb",
+              "Reports a yes/no question",
+              "“Are you busy?” → She asked if I was busy."
+            ],
+            [
+              "wonder + question word + subject + verb",
+              "Expresses uncertainty indirectly",
+              "“What time does it start?” → I wondered what time it started."
+            ],
+            [
+              "want to know + if / whether + subject + verb",
+              "Reports a question or request for information",
+              "“Have you finished?” → He wanted to know whether I had finished."
+            ],
+            [
+              "ask + object + to-infinitive",
+              "Reports a request",
+              "“Please help me.” → She asked me to help her."
+            ],
+            [
+              "tell + object + to-infinitive",
+              "Reports an instruction",
+              "“Close the door.” → He told me to close the door."
+            ],
+            [
+              "order + object + to-infinitive",
+              "Reports a strong command",
+              "“Leave immediately!” → They ordered us to leave."
+            ],
+            [
+              "warn + object + not to-infinitive",
+              "Reports a warning",
+              "“Don't touch that!” → She warned me not to touch it."
+            ],
+            [
+              "advise + object + to-infinitive",
+              "Reports advice",
+              "“You should rest.” → He advised me to rest."
+            ],
+            [
+              "remind + object + to-infinitive",
+              "Reports a reminder",
+              "“Don't forget your keys.” → She reminded me to take my keys."
+            ],
+            [
+              "suggest + -ing / that + subject + base verb",
+              "Reports a suggestion",
+              "“Let's take a taxi.” → He suggested taking a taxi."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "2. Important note"
+        },
+        {
+          "type": "paragraph",
+          "text": "Indirect questions use statement word order: where she lived, not where did she live."
+        },
+        {
+          "type": "paragraph",
+          "text": "Do not use to + infinitive after suggest: say suggested going or suggested that we go."
+        },
+        {
+          "type": "paragraph",
+          "text": "Use ask someone to do something, but say something to someone."
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.3.4.3",
+      "title": "Advanced Reporting Verbs & Syntactic Patterns",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cambridge B2 First – Grammar & Use of English"
+        },
+        {
+          "type": "heading",
+          "text": "1. Grammar pattern recognition"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "admit + -ing",
+              "Confess to doing something",
+              "He admitted taking the money."
+            ],
+            [
+              "deny + -ing",
+              "Say that something did not happen",
+              "She denied breaking the vase."
+            ],
+            [
+              "accuse + object + of + -ing",
+              "Say someone did something wrong",
+              "They accused him of cheating."
+            ],
+            [
+              "apologise + for + -ing",
+              "Express regret",
+              "He apologised for being late."
+            ],
+            [
+              "insist + on + -ing",
+              "Demand or maintain something",
+              "She insisted on paying."
+            ],
+            [
+              "offer + to-infinitive",
+              "Voluntarily agree to do something",
+              "He offered to help."
+            ],
+            [
+              "promise + to-infinitive",
+              "Give your word",
+              "She promised to return."
+            ],
+            [
+              "refuse + to-infinitive",
+              "Say that you will not do something",
+              "He refused to answer."
+            ],
+            [
+              "remind + object + of + noun / -ing",
+              "Make someone remember something",
+              "She reminded me of meeting her before."
+            ],
+            [
+              "congratulate + object + on + -ing",
+              "Praise someone for an achievement",
+              "We congratulated him on passing."
+            ],
+            [
+              "warn + object + against + -ing",
+              "Advise someone not to do something",
+              "They warned us against swimming there."
+            ],
+            [
+              "explain + that-clause / explain + noun + to + object",
+              "Make something clear",
+              "He explained that he was busy. / He explained the problem to me."
+            ],
+            [
+              "claim + that-clause / claim + to-infinitive",
+              "State something as true",
+              "She claimed that she was innocent."
+            ],
+            [
+              "persuade + object + to-infinitive",
+              "Convince someone to act",
+              "They persuaded me to stay."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "2. Important note"
+        },
+        {
+          "type": "paragraph",
+          "text": "Reporting verbs require particular grammatical patterns. Learn the verb together with its preposition or following structure: for example, accuse someone of doing, apologise for doing, and persuade someone to do."
+        }
+      ]
+    },
+    {
+      "sourceLessonId": "A.3.4.4",
+      "title": "Impersonal & Personal Passive Reporting Constructions",
+      "sourceFormat": "nativeTables",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cambridge B2 First – Grammar & Use of English"
+        },
+        {
+          "type": "heading",
+          "text": "1. Grammar pattern recognition"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Structure / Pattern",
+            "Function / Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "It + passive reporting verb + that-clause",
+              "Reports information impersonally",
+              "It is believed that the painting is genuine."
+            ],
+            [
+              "Subject + passive reporting verb + to-infinitive",
+              "Reports information about a particular subject",
+              "The painting is believed to be genuine."
+            ],
+            [
+              "It + is said / thought / known + that...",
+              "Reports general opinions or knowledge",
+              "It is said that the castle is haunted."
+            ],
+            [
+              "Subject + is said / thought / known + to-infinitive",
+              "Focuses on the subject",
+              "The castle is said to be haunted."
+            ],
+            [
+              "Subject + is believed + to have + past participle",
+              "Reports an earlier action",
+              "He is believed to have left the country."
+            ],
+            [
+              "Subject + is expected + to-infinitive",
+              "Reports an expectation",
+              "The new hospital is expected to open soon."
+            ],
+            [
+              "It + is reported + that...",
+              "Introduces reported information",
+              "It is reported that several houses were damaged."
+            ],
+            [
+              "Subject + is reported + to have been + past participle",
+              "Reports an earlier passive event",
+              "Several houses are reported to have been damaged."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "2. Important note"
+        },
+        {
+          "type": "paragraph",
+          "text": "Use to-infinitive for events happening at the same time or in the future."
+        },
+        {
+          "type": "paragraph",
+          "text": "Use to have + past participle for events that happened earlier."
+        },
+        {
+          "type": "paragraph",
+          "text": "The impersonal form begins with It; the personal form makes the person or thing the subject."
+        }
+      ]
+    }
+  ]
+}

@@ -7,6 +7,8 @@ import { prepareLearningItemResult } from '@/lib/learningItemResults/prepare.js'
 import { trainingJourneyPool } from '@/lib/learningItemResults/attemptCompletion.js';
 import { buildTrainingCatalog } from '@/lib/trainingCatalog.js';
 import { trainingRouteForSkill } from '@/lib/ruoeErrorAnalytics/trainingRoutes.js';
+import { getTrainingExercise } from '@/data/trainingExercises.js';
+import { trainingStrategyBlocks, trainingStrategyLessonIds } from '@/lib/trainingStrategies.js';
 
 const ATTEMPT = '33333333-3333-4333-8333-333333333333';
 const USER = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
@@ -25,9 +27,10 @@ test('every published PDF exercise grades its own key under its skill', () => {
     assert.equal(seen.has(exercise.exerciseId), false, exercise.exerciseId);
     seen.add(exercise.exerciseId);
     assert.ok(exercise.items.length > 0, exercise.exerciseId);
-    const theory = TRAINING_PDF_BANK.strategies[exercise.lessonCode];
-    assert.ok(theory?.length, exercise.lessonCode);
+    const theory = trainingStrategyBlocks(exercise.lessonCode);
+    assert.ok(theory.length, exercise.lessonCode);
     assert.equal(/answer key/i.test(JSON.stringify(theory)), false, exercise.lessonCode);
+    assert.deepEqual(getTrainingExercise(exercise.exerciseId).theory, theory);
     const journey = trainingJourneyPool(exercise.exerciseId, exercise.skillId);
     assert.deepEqual(journey, exercise.items.map((item) => item.itemId));
     for (const item of exercise.items) {
@@ -82,15 +85,34 @@ test('the catalog lists the PDF exercises and keeps the two existing sets', () =
   assert.equal(TRAINING_PDF_JOURNEYS['pilot-nn-agent-suffixes'], undefined);
 });
 
-test('lesson reviews keep the suffix rule and its example, without the answer key', () => {
-  const blocks = TRAINING_PDF_BANK.strategies['A.1.1.1.1'];
-  const rule = blocks.find((block) => block.type === 'list')?.items.find((item) => item.term === '-er');
-  assert.equal(rule.text, 'person associated with a place or activity');
-  assert.equal(rule.example, 'villager');
-  assert.equal(blocks.some((block) => block.type === 'heading' && block.text === 'Irregular words'), true);
-  const reporting = JSON.stringify(TRAINING_PDF_BANK.strategies['A.3.4.4']);
+test('lesson reviews keep the source tables and the indirect-question note', () => {
+  const suffixes = getTrainingExercise('pdf-nn-a-1-1-1-1-exercise1');
+  const table = suffixes.theory.find((block) => block.type === 'table');
+  assert.deepEqual(table.headers, ['Suffix', 'General meaning', 'Examples']);
+  assert.deepEqual(table.rows[0], ['-er', 'person associated with a place or activity', 'villager']);
+  assert.deepEqual(getTrainingExercise('pdf-nn-a-1-1-1-1-exercise3').theory, suffixes.theory);
+  assert.deepEqual(getTrainingExercise('pilot-nn-agent-suffixes').theory, suffixes.theory);
+  const questions = getTrainingExercise('pdf-wh-a-1-5-1-set1');
+  const note = questions.theory.find((block) => block.type === 'paragraph' && /indirect questions/i.test(block.text));
+  assert.equal(note.text, 'In indirect questions, do not use question word order: say Could you tell me where he lives?, not where does he live?');
+  assert.deepEqual(getTrainingExercise('pdf-wh-a-1-5-1-set2').theory, questions.theory);
+  const pronouns = getTrainingExercise('pdf-pd-a-1-2-3-exercise1');
+  const pronounTable = pronouns.theory.find((block) => block.type === 'table');
+  assert.deepEqual(pronounTable.headers, ['Word', 'General Case', 'Example']);
+  assert.equal(pronounTable.rows.length, 16);
+  assert.deepEqual(pronounTable.rows[0], ['someone / somebody', 'Unspecified person', 'Someone left a message.']);
+  assert.deepEqual(getTrainingExercise('pdf-pd-a-1-2-3-exercise4').theory, pronouns.theory);
+  const reporting = JSON.stringify(trainingStrategyBlocks('A.3.4.4'));
   assert.match(reporting, /It is believed that the painting is genuine/);
   assert.equal(/answer key/i.test(reporting), false);
+  const published = new Set(TRAINING_PDF_BANK.lessons.map((lesson) => lesson.code));
+  assert.deepEqual(new Set(trainingStrategyLessonIds()), published);
+  for (const lessonId of trainingStrategyLessonIds()) {
+    for (const block of trainingStrategyBlocks(lessonId)) {
+      if (block.type !== 'table') continue;
+      for (const row of block.rows) assert.equal(row.length, block.headers.length, lessonId);
+    }
+  }
 });
 
 test('recovered PDF keys fit the gap and the duplicated reporting items stay out', () => {
