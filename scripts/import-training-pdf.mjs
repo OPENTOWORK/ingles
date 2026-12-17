@@ -91,14 +91,14 @@ async function pdfLines() {
     for (const y of [...rows.keys()].sort((a, b) => b - a)) {
       const parts = rows.get(y).sort((a, b) => a.x - b.x).map((part) => ({ x: part.x, str: part.str }));
       const text = parts.map((part) => part.str).join(' ').replace(/\s+/g, ' ').trim();
-      if (text) lines.push({ page: i, y, text, parts });
+      if (text && !(/^\d+$/.test(text) && Number(text) === i)) lines.push({ page: i, y, text, parts });
     }
   }
   return lines;
 }
 
 function isNoise(text) {
-  return /^\d+$/.test(text) || text.startsWith('===== PAGE') || text === 'Cambridge B2 First – Grammar & Use of English';
+  return text.startsWith('===== PAGE') || text === 'Cambridge B2 First – Grammar & Use of English';
 }
 
 function isSkillHeader(text) {
@@ -150,7 +150,7 @@ function formatOf(head, body) {
   if (/Part 4|Key word transformation/i.test(head)) return 'transformation';
   if (/Part 1|Multiple-choice/i.test(head) || body.some((line) => /^●\s+[A-D]\b/.test(line))) return 'choice';
   if (/Part 3|word in capitals|form a word/i.test(joined)) return 'formation';
-  if (/\([A-Z][A-Z-]{1,}\)/.test(joined)) return 'formation';
+  if (/\(\s*[A-Z][A-Z-]{1,}\s*\)/.test(joined)) return 'formation';
   if (/Part 2|Open cloze|one word/i.test(joined)) return 'open';
   return 'open';
 }
@@ -306,20 +306,180 @@ function pushPassageText(segments, text) {
   });
 }
 
+function listedWords(line) {
+  return line.replace(/^Words:\s+/i, '').split(',').map((word) => word.trim()).filter(Boolean);
+}
+
+function bankCovers(items, words) {
+  const pool = words.map((word) => normalise(word));
+  return items.length > 0 && items.every((item) => pool.includes(normalise(item.answers[0])));
+}
+
+function matchesBase(answer, word) {
+  const formed = normalise(answer);
+  const base = normalise(word);
+  if (!formed || !base) return false;
+  if (formed.startsWith(base) || base.startsWith(formed)) return true;
+  return formed.slice(0, 4) === base.slice(0, 4) && base.length >= 4;
+}
+
+function assignBases(items, words) {
+  const pool = words.map((word) => ({ word, used: false }));
+  const bases = [];
+  for (const item of items) {
+    const match = pool.find((entry) => !entry.used && matchesBase(item.answers[0], entry.word));
+    if (!match) return null;
+    match.used = true;
+    bases.push(match.word.toUpperCase());
+  }
+  return bases;
+}
+
+function applyListedWords(parsed, words) {
+  if (!words.length) return parsed;
+  if (parsed.items.some((item) => item.base)) return parsed;
+  if (bankCovers(parsed.items, words)) return { ...parsed, format: 'bank', wordBank: words };
+  const bases = assignBases(parsed.items, words);
+  if (!bases) return { ...parsed, format: 'open', wordBank: words };
+  return {
+    ...parsed,
+    format: 'formation',
+    wordBank: [],
+    items: parsed.items.map((item, index) => ({ ...item, base: bases[index] })),
+  };
+}
+
+function isPassageTitle(heading) {
+  if (!heading || heading.length > 140 || /_{2,}/.test(heading)) return false;
+  if (/^[“"']/.test(heading)) return false;
+  if (/^(?:Choose the correct|Write one word|Use the word|Complete the second|Do not change|Fill in the gaps|Transform the word)/.test(heading)) return false;
+  return true;
+}
+
+function tidyTitle(heading) {
+  return heading.replace(/\s+/g, ' ').replace(/:([A-Za-z])/g, ': $1').trim();
+}
+
+function liftHeading(parsed) {
+  const segments = parsed.segments;
+  if (!Array.isArray(segments) || typeof segments[0] !== 'string') return parsed;
+  if (segments[1]?.break) {
+    const heading = tidyTitle(segments[0]);
+    if (!isPassageTitle(heading)) return parsed;
+    return { ...parsed, heading, segments: segments.slice(2) };
+  }
+  const lead = segments[0].match(/^(.{12,140}?\?)\s+(?=\S)/);
+  if (!lead || !isPassageTitle(tidyTitle(lead[1]))) return parsed;
+  const heading = tidyTitle(lead[1]);
+  const rest = segments[0].slice(lead[1].length).trim();
+  return { ...parsed, heading, segments: rest ? [rest, ...segments.slice(1)] : segments.slice(1) };
+}
+
+function attachTrailingBases(parsed) {
+  let pending = null;
+  const segments = [];
+  for (const part of parsed.segments || []) {
+    if (part?.gapId) {
+      pending = parsed.items.find((item) => item.itemId === part.gapId) || null;
+      segments.push(part);
+      continue;
+    }
+    if (typeof part !== 'string' || !pending || pending.base) {
+      if (typeof part === 'string' && part.trim()) segments.push(part);
+      else if (part?.break) segments.push(part);
+      continue;
+    }
+    const match = part.match(/\(\s*([A-Z][A-Z-]{1,})\s*\)/);
+    if (!match) {
+      segments.push(part);
+      continue;
+    }
+    pending.base = match[1];
+    pending = null;
+    const cleaned = part.replace(match[0], ' ').replace(/\s+/g, ' ').replace(/\s+([.,;:!?])/g, '$1').trim();
+    if (cleaned) segments.push(cleaned);
+  }
+  return { ...parsed, segments };
+}
+
+function extractInlineChoices(lines) {
+  const choices = new Map();
+  const used = new Set();
+  for (let index = 0; index < lines.length; index += 1) {
+    if (!/^\d+$/.test(lines[index])) continue;
+    const options = [];
+    let cursor = index + 1;
+    while (cursor < lines.length && /^[A-D]\.\s+\S/.test(lines[cursor])) {
+      const match = lines[cursor].match(/^([A-D])\.\s+(.+)$/);
+      options.push({ id: match[1], text: match[2].trim() });
+      cursor += 1;
+    }
+    if (options.length >= 2) {
+      choices.set(Number(lines[index]), options);
+      for (let mark = index; mark < cursor; mark += 1) used.add(mark);
+      index = cursor - 1;
+    }
+  }
+  return { lines: lines.filter((_, index) => !used.has(index)), choices };
+}
+
+function withInlineChoices(parsed, lines) {
+  const extracted = extractInlineChoices(lines);
+  if (!extracted.choices.size) return { ...parsed, missingChoices: [] };
+  const missing = [];
+  const items = parsed.items.map((item) => {
+    const options = extracted.choices.get(item.number);
+    if (!options || options.length !== 4) {
+      missing.push(item.number);
+      return item;
+    }
+    const raw = String(item.answers[0] || '').trim();
+    const wrapped = raw.match(/^([A-D])\s*\((.+)\)\s*$/);
+    const letter = wrapped && options.some((option) => option.id === wrapped[1] && normalise(option.text) === normalise(wrapped[2]))
+      ? wrapped[1]
+      : options.find((option) => normalise(option.text) === normalise(raw))?.id || '';
+    if (!letter) {
+      missing.push(item.number);
+      return item;
+    }
+    return { ...item, options, answerLetter: letter };
+  });
+  if (missing.length || items.length !== extracted.choices.size) {
+    return { ...parsed, missingChoices: missing.length ? missing : [...extracted.choices.keys()] };
+  }
+  return { ...parsed, format: 'choice', items, wordBank: [], missingChoices: [] };
+}
+
 function parseExercise(head, body, keys, exerciseId) {
   const keyGroup = keys.find((group) => head.startsWith(`Exercise ${group.number}`) || head.startsWith(`Set ${group.number}`));
   const answers = keyGroup ? keyGroup.answers : [];
   const optionAt = body.findIndex((line) => line === 'Options');
   const bank = optionAt === -1 ? [] : body.slice(optionAt + 1).map((line) => line.replace(/^●\s*/, '').trim()).filter(Boolean);
-  const source = (optionAt === -1 ? body : body.slice(0, optionAt)).filter((line) => !/^(Choose the correct|Write one word|Use the word in capitals|Complete the second sentence|Do not change the word)/.test(line));
+  let source = (optionAt === -1 ? body : body.slice(0, optionAt)).filter((line) => !/^(?:Choose the correct|Write one word|Use the word|Complete the second sentence|Do not change the word|Fill in the gaps|Transform the word)/.test(line));
+  const wordIndex = source.findIndex((line) => /^Words:\s+\S/i.test(line));
+  const words = wordIndex === -1 ? [] : listedWords(source[wordIndex]);
+  if (wordIndex !== -1) source = source.filter((_, index) => index !== wordIndex);
   if (bank.length) {
-    const passage = parsePassage(source, answers, exerciseId, 'open');
-    return { ...passage, wordBank: bank };
+    const passage = liftHeading(parsePassage(source, answers, exerciseId, 'open'));
+    const format = passage.items.some((item) => item.base) ? 'formation' : (bankCovers(passage.items, bank) ? 'bank' : 'open');
+    return applyListedWords({ ...passage, format, wordBank: format === 'formation' ? [] : bank, missingChoices: [] }, words);
   }
   const format = formatOf(head, source);
-  if (format === 'choice') return { format, items: parseChoice(source, answers, exerciseId), segments: null, wordBank: [] };
-  if (format === 'transformation') return { format, items: parseTransformations(source, answers, exerciseId), segments: null, wordBank: [] };
-  return { ...parsePassage(source, answers, exerciseId, format), wordBank: [] };
+  if (format === 'choice') return { format, items: parseChoice(source, answers, exerciseId), segments: null, wordBank: [], heading: '', missingChoices: [] };
+  if (format === 'transformation') return { format, items: parseTransformations(source, answers, exerciseId), segments: null, wordBank: [], heading: '', missingChoices: [] };
+  const inline = extractInlineChoices(source);
+  const buildPassage = (lines) => {
+    let passage = applyListedWords({
+      ...liftHeading(parsePassage(lines, answers, exerciseId, format)),
+      wordBank: [],
+    }, words);
+    if (passage.format === 'formation') passage = attachTrailingBases(passage);
+    return passage;
+  };
+  if (!inline.choices.size) return { ...buildPassage(source), missingChoices: [] };
+  const converted = withInlineChoices(buildPassage(inline.lines), source);
+  if (!converted.missingChoices.length) return converted;
+  return { ...buildPassage(source), missingChoices: converted.missingChoices };
 }
 
 function picturePrompt(lines) {
@@ -703,6 +863,7 @@ function parseLesson(lesson) {
   const blocks = [];
   let mode = 'theory';
   let block = null;
+  let lineState = { y: null };
   const keyLines = [];
   for (const entry of content) {
     const text = entry.text;
@@ -719,6 +880,7 @@ function parseLesson(lesson) {
     if (isExerciseHead(text)) {
       if (block) blocks.push(block);
       block = { head: text, body: [] };
+      lineState = { y: null };
       mode = 'exercise';
       continue;
     }
@@ -728,7 +890,7 @@ function parseLesson(lesson) {
       continue;
     }
     if (mode === 'theory') theoryEntries.push(entry);
-    else if (block) block.body.push(text);
+    else if (block) appendExerciseLine(block, entry, lineState);
   }
   if (block) blocks.push(block);
   const keys = parseKeys(keyLines);
@@ -742,6 +904,7 @@ function parseLesson(lesson) {
     const asksForPicture = picturePrompt([entry.head, ...entry.body.slice(0, 12)]);
     const body = repairPromptLines(asksForPicture ? adaptPictureBody(entry.body) : entry.body);
     const parsed = parseExercise(entry.head, body, keys, exerciseId);
+    const missingChoices = parsed.missingChoices || [];
     if (reused) {
       parsed.items.forEach((item, itemIndex) => {
         item.itemId = `pilot-nn-agent-suffixes-g${String(itemIndex + 1).padStart(2, '0')}`;
@@ -759,6 +922,7 @@ function parseLesson(lesson) {
       difficulty: difficultyOf(entry.head),
       setLabel: difficultyOf(entry.head) || 'B2',
       format: parsed.format,
+      heading: parsed.heading || '',
       instruction: instructionFor(parsed.format),
       strategyBlocks: structureTheory(theoryEntries),
       segments: parsed.segments,
@@ -772,7 +936,7 @@ function parseLesson(lesson) {
         : parsed.items,
       picture: picturePrompt([entry.head, ...body.slice(0, 12)]),
       bodyText: body.join(' '),
-      issues: [],
+      issues: missingChoices.length ? [`Type 1A gaps missing authored A–D options: ${missingChoices.join(', ')}`] : [],
       omitted: [],
       pending: false,
     };
@@ -781,11 +945,30 @@ function parseLesson(lesson) {
   return exercises;
 }
 
+function isStructuredLine(text) {
+  return /^(?:●|\d+\.\s|\d+$|[A-D]\.\s|Options\b|Words:)/.test(text || '') || /^[A-Z][A-Z' -]{1,}$/.test(text || '');
+}
+
+function isInstructionLine(text) {
+  return /^(?:Choose the correct|Write one word|Use the word|Complete the second sentence|Do not change the word|Fill in the gaps|Transform the word)/.test(text || '');
+}
+
+function appendExerciseLine(block, entry, state) {
+  const text = entry.text;
+  const y = Number.isFinite(entry.y) ? entry.y : null;
+  const gap = state.y == null || y == null ? 99 : state.y - y;
+  const previous = block.body[block.body.length - 1] || '';
+  if (!block.body.length || gap > 22 || isStructuredLine(text) || isStructuredLine(previous) || isInstructionLine(text) || isInstructionLine(previous)) block.body.push(text);
+  else block.body[block.body.length - 1] = `${previous} ${text}`.replace(/\s+/g, ' ');
+  if (y != null) state.y = y;
+}
+
 function instructionFor(format) {
-  if (format === 'choice') return 'Choose the correct option for each question.';
-  if (format === 'transformation') return 'Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.';
-  if (format === 'formation') return 'Use the word in capitals to form a word that fits each gap.';
-  return 'Write one word in each gap.';
+  if (format === 'choice') return 'Choose the correct option (A, B, C or D).';
+  if (format === 'bank') return 'Choose the correct option from the word bank.';
+  if (format === 'transformation') return 'Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.';
+  if (format === 'formation') return 'Transform the word in brackets.';
+  return 'Fill in the gaps.';
 }
 
 function omitDuplicateReporting(exercises) {
@@ -823,7 +1006,7 @@ function settleExercises(exercises) {
     }
     const kept = [];
     const dropped = [];
-    const issues = [];
+    const issues = [...(exercise.issues || [])];
     for (const source of exercise.items) {
       const item = exercise.format === 'transformation'
         ? fitTransformation(repairTransformation(source))
@@ -949,6 +1132,7 @@ const bank = {
     difficulty: exercise.difficulty,
     setLabel: exercise.setLabel,
     format: exercise.format,
+    heading: exercise.heading || '',
     instruction: exercise.instruction,
     wordBank: exercise.wordBank,
     segments: exercise.segments,

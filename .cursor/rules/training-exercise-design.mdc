@@ -1,0 +1,11 @@
+---
+description: Read the B2 Training exercise design guide before changing Training exercises
+globs: src/components/training/**,src/data/training*,src/lib/training*,scripts/import-training-pdf.mjs
+alwaysApply: false
+---
+
+# B2 Training exercises
+
+Before adding, importing, or modifying B2 Training exercises, read `docs/training/DRALO_Training_Exercise_Design_Guide.md`.
+
+The companion PDF in that folder shows one annotated layout page per exercise type. Production type uses Plus Jakarta Sans. The mock-ups use DM Sans only as a stand-in.

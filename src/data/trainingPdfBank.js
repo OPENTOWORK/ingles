@@ -5058,38 +5058,24 @@ export const TRAINING_PDF_BANK = {
       "title": "Agent, Profession & Human Role Suffixes",
       "difficulty": null,
       "setLabel": "B2",
-      "format": "open",
-      "instruction": "Write one word in each gap.",
+      "format": "formation",
+      "heading": "Do you like the area where you live?",
+      "instruction": "Transform the word in brackets.",
       "wordBank": [],
       "segments": [
-        "Do you like the area where you live?",
-        {
-          "break": true
-        },
         "I live in a small village and I'm a typical ",
         {
           "gapId": "pdf-nn-a-1-1-1-1-exercise1-g01"
         },
-        ". Most people know each other and",
-        {
-          "break": true
-        },
-        "there are several talented ",
+        ". Most people know each other and there are several talented ",
         {
           "gapId": "pdf-nn-a-1-1-1-1-exercise1-g02"
         },
-        " who organise local events. One of my neighbours is a",
-        {
-          "break": true
-        },
-        "famous ",
+        " who organise local events. One of my neighbours is a famous ",
         {
           "gapId": "pdf-nn-a-1-1-1-1-exercise1-g03"
         },
-        " who often performs at community festivals. We also have a local",
-        {
-          "break": true
-        },
+        " who often performs at community festivals. We also have a local ",
         {
           "gapId": "pdf-nn-a-1-1-1-1-exercise1-g04"
         },
@@ -5163,54 +5149,28 @@ export const TRAINING_PDF_BANK = {
       "title": "Agent, Profession & Human Role Suffixes",
       "difficulty": null,
       "setLabel": "B2",
-      "format": "open",
-      "instruction": "Write one word in each gap.",
+      "format": "formation",
+      "heading": "Compare these two situations. In what ways are the people similar or different?",
+      "instruction": "Transform the word in brackets.",
       "wordBank": [],
       "segments": [
-        "Compare these two situations. In what ways are the people similar or",
-        {
-          "break": true
-        },
-        "different?",
-        {
-          "break": true
-        },
         "In the first situation, a ",
         {
           "gapId": "pdf-nn-a-1-1-1-1-exercise2-g01"
         },
-        " seems to be working in a laboratory, while in the second",
-        {
-          "break": true
-        },
-        "situation a ",
+        " seems to be working in a laboratory, while in the second situation a ",
         {
           "gapId": "pdf-nn-a-1-1-1-1-exercise2-g02"
         },
-        " is interviewing somebody outdoors. The first person appears to be",
-        {
-          "break": true
-        },
-        "carrying out research, whereas the second is collecting information for the public. Both",
-        {
-          "break": true
-        },
-        "professionals need specialist knowledge, just as a ",
+        " is interviewing somebody outdoors. The first person appears to be carrying out research, whereas the second is collecting information for the public. Both professionals need specialist knowledge, just as a ",
         {
           "gapId": "pdf-nn-a-1-1-1-1-exercise2-g03"
         },
-        " would need",
-        {
-          "break": true
-        },
-        "advanced analytical skills. The work may be different, but every successful ",
+        " would need advanced analytical skills. The work may be different, but every successful ",
         {
           "gapId": "pdf-nn-a-1-1-1-1-exercise2-g04"
         },
-        {
-          "break": true
-        },
-        "or public figure also needs excellent communication abilities."
+        " or public figure also needs excellent communication abilities."
       ],
       "items": [
         {
@@ -5280,18 +5240,12 @@ export const TRAINING_PDF_BANK = {
       "title": "Agent, Profession & Human Role Suffixes",
       "difficulty": null,
       "setLabel": "B2",
-      "format": "open",
-      "instruction": "Write one word in each gap.",
+      "format": "formation",
+      "heading": "What kinds of people are most important for a successful community?",
+      "instruction": "Transform the word in brackets.",
       "wordBank": [],
       "segments": [
-        "What kinds of people are most important for a successful community?",
-        {
-          "break": true
-        },
-        "A successful community depends on many different people. For example, an experienced",
-        {
-          "break": true
-        },
+        "A successful community depends on many different people. For example, an experienced ",
         {
           "gapId": "pdf-nn-a-1-1-1-1-exercise3-g01"
         },
@@ -5303,27 +5257,15 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-nn-a-1-1-1-1-exercise3-g03"
         },
-        " contribute",
-        {
-          "break": true
-        },
-        "to cultural life, while dedicated ",
+        " contribute to cultural life, while dedicated ",
         {
           "gapId": "pdf-nn-a-1-1-1-1-exercise3-g04"
         },
-        " may help solve environmental problems.",
-        {
-          "break": true
-        },
-        "Even a reliable ",
+        " may help solve environmental problems. Even a reliable ",
         {
           "gapId": "pdf-nn-a-1-1-1-1-exercise3-g05"
         },
-        " plays an important role by providing her everyday services to",
-        {
-          "break": true
-        },
-        "protect people."
+        " plays an important role by providing her everyday services to protect people."
       ],
       "items": [
         {
@@ -5407,31 +5349,20 @@ export const TRAINING_PDF_BANK = {
       "title": "States, Relationships & Collectives",
       "difficulty": null,
       "setLabel": "B2",
-      "format": "open",
-      "instruction": "Write one word in each gap.",
+      "format": "formation",
+      "heading": "Tell us about an important relationship in your life.",
+      "instruction": "Transform the word in brackets.",
       "wordBank": [],
       "segments": [
-        "Tell us about an important relationship in your life.",
-        {
-          "break": true
-        },
         "One of the most valuable things in my life is my ",
         {
           "gapId": "pdf-nn-a-1-1-1-2-exercise1-g01"
         },
-        ". I have known my best friend",
-        {
-          "break": true
-        },
-        "for many years. We met during our ",
+        ". I have known my best friend for many years. We met during our ",
         {
           "gapId": "pdf-nn-a-1-1-1-2-exercise1-g02"
         },
-        " and have remained close ever since. The",
-        {
-          "break": true
-        },
-        "trust between us has become even stronger during our ",
+        " and have remained close ever since. The trust between us has become even stronger during our ",
         {
           "gapId": "pdf-nn-a-1-1-1-2-exercise1-g03"
         },
@@ -5491,39 +5422,20 @@ export const TRAINING_PDF_BANK = {
       "title": "States, Relationships & Collectives",
       "difficulty": null,
       "setLabel": "B2",
-      "format": "open",
-      "instruction": "Write one word in each gap.",
+      "format": "formation",
+      "heading": "Compare these two situations. What stages of life do the people seem to be experiencing?",
+      "instruction": "Transform the word in brackets.",
       "wordBank": [],
       "segments": [
-        "Compare these two situations. What stages of life do the people seem to be",
-        {
-          "break": true
-        },
-        "experiencing?",
-        {
-          "break": true
-        },
         "The people in the first situation appear to be enjoying their ",
         {
           "gapId": "pdf-nn-a-1-1-1-2-exercise2-g01"
         },
-        ", while those in the",
-        {
-          "break": true
-        },
-        "second situation seem to have entered ",
+        ", while those in the second situation seem to have entered ",
         {
           "gapId": "pdf-nn-a-1-1-1-2-exercise2-g02"
         },
-        ". During childhood, people usually have",
-        {
-          "break": true
-        },
-        "fewer responsibilities, but adulthood often involves work, family life and greater independence.",
-        {
-          "break": true
-        },
-        "Strong ",
+        ". During childhood, people usually have fewer responsibilities, but adulthood often involves work, family life and greater independence. Strong ",
         {
           "gapId": "pdf-nn-a-1-1-1-2-exercise2-g03"
         },
@@ -5583,39 +5495,24 @@ export const TRAINING_PDF_BANK = {
       "title": "States, Relationships & Collectives",
       "difficulty": null,
       "setLabel": "B2",
-      "format": "open",
-      "instruction": "Write one word in each gap.",
+      "format": "formation",
+      "heading": "What factors help a community become successful?",
+      "instruction": "Transform the word in brackets.",
       "wordBank": [],
       "segments": [
-        "What factors help a community become successful?",
-        {
-          "break": true
-        },
-        "A successful community often depends on cooperation and trust. Good ",
+        "A successful community often depends on cooperation and trust. Good",
         {
           "gapId": "pdf-nn-a-1-1-1-2-exercise3-g01"
         },
-        " can",
-        {
-          "break": true
-        },
-        "help people work towards common goals, while strong ",
+        " can help people work towards common goals, while strong ",
         {
           "gapId": "pdf-nn-a-1-1-1-2-exercise3-g02"
         },
-        " between local",
-        {
-          "break": true
-        },
-        "organisations may improve services. A sense of ",
+        " between local organisations may improve services. A sense of ",
         {
           "gapId": "pdf-nn-a-1-1-1-2-exercise3-g03"
         },
-        " also encourages",
-        {
-          "break": true
-        },
-        "residents to support one another. Without these qualities, communities may experience ",
+        " also encourages residents to support one another. Without these qualities, communities may experience ",
         {
           "gapId": "pdf-nn-a-1-1-1-2-exercise3-g04"
         },
@@ -5689,27 +5586,16 @@ export const TRAINING_PDF_BANK = {
       "title": "States, Relationships & Collectives",
       "difficulty": null,
       "setLabel": "B2",
-      "format": "open",
-      "instruction": "Write one word in each gap.",
+      "format": "formation",
+      "heading": "Why Community Events Matter",
+      "instruction": "Transform the word in brackets.",
       "wordBank": [],
       "segments": [
-        "Why Community Events Matter",
-        {
-          "break": true
-        },
-        "Many experts believe that community events play an important role in strengthening local",
-        {
-          "break": true
-        },
-        "relationships. They can help develop a sense of ",
+        "Many experts believe that community events play an important role in strengthening local relationships. They can help develop a sense of ",
         {
           "gapId": "pdf-nn-a-1-1-1-2-exercise4-g01"
         },
-        " and encourage people",
-        {
-          "break": true
-        },
-        "to build lasting ",
+        " and encourage people to build lasting ",
         {
           "gapId": "pdf-nn-a-1-1-1-2-exercise4-g02"
         },
@@ -5721,19 +5607,11 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-nn-a-1-1-1-2-exercise4-g03"
         },
-        " between local authorities,",
-        {
-          "break": true
-        },
-        "businesses and volunteers. Effective ",
+        " between local authorities, businesses and volunteers. Effective ",
         {
           "gapId": "pdf-nn-a-1-1-1-2-exercise4-g04"
         },
-        " is needed to coordinate activities and",
-        {
-          "break": true
-        },
-        "solve unexpected problems.",
+        " is needed to coordinate activities and solve unexpected problems.",
         {
           "break": true
         },
@@ -5753,10 +5631,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-nn-a-1-1-1-2-exercise4-g07"
         },
-        " or",
-        {
-          "break": true
-        },
+        " or ",
         {
           "gapId": "pdf-nn-a-1-1-1-2-exercise4-g08"
         },
@@ -5764,19 +5639,11 @@ export const TRAINING_PDF_BANK = {
         {
           "break": true
         },
-        "Above all, community activities remind people that social connections are valuable. Without",
-        {
-          "break": true
-        },
-        "opportunities to meet and cooperate, feelings of ",
+        "Above all, community activities remind people that social connections are valuable. Without opportunities to meet and cooperate, feelings of ",
         {
           "gapId": "pdf-nn-a-1-1-1-2-exercise4-g09"
         },
-        " may become less meaningful",
-        {
-          "break": true
-        },
-        "because individuals are disconnected from the society around them."
+        " may become less meaningful because individuals are disconnected from the society around them."
       ],
       "items": [
         {
@@ -5916,39 +5783,24 @@ export const TRAINING_PDF_BANK = {
       "title": "Disciplines, Beliefs & Status",
       "difficulty": null,
       "setLabel": "B2",
-      "format": "open",
-      "instruction": "Write one word in each gap.",
+      "format": "formation",
+      "heading": "What school subject do you enjoy the most?",
+      "instruction": "Transform the word in brackets.",
       "wordBank": [],
       "segments": [
-        "What school subject do you enjoy the most?",
-        {
-          "break": true
-        },
         "My favourite subject is ",
         {
           "gapId": "pdf-nn-a-1-1-1-3-exercise1-g01"
         },
-        ". I enjoy learning about nature and living things. Some",
-        {
-          "break": true
-        },
-        "of my friends prefer ",
+        ". I enjoy learning about nature and living things. Some of my friends prefer ",
         {
           "gapId": "pdf-nn-a-1-1-1-3-exercise1-g02"
         },
-        " because they are interested in business. One student",
-        {
-          "break": true
-        },
-        "in my class is especially interested in ",
+        " because they are interested in business. One student in my class is especially interested in ",
         {
           "gapId": "pdf-nn-a-1-1-1-3-exercise1-g03"
         },
-        " because he wants to understand",
-        {
-          "break": true
-        },
-        "human behaviour better."
+        " because he wants to understand human behaviour better."
       ],
       "items": [
         {
@@ -6004,39 +5856,20 @@ export const TRAINING_PDF_BANK = {
       "title": "Disciplines, Beliefs & Status",
       "difficulty": null,
       "setLabel": "B2",
-      "format": "open",
-      "instruction": "Write one word in each gap.",
+      "format": "formation",
+      "heading": "Compare these two situations. What kinds of knowledge or skills might the people need?",
+      "instruction": "Transform the word in brackets.",
       "wordBank": [],
       "segments": [
-        "Compare these two situations. What kinds of knowledge or skills might the",
-        {
-          "break": true
-        },
-        "people need?",
-        {
-          "break": true
-        },
         "The person in the first situation may need knowledge of ",
         {
           "gapId": "pdf-nn-a-1-1-1-3-exercise2-g01"
         },
-        " to use modern",
-        {
-          "break": true
-        },
-        "equipment effectively. In the second situation, understanding ",
+        " to use modern equipment effectively. In the second situation, understanding ",
         {
           "gapId": "pdf-nn-a-1-1-1-3-exercise2-g02"
         },
-        " could help",
-        {
-          "break": true
-        },
-        "someone make financial decisions. Both situations require specialised knowledge, just as",
-        {
-          "break": true
-        },
-        "studying ",
+        " could help someone make financial decisions. Both situations require specialised knowledge, just as studying ",
         {
           "gapId": "pdf-nn-a-1-1-1-3-exercise2-g03"
         },
@@ -6096,42 +5929,24 @@ export const TRAINING_PDF_BANK = {
       "title": "Disciplines, Beliefs & Status",
       "difficulty": null,
       "setLabel": "B2",
-      "format": "open",
-      "instruction": "Write one word in each gap.",
+      "format": "formation",
+      "heading": "What qualities are important for people in leadership positions?",
+      "instruction": "Transform the word in brackets.",
       "wordBank": [],
       "segments": [
-        "What qualities are important for people in leadership positions?",
-        {
-          "break": true
-        },
         "People in leadership positions often need experience and responsibility. A ",
         {
           "gapId": "pdf-nn-a-1-1-1-3-exercise3-g01"
         },
-        {
-          "break": true
-        },
-        "may assist the main leader and prepare to take on greater responsibilities in the future. In large",
-        {
-          "break": true
-        },
-        "organisations, a ",
+        " may assist the main leader and prepare to take on greater responsibilities in the future. In large organisations, a ",
         {
           "gapId": "pdf-nn-a-1-1-1-3-exercise3-g02"
         },
-        " may share responsibilities with another person. Sometimes",
-        {
-          "break": true
-        },
-        "an experienced ",
+        " may share responsibilities with another person. Sometimes an experienced ",
         {
           "gapId": "pdf-nn-a-1-1-1-3-exercise3-g03"
         },
-        " continues to advise a company even after leaving the",
-        {
-          "break": true
-        },
-        "position officially."
+        " continues to advise a company even after leaving the position officially."
       ],
       "items": [
         {
@@ -6187,26 +6002,16 @@ export const TRAINING_PDF_BANK = {
       "title": "Disciplines, Beliefs & Status",
       "difficulty": null,
       "setLabel": "B2",
-      "format": "open",
-      "instruction": "Write one word in each gap.",
+      "format": "formation",
+      "heading": "Modern Education and Society",
+      "instruction": "Transform the word in brackets.",
       "wordBank": [],
       "segments": [
-        "Modern Education and Society",
-        {
-          "break": true
-        },
-        "Many experts argue that modern education should prepare students for a rapidly changing world.",
-        {
-          "break": true
-        },
-        "Traditional subjects such as ",
+        "Many experts argue that modern education should prepare students for a rapidly changing world. Traditional subjects such as ",
         {
           "gapId": "pdf-nn-a-1-1-1-3-exercise4-g01"
         },
-        " remain important, but newer areas like",
-        {
-          "break": true
-        },
+        " remain important, but newer areas like ",
         {
           "gapId": "pdf-nn-a-1-1-1-3-exercise4-g02"
         },
@@ -6222,26 +6027,15 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-nn-a-1-1-1-3-exercise4-g04"
         },
-        ",",
+        ", helping students understand both human behaviour and financial systems.",
         {
           "break": true
         },
-        "helping students understand both human behaviour and financial systems.",
-        {
-          "break": true
-        },
-        "Outside education, beliefs and values continue to shape societies. For example, acts of bravery",
-        {
-          "break": true
-        },
-        "are often associated with ",
+        "Outside education, beliefs and values continue to shape societies. For example, acts of bravery are often associated with ",
         {
           "gapId": "pdf-nn-a-1-1-1-3-exercise4-g05"
         },
-        ", while loyalty to one's country may be described as",
-        {
-          "break": true
-        },
+        ", while loyalty to one's country may be described as ",
         {
           "gapId": "pdf-nn-a-1-1-1-3-exercise4-g06"
         },
@@ -6257,11 +6051,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-nn-a-1-1-1-3-exercise4-g08"
         },
-        " may",
-        {
-          "break": true
-        },
-        "share ownership and responsibilities. Publishing companies frequently employ a ",
+        " may share ownership and responsibilities. Publishing companies frequently employ a ",
         {
           "gapId": "pdf-nn-a-1-1-1-3-exercise4-g09"
         },
@@ -6269,11 +6059,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-nn-a-1-1-1-3-exercise4-g10"
         },
-        " may",
-        {
-          "break": true
-        },
-        "continue to be consulted even after leaving the role."
+        " may continue to be consulted even after leaving the role."
       ],
       "items": [
         {
@@ -6428,38 +6214,23 @@ export const TRAINING_PDF_BANK = {
       "difficulty": null,
       "setLabel": "B2",
       "format": "formation",
-      "instruction": "Use the word in capitals to form a word that fits each gap.",
+      "heading": "What do you enjoy doing after school or work?",
+      "instruction": "Transform the word in brackets.",
       "wordBank": [],
       "segments": [
-        "What do you enjoy doing after school or work?",
-        {
-          "break": true
-        },
         "I often spend time online looking for more ",
         {
           "gapId": "pdf-nn-a-1-1-2-1-exercise1-g01"
         },
-        " about topics that interest",
-        {
-          "break": true
-        },
-        "me. Learning something new gives me a feeling of ",
+        " about topics that interest me. Learning something new gives me a feeling of ",
         {
           "gapId": "pdf-nn-a-1-1-2-1-exercise1-g02"
         },
-        " . Sometimes I also",
-        {
-          "break": true
-        },
-        "join online groups because good ",
+        " . Sometimes I also join online groups because good ",
         {
           "gapId": "pdf-nn-a-1-1-2-1-exercise1-g03"
         },
-        " with other people helps me",
-        {
-          "break": true
-        },
-        "learn faster."
+        " with other people helps me learn faster."
       ],
       "items": [
         {
@@ -6516,26 +6287,15 @@ export const TRAINING_PDF_BANK = {
       "difficulty": null,
       "setLabel": "B2",
       "format": "formation",
-      "instruction": "Use the word in capitals to form a word that fits each gap.",
+      "heading": "Look at the situations. Why might these people be enjoying the activity?",
+      "instruction": "Transform the word in brackets.",
       "wordBank": [],
       "segments": [
-        "Look at the situations. Why might these people be enjoying the activity?",
-        {
-          "break": true
-        },
-        "The first situation shows someone attending a concert, while the second shows a student studying",
-        {
-          "break": true
-        },
-        "abroad. In both situations, personal ",
+        "The first situation shows someone attending a concert, while the second shows a student studying abroad. In both situations, personal ",
         {
           "gapId": "pdf-nn-a-1-1-2-1-exercise2-g01"
         },
-        " is important. The concert may",
-        {
-          "break": true
-        },
-        "improve cultural ",
+        " is important. The concert may improve cultural ",
         {
           "gapId": "pdf-nn-a-1-1-2-1-exercise2-g02"
         },
@@ -6618,28 +6378,19 @@ export const TRAINING_PDF_BANK = {
       "difficulty": null,
       "setLabel": "B2",
       "format": "formation",
-      "instruction": "Use the word in capitals to form a word that fits each gap.",
+      "heading": "Some people believe that travelling is one of the best ways to learn. Do you agree?",
+      "instruction": "Transform the word in brackets.",
       "wordBank": [],
       "segments": [
-        "Some people believe that travelling is one of the best ways to learn. Do you agree?",
-        {
-          "break": true
-        },
         "Travelling can provide valuable life experience. One advantage is the opportunity for direct ",
         {
           "gapId": "pdf-nn-a-1-1-2-1-exercise3-g01"
         },
-        " with people from different cultures. Another benefit is the personal",
-        {
-          "break": true
-        },
+        " with people from different cultures. Another benefit is the personal ",
         {
           "gapId": "pdf-nn-a-1-1-2-1-exercise3-g02"
         },
-        " that often comes from dealing with new situations. However, careful",
-        {
-          "break": true
-        },
+        " that often comes from dealing with new situations. However, careful ",
         {
           "gapId": "pdf-nn-a-1-1-2-1-exercise3-g03"
         },
@@ -6647,11 +6398,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-nn-a-1-1-2-1-exercise3-g04"
         },
-        " , travellers may face difficulties. In my opinion, the educational value largely",
-        {
-          "break": true
-        },
-        "depends on the traveller's active ",
+        " , travellers may face difficulties. In my opinion, the educational value largely depends on the traveller's active ",
         {
           "gapId": "pdf-nn-a-1-1-2-1-exercise3-g05"
         },
@@ -6740,26 +6487,15 @@ export const TRAINING_PDF_BANK = {
       "difficulty": null,
       "setLabel": "B2",
       "format": "formation",
-      "instruction": "Use the word in capitals to form a word that fits each gap.",
+      "heading": "The Importance of Lifelong Learning",
+      "instruction": "Transform the word in brackets.",
       "wordBank": [],
       "segments": [
-        "The Importance of Lifelong Learning",
-        {
-          "break": true
-        },
-        "Many experts believe that lifelong learning plays a key role in modern society. The rapid growth",
-        {
-          "break": true
-        },
-        "of technology means that people need constant ",
+        "Many experts believe that lifelong learning plays a key role in modern society. The rapid growth of technology means that people need constant ",
         {
           "gapId": "pdf-nn-a-1-1-2-1-exercise4-g01"
         },
-        " and training",
-        {
-          "break": true
-        },
-        "throughout their careers.",
+        " and training throughout their careers.",
         {
           "break": true
         },
@@ -6767,11 +6503,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-nn-a-1-1-2-1-exercise4-g02"
         },
-        " available online.",
-        {
-          "break": true
-        },
-        "While access to knowledge has improved, finding reliable sources requires careful ",
+        " available online. While access to knowledge has improved, finding reliable sources requires careful ",
         {
           "gapId": "pdf-nn-a-1-1-2-1-exercise4-g03"
         },
@@ -6791,19 +6523,11 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-nn-a-1-1-2-1-exercise4-g06"
         },
-        " is",
+        " is essential in international business environments.",
         {
           "break": true
         },
-        "essential in international business environments.",
-        {
-          "break": true
-        },
-        "Many people attend courses after work, despite the extra effort involved. Their motivation often",
-        {
-          "break": true
-        },
-        "comes from the possibility of career ",
+        "Many people attend courses after work, despite the extra effort involved. Their motivation often comes from the possibility of career ",
         {
           "gapId": "pdf-nn-a-1-1-2-1-exercise4-g07"
         },
@@ -6811,11 +6535,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-nn-a-1-1-2-1-exercise4-g08"
         },
-        " . As a result, lifelong learning is no longer viewed as an option but as a basic",
-        {
-          "break": true
-        },
-        "requirement for success."
+        " . As a result, lifelong learning is no longer viewed as an option but as a basic requirement for success."
       ],
       "items": [
         {
@@ -6942,22 +6662,15 @@ export const TRAINING_PDF_BANK = {
       "difficulty": null,
       "setLabel": "B2",
       "format": "formation",
-      "instruction": "Use the word in capitals to form a word that fits each gap.",
+      "heading": "What kind of job would you like to have in the future?",
+      "instruction": "Transform the word in brackets.",
       "wordBank": [],
       "segments": [
-        "What kind of job would you like to have in the future?",
-        {
-          "break": true
-        },
         "I would like to become a successful ",
         {
           "gapId": "pdf-nn-a-1-1-2-2-exercise1-g01"
         },
-        " because I enjoy helping other",
-        {
-          "break": true
-        },
-        "people learn. At the moment, I am still a ",
+        " because I enjoy helping other people learn. At the moment, I am still a ",
         {
           "gapId": "pdf-nn-a-1-1-2-2-exercise1-g02"
         },
@@ -7022,46 +6735,27 @@ export const TRAINING_PDF_BANK = {
       "difficulty": null,
       "setLabel": "B2",
       "format": "formation",
-      "instruction": "Use the word in capitals to form a word that fits each gap.",
+      "heading": "Compare the two situations. Why might these people be attending these activities?",
+      "instruction": "Transform the word in brackets.",
       "wordBank": [],
       "segments": [
-        "Compare the two situations. Why might these people be attending these activities?",
-        {
-          "break": true
-        },
         "In the first situation, a young ",
         {
           "gapId": "pdf-nn-a-1-1-2-2-exercise2-g01"
         },
-        " is taking part in a company course. In the",
-        {
-          "break": true
-        },
-        "second, a sports ",
+        " is taking part in a company course. In the second, a sports ",
         {
           "gapId": "pdf-nn-a-1-1-2-2-exercise2-g02"
         },
-        " is helping athletes improve their skills. Both situations",
-        {
-          "break": true
-        },
-        "show how important continuous ",
+        " is helping athletes improve their skills. Both situations show how important continuous ",
         {
           "gapId": "pdf-nn-a-1-1-2-2-exercise2-g03"
         },
-        " can be for personal and professional",
-        {
-          "break": true
-        },
-        "progress. The course organiser may also invite an experienced ",
+        " can be for personal and professional progress. The course organiser may also invite an experienced ",
         {
           "gapId": "pdf-nn-a-1-1-2-2-exercise2-g04"
         },
-        " to",
-        {
-          "break": true
-        },
-        "provide advice."
+        " to provide advice."
       ],
       "items": [
         {
@@ -7132,13 +6826,10 @@ export const TRAINING_PDF_BANK = {
       "difficulty": null,
       "setLabel": "B2",
       "format": "formation",
-      "instruction": "Use the word in capitals to form a word that fits each gap.",
+      "heading": "What are the most important factors when looking for a job?",
+      "instruction": "Transform the word in brackets.",
       "wordBank": [],
       "segments": [
-        "What are the most important factors when looking for a job?",
-        {
-          "break": true
-        },
         "Many people focus mainly on salary, but there are other important considerations. A good ",
         {
           "gapId": "pdf-nn-a-1-1-2-2-exercise3-g01"
@@ -7151,23 +6842,11 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-nn-a-1-1-2-2-exercise3-g03"
         },
-        " because it helps them adapt quickly",
-        {
-          "break": true
-        },
-        "to the workplace. Furthermore, a supportive manager can encourage a positive working",
-        {
-          "break": true
-        },
-        "environment and reduce the risk of career ",
+        " because it helps them adapt quickly to the workplace. Furthermore, a supportive manager can encourage a positive working environment and reduce the risk of career ",
         {
           "gapId": "pdf-nn-a-1-1-2-2-exercise3-g04"
         },
-        " . Finally, clear communication",
-        {
-          "break": true
-        },
-        "between the company and the ",
+        " . Finally, clear communication between the company and the ",
         {
           "gapId": "pdf-nn-a-1-1-2-2-exercise3-g05"
         },
@@ -7256,18 +6935,11 @@ export const TRAINING_PDF_BANK = {
       "difficulty": null,
       "setLabel": "B2",
       "format": "formation",
-      "instruction": "Use the word in capitals to form a word that fits each gap.",
+      "heading": "Volunteering Among Young People",
+      "instruction": "Transform the word in brackets.",
       "wordBank": [],
       "segments": [
-        "Volunteering Among Young People",
-        {
-          "break": true
-        },
-        "Volunteering has become increasingly popular among young people in recent years. Many",
-        {
-          "break": true
-        },
-        "students see it as an opportunity to gain valuable experience before becoming full-time ",
+        "Volunteering has become increasingly popular among young people in recent years. Many students see it as an opportunity to gain valuable experience before becoming full-time ",
         {
           "gapId": "pdf-nn-a-1-1-2-2-exercise4-g01"
         },
@@ -7279,19 +6951,11 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-nn-a-1-1-2-2-exercise4-g02"
         },
-        " who are willing to support local projects.",
-        {
-          "break": true
-        },
-        "Although volunteers are not usually paid, they receive useful ",
+        " who are willing to support local projects. Although volunteers are not usually paid, they receive useful ",
         {
           "gapId": "pdf-nn-a-1-1-2-2-exercise4-g03"
         },
-        " and",
-        {
-          "break": true
-        },
-        "practical experience that may benefit them in future employment.",
+        " and practical experience that may benefit them in future employment.",
         {
           "break": true
         },
@@ -7311,27 +6975,15 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-nn-a-1-1-2-2-exercise4-g06"
         },
-        " . By taking responsibility in a supportive environment, young people become",
-        {
-          "break": true
-        },
-        "more confident. In addition, many organisations later become future ",
+        " . By taking responsibility in a supportive environment, young people become more confident. In addition, many organisations later become future ",
         {
           "gapId": "pdf-nn-a-1-1-2-2-exercise4-g07"
         },
-        " ,",
+        " , offering paid positions to former volunteers.",
         {
           "break": true
         },
-        "offering paid positions to former volunteers.",
-        {
-          "break": true
-        },
-        "As a result, volunteering is widely seen as an excellent starting point for anyone preparing for a",
-        {
-          "break": true
-        },
-        "successful career."
+        "As a result, volunteering is widely seen as an excellent starting point for anyone preparing for a successful career."
       ],
       "items": [
         {
@@ -7444,22 +7096,15 @@ export const TRAINING_PDF_BANK = {
       "difficulty": null,
       "setLabel": "B2",
       "format": "formation",
-      "instruction": "Use the word in capitals to form a word that fits each gap.",
+      "heading": "Do you find it easy to make decisions?",
+      "instruction": "Transform the word in brackets.",
       "wordBank": [],
       "segments": [
-        "Do you find it easy to make decisions?",
-        {
-          "break": true
-        },
         "Usually, I like to think carefully before making a ",
         {
           "gapId": "pdf-nn-a-1-1-2-3-exercise1-g01"
         },
-        " . I believe that good",
-        {
-          "break": true
-        },
-        "planning reduces the risk of ",
+        " . I believe that good planning reduces the risk of ",
         {
           "gapId": "pdf-nn-a-1-1-2-3-exercise1-g02"
         },
@@ -7524,38 +7169,19 @@ export const TRAINING_PDF_BANK = {
       "difficulty": null,
       "setLabel": "B2",
       "format": "formation",
-      "instruction": "Use the word in capitals to form a word that fits each gap.",
+      "heading": "Compare the two situations. Why might these situations be important for the people involved?",
+      "instruction": "Transform the word in brackets.",
       "wordBank": [],
       "segments": [
-        "Compare the two situations. Why might these situations be important for the people",
-        {
-          "break": true
-        },
-        "involved?",
-        {
-          "break": true
-        },
-        "The first situation shows a family celebration, while the second shows someone beginning a new",
-        {
-          "break": true
-        },
-        "job. In both cases, an important change in a person's ",
+        "The first situation shows a family celebration, while the second shows someone beginning a new job. In both cases, an important change in a person's ",
         {
           "gapId": "pdf-nn-a-1-1-2-3-exercise2-g01"
         },
-        " is taking place. Such",
-        {
-          "break": true
-        },
-        "events often influence the way people think, and every important ",
+        " is taking place. Such events often influence the way people think, and every important ",
         {
           "gapId": "pdf-nn-a-1-1-2-3-exercise2-g02"
         },
-        " may",
-        {
-          "break": true
-        },
-        "affect their future. These experiences can also contribute to personal ",
+        " may affect their future. These experiences can also contribute to personal ",
         {
           "gapId": "pdf-nn-a-1-1-2-3-exercise2-g03"
         },
@@ -7616,50 +7242,27 @@ export const TRAINING_PDF_BANK = {
       "difficulty": null,
       "setLabel": "B2",
       "format": "formation",
-      "instruction": "Use the word in capitals to form a word that fits each gap.",
+      "heading": "What factors are important when people make major life decisions?",
+      "instruction": "Transform the word in brackets.",
       "wordBank": [],
       "segments": [
-        "What factors are important when people make major life decisions?",
-        {
-          "break": true
-        },
-        "When considering an important decision, people usually take several factors into account. First,",
-        {
-          "break": true
-        },
-        "they try to predict the possible consequences of each ",
+        "When considering an important decision, people usually take several factors into account. First, they try to predict the possible consequences of each ",
         {
           "gapId": "pdf-nn-a-1-1-2-3-exercise3-g01"
         },
-        " . They may also",
-        {
-          "break": true
-        },
-        "evaluate the risk of financial ",
+        " . They may also evaluate the risk of financial ",
         {
           "gapId": "pdf-nn-a-1-1-2-3-exercise3-g02"
         },
-        " if things do not go as planned. Advice from",
-        {
-          "break": true
-        },
-        "friends can influence their ",
+        " if things do not go as planned. Advice from friends can influence their ",
         {
           "gapId": "pdf-nn-a-1-1-2-3-exercise3-g03"
         },
-        " , while previous experience may encourage",
-        {
-          "break": true
-        },
-        "personal ",
+        " , while previous experience may encourage personal ",
         {
           "gapId": "pdf-nn-a-1-1-2-3-exercise3-g04"
         },
-        " . Ultimately, the decision will often shape an important part of",
-        {
-          "break": true
-        },
-        "their future ",
+        " . Ultimately, the decision will often shape an important part of their future ",
         {
           "gapId": "pdf-nn-a-1-1-2-3-exercise3-g05"
         },
@@ -7748,30 +7351,15 @@ export const TRAINING_PDF_BANK = {
       "difficulty": null,
       "setLabel": "B2",
       "format": "formation",
-      "instruction": "Use the word in capitals to form a word that fits each gap.",
+      "heading": "The Science of Decision-Making",
+      "instruction": "Transform the word in brackets.",
       "wordBank": [],
       "segments": [
-        "The Science of Decision-Making",
-        {
-          "break": true
-        },
-        "Researchers have spent many years trying to understand how people make decisions. Every",
-        {
-          "break": true
-        },
-        "day, individuals face situations that require a ",
+        "Researchers have spent many years trying to understand how people make decisions. Every day, individuals face situations that require a ",
         {
           "gapId": "pdf-nn-a-1-1-2-3-exercise4-g01"
         },
-        " between different",
-        {
-          "break": true
-        },
-        "alternatives. While some decisions are simple, others may have a significant impact on a",
-        {
-          "break": true
-        },
-        "person's future.",
+        " between different alternatives. While some decisions are simple, others may have a significant impact on a person's future.",
         {
           "break": true
         },
@@ -7779,15 +7367,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-nn-a-1-1-2-3-exercise4-g02"
         },
-        " often affects decision-making more strongly",
-        {
-          "break": true
-        },
-        "than the possibility of success. As a result, people sometimes avoid taking risks, even when",
-        {
-          "break": true
-        },
-        "there is a realistic chance of personal or professional ",
+        " often affects decision-making more strongly than the possibility of success. As a result, people sometimes avoid taking risks, even when there is a realistic chance of personal or professional ",
         {
           "gapId": "pdf-nn-a-1-1-2-3-exercise4-g03"
         },
@@ -7795,19 +7375,11 @@ export const TRAINING_PDF_BANK = {
         {
           "break": true
         },
-        "Scientists have also examined the relationship between experience and decision-making.",
-        {
-          "break": true
-        },
-        "Previous success can influence a person's ",
+        "Scientists have also examined the relationship between experience and decision-making. Previous success can influence a person's ",
         {
           "gapId": "pdf-nn-a-1-1-2-3-exercise4-g04"
         },
-        " and increase confidence.",
-        {
-          "break": true
-        },
-        "However, unexpected events can quickly change the situation.",
+        " and increase confidence. However, unexpected events can quickly change the situation.",
         {
           "break": true
         },
@@ -7815,11 +7387,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-nn-a-1-1-2-3-exercise4-g05"
         },
-        " of a family member may cause people",
-        {
-          "break": true
-        },
-        "to reconsider their priorities. In many cases, these experiences lead to a different outlook on ",
+        " of a family member may cause people to reconsider their priorities. In many cases, these experiences lead to a different outlook on ",
         {
           "gapId": "pdf-nn-a-1-1-2-3-exercise4-g06"
         },
@@ -7827,11 +7395,7 @@ export const TRAINING_PDF_BANK = {
         {
           "break": true
         },
-        "Understanding these psychological processes helps explain why important decisions are rarely",
-        {
-          "break": true
-        },
-        "based on logic alone."
+        "Understanding these psychological processes helps explain why important decisions are rarely based on logic alone."
       ],
       "items": [
         {
@@ -7929,23 +7493,16 @@ export const TRAINING_PDF_BANK = {
       "title": "Abstract Nouns (A2N)",
       "difficulty": null,
       "setLabel": "B2",
-      "format": "open",
-      "instruction": "Write one word in each gap.",
+      "format": "formation",
+      "heading": "Do you enjoy learning languages?",
+      "instruction": "Transform the word in brackets.",
       "wordBank": [],
       "segments": [
-        "Do you enjoy learning languages?",
-        {
-          "break": true
-        },
         "I really enjoy learning English because it gives me more ",
         {
           "gapId": "pdf-nn-a-1-1-3-1-exercise1-g01"
         },
-        ". I also think that",
-        {
-          "break": true
-        },
-        "regular practice improves my ",
+        ". I also think that regular practice improves my ",
         {
           "gapId": "pdf-nn-a-1-1-3-1-exercise1-g02"
         },
@@ -8009,31 +7566,20 @@ export const TRAINING_PDF_BANK = {
       "title": "Abstract Nouns (A2N)",
       "difficulty": null,
       "setLabel": "B2",
-      "format": "open",
-      "instruction": "Write one word in each gap.",
+      "format": "formation",
+      "heading": "Learning a New Skill",
+      "instruction": "Transform the word in brackets.",
       "wordBank": [],
       "segments": [
-        "Learning a New Skill",
-        {
-          "break": true
-        },
         "Many people choose to learn a new skill in their free time. One reason is the ",
         {
           "gapId": "pdf-nn-a-1-1-3-1-exercise2-g01"
         },
-        " of improving their future career prospects. Another advantage is that gaining",
-        {
-          "break": true
-        },
-        "experience often increases ",
+        " of improving their future career prospects. Another advantage is that gaining experience often increases ",
         {
           "gapId": "pdf-nn-a-1-1-3-1-exercise2-g02"
         },
-        ". Finally, achieving a personal goal brings a",
-        {
-          "break": true
-        },
-        "sense of ",
+        ". Finally, achieving a personal goal brings a sense of ",
         {
           "gapId": "pdf-nn-a-1-1-3-1-exercise2-g03"
         },
@@ -8093,18 +7639,12 @@ export const TRAINING_PDF_BANK = {
       "title": "Abstract Nouns (A2N)",
       "difficulty": null,
       "setLabel": "B2",
-      "format": "open",
-      "instruction": "Write one word in each gap.",
+      "format": "formation",
+      "heading": "Which qualities are most important for success?",
+      "instruction": "Transform the word in brackets.",
       "wordBank": [],
       "segments": [
-        "Which qualities are most important for success?",
-        {
-          "break": true
-        },
-        "When discussing success, several factors should be considered. Some people argue that",
-        {
-          "break": true
-        },
+        "When discussing success, several factors should be considered. Some people argue that ",
         {
           "gapId": "pdf-nn-a-1-1-3-1-exercise3-g01"
         },
@@ -8112,27 +7652,15 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-nn-a-1-1-3-1-exercise3-g02"
         },
-        ".",
-        {
-          "break": true
-        },
-        "However, without a sense of ",
+        ". However, without a sense of ",
         {
           "gapId": "pdf-nn-a-1-1-3-1-exercise3-g03"
         },
-        ", it can be difficult to achieve long-term",
-        {
-          "break": true
-        },
-        "goals. In addition, good communication depends on ",
+        ", it can be difficult to achieve long-term goals. In addition, good communication depends on ",
         {
           "gapId": "pdf-nn-a-1-1-3-1-exercise3-g04"
         },
-        " of other people's needs",
-        {
-          "break": true
-        },
-        "and opinions."
+        " of other people's needs and opinions."
       ],
       "items": [
         {
@@ -8202,35 +7730,20 @@ export const TRAINING_PDF_BANK = {
       "title": "Abstract Nouns (A2N)",
       "difficulty": null,
       "setLabel": "B2",
-      "format": "open",
-      "instruction": "Write one word in each gap.",
+      "format": "formation",
+      "heading": "The Advantages and Challenges of Online Learning",
+      "instruction": "Transform the word in brackets.",
       "wordBank": [],
       "segments": [
-        "The Advantages and Challenges of Online Learning",
-        {
-          "break": true
-        },
-        "The rise of online learning has created new opportunities for students around the world. One",
-        {
-          "break": true
-        },
-        "major advantage is the ",
+        "The rise of online learning has created new opportunities for students around the world. One major advantage is the ",
         {
           "gapId": "pdf-nn-a-1-1-3-1-exercise4-g01"
         },
-        " to study at any time and from almost any location.",
-        {
-          "break": true
-        },
-        "This gives learners greater ",
+        " to study at any time and from almost any location. This gives learners greater ",
         {
           "gapId": "pdf-nn-a-1-1-3-1-exercise4-g02"
         },
-        " and allows them to organise their",
-        {
-          "break": true
-        },
-        "schedules more effectively.",
+        " and allows them to organise their schedules more effectively.",
         {
           "break": true
         },
@@ -8238,19 +7751,11 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-nn-a-1-1-3-1-exercise4-g03"
         },
-        " of educational resources. Students can",
-        {
-          "break": true
-        },
-        "access a huge variety of materials with ease, increasing the ",
+        " of educational resources. Students can access a huge variety of materials with ease, increasing the ",
         {
           "gapId": "pdf-nn-a-1-1-3-1-exercise4-g04"
         },
-        " of finding",
-        {
-          "break": true
-        },
-        "information that suits their needs.",
+        " of finding information that suits their needs.",
         {
           "break": true
         },
@@ -8266,11 +7771,7 @@ export const TRAINING_PDF_BANK = {
         {
           "break": true
         },
-        "For this reason, experts recommend developing good habits and maintaining an attitude of",
-        {
-          "break": true
-        },
-        "continuous ",
+        "For this reason, experts recommend developing good habits and maintaining an attitude of continuous ",
         {
           "gapId": "pdf-nn-a-1-1-3-1-exercise4-g07"
         },
@@ -8386,23 +7887,16 @@ export const TRAINING_PDF_BANK = {
       "title": "Irregular & Unique Forms",
       "difficulty": null,
       "setLabel": "B2",
-      "format": "open",
-      "instruction": "Write one word in each gap.",
+      "format": "formation",
+      "heading": "What do you think is the most important personal quality?",
+      "instruction": "Transform the word in brackets.",
       "wordBank": [],
       "segments": [
-        "What do you think is the most important personal quality?",
-        {
-          "break": true
-        },
         "I think ",
         {
           "gapId": "pdf-nn-a-1-1-3-2-exercise1-g01"
         },
-        " is very important because people trust honest friends. I also admire",
-        {
-          "break": true
-        },
-        "people with ",
+        " is very important because people trust honest friends. I also admire people with ",
         {
           "gapId": "pdf-nn-a-1-1-3-2-exercise1-g02"
         },
@@ -8466,26 +7960,16 @@ export const TRAINING_PDF_BANK = {
       "title": "Irregular & Unique Forms",
       "difficulty": null,
       "setLabel": "B2",
-      "format": "open",
-      "instruction": "Write one word in each gap.",
+      "format": "formation",
+      "heading": "A Difficult Experience",
+      "instruction": "Transform the word in brackets.",
       "wordBank": [],
       "segments": [
-        "A Difficult Experience",
-        {
-          "break": true
-        },
-        "Many challenges help people grow as individuals. After a difficult situation, a person may",
-        {
-          "break": true
-        },
-        "discover unexpected ",
+        "Many challenges help people grow as individuals. After a difficult situation, a person may discover unexpected ",
         {
           "gapId": "pdf-nn-a-1-1-3-2-exercise2-g01"
         },
-        ". Such experiences can also increase personal",
-        {
-          "break": true
-        },
+        ". Such experiences can also increase personal ",
         {
           "gapId": "pdf-nn-a-1-1-3-2-exercise2-g02"
         },
@@ -8549,33 +8033,20 @@ export const TRAINING_PDF_BANK = {
       "title": "Irregular & Unique Forms",
       "difficulty": null,
       "setLabel": "B2",
-      "format": "open",
-      "instruction": "Write one word in each gap.",
+      "format": "formation",
+      "heading": "Should governments do more to reduce social inequality?",
+      "instruction": "Transform the word in brackets.",
       "wordBank": [],
       "segments": [
-        "Should governments do more to reduce social inequality?",
-        {
-          "break": true
-        },
         "Many experts believe that reducing ",
         {
           "gapId": "pdf-nn-a-1-1-3-2-exercise3-g01"
         },
-        " should be a priority. They argue that",
-        {
-          "break": true
-        },
-        "economic growth alone is not enough if large sections of society continue to experience differences in",
-        {
-          "break": true
-        },
+        " should be a priority. They argue that economic growth alone is not enough if large sections of society continue to experience differences in ",
         {
           "gapId": "pdf-nn-a-1-1-3-2-exercise3-g02"
         },
-        ". Furthermore, improving public services contributes to better",
-        {
-          "break": true
-        },
+        ". Furthermore, improving public services contributes to better ",
         {
           "gapId": "pdf-nn-a-1-1-3-2-exercise3-g03"
         },
@@ -8635,31 +8106,16 @@ export const TRAINING_PDF_BANK = {
       "title": "Irregular & Unique Forms",
       "difficulty": null,
       "setLabel": "B2",
-      "format": "open",
-      "instruction": "Write one word in each gap.",
+      "format": "formation",
+      "heading": "The Key Factors That Contribute to a Good Quality of Life",
+      "instruction": "Transform the word in brackets.",
       "wordBank": [],
       "segments": [
-        "The Key Factors That Contribute to a Good Quality of Life",
-        {
-          "break": true
-        },
-        "Researchers have long studied the factors that contribute to a good quality of life. One important",
-        {
-          "break": true
-        },
-        "consideration is physical ",
+        "Researchers have long studied the factors that contribute to a good quality of life. One important consideration is physical ",
         {
           "gapId": "pdf-nn-a-1-1-3-2-exercise4-g01"
         },
-        ", which influences almost every aspect of daily",
-        {
-          "break": true
-        },
-        "living. Closely connected to this is emotional well-being, since difficult experiences often test a",
-        {
-          "break": true
-        },
-        "person's inner ",
+        ", which influences almost every aspect of daily living. Closely connected to this is emotional well-being, since difficult experiences often test a person's inner ",
         {
           "gapId": "pdf-nn-a-1-1-3-2-exercise4-g02"
         },
@@ -8671,39 +8127,19 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-nn-a-1-1-3-2-exercise4-g03"
         },
-        ", people acquire many of the",
-        {
-          "break": true
-        },
-        "skills and attitudes that will guide them throughout adulthood. Experts also emphasise the",
-        {
-          "break": true
-        },
-        "importance of honesty, arguing that commitment to the ",
+        ", people acquire many of the skills and attitudes that will guide them throughout adulthood. Experts also emphasise the importance of honesty, arguing that commitment to the ",
         {
           "gapId": "pdf-nn-a-1-1-3-2-exercise4-g04"
         },
-        " helps to build trust",
+        " helps to build trust within communities.",
         {
           "break": true
         },
-        "within communities.",
-        {
-          "break": true
-        },
-        "Economic conditions also play a role. In many parts of the world, efforts are being made to",
-        {
-          "break": true
-        },
-        "reduce ",
+        "Economic conditions also play a role. In many parts of the world, efforts are being made to reduce ",
         {
           "gapId": "pdf-nn-a-1-1-3-2-exercise4-g05"
         },
-        " and improve opportunities for future generations. Although progress",
-        {
-          "break": true
-        },
-        "can be slow, many specialists remain optimistic about the possibilities for continued ",
+        " and improve opportunities for future generations. Although progress can be slow, many specialists remain optimistic about the possibilities for continued ",
         {
           "gapId": "pdf-nn-a-1-1-3-2-exercise4-g06"
         },
@@ -8817,8 +8253,9 @@ export const TRAINING_PDF_BANK = {
       "title": "Definite, Indefinite & Zero Article",
       "difficulty": null,
       "setLabel": "B2",
-      "format": "open",
-      "instruction": "Write one word in each gap.",
+      "format": "bank",
+      "heading": "What do you enjoy doing after school or work?",
+      "instruction": "Choose the correct option from the word bank.",
       "wordBank": [
         "a",
         "an",
@@ -8826,10 +8263,6 @@ export const TRAINING_PDF_BANK = {
         "Ø"
       ],
       "segments": [
-        "What do you enjoy doing after school or work?",
-        {
-          "break": true
-        },
         "I usually spend ",
         {
           "gapId": "pdf-pd-a-1-2-1-exercise1-g01"
@@ -8838,19 +8271,11 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-pd-a-1-2-1-exercise1-g02"
         },
-        " walk with",
-        {
-          "break": true
-        },
-        "my friends. Recently, I watched ",
+        " walk with my friends. Recently, I watched ",
         {
           "gapId": "pdf-pd-a-1-2-1-exercise1-g03"
         },
-        " interesting documentary about space, and it was",
-        {
-          "break": true
-        },
-        "probably ",
+        " interesting documentary about space, and it was probably ",
         {
           "gapId": "pdf-pd-a-1-2-1-exercise1-g04"
         },
@@ -8924,8 +8349,9 @@ export const TRAINING_PDF_BANK = {
       "title": "Definite, Indefinite & Zero Article",
       "difficulty": null,
       "setLabel": "B2",
-      "format": "open",
-      "instruction": "Write one word in each gap.",
+      "format": "bank",
+      "heading": "",
+      "instruction": "Choose the correct option from the word bank.",
       "wordBank": [
         "a",
         "an",
@@ -8933,39 +8359,19 @@ export const TRAINING_PDF_BANK = {
         "Ø"
       ],
       "segments": [
-        "Compare these two ways of learning: studying at home and studying in a classroom.",
-        {
-          "break": true
-        },
-        "Many students believe that learning at home gives them more freedom. However, others prefer",
-        {
-          "break": true
-        },
-        "learning in ",
+        "Compare these two ways of learning: studying at home and studying in a classroom. Many students believe that learning at home gives them more freedom. However, others prefer learning in ",
         {
           "gapId": "pdf-pd-a-1-2-1-exercise2-g01"
         },
-        " classroom because they can interact with teachers directly. In my opinion,",
-        {
-          "break": true
-        },
-        "both methods have advantages. For example, studying online provides ",
+        " classroom because they can interact with teachers directly. In my opinion, both methods have advantages. For example, studying online provides ",
         {
           "gapId": "pdf-pd-a-1-2-1-exercise2-g02"
         },
-        " opportunity to",
-        {
-          "break": true
-        },
-        "organise your own schedule, while schools often offer better access to ",
+        " opportunity to organise your own schedule, while schools often offer better access to ",
         {
           "gapId": "pdf-pd-a-1-2-1-exercise2-g03"
         },
-        " equipment and",
-        {
-          "break": true
-        },
-        "support."
+        " equipment and support."
       ],
       "items": [
         {
@@ -9022,38 +8428,19 @@ export const TRAINING_PDF_BANK = {
       "difficulty": null,
       "setLabel": "B2",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "Some people believe that technology improves learning, while others prefer traditional methods. Discuss.",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
-        "Some people believe that technology improves learning, while others prefer traditional",
-        {
-          "break": true
-        },
-        "methods. Discuss.",
-        {
-          "break": true
-        },
         "Technology has changed many aspects of education. Thanks to ",
         {
           "gapId": "pdf-pd-a-1-2-1-exercise3-g01"
         },
-        " internet, students can",
-        {
-          "break": true
-        },
-        "access information within seconds. However, learning in ",
+        " internet, students can access information within seconds. However, learning in ",
         {
           "gapId": "pdf-pd-a-1-2-1-exercise3-g02"
         },
-        " classroom still provides",
-        {
-          "break": true
-        },
-        "opportunities for discussion and immediate feedback. In addition, teachers can help students",
-        {
-          "break": true
-        },
-        "develop ",
+        " classroom still provides opportunities for discussion and immediate feedback. In addition, teachers can help students develop ",
         {
           "gapId": "pdf-pd-a-1-2-1-exercise3-g03"
         },
@@ -9061,11 +8448,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-pd-a-1-2-1-exercise3-g04"
         },
-        " right balance between",
-        {
-          "break": true
-        },
-        "technology and traditional teaching remains one of the biggest challenges facing schools today."
+        " right balance between technology and traditional teaching remains one of the biggest challenges facing schools today."
       ],
       "items": [
         {
@@ -9136,18 +8519,11 @@ export const TRAINING_PDF_BANK = {
       "difficulty": null,
       "setLabel": "B2",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "The Importance of Talent and Perseverance in Achieving Success",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
-        "The Importance of Talent and Perseverance in Achieving Success",
-        {
-          "break": true
-        },
-        "Many people believe that success depends mainly on talent. However, recent research suggests",
-        {
-          "break": true
-        },
-        "that this is not always ",
+        "Many people believe that success depends mainly on talent. However, recent research suggests that this is not always ",
         {
           "gapId": "pdf-pd-a-1-2-1-exercise4-g01"
         },
@@ -9155,11 +8531,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-pd-a-1-2-1-exercise4-g02"
         },
-        " equally important role",
-        {
-          "break": true
-        },
-        "in achieving long-term goals.",
+        " equally important role in achieving long-term goals.",
         {
           "break": true
         },
@@ -9167,31 +8539,15 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-pd-a-1-2-1-exercise4-g03"
         },
-        " most successful people in",
-        {
-          "break": true
-        },
-        "their field. They recognise that improvement requires patience, determination and access to ",
+        " most successful people in their field. They recognise that improvement requires patience, determination and access to ",
         {
           "gapId": "pdf-pd-a-1-2-1-exercise4-g04"
         },
-        " right learning environment.",
-        {
-          "break": true
-        },
-        "This does not mean that natural ability is unimportant. Rather, it suggests that talent is only part",
-        {
-          "break": true
-        },
-        "of ",
+        " right learning environment. This does not mean that natural ability is unimportant. Rather, it suggests that talent is only part of ",
         {
           "gapId": "pdf-pd-a-1-2-1-exercise4-g05"
         },
-        " overall picture. Whether someone is studying for an exam, learning a language or",
-        {
-          "break": true
-        },
-        "developing a new skill, perseverance remains one of ",
+        " overall picture. Whether someone is studying for an exam, learning a language or developing a new skill, perseverance remains one of ",
         {
           "gapId": "pdf-pd-a-1-2-1-exercise4-g06"
         },
@@ -9293,107 +8649,28 @@ export const TRAINING_PDF_BANK = {
       "title": "Demonstratives, Possession & Substitution",
       "difficulty": null,
       "setLabel": "B2",
-      "format": "open",
-      "instruction": "Write one word in each gap.",
+      "format": "choice",
+      "heading": "Do you prefer studying at home or in a library?",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": [
-        "Do you prefer studying at home or in a library?",
-        {
-          "break": true
-        },
         "I usually study at home because ",
         {
           "gapId": "pdf-pd-a-1-2-2-exercise1-g01"
         },
-        " room is quiet and comfortable. However, sometimes I go",
-        {
-          "break": true
-        },
-        "to the library because ",
+        " room is quiet and comfortable. However, sometimes I go to the library because ",
         {
           "gapId": "pdf-pd-a-1-2-2-exercise1-g02"
         },
-        " place helps me concentrate. I think the study areas there are better",
-        {
-          "break": true
-        },
-        "than the ",
+        " place helps me concentrate. I think the study areas there are better than the ",
         {
           "gapId": "pdf-pd-a-1-2-2-exercise1-g03"
         },
-        " near my house. If I had to choose one place, I would choose the library because",
-        {
-          "break": true
-        },
-        "the large study room is my favourite ",
+        " near my house. If I had to choose one place, I would choose the library because the large study room is my favourite ",
         {
           "gapId": "pdf-pd-a-1-2-2-exercise1-g04"
         },
-        ".",
-        {
-          "break": true
-        },
-        "A. my",
-        {
-          "break": true
-        },
-        "B. mine",
-        {
-          "break": true
-        },
-        "C. this",
-        {
-          "break": true
-        },
-        "D. one",
-        {
-          "break": true
-        },
-        "A. those",
-        {
-          "break": true
-        },
-        "B. that",
-        {
-          "break": true
-        },
-        "C. theirs",
-        {
-          "break": true
-        },
-        "D. ones",
-        {
-          "break": true
-        },
-        "A. one",
-        {
-          "break": true
-        },
-        "B. mine",
-        {
-          "break": true
-        },
-        "C. ones",
-        {
-          "break": true
-        },
-        "D. this",
-        {
-          "break": true
-        },
-        "A. these",
-        {
-          "break": true
-        },
-        "B. one",
-        {
-          "break": true
-        },
-        "C. yours",
-        {
-          "break": true
-        },
-        "D. that"
+        "."
       ],
       "items": [
         {
@@ -9404,8 +8681,25 @@ export const TRAINING_PDF_BANK = {
           "given": "",
           "prefix": "",
           "suffix": "",
-          "options": [],
-          "answerLetter": "",
+          "options": [
+            {
+              "id": "A",
+              "text": "my"
+            },
+            {
+              "id": "B",
+              "text": "mine"
+            },
+            {
+              "id": "C",
+              "text": "this"
+            },
+            {
+              "id": "D",
+              "text": "one"
+            }
+          ],
+          "answerLetter": "A",
           "answers": [
             "A (my)"
           ]
@@ -9418,8 +8712,25 @@ export const TRAINING_PDF_BANK = {
           "given": "",
           "prefix": "",
           "suffix": "",
-          "options": [],
-          "answerLetter": "",
+          "options": [
+            {
+              "id": "A",
+              "text": "those"
+            },
+            {
+              "id": "B",
+              "text": "that"
+            },
+            {
+              "id": "C",
+              "text": "theirs"
+            },
+            {
+              "id": "D",
+              "text": "ones"
+            }
+          ],
+          "answerLetter": "B",
           "answers": [
             "B (that)"
           ]
@@ -9432,8 +8743,25 @@ export const TRAINING_PDF_BANK = {
           "given": "",
           "prefix": "",
           "suffix": "",
-          "options": [],
-          "answerLetter": "",
+          "options": [
+            {
+              "id": "A",
+              "text": "one"
+            },
+            {
+              "id": "B",
+              "text": "mine"
+            },
+            {
+              "id": "C",
+              "text": "ones"
+            },
+            {
+              "id": "D",
+              "text": "this"
+            }
+          ],
+          "answerLetter": "C",
           "answers": [
             "C (ones)"
           ]
@@ -9446,8 +8774,25 @@ export const TRAINING_PDF_BANK = {
           "given": "",
           "prefix": "",
           "suffix": "",
-          "options": [],
-          "answerLetter": "",
+          "options": [
+            {
+              "id": "A",
+              "text": "these"
+            },
+            {
+              "id": "B",
+              "text": "one"
+            },
+            {
+              "id": "C",
+              "text": "yours"
+            },
+            {
+              "id": "D",
+              "text": "that"
+            }
+          ],
+          "answerLetter": "B",
           "answers": [
             "B (one)"
           ]
@@ -9463,107 +8808,28 @@ export const TRAINING_PDF_BANK = {
       "title": "Demonstratives, Possession & Substitution",
       "difficulty": null,
       "setLabel": "B2",
-      "format": "open",
-      "instruction": "Write one word in each gap.",
+      "format": "choice",
+      "heading": "Review Assignment: A New Shopping Centre",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": [
-        "Review Assignment:A New Shopping Centre",
-        {
-          "break": true
-        },
         "Last weekend, I visited a new shopping centre. ",
         {
           "gapId": "pdf-pd-a-1-2-2-exercise2-g01"
         },
-        " place is much larger than the old one in",
-        {
-          "break": true
-        },
-        "my town. The restaurants are modern and I particularly liked the Italian ",
+        " place is much larger than the old one in my town. The restaurants are modern and I particularly liked the Italian ",
         {
           "gapId": "pdf-pd-a-1-2-2-exercise2-g02"
         },
-        " on the top floor.",
-        {
-          "break": true
-        },
-        "Some people prefer the smaller shops, but I think the ",
+        " on the top floor. Some people prefer the smaller shops, but I think the ",
         {
           "gapId": "pdf-pd-a-1-2-2-exercise2-g03"
         },
-        " in the centre offer better value.",
-        {
-          "break": true
-        },
-        "Overall, I would definitely recommend ",
+        " in the centre offer better value. Overall, I would definitely recommend ",
         {
           "gapId": "pdf-pd-a-1-2-2-exercise2-g04"
         },
-        " shopping centre to visitors.",
-        {
-          "break": true
-        },
-        "A. This",
-        {
-          "break": true
-        },
-        "B. Those",
-        {
-          "break": true
-        },
-        "C. Their",
-        {
-          "break": true
-        },
-        "D. Ones",
-        {
-          "break": true
-        },
-        "A. those",
-        {
-          "break": true
-        },
-        "B. ones",
-        {
-          "break": true
-        },
-        "C. one",
-        {
-          "break": true
-        },
-        "D. theirs",
-        {
-          "break": true
-        },
-        "A. mine",
-        {
-          "break": true
-        },
-        "B. this",
-        {
-          "break": true
-        },
-        "C. one",
-        {
-          "break": true
-        },
-        "D. ones",
-        {
-          "break": true
-        },
-        "A. those",
-        {
-          "break": true
-        },
-        "B. theirs",
-        {
-          "break": true
-        },
-        "C. this",
-        {
-          "break": true
-        },
-        "D. ones"
+        " shopping centre to visitors."
       ],
       "items": [
         {
@@ -9574,8 +8840,25 @@ export const TRAINING_PDF_BANK = {
           "given": "",
           "prefix": "",
           "suffix": "",
-          "options": [],
-          "answerLetter": "",
+          "options": [
+            {
+              "id": "A",
+              "text": "This"
+            },
+            {
+              "id": "B",
+              "text": "Those"
+            },
+            {
+              "id": "C",
+              "text": "Their"
+            },
+            {
+              "id": "D",
+              "text": "Ones"
+            }
+          ],
+          "answerLetter": "A",
           "answers": [
             "A (This)"
           ]
@@ -9588,8 +8871,25 @@ export const TRAINING_PDF_BANK = {
           "given": "",
           "prefix": "",
           "suffix": "",
-          "options": [],
-          "answerLetter": "",
+          "options": [
+            {
+              "id": "A",
+              "text": "those"
+            },
+            {
+              "id": "B",
+              "text": "ones"
+            },
+            {
+              "id": "C",
+              "text": "one"
+            },
+            {
+              "id": "D",
+              "text": "theirs"
+            }
+          ],
+          "answerLetter": "C",
           "answers": [
             "C (one)"
           ]
@@ -9602,8 +8902,25 @@ export const TRAINING_PDF_BANK = {
           "given": "",
           "prefix": "",
           "suffix": "",
-          "options": [],
-          "answerLetter": "",
+          "options": [
+            {
+              "id": "A",
+              "text": "mine"
+            },
+            {
+              "id": "B",
+              "text": "this"
+            },
+            {
+              "id": "C",
+              "text": "one"
+            },
+            {
+              "id": "D",
+              "text": "ones"
+            }
+          ],
+          "answerLetter": "D",
           "answers": [
             "D (ones)"
           ]
@@ -9616,8 +8933,25 @@ export const TRAINING_PDF_BANK = {
           "given": "",
           "prefix": "",
           "suffix": "",
-          "options": [],
-          "answerLetter": "",
+          "options": [
+            {
+              "id": "A",
+              "text": "those"
+            },
+            {
+              "id": "B",
+              "text": "theirs"
+            },
+            {
+              "id": "C",
+              "text": "this"
+            },
+            {
+              "id": "D",
+              "text": "ones"
+            }
+          ],
+          "answerLetter": "C",
           "answers": [
             "C (this)"
           ]
@@ -9634,29 +8968,15 @@ export const TRAINING_PDF_BANK = {
       "difficulty": null,
       "setLabel": "B2",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "Many students now choose online learning. What are the advantages and disadvantages compared with traditional education?",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
-        "Many students now choose online learning. What are the advantages and disadvantages",
-        {
-          "break": true
-        },
-        "compared with traditional education?",
-        {
-          "break": true
-        },
         "One advantage of online learning is that students can organise ",
         {
           "gapId": "pdf-pd-a-1-2-2-exercise3-g01"
         },
-        " own schedules. This",
-        {
-          "break": true
-        },
-        "flexibility appeals to many learners. However, some students miss face-to-face interaction, and",
-        {
-          "break": true
-        },
+        " own schedules. This flexibility appeals to many learners. However, some students miss face-to-face interaction, and ",
         {
           "gapId": "pdf-pd-a-1-2-2-exercise3-g02"
         },
@@ -9668,18 +8988,11 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-pd-a-1-2-2-exercise3-g03"
         },
-        {
-          "break": true
-        },
-        "environment can help students focus better than an online ",
+        " environment can help students focus better than an online ",
         {
           "gapId": "pdf-pd-a-1-2-2-exercise3-g04"
         },
-        " . Ultimately, the best option",
-        {
-          "break": true
-        },
-        "depends on the learner and ",
+        " . Ultimately, the best option depends on the learner and ",
         {
           "gapId": "pdf-pd-a-1-2-2-exercise3-g05"
         },
@@ -9768,26 +9081,15 @@ export const TRAINING_PDF_BANK = {
       "difficulty": null,
       "setLabel": "B2",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
-        "Choosing the Right Study Environment for Academic Success",
-        {
-          "break": true
-        },
-        "Choosing the right place to study can have a significant effect on academic performance. Some",
-        {
-          "break": true
-        },
-        "students prefer working at home because they can manage ",
+        "Choosing the Right Study Environment for Academic Success Choosing the right place to study can have a significant effect on academic performance. Some students prefer working at home because they can manage ",
         {
           "gapId": "pdf-pd-a-1-2-2-exercise4-g01"
         },
-        " own time more easily. Others",
-        {
-          "break": true
-        },
-        "prefer libraries because ",
+        " own time more easily. Others prefer libraries because ",
         {
           "gapId": "pdf-pd-a-1-2-2-exercise4-g02"
         },
@@ -9799,15 +9101,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-pd-a-1-2-2-exercise4-g03"
         },
-        " that feels most",
-        {
-          "break": true
-        },
-        "comfortable rather than the cheapest option. In addition, students often compare different",
-        {
-          "break": true
-        },
-        "methods of learning and select the ",
+        " that feels most comfortable rather than the cheapest option. In addition, students often compare different methods of learning and select the ",
         {
           "gapId": "pdf-pd-a-1-2-2-exercise4-g04"
         },
@@ -9819,14 +9113,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-pd-a-1-2-2-exercise4-g05"
         },
-        {
-          "break": true
-        },
-        "progress. For this reason, many educational experts encourage students to develop study habits",
-        {
-          "break": true
-        },
-        "that suit ",
+        " progress. For this reason, many educational experts encourage students to develop study habits that suit ",
         {
           "gapId": "pdf-pd-a-1-2-2-exercise4-g06"
         },
@@ -9928,14 +9215,11 @@ export const TRAINING_PDF_BANK = {
       "title": "Pronouns, Indefinite Forms & Impersonal Structures",
       "difficulty": null,
       "setLabel": "B2",
-      "format": "open",
-      "instruction": "Write one word in each gap.",
+      "format": "choice",
+      "heading": "Do you like studying with other people?",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": [
-        "Do you like studying with other people?",
-        {
-          "break": true
-        },
         "Usually, I study alone because ",
         {
           "gapId": "pdf-pd-a-1-2-3-exercise1-g01"
@@ -9944,87 +9228,15 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-pd-a-1-2-3-exercise1-g02"
         },
-        " in",
-        {
-          "break": true
-        },
-        "my class has a question, I'm happy to help. I believe ",
+        " in my class has a question, I'm happy to help. I believe ",
         {
           "gapId": "pdf-pd-a-1-2-3-exercise1-g03"
         },
-        " can improve if they practise",
-        {
-          "break": true
-        },
-        "regularly. In fact, there is always ",
+        " can improve if they practise regularly. In fact, there is always ",
         {
           "gapId": "pdf-pd-a-1-2-3-exercise1-g04"
         },
-        " new to learn.",
-        {
-          "break": true
-        },
-        "A. anything",
-        {
-          "break": true
-        },
-        "B. nobody",
-        {
-          "break": true
-        },
-        "C. it",
-        {
-          "break": true
-        },
-        "D. there",
-        {
-          "break": true
-        },
-        "A. someone",
-        {
-          "break": true
-        },
-        "B. nowhere",
-        {
-          "break": true
-        },
-        "C. nothing",
-        {
-          "break": true
-        },
-        "D. one",
-        {
-          "break": true
-        },
-        "A. everywhere",
-        {
-          "break": true
-        },
-        "B. everyone",
-        {
-          "break": true
-        },
-        "C. somebody's",
-        {
-          "break": true
-        },
-        "D. itself",
-        {
-          "break": true
-        },
-        "A. something",
-        {
-          "break": true
-        },
-        "B. somewhere",
-        {
-          "break": true
-        },
-        "C. anyone",
-        {
-          "break": true
-        },
-        "D. nobody"
+        " new to learn."
       ],
       "items": [
         {
@@ -10035,8 +9247,25 @@ export const TRAINING_PDF_BANK = {
           "given": "",
           "prefix": "",
           "suffix": "",
-          "options": [],
-          "answerLetter": "",
+          "options": [
+            {
+              "id": "A",
+              "text": "anything"
+            },
+            {
+              "id": "B",
+              "text": "nobody"
+            },
+            {
+              "id": "C",
+              "text": "it"
+            },
+            {
+              "id": "D",
+              "text": "there"
+            }
+          ],
+          "answerLetter": "C",
           "answers": [
             "C (it)"
           ]
@@ -10049,8 +9278,25 @@ export const TRAINING_PDF_BANK = {
           "given": "",
           "prefix": "",
           "suffix": "",
-          "options": [],
-          "answerLetter": "",
+          "options": [
+            {
+              "id": "A",
+              "text": "someone"
+            },
+            {
+              "id": "B",
+              "text": "nowhere"
+            },
+            {
+              "id": "C",
+              "text": "nothing"
+            },
+            {
+              "id": "D",
+              "text": "one"
+            }
+          ],
+          "answerLetter": "A",
           "answers": [
             "A (someone)"
           ]
@@ -10063,8 +9309,25 @@ export const TRAINING_PDF_BANK = {
           "given": "",
           "prefix": "",
           "suffix": "",
-          "options": [],
-          "answerLetter": "",
+          "options": [
+            {
+              "id": "A",
+              "text": "everywhere"
+            },
+            {
+              "id": "B",
+              "text": "everyone"
+            },
+            {
+              "id": "C",
+              "text": "somebody's"
+            },
+            {
+              "id": "D",
+              "text": "itself"
+            }
+          ],
+          "answerLetter": "B",
           "answers": [
             "B (everyone)"
           ]
@@ -10077,8 +9340,25 @@ export const TRAINING_PDF_BANK = {
           "given": "",
           "prefix": "",
           "suffix": "",
-          "options": [],
-          "answerLetter": "",
+          "options": [
+            {
+              "id": "A",
+              "text": "something"
+            },
+            {
+              "id": "B",
+              "text": "somewhere"
+            },
+            {
+              "id": "C",
+              "text": "anyone"
+            },
+            {
+              "id": "D",
+              "text": "nobody"
+            }
+          ],
+          "answerLetter": "A",
           "answers": [
             "A (something)"
           ]
@@ -10094,23 +9374,16 @@ export const TRAINING_PDF_BANK = {
       "title": "Pronouns, Indefinite Forms & Impersonal Structures",
       "difficulty": null,
       "setLabel": "B2",
-      "format": "open",
-      "instruction": "Write one word in each gap.",
+      "format": "choice",
+      "heading": "Article Assignment: Learning Outside the Classroom",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": [
-        "Article Assignment:Learning Outside the Classroom",
-        {
-          "break": true
-        },
         "Many students think learning only happens at school, but ",
         {
           "gapId": "pdf-pd-a-1-2-3-exercise2-g01"
         },
-        " can learn valuable skills",
-        {
-          "break": true
-        },
-        "outside the classroom. Volunteering, for example, teaches responsibility and teamwork. If ",
+        " can learn valuable skills outside the classroom. Volunteering, for example, teaches responsibility and teamwork. If ",
         {
           "gapId": "pdf-pd-a-1-2-3-exercise2-g02"
         },
@@ -10122,79 +9395,11 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-pd-a-1-2-3-exercise2-g03"
         },
-        " interesting happening in local communities. As a result,",
-        {
-          "break": true
-        },
-        "young people rarely have ",
+        " interesting happening in local communities. As a result, young people rarely have ",
         {
           "gapId": "pdf-pd-a-1-2-3-exercise2-g04"
         },
-        " reason to say they are bored.",
-        {
-          "break": true
-        },
-        "A. nobody",
-        {
-          "break": true
-        },
-        "B. everyone",
-        {
-          "break": true
-        },
-        "C. one",
-        {
-          "break": true
-        },
-        "D. everything",
-        {
-          "break": true
-        },
-        "A. someone",
-        {
-          "break": true
-        },
-        "B. anything",
-        {
-          "break": true
-        },
-        "C. nowhere",
-        {
-          "break": true
-        },
-        "D. there",
-        {
-          "break": true
-        },
-        "A. nowhere",
-        {
-          "break": true
-        },
-        "B. something",
-        {
-          "break": true
-        },
-        "C. anybody",
-        {
-          "break": true
-        },
-        "D. nothing",
-        {
-          "break": true
-        },
-        "A. anything",
-        {
-          "break": true
-        },
-        "B. somewhere",
-        {
-          "break": true
-        },
-        "C. nobody",
-        {
-          "break": true
-        },
-        "D. no one"
+        " reason to say they are bored."
       ],
       "items": [
         {
@@ -10205,8 +9410,25 @@ export const TRAINING_PDF_BANK = {
           "given": "",
           "prefix": "",
           "suffix": "",
-          "options": [],
-          "answerLetter": "",
+          "options": [
+            {
+              "id": "A",
+              "text": "nobody"
+            },
+            {
+              "id": "B",
+              "text": "everyone"
+            },
+            {
+              "id": "C",
+              "text": "one"
+            },
+            {
+              "id": "D",
+              "text": "everything"
+            }
+          ],
+          "answerLetter": "C",
           "answers": [
             "C (one)"
           ]
@@ -10219,8 +9441,25 @@ export const TRAINING_PDF_BANK = {
           "given": "",
           "prefix": "",
           "suffix": "",
-          "options": [],
-          "answerLetter": "",
+          "options": [
+            {
+              "id": "A",
+              "text": "someone"
+            },
+            {
+              "id": "B",
+              "text": "anything"
+            },
+            {
+              "id": "C",
+              "text": "nowhere"
+            },
+            {
+              "id": "D",
+              "text": "there"
+            }
+          ],
+          "answerLetter": "A",
           "answers": [
             "A (someone)"
           ]
@@ -10233,8 +9472,25 @@ export const TRAINING_PDF_BANK = {
           "given": "",
           "prefix": "",
           "suffix": "",
-          "options": [],
-          "answerLetter": "",
+          "options": [
+            {
+              "id": "A",
+              "text": "nowhere"
+            },
+            {
+              "id": "B",
+              "text": "something"
+            },
+            {
+              "id": "C",
+              "text": "anybody"
+            },
+            {
+              "id": "D",
+              "text": "nothing"
+            }
+          ],
+          "answerLetter": "B",
           "answers": [
             "B (something)"
           ]
@@ -10247,8 +9503,25 @@ export const TRAINING_PDF_BANK = {
           "given": "",
           "prefix": "",
           "suffix": "",
-          "options": [],
-          "answerLetter": "",
+          "options": [
+            {
+              "id": "A",
+              "text": "anything"
+            },
+            {
+              "id": "B",
+              "text": "somewhere"
+            },
+            {
+              "id": "C",
+              "text": "nobody"
+            },
+            {
+              "id": "D",
+              "text": "no one"
+            }
+          ],
+          "answerLetter": "A",
           "answers": [
             "A (anything)"
           ]
@@ -10265,34 +9538,19 @@ export const TRAINING_PDF_BANK = {
       "difficulty": null,
       "setLabel": "B2",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "Many people believe that modern life is becoming increasingly stressful. What can be done about it?",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
-        "Many people believe that modern life is becoming increasingly stressful. What can be",
-        {
-          "break": true
-        },
-        "done about it?",
-        {
-          "break": true
-        },
         "Modern life presents challenges for almost everyone. However, ",
         {
           "gapId": "pdf-pd-a-1-2-3-exercise3-g01"
         },
-        " is possible to reduce",
-        {
-          "break": true
-        },
-        "stress by adopting healthier habits. For example, if ",
+        " is possible to reduce stress by adopting healthier habits. For example, if ",
         {
           "gapId": "pdf-pd-a-1-2-3-exercise3-g02"
         },
-        " wants to improve their wellbeing,",
-        {
-          "break": true
-        },
-        "regular exercise can be highly beneficial.",
+        " wants to improve their wellbeing, regular exercise can be highly beneficial.",
         {
           "break": true
         },
@@ -10300,19 +9558,11 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-pd-a-1-2-3-exercise3-g03"
         },
-        " are many opportunities for relaxation that people often",
-        {
-          "break": true
-        },
-        "overlook. Spending time outdoors costs little and requires ",
+        " are many opportunities for relaxation that people often overlook. Spending time outdoors costs little and requires ",
         {
           "gapId": "pdf-pd-a-1-2-3-exercise3-g04"
         },
-        " special equipment. In fact,",
-        {
-          "break": true
-        },
-        "there is usually ",
+        " special equipment. In fact, there is usually ",
         {
           "gapId": "pdf-pd-a-1-2-3-exercise3-g05"
         },
@@ -10401,45 +9651,23 @@ export const TRAINING_PDF_BANK = {
       "difficulty": null,
       "setLabel": "B2",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "The Importance of Motivation and Effort in Academic Success",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
-        "The Importance of Motivation and Effort in Academic Success",
-        {
-          "break": true
-        },
-        "Many people assume that successful students possess special abilities that others do not.",
-        {
-          "break": true
-        },
-        "However, research suggests that ",
+        "Many people assume that successful students possess special abilities that others do not. However, research suggests that ",
         {
           "gapId": "pdf-pd-a-1-2-3-exercise4-g01"
         },
-        " is not necessarily true. Educational experts argue",
-        {
-          "break": true
-        },
-        "that almost ",
+        " is not necessarily true. Educational experts argue that almost ",
         {
           "gapId": "pdf-pd-a-1-2-3-exercise4-g02"
         },
-        " can make significant progress with the right approach to learning.",
-        {
-          "break": true
-        },
-        "One factor shared by successful learners is that they actively look for opportunities to improve. If",
-        {
-          "break": true
-        },
+        " can make significant progress with the right approach to learning. One factor shared by successful learners is that they actively look for opportunities to improve. If ",
         {
           "gapId": "pdf-pd-a-1-2-3-exercise4-g03"
         },
-        " does not understand a topic, they ask questions and seek help. They rarely leave",
-        {
-          "break": true
-        },
-        "problems unresolved because they know that ",
+        " does not understand a topic, they ask questions and seek help. They rarely leave problems unresolved because they know that ",
         {
           "gapId": "pdf-pd-a-1-2-3-exercise4-g04"
         },
@@ -10447,11 +9675,7 @@ export const TRAINING_PDF_BANK = {
         {
           "break": true
         },
-        "There are also practical strategies available to everyone. For example, keeping a study timetable",
-        {
-          "break": true
-        },
-        "costs ",
+        "There are also practical strategies available to everyone. For example, keeping a study timetable costs ",
         {
           "gapId": "pdf-pd-a-1-2-3-exercise4-g05"
         },
@@ -10459,19 +9683,11 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-pd-a-1-2-3-exercise4-g06"
         },
-        " are many free educational resources online, meaning that learners have access to",
+        " are many free educational resources online, meaning that learners have access to support almost everywhere.",
         {
           "break": true
         },
-        "support almost everywhere.",
-        {
-          "break": true
-        },
-        "As a result, experts believe that there is very little preventing motivated students from achieving",
-        {
-          "break": true
-        },
-        "their goals if they are willing to invest time and effort."
+        "As a result, experts believe that there is very little preventing motivated students from achieving their goals if they are willing to invest time and effort."
       ],
       "items": [
         {
@@ -10569,31 +9785,20 @@ export const TRAINING_PDF_BANK = {
       "title": "Noun-to-Adjective Formations",
       "difficulty": null,
       "setLabel": "B2",
-      "format": "open",
-      "instruction": "Write one word in each gap.",
+      "format": "formation",
+      "heading": "What kind of place would you like to visit in the future?",
+      "instruction": "Transform the word in brackets.",
       "wordBank": [],
       "segments": [
-        "What kind of place would you like to visit in the future?",
-        {
-          "break": true
-        },
-        "I'd love to visit a small village near a mountain area. The scenery looks very ",
+        "I'd love to visit a small village near a mountain area. The scenery looks very",
         {
           "gapId": "pdf-ad-a-1-3-1-exercise1-g01"
         },
-        ", and",
-        {
-          "break": true
-        },
-        "local people seem extremely ",
+        ", and local people seem extremely ",
         {
           "gapId": "pdf-ad-a-1-3-1-exercise1-g02"
         },
-        ". I'd also like to learn more about the region because it",
-        {
-          "break": true
-        },
-        "has a ",
+        ". I'd also like to learn more about the region because it has a ",
         {
           "gapId": "pdf-ad-a-1-3-1-exercise1-g03"
         },
@@ -10601,26 +9806,18 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-ad-a-1-3-1-exercise1-g04"
         },
-        " when walking in the mountains because",
-        {
-          "break": true
-        },
-        "some paths can be ",
+        " when walking in the mountains because some paths can be ",
         {
           "gapId": "pdf-ad-a-1-3-1-exercise1-g05"
         },
-        ".",
-        {
-          "break": true
-        },
-        "Words: danger, friend, history, care, nature"
+        "."
       ],
       "items": [
         {
           "itemId": "pdf-ad-a-1-3-1-exercise1-g01",
           "number": 1,
           "prompt": "",
-          "base": "",
+          "base": "NATURE",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -10634,7 +9831,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-ad-a-1-3-1-exercise1-g02",
           "number": 2,
           "prompt": "",
-          "base": "",
+          "base": "FRIEND",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -10648,7 +9845,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-ad-a-1-3-1-exercise1-g03",
           "number": 3,
           "prompt": "",
-          "base": "",
+          "base": "HISTORY",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -10662,7 +9859,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-ad-a-1-3-1-exercise1-g04",
           "number": 4,
           "prompt": "",
-          "base": "",
+          "base": "CARE",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -10676,7 +9873,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-ad-a-1-3-1-exercise1-g05",
           "number": 5,
           "prompt": "",
-          "base": "",
+          "base": "DANGER",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -10697,26 +9894,16 @@ export const TRAINING_PDF_BANK = {
       "title": "Noun-to-Adjective Formations",
       "difficulty": null,
       "setLabel": "B2",
-      "format": "open",
-      "instruction": "Write one word in each gap.",
+      "format": "formation",
+      "heading": "Look at the two situations. Which place would be more attractive for tourists?",
+      "instruction": "Transform the word in brackets.",
       "wordBank": [],
       "segments": [
-        "Look at the two situations. Which place would be more attractive for tourists?",
-        {
-          "break": true
-        },
-        "One situation shows a modern city, while the other shows an old town. The old town seems more",
-        {
-          "break": true
-        },
+        "One situation shows a modern city, while the other shows an old town. The old town seems more ",
         {
           "gapId": "pdf-ad-a-1-3-1-exercise2-g01"
         },
-        " because it contains several buildings of great importance. It could also attract visitors",
-        {
-          "break": true
-        },
-        "interested in ",
+        " because it contains several buildings of great importance. It could also attract visitors interested in ",
         {
           "gapId": "pdf-ad-a-1-3-1-exercise2-g02"
         },
@@ -10728,11 +9915,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-ad-a-1-3-1-exercise2-g03"
         },
-        " if they want to save money. Public",
-        {
-          "break": true
-        },
-        "transport is usually more ",
+        " if they want to save money. Public transport is usually more ",
         {
           "gapId": "pdf-ad-a-1-3-1-exercise2-g04"
         },
@@ -10740,22 +9923,14 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-ad-a-1-3-1-exercise2-g05"
         },
-        " for",
-        {
-          "break": true
-        },
-        "visitors.",
-        {
-          "break": true
-        },
-        "Words: economy, history, effect, economy, friend"
+        " for visitors."
       ],
       "items": [
         {
           "itemId": "pdf-ad-a-1-3-1-exercise2-g01",
           "number": 1,
           "prompt": "",
-          "base": "",
+          "base": "HISTORY",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -10769,7 +9944,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-ad-a-1-3-1-exercise2-g02",
           "number": 2,
           "prompt": "",
-          "base": "",
+          "base": "ECONOMY",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -10783,7 +9958,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-ad-a-1-3-1-exercise2-g03",
           "number": 3,
           "prompt": "",
-          "base": "",
+          "base": "ECONOMY",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -10797,7 +9972,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-ad-a-1-3-1-exercise2-g04",
           "number": 4,
           "prompt": "",
-          "base": "",
+          "base": "EFFECT",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -10811,7 +9986,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-ad-a-1-3-1-exercise2-g05",
           "number": 5,
           "prompt": "",
-          "base": "",
+          "base": "FRIEND",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -10832,35 +10007,20 @@ export const TRAINING_PDF_BANK = {
       "title": "Noun-to-Adjective Formations",
       "difficulty": null,
       "setLabel": "B2",
-      "format": "open",
-      "instruction": "Write one word in each gap.",
+      "format": "formation",
+      "heading": "Some people believe technology improves our lives, while others think it creates new problems. Discuss.",
+      "instruction": "Transform the word in brackets.",
       "wordBank": [],
       "segments": [
-        "Some people believe technology improves our lives, while others think it creates new",
-        {
-          "break": true
-        },
-        "problems. Discuss.",
-        {
-          "break": true
-        },
         "Technology can certainly be an ",
         {
           "gapId": "pdf-ad-a-1-3-1-exercise3-g01"
         },
-        " tool for communication and education. However,",
-        {
-          "break": true
-        },
-        "some people become ",
+        " tool for communication and education. However, some people become ",
         {
           "gapId": "pdf-ad-a-1-3-1-exercise3-g02"
         },
-        " when they depend too much on technology to solve every",
-        {
-          "break": true
-        },
-        "problem. In addition, sharing personal information online may sometimes be ",
+        " when they depend too much on technology to solve every problem. In addition, sharing personal information online may sometimes be ",
         {
           "gapId": "pdf-ad-a-1-3-1-exercise3-g03"
         },
@@ -10872,28 +10032,18 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-ad-a-1-3-1-exercise3-g04"
         },
-        {
-          "break": true
-        },
-        "information, making learning easier. As a result, technology continues to play a very ",
+        " information, making learning easier. As a result, technology continues to play a very ",
         {
           "gapId": "pdf-ad-a-1-3-1-exercise3-g05"
         },
-        {
-          "break": true
-        },
-        "role in modern society.",
-        {
-          "break": true
-        },
-        "Words: effect, hope, danger, history, effect"
+        " role in modern society."
       ],
       "items": [
         {
           "itemId": "pdf-ad-a-1-3-1-exercise3-g01",
           "number": 1,
           "prompt": "",
-          "base": "",
+          "base": "EFFECT",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -10907,7 +10057,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-ad-a-1-3-1-exercise3-g02",
           "number": 2,
           "prompt": "",
-          "base": "",
+          "base": "HOPE",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -10921,7 +10071,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-ad-a-1-3-1-exercise3-g03",
           "number": 3,
           "prompt": "",
-          "base": "",
+          "base": "DANGER",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -10935,7 +10085,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-ad-a-1-3-1-exercise3-g04",
           "number": 4,
           "prompt": "",
-          "base": "",
+          "base": "HISTORY",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -10949,7 +10099,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-ad-a-1-3-1-exercise3-g05",
           "number": 5,
           "prompt": "",
-          "base": "",
+          "base": "EFFECT",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -10971,14 +10121,11 @@ export const TRAINING_PDF_BANK = {
       "difficulty": null,
       "setLabel": "B2",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
-        "People often choose destinations according to their interests. Some travellers prefer places with",
-        {
-          "break": true
-        },
-        "a rich ",
+        "People often choose destinations according to their interests. Some travellers prefer places with a rich ",
         {
           "gapId": "pdf-ad-a-1-3-1-exercise4-g01"
         },
@@ -10986,18 +10133,11 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-ad-a-1-3-1-exercise4-g02"
         },
-        {
-          "break": true
-        },
-        "environment. In recent years, many cities have become more environmentally ",
+        " environment. In recent years, many cities have become more environmentally ",
         {
           "gapId": "pdf-ad-a-1-3-1-exercise4-g03"
         },
-        " and",
-        {
-          "break": true
-        },
-        "have introduced measures to reduce pollution.",
+        " and have introduced measures to reduce pollution.",
         {
           "break": true
         },
@@ -11005,18 +10145,11 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-ad-a-1-3-1-exercise4-g04"
         },
-        " transport system and a",
-        {
-          "break": true
-        },
-        "range of reasonably priced accommodation. Visitors also appreciate staff who are ",
+        " transport system and a range of reasonably priced accommodation. Visitors also appreciate staff who are ",
         {
           "gapId": "pdf-ad-a-1-3-1-exercise4-g05"
         },
-        {
-          "break": true
-        },
-        "and willing to help.",
+        " and willing to help.",
         {
           "break": true
         },
@@ -11024,11 +10157,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-ad-a-1-3-1-exercise4-g06"
         },
-        " when visiting unfamiliar areas. A lack of",
-        {
-          "break": true
-        },
-        "preparation can lead to ",
+        " when visiting unfamiliar areas. A lack of preparation can lead to ",
         {
           "gapId": "pdf-ad-a-1-3-1-exercise4-g07"
         },
@@ -11036,19 +10165,11 @@ export const TRAINING_PDF_BANK = {
         {
           "break": true
         },
-        "Although travelling is generally a positive experience, poor planning may leave people feeling",
-        {
-          "break": true
-        },
-        "completely ",
+        "Although travelling is generally a positive experience, poor planning may leave people feeling completely ",
         {
           "gapId": "pdf-ad-a-1-3-1-exercise4-g08"
         },
-        ". For this reason, experts recommend researching destinations carefully",
-        {
-          "break": true
-        },
-        "before departure."
+        ". For this reason, experts recommend researching destinations carefully before departure."
       ],
       "items": [
         {
@@ -11175,22 +10296,21 @@ export const TRAINING_PDF_BANK = {
       "difficulty": null,
       "setLabel": "B2",
       "format": "open",
-      "instruction": "Write one word in each gap.",
-      "wordBank": [],
+      "heading": "What do you enjoy doing in your free time?",
+      "instruction": "Fill in the gaps.",
+      "wordBank": [
+        "excite",
+        "tire",
+        "interest",
+        "rely",
+        "excite"
+      ],
       "segments": [
-        "What do you enjoy doing in your free time?",
-        {
-          "break": true
-        },
         "I enjoy visiting new places because I find travelling very ",
         {
           "gapId": "pdf-ad-a-1-3-2-exercise1-g01"
         },
-        ". Last month I went to a small",
-        {
-          "break": true
-        },
-        "coastal town and was really ",
+        ". Last month I went to a small coastal town and was really ",
         {
           "gapId": "pdf-ad-a-1-3-2-exercise1-g02"
         },
@@ -11202,19 +10322,11 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-ad-a-1-3-2-exercise1-g04"
         },
-        " people who gave me useful advice",
-        {
-          "break": true
-        },
-        "about the area. As a result, I felt more ",
+        " people who gave me useful advice about the area. As a result, I felt more ",
         {
           "gapId": "pdf-ad-a-1-3-2-exercise1-g05"
         },
-        " about exploring new destinations in the future.",
-        {
-          "break": true
-        },
-        "Words: excite, tire, interest, rely, excite"
+        " about exploring new destinations in the future."
       ],
       "items": [
         {
@@ -11298,19 +10410,12 @@ export const TRAINING_PDF_BANK = {
       "title": "Verb-to-Adjective Formations",
       "difficulty": null,
       "setLabel": "B2",
-      "format": "open",
-      "instruction": "Write one word in each gap.",
+      "format": "formation",
+      "heading": "Look at the two situations. Which activity would be more enjoyable for young people?",
+      "instruction": "Transform the word in brackets.",
       "wordBank": [],
       "segments": [
-        "Look at the two situations. Which activity would be more enjoyable for young people?",
-        {
-          "break": true
-        },
-        "One situation shows people taking part in a sports event, while the other shows people visiting a",
-        {
-          "break": true
-        },
-        "museum.",
+        "One situation shows people taking part in a sports event, while the other shows people visiting a museum.",
         {
           "break": true
         },
@@ -11318,18 +10423,11 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-ad-a-1-3-2-exercise2-g01"
         },
-        " because participants are actively involved. People",
-        {
-          "break": true
-        },
-        "watching it would probably feel quite ",
+        " because participants are actively involved. People watching it would probably feel quite ",
         {
           "gapId": "pdf-ad-a-1-3-2-exercise2-g02"
         },
-        " as well. By contrast, some visitors may become",
-        {
-          "break": true
-        },
+        " as well. By contrast, some visitors may become ",
         {
           "gapId": "pdf-ad-a-1-3-2-exercise2-g03"
         },
@@ -11341,26 +10439,18 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-ad-a-1-3-2-exercise2-g04"
         },
-        " for students because they provide information",
-        {
-          "break": true
-        },
-        "that is both educational and easily ",
+        " for students because they provide information that is both educational and easily ",
         {
           "gapId": "pdf-ad-a-1-3-2-exercise2-g05"
         },
-        " to a wide audience.",
-        {
-          "break": true
-        },
-        "Words: excite, interest, bore, attract, access"
+        " to a wide audience."
       ],
       "items": [
         {
           "itemId": "pdf-ad-a-1-3-2-exercise2-g01",
           "number": 1,
           "prompt": "",
-          "base": "",
+          "base": "EXCITE",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -11374,7 +10464,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-ad-a-1-3-2-exercise2-g02",
           "number": 2,
           "prompt": "",
-          "base": "",
+          "base": "INTEREST",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -11388,7 +10478,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-ad-a-1-3-2-exercise2-g03",
           "number": 3,
           "prompt": "",
-          "base": "",
+          "base": "BORE",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -11402,7 +10492,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-ad-a-1-3-2-exercise2-g04",
           "number": 4,
           "prompt": "",
-          "base": "",
+          "base": "ATTRACT",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -11416,7 +10506,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-ad-a-1-3-2-exercise2-g05",
           "number": 5,
           "prompt": "",
-          "base": "",
+          "base": "ACCESS",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -11438,54 +10528,33 @@ export const TRAINING_PDF_BANK = {
       "difficulty": null,
       "setLabel": "B2",
       "format": "open",
-      "instruction": "Write one word in each gap.",
-      "wordBank": [],
+      "heading": "Some people believe modern technology makes life easier, while others think it creates unnecessary problems. Discuss.",
+      "instruction": "Fill in the gaps.",
+      "wordBank": [
+        "rely",
+        "access",
+        "depend",
+        "hesitate",
+        "satisfy"
+      ],
       "segments": [
-        "Some people believe modern technology makes life easier, while others think it creates",
-        {
-          "break": true
-        },
-        "unnecessary problems. Discuss.",
-        {
-          "break": true
-        },
         "Modern technology offers many advantages. Online services are generally more ",
         {
           "gapId": "pdf-ad-a-1-3-2-exercise3-g01"
         },
-        " than",
-        {
-          "break": true
-        },
-        "traditional methods because they save time and effort. Furthermore, many digital platforms are",
-        {
-          "break": true
-        },
-        "now highly ",
+        " than traditional methods because they save time and effort. Furthermore, many digital platforms are now highly ",
         {
           "gapId": "pdf-ad-a-1-3-2-exercise3-g02"
         },
-        ", allowing people with different needs to use them effectively.",
-        {
-          "break": true
-        },
-        "On the other hand, some users become too ",
+        ", allowing people with different needs to use them effectively. On the other hand, some users become too ",
         {
           "gapId": "pdf-ad-a-1-3-2-exercise3-g03"
         },
-        " on technology and may struggle when",
-        {
-          "break": true
-        },
-        "systems fail. Others are sometimes ",
+        " on technology and may struggle when systems fail. Others are sometimes ",
         {
           "gapId": "pdf-ad-a-1-3-2-exercise3-g04"
         },
-        " to adopt new technologies because they fear",
-        {
-          "break": true
-        },
-        "making mistakes.",
+        " to adopt new technologies because they fear making mistakes.",
         {
           "break": true
         },
@@ -11493,11 +10562,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-ad-a-1-3-2-exercise3-g05"
         },
-        " when it is designed to meet users' needs.",
-        {
-          "break": true
-        },
-        "Words: rely, access, depend, hesitate, satisfy"
+        " when it is designed to meet users' needs."
       ],
       "items": [
         {
@@ -11582,22 +10647,15 @@ export const TRAINING_PDF_BANK = {
       "difficulty": null,
       "setLabel": "B2",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
-        "Many cities are investing in projects designed to improve public life. One of the most important",
-        {
-          "break": true
-        },
-        "factors is creating a transport system that is both efficient and ",
+        "Many cities are investing in projects designed to improve public life. One of the most important factors is creating a transport system that is both efficient and ",
         {
           "gapId": "pdf-ad-a-1-3-2-exercise4-g01"
         },
-        ". If services are difficult",
-        {
-          "break": true
-        },
-        "to use, residents may become ",
+        ". If services are difficult to use, residents may become ",
         {
           "gapId": "pdf-ad-a-1-3-2-exercise4-g02"
         },
@@ -11609,19 +10667,11 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-ad-a-1-3-2-exercise4-g03"
         },
-        " by improving public spaces and",
-        {
-          "break": true
-        },
-        "organising cultural events. These activities can be particularly ",
+        " by improving public spaces and organising cultural events. These activities can be particularly ",
         {
           "gapId": "pdf-ad-a-1-3-2-exercise4-g04"
         },
-        " for young people,",
-        {
-          "break": true
-        },
-        "encouraging them to become involved in community projects.",
+        " for young people, encouraging them to become involved in community projects.",
         {
           "break": true
         },
@@ -11629,19 +10679,11 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-ad-a-1-3-2-exercise4-g05"
         },
-        " when they can easily reach",
-        {
-          "break": true
-        },
-        "schools, workplaces and healthcare facilities. However, some people remain ",
+        " when they can easily reach schools, workplaces and healthcare facilities. However, some people remain ",
         {
           "gapId": "pdf-ad-a-1-3-2-exercise4-g06"
         },
-        " about",
-        {
-          "break": true
-        },
-        "proposed changes because they are uncertain about the long-term effects.",
+        " about proposed changes because they are uncertain about the long-term effects.",
         {
           "break": true
         },
@@ -11649,11 +10691,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-ad-a-1-3-2-exercise4-g07"
         },
-        " in order to gain public support. When improvements are properly communicated,",
-        {
-          "break": true
-        },
-        "residents are usually more ",
+        " in order to gain public support. When improvements are properly communicated, residents are usually more ",
         {
           "gapId": "pdf-ad-a-1-3-2-exercise4-g08"
         },
@@ -11784,7 +10822,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -11955,26 +10994,19 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "Although the instructions looked complicated, Maria followed them ",
         {
           "gapId": "pdf-ad-a-1-3-3-set2-g06"
         },
-        ". She",
-        {
-          "break": true
-        },
-        "worked ",
+        ". She worked ",
         {
           "gapId": "pdf-ad-a-1-3-3-set2-g07"
         },
-        " and checked every detail before submitting the form. Her supervisor",
-        {
-          "break": true
-        },
-        "spoke ",
+        " and checked every detail before submitting the form. Her supervisor spoke ",
         {
           "gapId": "pdf-ad-a-1-3-3-set2-g08"
         },
@@ -11982,10 +11014,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-ad-a-1-3-3-set2-g09"
         },
-        {
-          "break": true
-        },
-        "throughout the project. Maria was ",
+        " throughout the project. Maria was ",
         {
           "gapId": "pdf-ad-a-1-3-3-set2-g10"
         },
@@ -12074,7 +11103,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "formation",
-      "instruction": "Use the word in capitals to form a word that fits each gap.",
+      "heading": "",
+      "instruction": "Transform the word in brackets.",
       "wordBank": [],
       "segments": [
         "11. The speaker presented her arguments very ",
@@ -12085,7 +11115,6 @@ export const TRAINING_PDF_BANK = {
         {
           "break": true
         },
-        "(LOGICAL)",
         {
           "break": true
         },
@@ -12093,7 +11122,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-ad-a-1-3-3-set3-g02"
         },
-        " to complete the project before the deadline. (EFFICIENT)",
+        "to complete the project before the deadline.",
         {
           "break": true
         },
@@ -12101,7 +11130,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-ad-a-1-3-3-set3-g03"
         },
-        " when he heard the unexpected news. (CALM)",
+        "when he heard the unexpected news.",
         {
           "break": true
         },
@@ -12109,7 +11138,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-ad-a-1-3-3-set3-g04"
         },
-        ", so nobody misunderstood them. (SIMPLE)",
+        ", so nobody misunderstood them.",
         {
           "break": true
         },
@@ -12117,14 +11146,14 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-ad-a-1-3-3-set3-g05"
         },
-        " changed its policy on remote working. (SIGNIFICANT)"
+        "changed its policy on remote working."
       ],
       "items": [
         {
           "itemId": "pdf-ad-a-1-3-3-set3-g01",
           "number": 1,
           "prompt": "",
-          "base": "",
+          "base": "LOGICAL",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -12138,7 +11167,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-ad-a-1-3-3-set3-g02",
           "number": 2,
           "prompt": "",
-          "base": "",
+          "base": "EFFICIENT",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -12152,7 +11181,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-ad-a-1-3-3-set3-g03",
           "number": 3,
           "prompt": "",
-          "base": "",
+          "base": "CALM",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -12166,7 +11195,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-ad-a-1-3-3-set3-g04",
           "number": 4,
           "prompt": "",
-          "base": "",
+          "base": "SIMPLE",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -12180,7 +11209,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-ad-a-1-3-3-set3-g05",
           "number": 5,
           "prompt": "",
-          "base": "",
+          "base": "SIGNIFICANT",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -12202,26 +11231,15 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "formation",
-      "instruction": "Use the word in capitals to form a word that fits each gap.",
+      "heading": "A successful presentation",
+      "instruction": "Transform the word in brackets.",
       "wordBank": [],
       "segments": [
-        "A successful presentation",
-        {
-          "break": true
-        },
-        "Giving a successful presentation requires more than simply knowing your subject. First,",
-        {
-          "break": true
-        },
-        "you should organise your ideas ",
+        "Giving a successful presentation requires more than simply knowing your subject. First, you should organise your ideas ",
         {
           "gapId": "pdf-ad-a-1-3-3-set4-g16"
         },
-        " so that your audience can follow your",
-        {
-          "break": true
-        },
-        "argument. (CLEAR)",
+        "so that your audience can follow your argument.",
         {
           "break": true
         },
@@ -12229,11 +11247,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-ad-a-1-3-3-set4-g17"
         },
-        " and avoid using unnecessarily complicated",
-        {
-          "break": true
-        },
-        "language. (NATURAL)",
+        "and avoid using unnecessarily complicated language.",
         {
           "break": true
         },
@@ -12241,11 +11255,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-ad-a-1-3-3-set4-g18"
         },
-        " rather than rushing into an",
-        {
-          "break": true
-        },
-        "answer. (POLITE)",
+        "rather than rushing into an answer.",
         {
           "break": true
         },
@@ -12253,11 +11263,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-ad-a-1-3-3-set4-g19"
         },
-        " to the audience and reacts to their questions.",
-        {
-          "break": true
-        },
-        "(CARE)",
+        "to the audience and reacts to their questions.",
         {
           "break": true
         },
@@ -12265,14 +11271,14 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-ad-a-1-3-3-set4-g20"
         },
-        " when something unexpected happens. (PROFESSIONAL)"
+        "when something unexpected happens."
       ],
       "items": [
         {
           "itemId": "pdf-ad-a-1-3-3-set4-g16",
           "number": 16,
           "prompt": "",
-          "base": "",
+          "base": "CLEAR",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -12286,7 +11292,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-ad-a-1-3-3-set4-g17",
           "number": 17,
           "prompt": "",
-          "base": "",
+          "base": "NATURAL",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -12300,7 +11306,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-ad-a-1-3-3-set4-g18",
           "number": 18,
           "prompt": "",
-          "base": "",
+          "base": "POLITE",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -12314,7 +11320,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-ad-a-1-3-3-set4-g19",
           "number": 19,
           "prompt": "",
-          "base": "",
+          "base": "CARE",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -12328,7 +11334,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-ad-a-1-3-3-set4-g20",
           "number": 20,
           "prompt": "",
-          "base": "",
+          "base": "PROFESSIONAL",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -12350,7 +11356,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -12521,17 +11528,15 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "I have been working very ",
         {
           "gapId": "pdf-ad-a-1-3-4-set2-g06"
         },
-        " recently because I have an important deadline. I have",
-        {
-          "break": true
-        },
+        " recently because I have an important deadline. I have ",
         {
           "gapId": "pdf-ad-a-1-3-4-set2-g07"
         },
@@ -12539,19 +11544,11 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-ad-a-1-3-4-set2-g08"
         },
-        " either.",
-        {
-          "break": true
-        },
-        "Yesterday, I arrived ",
+        " either. Yesterday, I arrived ",
         {
           "gapId": "pdf-ad-a-1-3-4-set2-g09"
         },
-        " at the office because I missed my usual bus. I hope things",
-        {
-          "break": true
-        },
-        "will improve ",
+        " at the office because I missed my usual bus. I hope things will improve ",
         {
           "gapId": "pdf-ad-a-1-3-4-set2-g10"
         },
@@ -12640,14 +11637,15 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "formation",
-      "instruction": "Use the word in capitals to form a word that fits each gap.",
+      "heading": "",
+      "instruction": "Transform the word in brackets.",
       "wordBank": [],
       "segments": [
         "11. The proposal was ",
         {
           "gapId": "pdf-ad-a-1-3-4-set3-g01"
         },
-        " criticised by several members of the committee. (WIDE)",
+        "criticised by several members of the committee.",
         {
           "break": true
         },
@@ -12659,7 +11657,6 @@ export const TRAINING_PDF_BANK = {
         {
           "break": true
         },
-        "(DEEP)",
         {
           "break": true
         },
@@ -12667,7 +11664,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-ad-a-1-3-4-set3-g03"
         },
-        " above the mountains when we saw it. (HIGH)",
+        "above the mountains when we saw it.",
         {
           "break": true
         },
@@ -12675,7 +11672,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-ad-a-1-3-4-set3-g04"
         },
-        " completed the first stage of the project. (NEAR)",
+        "completed the first stage of the project.",
         {
           "break": true
         },
@@ -12683,14 +11680,14 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-ad-a-1-3-4-set3-g05"
         },
-        " because of his busy schedule. (LATE)"
+        "because of his busy schedule."
       ],
       "items": [
         {
           "itemId": "pdf-ad-a-1-3-4-set3-g01",
           "number": 1,
           "prompt": "",
-          "base": "",
+          "base": "WIDE",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -12704,7 +11701,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-ad-a-1-3-4-set3-g02",
           "number": 2,
           "prompt": "",
-          "base": "",
+          "base": "DEEP",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -12718,7 +11715,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-ad-a-1-3-4-set3-g03",
           "number": 3,
           "prompt": "",
-          "base": "",
+          "base": "HIGH",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -12732,7 +11729,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-ad-a-1-3-4-set3-g04",
           "number": 4,
           "prompt": "",
-          "base": "",
+          "base": "NEAR",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -12746,7 +11743,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-ad-a-1-3-4-set3-g05",
           "number": 5,
           "prompt": "",
-          "base": "",
+          "base": "LATE",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -12768,22 +11765,15 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "formation",
-      "instruction": "Use the word in capitals to form a word that fits each gap.",
+      "heading": "The importance of learning from experience",
+      "instruction": "Transform the word in brackets.",
       "wordBank": [],
       "segments": [
-        "The importance of learning from experience",
-        {
-          "break": true
-        },
         "Successful people often work ",
         {
           "gapId": "pdf-ad-a-1-3-4-set4-g16"
         },
-        " to achieve their goals, but they also understand",
-        {
-          "break": true
-        },
-        "the importance of taking breaks. (HARD)",
+        "to achieve their goals, but they also understand the importance of taking breaks.",
         {
           "break": true
         },
@@ -12791,11 +11781,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-ad-a-1-3-4-set4-g17"
         },
-        " aware of their strengths and weaknesses, which helps them",
-        {
-          "break": true
-        },
-        "make better decisions. (HIGH)",
+        "aware of their strengths and weaknesses, which helps them make better decisions.",
         {
           "break": true
         },
@@ -12803,11 +11789,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-ad-a-1-3-4-set4-g18"
         },
-        " give up; instead, they look for",
-        {
-          "break": true
-        },
-        "alternative solutions. (EASY)",
+        "give up; instead, they look for alternative solutions.",
         {
           "break": true
         },
@@ -12815,11 +11797,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-ad-a-1-3-4-set4-g19"
         },
-        " the result of one single achievement,",
-        {
-          "break": true
-        },
-        "but of consistent effort over time. (RARE)",
+        "the result of one single achievement, but of consistent effort over time.",
         {
           "break": true
         },
@@ -12827,18 +11805,14 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-ad-a-1-3-4-set4-g20"
         },
-        " on their experiences to identify what they could improve in",
-        {
-          "break": true
-        },
-        "the future. (DEEP)"
+        "on their experiences to identify what they could improve in the future."
       ],
       "items": [
         {
           "itemId": "pdf-ad-a-1-3-4-set4-g16",
           "number": 16,
           "prompt": "",
-          "base": "",
+          "base": "HARD",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -12852,7 +11826,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-ad-a-1-3-4-set4-g17",
           "number": 17,
           "prompt": "",
-          "base": "",
+          "base": "HIGH",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -12866,7 +11840,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-ad-a-1-3-4-set4-g18",
           "number": 18,
           "prompt": "",
-          "base": "",
+          "base": "EASY",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -12880,7 +11854,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-ad-a-1-3-4-set4-g19",
           "number": 19,
           "prompt": "",
-          "base": "",
+          "base": "RARE",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -12894,7 +11868,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-ad-a-1-3-4-set4-g20",
           "number": 20,
           "prompt": "",
-          "base": "",
+          "base": "DEEP",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -12916,7 +11890,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -13087,7 +12062,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "When I moved to the city, I didn't know ",
@@ -13098,27 +12074,15 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-qc-a-1-4-1-set2-g07"
         },
-        " money, so",
-        {
-          "break": true
-        },
-        "I couldn't afford to go out very often. However, I soon made ",
+        " money, so I couldn't afford to go out very often. However, I soon made ",
         {
           "gapId": "pdf-qc-a-1-4-1-set2-g08"
         },
-        " friends at work. I also",
-        {
-          "break": true
-        },
-        "discovered that there were ",
+        " friends at work. I also discovered that there were ",
         {
           "gapId": "pdf-qc-a-1-4-1-set2-g09"
         },
-        " interesting places to visit without spending much money.",
-        {
-          "break": true
-        },
-        "Although I still didn't have ",
+        " interesting places to visit without spending much money. Although I still didn't have ",
         {
           "gapId": "pdf-qc-a-1-4-1-set2-g10"
         },
@@ -13207,34 +12171,19 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "formation",
-      "instruction": "Use the word in capitals to form a word that fits each gap.",
+      "heading": "",
+      "instruction": "Transform the word in brackets.",
       "wordBank": [],
       "segments": [
-        "Use the word given in capitals to form a word that fits the gap.",
-        {
-          "break": true
-        },
         "A recent survey examined people's eating habits. Surprisingly, ",
         {
           "gapId": "pdf-qc-a-1-4-1-set3-g11"
         },
-        " people said they",
-        {
-          "break": true
-        },
-        "regularly ate fresh fruit and vegetables. (FEW)",
-        {
-          "break": true
-        },
-        "The researchers also found that a significant ",
+        "people said they regularly ate fresh fruit and vegetables. The researchers also found that a significant",
         {
           "gapId": "pdf-qc-a-1-4-1-set3-g12"
         },
-        " of participants skipped breakfast.",
-        {
-          "break": true
-        },
-        "(NUMBER)",
+        "of participants skipped breakfast.",
         {
           "break": true
         },
@@ -13242,11 +12191,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-qc-a-1-4-1-set3-g13"
         },
-        " evidence to explain this behaviour, the report identified several",
-        {
-          "break": true
-        },
-        "possible causes. (LITTLE)",
+        "evidence to explain this behaviour, the report identified several possible causes.",
         {
           "break": true
         },
@@ -13254,11 +12199,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-qc-a-1-4-1-set3-g14"
         },
-        " to their daily",
-        {
-          "break": true
-        },
-        "routines. (CHANGE)",
+        "to their daily routines.",
         {
           "break": true
         },
@@ -13266,18 +12207,14 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-qc-a-1-4-1-set3-g15"
         },
-        " of exercise can improve general health.",
-        {
-          "break": true
-        },
-        "(AMOUNT)"
+        "of exercise can improve general health."
       ],
       "items": [
         {
           "itemId": "pdf-qc-a-1-4-1-set3-g11",
           "number": 11,
           "prompt": "",
-          "base": "",
+          "base": "FEW",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -13291,7 +12228,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-qc-a-1-4-1-set3-g12",
           "number": 12,
           "prompt": "",
-          "base": "",
+          "base": "NUMBER",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -13305,7 +12242,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-qc-a-1-4-1-set3-g13",
           "number": 13,
           "prompt": "",
-          "base": "",
+          "base": "LITTLE",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -13319,7 +12256,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-qc-a-1-4-1-set3-g14",
           "number": 14,
           "prompt": "",
-          "base": "",
+          "base": "CHANGE",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -13333,7 +12270,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-qc-a-1-4-1-set3-g15",
           "number": 15,
           "prompt": "",
-          "base": "",
+          "base": "AMOUNT",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -13355,47 +12292,31 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "Many people believe that learning a language requires ",
         {
           "gapId": "pdf-qc-a-1-4-1-set4-g16"
         },
-        " of free time and expensive",
-        {
-          "break": true
-        },
-        "lessons. However, this is not necessarily true. You can make progress with just ",
+        " of free time and expensive lessons. However, this is not necessarily true. You can make progress with just ",
         {
           "gapId": "pdf-qc-a-1-4-1-set4-g17"
         },
-        {
-          "break": true
-        },
-        "minutes of practice every day. There are also plenty ",
+        " minutes of practice every day. There are also plenty ",
         {
           "gapId": "pdf-qc-a-1-4-1-set4-g18"
         },
-        " free resources available online.",
-        {
-          "break": true
-        },
-        "Although you may not understand everything at first, don't worry if you make ",
+        " free resources available online. Although you may not understand everything at first, don't worry if you make ",
         {
           "gapId": "pdf-qc-a-1-4-1-set4-g19"
         },
-        {
-          "break": true
-        },
-        "mistakes. In fact, making mistakes is an important part of learning, and there is ",
+        " mistakes. In fact, making mistakes is an important part of learning, and there is ",
         {
           "gapId": "pdf-qc-a-1-4-1-set4-g20"
         },
-        {
-          "break": true
-        },
-        "reason to feel embarrassed about them."
+        " reason to feel embarrassed about them."
       ],
       "items": [
         {
@@ -13480,7 +12401,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -13651,18 +12573,15 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "The organisers expected a large number ",
         {
           "gapId": "pdf-qc-a-1-4-2-set2-g06"
         },
-        " visitors at the festival. They had prepared",
-        {
-          "break": true
-        },
-        "enough food ",
+        " visitors at the festival. They had prepared enough food ",
         {
           "gapId": "pdf-qc-a-1-4-2-set2-g07"
         },
@@ -13670,19 +12589,11 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-qc-a-1-4-2-set2-g08"
         },
-        " demand that several stalls ran",
-        {
-          "break": true
-        },
-        "out of supplies. There was also a great deal ",
+        " demand that several stalls ran out of supplies. There was also a great deal ",
         {
           "gapId": "pdf-qc-a-1-4-2-set2-g09"
         },
-        " interest in the live performances.",
-        {
-          "break": true
-        },
-        "Fortunately, the organisers had plenty ",
+        " interest in the live performances. Fortunately, the organisers had plenty ",
         {
           "gapId": "pdf-qc-a-1-4-2-set2-g10"
         },
@@ -13771,7 +12682,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -13857,7 +12769,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -13943,7 +12856,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -14114,42 +13028,27 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "Travelling by train is often ",
         {
           "gapId": "pdf-qc-a-1-4-3-set2-g06"
         },
-        " expensive than travelling by plane, especially for short",
-        {
-          "break": true
-        },
-        "distances. However, it is usually ",
+        " expensive than travelling by plane, especially for short distances. However, it is usually ",
         {
           "gapId": "pdf-qc-a-1-4-3-set2-g07"
         },
-        " comfortable as flying, and passengers can enjoy the",
-        {
-          "break": true
-        },
-        "scenery. The journey may take longer, but it is sometimes ",
+        " comfortable as flying, and passengers can enjoy the scenery. The journey may take longer, but it is sometimes ",
         {
           "gapId": "pdf-qc-a-1-4-3-set2-g08"
         },
-        " stressful than driving. In",
-        {
-          "break": true
-        },
-        "fact, the ",
+        " stressful than driving. In fact, the ",
         {
           "gapId": "pdf-qc-a-1-4-3-set2-g09"
         },
-        " you plan your journey, the easier it becomes. For many people, the train is",
-        {
-          "break": true
-        },
-        "simply ",
+        " you plan your journey, the easier it becomes. For many people, the train is simply ",
         {
           "gapId": "pdf-qc-a-1-4-3-set2-g10"
         },
@@ -14238,7 +13137,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -14324,7 +13224,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -14410,7 +13311,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -14581,26 +13483,19 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "The town has changed considerably over the last decade. It is becoming more ",
         {
           "gapId": "pdf-qc-a-1-4-4-set2-g06"
         },
-        " more",
-        {
-          "break": true
-        },
-        "popular with tourists, and property prices are getting higher and ",
+        " more popular with tourists, and property prices are getting higher and ",
         {
           "gapId": "pdf-qc-a-1-4-4-set2-g07"
         },
-        ". The new sports",
-        {
-          "break": true
-        },
-        "centre is twice as large ",
+        ". The new sports centre is twice as large ",
         {
           "gapId": "pdf-qc-a-1-4-4-set2-g08"
         },
@@ -14608,18 +13503,11 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-qc-a-1-4-4-set2-g09"
         },
-        " activities as the",
-        {
-          "break": true
-        },
-        "previous centre, but with better facilities. The more visitors the town attracts, the ",
+        " activities as the previous centre, but with better facilities. The more visitors the town attracts, the ",
         {
           "gapId": "pdf-qc-a-1-4-4-set2-g10"
         },
-        {
-          "break": true
-        },
-        "pressure there is on local services."
+        " pressure there is on local services."
       ],
       "items": [
         {
@@ -14704,7 +13592,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -14790,7 +13679,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -14876,7 +13766,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -15047,7 +13938,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "I met a woman yesterday ",
@@ -15062,19 +13954,11 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-wh-a-1-5-1-set2-g08"
         },
-        " she had studied at university. She",
-        {
-          "break": true
-        },
-        "explained that she had studied business management. I also asked her ",
+        " she had studied at university. She explained that she had studied business management. I also asked her ",
         {
           "gapId": "pdf-wh-a-1-5-1-set2-g09"
         },
-        " long she had",
-        {
-          "break": true
-        },
-        "been working there and ",
+        " long she had been working there and ",
         {
           "gapId": "pdf-wh-a-1-5-1-set2-g10"
         },
@@ -15163,7 +14047,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -15249,7 +14134,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -15335,7 +14221,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -15506,7 +14393,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "My neighbour, ",
@@ -15517,26 +14405,15 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-wh-a-1-5-2-set2-g07"
         },
-        {
-          "break": true
-        },
-        "latest film has received excellent reviews. The interview took place in a hotel ",
+        " latest film has received excellent reviews. The interview took place in a hotel ",
         {
           "gapId": "pdf-wh-a-1-5-2-set2-g08"
         },
-        " the",
-        {
-          "break": true
-        },
-        "actor was staying. It was an interesting conversation, ",
+        " the actor was staying. It was an interesting conversation, ",
         {
           "gapId": "pdf-wh-a-1-5-2-set2-g09"
         },
-        " included several questions",
-        {
-          "break": true
-        },
-        "about his childhood. The actor also talked about the town ",
+        " included several questions about his childhood. The actor also talked about the town ",
         {
           "gapId": "pdf-wh-a-1-5-2-set2-g10"
         },
@@ -15625,7 +14502,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -15711,7 +14589,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -15797,7 +14676,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -15968,18 +14848,15 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "The woman ",
         {
           "gapId": "pdf-wh-a-1-5-3-set2-g06"
         },
-        " whom I was travelling was a university lecturer. She told me about the",
-        {
-          "break": true
-        },
-        "research ",
+        " whom I was travelling was a university lecturer. She told me about the research ",
         {
           "gapId": "pdf-wh-a-1-5-3-set2-g07"
         },
@@ -15987,19 +14864,11 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-wh-a-1-5-3-set2-g08"
         },
-        " whom she worked.",
-        {
-          "break": true
-        },
-        "She also explained ",
+        " whom she worked. She also explained ",
         {
           "gapId": "pdf-wh-a-1-5-3-set2-g09"
         },
-        " she had decided to become a scientist. I found the conversation",
-        {
-          "break": true
-        },
-        "fascinating and learnt a lot from ",
+        " she had decided to become a scientist. I found the conversation fascinating and learnt a lot from ",
         {
           "gapId": "pdf-wh-a-1-5-3-set2-g10"
         },
@@ -16088,7 +14957,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -16174,7 +15044,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -16260,7 +15131,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -16431,7 +15303,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "I had always wondered why my parents had moved abroad. Eventually, they explained that ",
@@ -16442,27 +15315,15 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-wh-a-1-5-4-set2-g07"
         },
-        " made the",
-        {
-          "break": true
-        },
-        "move possible. They also told me that it was in Canada ",
+        " made the move possible. They also told me that it was in Canada ",
         {
           "gapId": "pdf-wh-a-1-5-4-set2-g08"
         },
-        " they had first met. The",
-        {
-          "break": true
-        },
-        "reason ",
+        " they had first met. The reason ",
         {
           "gapId": "pdf-wh-a-1-5-4-set2-g09"
         },
-        " they had chosen that country was that they already had friends there. All they",
-        {
-          "break": true
-        },
-        "hoped ",
+        " they had chosen that country was that they already had friends there. All they hoped ",
         {
           "gapId": "pdf-wh-a-1-5-4-set2-g10"
         },
@@ -16551,7 +15412,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -16637,7 +15499,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -16723,7 +15586,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -16894,7 +15758,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "When I arrived at the party, there was ",
@@ -16909,19 +15774,11 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-no-a-1-6-1-set2-g08"
         },
-        " to get something to",
-        {
-          "break": true
-        },
-        "drink. A few minutes later, ",
+        " to get something to drink. A few minutes later, ",
         {
           "gapId": "pdf-no-a-1-6-1-set2-g09"
         },
-        " approached me and introduced himself. He was a friend of",
-        {
-          "break": true
-        },
-        "the host, and we soon discovered that we had ",
+        " approached me and introduced himself. He was a friend of the host, and we soon discovered that we had ",
         {
           "gapId": "pdf-no-a-1-6-1-set2-g10"
         },
@@ -17010,14 +15867,15 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "formation",
-      "instruction": "Use the word in capitals to form a word that fits each gap.",
+      "heading": "",
+      "instruction": "Transform the word in brackets.",
       "wordBank": [],
       "segments": [
         "11. There was complete silence because ",
         {
           "gapId": "pdf-no-a-1-6-1-set3-g01"
         },
-        " had anything to say. (NOBODY)",
+        "had anything to say.",
         {
           "break": true
         },
@@ -17025,7 +15883,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-no-a-1-6-1-set3-g02"
         },
-        " to understand. (EVERYBODY)",
+        "to understand.",
         {
           "break": true
         },
@@ -17033,7 +15891,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-no-a-1-6-1-set3-g03"
         },
-        " for my passport, but I couldn't find it. (EVERYWHERE)",
+        "for my passport, but I couldn't find it.",
         {
           "break": true
         },
@@ -17041,7 +15899,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-no-a-1-6-1-set3-g04"
         },
-        " with experience in digital marketing. (SOMEONE)",
+        "with experience in digital marketing.",
         {
           "break": true
         },
@@ -17049,14 +15907,14 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-no-a-1-6-1-set3-g05"
         },
-        " you would like me to explain again? (ANYTHING)"
+        "you would like me to explain again?"
       ],
       "items": [
         {
           "itemId": "pdf-no-a-1-6-1-set3-g01",
           "number": 1,
           "prompt": "",
-          "base": "",
+          "base": "NOBODY",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -17070,7 +15928,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-no-a-1-6-1-set3-g02",
           "number": 2,
           "prompt": "",
-          "base": "",
+          "base": "EVERYBODY",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -17084,7 +15942,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-no-a-1-6-1-set3-g03",
           "number": 3,
           "prompt": "",
-          "base": "",
+          "base": "EVERYWHERE",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -17098,7 +15956,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-no-a-1-6-1-set3-g04",
           "number": 4,
           "prompt": "",
-          "base": "",
+          "base": "SOMEONE",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -17112,7 +15970,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-no-a-1-6-1-set3-g05",
           "number": 5,
           "prompt": "",
-          "base": "",
+          "base": "ANYTHING",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -17134,18 +15992,11 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "An unexpected discovery",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
-        "An unexpected discovery",
-        {
-          "break": true
-        },
-        "Last weekend, I went for a walk in the countryside. I had planned to visit a popular lake, but when",
-        {
-          "break": true
-        },
-        "I arrived, there was ",
+        "Last weekend, I went for a walk in the countryside. I had planned to visit a popular lake, but when I arrived, there was ",
         {
           "gapId": "pdf-no-a-1-6-1-set4-g16"
         },
@@ -17169,11 +16020,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-no-a-1-6-1-set4-g19"
         },
-        " in the village had contributed something to the collection. I was delighted to find that I",
-        {
-          "break": true
-        },
-        "could learn ",
+        " in the village had contributed something to the collection. I was delighted to find that I could learn ",
         {
           "gapId": "pdf-no-a-1-6-1-set4-g20"
         },
@@ -17262,7 +16109,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -17433,18 +16281,15 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "There are two possible routes to the village, and ",
         {
           "gapId": "pdf-no-a-1-6-2-set2-g06"
         },
-        " of them is suitable for walking. You",
-        {
-          "break": true
-        },
-        "can take ",
+        " of them is suitable for walking. You can take ",
         {
           "gapId": "pdf-no-a-1-6-2-set2-g07"
         },
@@ -17452,11 +16297,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-no-a-1-6-2-set2-g08"
         },
-        " route is",
-        {
-          "break": true
-        },
-        "particularly short. ",
+        " route is particularly short. ",
         {
           "gapId": "pdf-no-a-1-6-2-set2-g09"
         },
@@ -17549,7 +16390,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -17635,7 +16477,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -17721,7 +16564,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -17892,44 +16736,27 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "The manager was unhappy because several employees had behaved ",
         {
           "gapId": "pdf-no-a-1-6-3-set2-g06"
         },
-        " responsibly",
-        {
-          "break": true
-        },
-        "during the inspection. One worker had even ",
+        " responsibly during the inspection. One worker had even ",
         {
           "gapId": "pdf-no-a-1-6-3-set2-g07"
         },
-        " connected an important cable, causing",
-        {
-          "break": true
-        },
-        "the system to stop working. The technician explained that it was necessary to ",
+        " connected an important cable, causing the system to stop working. The technician explained that it was necessary to ",
         {
           "gapId": "pdf-no-a-1-6-3-set2-g08"
         },
-        {
-          "break": true
-        },
-        "connect the cable before restarting the machine. He also warned the staff not to ",
+        " connect the cable before restarting the machine. He also warned the staff not to ",
         {
           "gapId": "pdf-no-a-1-6-3-set2-g09"
         },
-        {
-          "break": true
-        },
-        "understand the safety instructions. Their previous mistakes had made it clear that further training",
-        {
-          "break": true
-        },
-        "was ",
+        " understand the safety instructions. Their previous mistakes had made it clear that further training was ",
         {
           "gapId": "pdf-no-a-1-6-3-set2-g10"
         },
@@ -18018,7 +16845,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "formation",
-      "instruction": "Use the word in capitals to form a word that fits each gap.",
+      "heading": "",
+      "instruction": "Transform the word in brackets.",
       "wordBank": [],
       "segments": [
         "11. The decision to cancel the event was extremely ",
@@ -18029,7 +16857,7 @@ export const TRAINING_PDF_BANK = {
         {
           "break": true
         },
-        "tickets. (POPULAR)",
+        "tickets.",
         {
           "break": true
         },
@@ -18037,7 +16865,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-no-a-1-6-3-set3-g02"
         },
-        " to enter the laboratory without wearing protective clothing. (RESPONSIBLE)",
+        "to enter the laboratory without wearing protective clothing.",
         {
           "break": true
         },
@@ -18045,7 +16873,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-no-a-1-6-3-set3-g03"
         },
-        " of personal information. (USE)",
+        "of personal information.",
         {
           "break": true
         },
@@ -18053,7 +16881,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-no-a-1-6-3-set3-g04"
         },
-        ". (READ)",
+        ".",
         {
           "break": true
         },
@@ -18061,14 +16889,14 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-no-a-1-6-3-set3-g05"
         },
-        " the security system after the power failure. (ACTIVATE)"
+        "the security system after the power failure."
       ],
       "items": [
         {
           "itemId": "pdf-no-a-1-6-3-set3-g01",
           "number": 1,
           "prompt": "",
-          "base": "",
+          "base": "POPULAR",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -18082,7 +16910,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-no-a-1-6-3-set3-g02",
           "number": 2,
           "prompt": "",
-          "base": "",
+          "base": "RESPONSIBLE",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -18096,7 +16924,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-no-a-1-6-3-set3-g03",
           "number": 3,
           "prompt": "",
-          "base": "",
+          "base": "USE",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -18110,7 +16938,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-no-a-1-6-3-set3-g04",
           "number": 4,
           "prompt": "",
-          "base": "",
+          "base": "READ",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -18124,7 +16952,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-no-a-1-6-3-set3-g05",
           "number": 5,
           "prompt": "",
-          "base": "",
+          "base": "ACTIVATE",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -18146,18 +16974,15 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "formation",
-      "instruction": "Use the word in capitals to form a word that fits each gap.",
+      "heading": "The importance of clear communication",
+      "instruction": "Transform the word in brackets.",
       "wordBank": [],
       "segments": [
-        "The importance of clear communication",
-        {
-          "break": true
-        },
         "Poor communication can cause serious problems in the workplace. Sometimes, employees ",
         {
           "gapId": "pdf-no-a-1-6-3-set4-g16"
         },
-        " information because instructions are not explained properly. (UNDERSTAND)",
+        "information because instructions are not explained properly.",
         {
           "break": true
         },
@@ -18165,11 +16990,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-no-a-1-6-3-set4-g17"
         },
-        " decisions because they do not have all the",
-        {
-          "break": true
-        },
-        "relevant facts. (ACCURATE)",
+        "decisions because they do not have all the relevant facts.",
         {
           "break": true
         },
@@ -18177,11 +16998,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-no-a-1-6-3-set4-g18"
         },
-        " behaviour, particularly when dealing with customers or",
-        {
-          "break": true
-        },
-        "colleagues. (POLITE)",
+        "behaviour, particularly when dealing with customers or colleagues.",
         {
           "break": true
         },
@@ -18189,11 +17006,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-no-a-1-6-3-set4-g19"
         },
-        " the",
-        {
-          "break": true
-        },
-        "problem. (REGARD)",
+        "the problem.",
         {
           "break": true
         },
@@ -18201,17 +17014,14 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-no-a-1-6-3-set4-g20"
         },
-        {
-          "break": true
-        },
-        "actions that could affect the whole organisation. (RESPONSIBLE)"
+        "actions that could affect the whole organisation."
       ],
       "items": [
         {
           "itemId": "pdf-no-a-1-6-3-set4-g16",
           "number": 16,
           "prompt": "",
-          "base": "",
+          "base": "UNDERSTAND",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -18225,7 +17035,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-no-a-1-6-3-set4-g17",
           "number": 17,
           "prompt": "",
-          "base": "",
+          "base": "ACCURATE",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -18239,7 +17049,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-no-a-1-6-3-set4-g18",
           "number": 18,
           "prompt": "",
-          "base": "",
+          "base": "POLITE",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -18253,7 +17063,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-no-a-1-6-3-set4-g19",
           "number": 19,
           "prompt": "",
-          "base": "",
+          "base": "REGARD",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -18267,7 +17077,7 @@ export const TRAINING_PDF_BANK = {
           "itemId": "pdf-no-a-1-6-3-set4-g20",
           "number": 20,
           "prompt": "",
-          "base": "",
+          "base": "RESPONSIBLE",
           "given": "",
           "prefix": "",
           "suffix": "",
@@ -18289,7 +17099,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -18460,50 +17271,31 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "I had never experienced such an unusual situation before. ",
         {
           "gapId": "pdf-no-a-1-6-4-set2-g06"
         },
-        " had I entered the building",
-        {
-          "break": true
-        },
-        "when the lights suddenly went out. I could hardly see anything, and ",
+        " had I entered the building when the lights suddenly went out. I could hardly see anything, and ",
         {
           "gapId": "pdf-no-a-1-6-4-set2-g07"
         },
-        " did I know where",
-        {
-          "break": true
-        },
-        "the emergency exit was. Not until someone switched on a torch ",
+        " did I know where the emergency exit was. Not until someone switched on a torch ",
         {
           "gapId": "pdf-no-a-1-6-4-set2-g08"
         },
-        " I realise that",
-        {
-          "break": true
-        },
-        "everyone had left the room. Under no circumstances ",
+        " I realise that everyone had left the room. Under no circumstances ",
         {
           "gapId": "pdf-no-a-1-6-4-set2-g09"
         },
-        " we allowed to use our mobile",
-        {
-          "break": true
-        },
-        "phones during the examination, so I couldn't call for help. Rarely ",
+        " we allowed to use our mobile phones during the examination, so I couldn't call for help. Rarely ",
         {
           "gapId": "pdf-no-a-1-6-4-set2-g10"
         },
-        " I felt so relieved as",
-        {
-          "break": true
-        },
-        "when the lights came back on."
+        " I felt so relieved as when the lights came back on."
       ],
       "items": [
         {
@@ -18588,7 +17380,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -18674,7 +17467,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -18760,7 +17554,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -18931,7 +17726,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "My cousin usually ",
@@ -18946,11 +17742,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-vb-a-2-1-1-set2-g08"
         },
-        " not mind",
-        {
-          "break": true
-        },
-        "sharing a room, although she sometimes complains about the noise. At the moment, she ",
+        " not mind sharing a room, although she sometimes complains about the noise. At the moment, she ",
         {
           "gapId": "pdf-vb-a-2-1-1-set2-g09"
         },
@@ -18958,11 +17750,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-vb-a-2-1-1-set2-g10"
         },
-        " wants to make her new home",
-        {
-          "break": true
-        },
-        "comfortable."
+        " wants to make her new home comfortable."
       ],
       "items": [
         {
@@ -19047,7 +17835,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -19133,7 +17922,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -19219,7 +18009,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -19390,7 +18181,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "6. We can't afford ",
@@ -19514,7 +18306,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -19600,7 +18393,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -19686,7 +18480,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -19857,18 +18652,15 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "My sister has always been interested ",
         {
           "gapId": "pdf-vb-a-2-1-3-set2-g06"
         },
-        " learning foreign languages. She is",
-        {
-          "break": true
-        },
-        "particularly good ",
+        " learning foreign languages. She is particularly good ",
         {
           "gapId": "pdf-vb-a-2-1-3-set2-g07"
         },
@@ -19876,18 +18668,11 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-vb-a-2-1-3-set2-g08"
         },
-        {
-          "break": true
-        },
-        "understanding native speakers. Last year, she succeeded ",
+        " understanding native speakers. Last year, she succeeded ",
         {
           "gapId": "pdf-vb-a-2-1-3-set2-g09"
         },
-        " passing an advanced",
-        {
-          "break": true
-        },
-        "English examination. She is now looking forward ",
+        " passing an advanced English examination. She is now looking forward ",
         {
           "gapId": "pdf-vb-a-2-1-3-set2-g10"
         },
@@ -19976,7 +18761,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -20062,7 +18848,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -20148,7 +18935,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -20319,18 +19107,15 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "When I was younger, I remember ",
         {
           "gapId": "pdf-vb-a-2-1-4-set2-g06"
         },
-        " to my grandparents' house every summer. I",
-        {
-          "break": true
-        },
-        "would never forget ",
+        " to my grandparents' house every summer. I would never forget ",
         {
           "gapId": "pdf-vb-a-2-1-4-set2-g07"
         },
@@ -20338,26 +19123,15 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-vb-a-2-1-4-set2-g08"
         },
-        {
-          "break": true
-        },
-        "there because my grandparents had moved abroad. I tried ",
+        " there because my grandparents had moved abroad. I tried ",
         {
           "gapId": "pdf-vb-a-2-1-4-set2-g09"
         },
-        " them by phone, but",
-        {
-          "break": true
-        },
-        "they were travelling at the time. I meant ",
+        " them by phone, but they were travelling at the time. I meant ",
         {
           "gapId": "pdf-vb-a-2-1-4-set2-g10"
         },
-        " them again the following day, but I",
-        {
-          "break": true
-        },
-        "completely forgot."
+        " them again the following day, but I completely forgot."
       ],
       "items": [
         {
@@ -20442,7 +19216,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -20528,7 +19303,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -20614,7 +19390,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -20785,34 +19562,23 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "Last weekend, my friends and I went to a music festival. We ",
         {
           "gapId": "pdf-ax-a-2-2-1-set2-g06"
         },
-        " been looking",
-        {
-          "break": true
-        },
-        "forward to it for months. When we arrived, a band ",
+        " been looking forward to it for months. When we arrived, a band ",
         {
           "gapId": "pdf-ax-a-2-2-1-set2-g07"
         },
-        " already performing on the",
-        {
-          "break": true
-        },
-        "main stage. The concert ",
+        " already performing on the main stage. The concert ",
         {
           "gapId": "pdf-ax-a-2-2-1-set2-g08"
         },
-        " organised in a large outdoor arena, and thousands of",
-        {
-          "break": true
-        },
-        "people were there. ",
+        " organised in a large outdoor arena, and thousands of people were there. ",
         {
           "gapId": "pdf-ax-a-2-2-1-set2-g09"
         },
@@ -20820,10 +19586,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-ax-a-2-2-1-set2-g10"
         },
-        {
-          "break": true
-        },
-        "never experienced anything like it before."
+        " never experienced anything like it before."
       ],
       "items": [
         {
@@ -20908,7 +19671,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -20994,7 +19758,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -21080,7 +19845,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -21251,7 +20017,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -21422,7 +20189,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -21508,7 +20276,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -21594,7 +20363,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -21765,7 +20535,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "“I've always wanted to visit Japan.”",
@@ -21905,7 +20676,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -21991,7 +20763,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -22077,7 +20850,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -22248,26 +21022,19 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "I wanted to apply for the position, but I wasn't qualified ",
         {
           "gapId": "pdf-ax-a-2-2-4-set2-g06"
         },
-        ". My friend was, however,",
-        {
-          "break": true
-        },
-        "and she decided to ",
+        ". My friend was, however, and she decided to ",
         {
           "gapId": "pdf-ax-a-2-2-4-set2-g07"
         },
-        " so. She had already worked for the company before,",
-        {
-          "break": true
-        },
-        "whereas I ",
+        " so. She had already worked for the company before, whereas I ",
         {
           "gapId": "pdf-ax-a-2-2-4-set2-g08"
         },
@@ -22275,11 +21042,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-ax-a-2-2-4-set2-g09"
         },
-        " selected in the end. I was disappointed, but I knew that there would be other",
-        {
-          "break": true
-        },
-        "opportunities ",
+        " selected in the end. I was disappointed, but I knew that there would be other opportunities ",
         {
           "gapId": "pdf-ax-a-2-2-4-set2-g10"
         },
@@ -22368,7 +21131,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -22454,7 +21218,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -22540,7 +21305,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -22711,7 +21477,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "I have lived in this neighbourhood ",
@@ -22722,15 +21489,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-pp-a-2-3-1-set2-g07"
         },
-        " in a small",
-        {
-          "break": true
-        },
-        "village in the north of the country. I moved here because I had found a job in the city. Since",
-        {
-          "break": true
-        },
-        "then, I ",
+        " in a small village in the north of the country. I moved here because I had found a job in the city. Since then, I ",
         {
           "gapId": "pdf-pp-a-2-3-1-set2-g08"
         },
@@ -22738,11 +21497,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-pp-a-2-3-1-set2-g09"
         },
-        " visited many interesting",
-        {
-          "break": true
-        },
-        "places nearby, although I haven't explored the whole region ",
+        " visited many interesting places nearby, although I haven't explored the whole region ",
         {
           "gapId": "pdf-pp-a-2-3-1-set2-g10"
         },
@@ -22831,7 +21586,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -22917,7 +21673,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -23003,7 +21760,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -23174,18 +21932,15 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "My brother has been training ",
         {
           "gapId": "pdf-pp-a-2-3-2-set2-g06"
         },
-        " a marathon for several months. He started running",
-        {
-          "break": true
-        },
-        "regularly ",
+        " a marathon for several months. He started running regularly ",
         {
           "gapId": "pdf-pp-a-2-3-2-set2-g07"
         },
@@ -23197,11 +21952,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-pp-a-2-3-2-set2-g09"
         },
-        " had some problems with his knees. He hopes to complete the race in under four",
-        {
-          "break": true
-        },
-        "hours, something he ",
+        " had some problems with his knees. He hopes to complete the race in under four hours, something he ",
         {
           "gapId": "pdf-pp-a-2-3-2-set2-g10"
         },
@@ -23290,7 +22041,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -23376,7 +22128,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -23462,7 +22215,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -23633,50 +22387,31 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "Last Saturday, I was walking home ",
         {
           "gapId": "pdf-pp-a-2-3-3-set2-g06"
         },
-        " I noticed something unusual. A group of",
-        {
-          "break": true
-        },
-        "people ",
+        " I noticed something unusual. A group of people ",
         {
           "gapId": "pdf-pp-a-2-3-3-set2-g07"
         },
-        " standing outside a small shop, and several police officers were talking to",
-        {
-          "break": true
-        },
-        "them. While I ",
+        " standing outside a small shop, and several police officers were talking to them. While I ",
         {
           "gapId": "pdf-pp-a-2-3-3-set2-g08"
         },
-        " trying to understand what had happened, a man suddenly ran out",
-        {
-          "break": true
-        },
-        "of the shop. One officer immediately chased him, while another ",
+        " trying to understand what had happened, a man suddenly ran out of the shop. One officer immediately chased him, while another ",
         {
           "gapId": "pdf-pp-a-2-3-3-set2-g09"
         },
-        " asking the",
-        {
-          "break": true
-        },
-        "witnesses questions. I later discovered that the shop ",
+        " asking the witnesses questions. I later discovered that the shop ",
         {
           "gapId": "pdf-pp-a-2-3-3-set2-g10"
         },
-        " being robbed when the",
-        {
-          "break": true
-        },
-        "police arrived."
+        " being robbed when the police arrived."
       ],
       "items": [
         {
@@ -23761,7 +22496,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -23847,7 +22583,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -23933,7 +22670,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -24104,7 +22842,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "When I was a child, I ",
@@ -24115,30 +22854,15 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-pp-a-2-3-4-set2-g07"
         },
-        {
-          "break": true
-        },
-        "often play outside until sunset, and our grandmother would prepare dinner for everyone. By",
-        {
-          "break": true
-        },
-        "the time we came inside, she ",
+        " often play outside until sunset, and our grandmother would prepare dinner for everyone. By the time we came inside, she ",
         {
           "gapId": "pdf-pp-a-2-3-4-set2-g08"
         },
-        " usually finished cooking. One summer, however,",
-        {
-          "break": true
-        },
-        "we arrived home late because we ",
+        " usually finished cooking. One summer, however, we arrived home late because we ",
         {
           "gapId": "pdf-pp-a-2-3-4-set2-g09"
         },
-        " been exploring a forest nearby. We discovered",
-        {
-          "break": true
-        },
-        "that our grandmother ",
+        " been exploring a forest nearby. We discovered that our grandmother ",
         {
           "gapId": "pdf-pp-a-2-3-4-set2-g10"
         },
@@ -24227,7 +22951,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -24313,7 +23038,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -24399,7 +23125,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -24570,26 +23297,19 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "It's getting late, and I think I ",
         {
           "gapId": "pdf-vb-a-2-4-1-set2-g06"
         },
-        " take a taxi home. My sister has already arranged to",
-        {
-          "break": true
-        },
-        "meet me outside the station, so she ",
+        " take a taxi home. My sister has already arranged to meet me outside the station, so she ",
         {
           "gapId": "pdf-vb-a-2-4-1-set2-g07"
         },
-        " waiting for me there at nine. We have also",
-        {
-          "break": true
-        },
-        "decided that we ",
+        " waiting for me there at nine. We have also decided that we ",
         {
           "gapId": "pdf-vb-a-2-4-1-set2-g08"
         },
@@ -24686,7 +23406,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -24772,7 +23493,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -24858,7 +23580,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -25029,7 +23752,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "Our flight ",
@@ -25052,10 +23776,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-vb-a-2-4-2-set2-g10"
         },
-        {
-          "break": true
-        },
-        "delayed, we'll let the hotel know."
+        " delayed, we'll let the hotel know."
       ],
       "items": [
         {
@@ -25140,7 +23861,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -25226,7 +23948,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -25312,7 +24035,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -25483,42 +24207,27 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "By the end of next week, I ",
         {
           "gapId": "pdf-vb-a-2-4-3-set2-g06"
         },
-        " have completed my final assignment. At this time next",
-        {
-          "break": true
-        },
-        "Friday, I ",
+        " have completed my final assignment. At this time next Friday, I ",
         {
           "gapId": "pdf-vb-a-2-4-3-set2-g07"
         },
-        " be celebrating with my classmates. We will probably have dinner",
-        {
-          "break": true
-        },
-        "together, and by midnight we ",
+        " be celebrating with my classmates. We will probably have dinner together, and by midnight we ",
         {
           "gapId": "pdf-vb-a-2-4-3-set2-g08"
         },
-        " have visited several different places. By then, we",
-        {
-          "break": true
-        },
-        "will ",
+        " have visited several different places. By then, we will ",
         {
           "gapId": "pdf-vb-a-2-4-3-set2-g09"
         },
-        " been studying for months, so we will certainly deserve a break. I hope that by",
-        {
-          "break": true
-        },
-        "next summer, I ",
+        " been studying for months, so we will certainly deserve a break. I hope that by next summer, I ",
         {
           "gapId": "pdf-vb-a-2-4-3-set2-g10"
         },
@@ -25607,7 +24316,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -25693,7 +24403,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -25779,7 +24490,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -25950,7 +24662,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "The new sports centre is ",
@@ -25961,33 +24674,19 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-vb-a-2-4-4-set2-g07"
         },
-        " to attract a large",
-        {
-          "break": true
-        },
-        "number of visitors, as there are few similar facilities nearby. The local council is ",
+        " to attract a large number of visitors, as there are few similar facilities nearby. The local council is ",
         {
           "gapId": "pdf-vb-a-2-4-4-set2-g08"
         },
-        {
-          "break": true
-        },
-        "to announce the final opening date soon. In fact, the centre is on the point ",
+        " to announce the final opening date soon. In fact, the centre is on the point ",
         {
           "gapId": "pdf-vb-a-2-4-4-set2-g09"
         },
-        {
-          "break": true
-        },
-        "welcoming its first members. Anyone who wants to join is ",
+        " welcoming its first members. Anyone who wants to join is ",
         {
           "gapId": "pdf-vb-a-2-4-4-set2-g10"
         },
-        " to find the new",
-        {
-          "break": true
-        },
-        "facilities impressive."
+        " to find the new facilities impressive."
       ],
       "items": [
         {
@@ -26072,7 +24771,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -26158,7 +24858,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -26244,7 +24945,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -26415,7 +25117,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "I had been looking forward to the concert ",
@@ -26426,23 +25129,11 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-te-a-2-5-1-set2-g07"
         },
-        " the",
-        {
-          "break": true
-        },
-        "performance, the audience remained completely silent whenever the singer spoke. However,",
-        {
-          "break": true
-        },
-        "everyone sang along ",
+        " the performance, the audience remained completely silent whenever the singer spoke. However, everyone sang along ",
         {
           "gapId": "pdf-te-a-2-5-1-set2-g08"
         },
-        " she performed her most famous song. We stayed in the",
-        {
-          "break": true
-        },
-        "venue ",
+        " she performed her most famous song. We stayed in the venue ",
         {
           "gapId": "pdf-te-a-2-5-1-set2-g09"
         },
@@ -26450,11 +25141,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-te-a-2-5-1-set2-g10"
         },
-        " the time we got home, it was nearly",
-        {
-          "break": true
-        },
-        "midnight."
+        " the time we got home, it was nearly midnight."
       ],
       "items": [
         {
@@ -26539,7 +25226,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -26625,7 +25313,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -26711,7 +25400,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -26882,7 +25572,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "I'll wait here until you ",
@@ -26893,11 +25584,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-te-a-2-5-2-set2-g07"
         },
-        " the documents, we can",
-        {
-          "break": true
-        },
-        "leave. I'll check everything before I ",
+        " the documents, we can leave. I'll check everything before I ",
         {
           "gapId": "pdf-te-a-2-5-2-set2-g08"
         },
@@ -26905,18 +25592,11 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-te-a-2-5-2-set2-g09"
         },
-        {
-          "break": true
-        },
-        "finished, we'll go for lunch. Unless anything unexpected ",
+        " finished, we'll go for lunch. Unless anything unexpected ",
         {
           "gapId": "pdf-te-a-2-5-2-set2-g10"
         },
-        ", we should be home by",
-        {
-          "break": true
-        },
-        "six."
+        ", we should be home by six."
       ],
       "items": [
         {
@@ -27001,7 +25681,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -27087,7 +25768,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -27173,7 +25855,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -27344,26 +26027,19 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "We arrived at the station early and bought our tickets. ",
         {
           "gapId": "pdf-te-a-2-5-3-set2-g06"
         },
-        ", we went to a nearby café",
-        {
-          "break": true
-        },
-        "for a coffee. ",
+        ", we went to a nearby café for a coffee. ",
         {
           "gapId": "pdf-te-a-2-5-3-set2-g07"
         },
-        " we were sitting there, we heard an announcement about a delay. We",
-        {
-          "break": true
-        },
-        "returned to the platform shortly ",
+        " we were sitting there, we heard an announcement about a delay. We returned to the platform shortly ",
         {
           "gapId": "pdf-te-a-2-5-3-set2-g08"
         },
@@ -27371,11 +26047,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-te-a-2-5-3-set2-g09"
         },
-        ", the train had already been",
-        {
-          "break": true
-        },
-        "delayed by an hour. ",
+        ", the train had already been delayed by an hour. ",
         {
           "gapId": "pdf-te-a-2-5-3-set2-g10"
         },
@@ -27464,7 +26136,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -27550,7 +26223,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -27636,7 +26310,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -27807,7 +26482,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         {
@@ -27817,34 +26493,19 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-te-a-2-5-4-set2-g07"
         },
-        {
-          "break": true
-        },
-        "the receptionist finished speaking to another guest. ",
+        " the receptionist finished speaking to another guest. ",
         {
           "gapId": "pdf-te-a-2-5-4-set2-g08"
         },
-        " I was waiting, I",
-        {
-          "break": true
-        },
-        "checked the details of my booking. ",
+        " I was waiting, I checked the details of my booking. ",
         {
           "gapId": "pdf-te-a-2-5-4-set2-g09"
         },
-        " the time I reached my room, I was",
-        {
-          "break": true
-        },
-        "feeling rather tired. I unpacked my suitcase and went to bed ",
+        " the time I reached my room, I was feeling rather tired. I unpacked my suitcase and went to bed ",
         {
           "gapId": "pdf-te-a-2-5-4-set2-g10"
         },
-        " I had taken a",
-        {
-          "break": true
-        },
-        "shower."
+        " I had taken a shower."
       ],
       "items": [
         {
@@ -27929,7 +26590,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -28015,7 +26677,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -28101,7 +26764,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -28272,7 +26936,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "At my new school, students ",
@@ -28283,26 +26948,15 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-mo-a-3-1-1-set2-g07"
         },
-        " not use",
-        {
-          "break": true
-        },
-        "our mobile phones during lessons, although we ",
+        " not use our mobile phones during lessons, although we ",
         {
           "gapId": "pdf-mo-a-3-1-1-set2-g08"
         },
-        " use them during breaks. Last",
-        {
-          "break": true
-        },
-        "week, I ",
+        " use them during breaks. Last week, I ",
         {
           "gapId": "pdf-mo-a-3-1-1-set2-g09"
         },
-        " to stay late because I had missed an important class. Fortunately, I was",
-        {
-          "break": true
-        },
+        " to stay late because I had missed an important class. Fortunately, I was ",
         {
           "gapId": "pdf-mo-a-3-1-1-set2-g10"
         },
@@ -28391,7 +27045,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -28477,7 +27132,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -28563,7 +27219,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -28734,7 +27391,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "If I were you, I ",
@@ -28745,26 +27403,15 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-mo-a-3-1-2-set2-g07"
         },
-        " to",
-        {
-          "break": true
-        },
-        "explain exactly what happened. You'd ",
+        " to explain exactly what happened. You'd ",
         {
           "gapId": "pdf-mo-a-3-1-2-set2-g08"
         },
-        " avoid blaming anyone else, though. You",
-        {
-          "break": true
-        },
+        " avoid blaming anyone else, though. You ",
         {
           "gapId": "pdf-mo-a-3-1-2-set2-g09"
         },
-        " have sent that angry email last night; it may make matters worse. Fortunately,",
-        {
-          "break": true
-        },
-        "you ",
+        " have sent that angry email last night; it may make matters worse. Fortunately, you ",
         {
           "gapId": "pdf-mo-a-3-1-2-set2-g10"
         },
@@ -28853,7 +27500,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -28939,7 +27587,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -29025,7 +27674,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -29196,18 +27846,15 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "The office is completely empty. Everyone ",
         {
           "gapId": "pdf-mo-a-3-1-3-set2-g06"
         },
-        " be working from home today. The",
-        {
-          "break": true
-        },
-        "manager ",
+        " be working from home today. The manager ",
         {
           "gapId": "pdf-mo-a-3-1-3-set2-g07"
         },
@@ -29215,19 +27862,11 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-mo-a-3-1-3-set2-g08"
         },
-        " have a",
-        {
-          "break": true
-        },
-        "meeting somewhere else, though. The lights in her office are off, so she ",
+        " have a meeting somewhere else, though. The lights in her office are off, so she ",
         {
           "gapId": "pdf-mo-a-3-1-3-set2-g09"
         },
-        " be",
-        {
-          "break": true
-        },
-        "working there. Perhaps she ",
+        " be working there. Perhaps she ",
         {
           "gapId": "pdf-mo-a-3-1-3-set2-g10"
         },
@@ -29316,7 +27955,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -29402,7 +28042,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -29488,7 +28129,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -29659,7 +28301,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "I can't find my keys. I ",
@@ -29670,26 +28313,15 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-mo-a-3-1-4-set2-g07"
         },
-        " have put them in",
-        {
-          "break": true
-        },
-        "my coat pocket, but I've checked twice. I ",
+        " have put them in my coat pocket, but I've checked twice. I ",
         {
           "gapId": "pdf-mo-a-3-1-4-set2-g08"
         },
-        " have been more careful this morning. I",
-        {
-          "break": true
-        },
-        "was in such a hurry that I ",
+        " have been more careful this morning. I was in such a hurry that I ",
         {
           "gapId": "pdf-mo-a-3-1-4-set2-g09"
         },
-        " have forgotten to lock the front door. I hope nobody",
-        {
-          "break": true
-        },
+        " have forgotten to lock the front door. I hope nobody ",
         {
           "gapId": "pdf-mo-a-3-1-4-set2-g10"
         },
@@ -29778,7 +28410,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -29864,7 +28497,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -29950,7 +28584,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -30121,42 +28756,27 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "If I ",
         {
           "gapId": "pdf-cd-a-3-2-1-set2-g06"
         },
-        " more free time, I would take up photography. I have always been interested in",
-        {
-          "break": true
-        },
-        "it, but I rarely have the opportunity. If I ",
+        " more free time, I would take up photography. I have always been interested in it, but I rarely have the opportunity. If I ",
         {
           "gapId": "pdf-cd-a-3-2-1-set2-g07"
         },
-        " started learning when I was younger, I",
-        {
-          "break": true
-        },
-        "would probably be much better now. However, if I ",
+        " started learning when I was younger, I would probably be much better now. However, if I ",
         {
           "gapId": "pdf-cd-a-3-2-1-set2-g08"
         },
-        " the chance to attend a course",
-        {
-          "break": true
-        },
-        "next year, I will definitely take it. I would also join a photography club if there ",
+        " the chance to attend a course next year, I will definitely take it. I would also join a photography club if there ",
         {
           "gapId": "pdf-cd-a-3-2-1-set2-g09"
         },
-        " one",
-        {
-          "break": true
-        },
-        "near my house. Unless I ",
+        " one near my house. Unless I ",
         {
           "gapId": "pdf-cd-a-3-2-1-set2-g10"
         },
@@ -30245,7 +28865,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -30331,7 +28952,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -30417,7 +29039,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -30588,18 +29211,15 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "If I had taken that university course, I ",
         {
           "gapId": "pdf-cd-a-3-2-2-set2-g06"
         },
-        " have a much better job now. I might even",
-        {
-          "break": true
-        },
-        "be working abroad, ",
+        " have a much better job now. I might even be working abroad, ",
         {
           "gapId": "pdf-cd-a-3-2-2-set2-g07"
         },
@@ -30607,23 +29227,11 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-cd-a-3-2-2-set2-g08"
         },
-        " my lack of",
-        {
-          "break": true
-        },
-        "qualifications, I would probably have been considered for the position. You can still apply for",
-        {
-          "break": true
-        },
-        "the course, ",
+        " my lack of qualifications, I would probably have been considered for the position. You can still apply for the course, ",
         {
           "gapId": "pdf-cd-a-3-2-2-set2-g09"
         },
-        " you meet the entry requirements. Make sure you submit your",
-        {
-          "break": true
-        },
-        "application soon; ",
+        " you meet the entry requirements. Make sure you submit your application soon; ",
         {
           "gapId": "pdf-cd-a-3-2-2-set2-g10"
         },
@@ -30712,7 +29320,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -30798,7 +29407,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -30884,7 +29494,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -31055,26 +29666,19 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "I wish I ",
         {
           "gapId": "pdf-cd-a-3-2-3-set2-g06"
         },
-        " more confident when speaking in public. I often feel nervous before",
-        {
-          "break": true
-        },
-        "presentations. If only I ",
+        " more confident when speaking in public. I often feel nervous before presentations. If only I ",
         {
           "gapId": "pdf-cd-a-3-2-3-set2-g07"
         },
-        " practised more before my last one! I also wish my",
-        {
-          "break": true
-        },
-        "colleagues ",
+        " practised more before my last one! I also wish my colleagues ",
         {
           "gapId": "pdf-cd-a-3-2-3-set2-g08"
         },
@@ -31082,10 +29686,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-cd-a-3-2-3-set2-g09"
         },
-        {
-          "break": true
-        },
-        "until I had finished. If only I ",
+        " until I had finished. If only I ",
         {
           "gapId": "pdf-cd-a-3-2-3-set2-g10"
         },
@@ -31174,7 +29775,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -31260,7 +29862,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -31346,7 +29949,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -31517,18 +30121,15 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "I'd rather ",
         {
           "gapId": "pdf-cd-a-3-2-4-set2-g06"
         },
-        " at home this evening because I'm exhausted. However, my friends",
-        {
-          "break": true
-        },
-        "would prefer me ",
+        " at home this evening because I'm exhausted. However, my friends would prefer me ",
         {
           "gapId": "pdf-cd-a-3-2-4-set2-g07"
         },
@@ -31536,11 +30137,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-cd-a-3-2-4-set2-g08"
         },
-        " somewhere new instead of going to the same restaurant every week. I'd also rather",
-        {
-          "break": true
-        },
-        "they ",
+        " somewhere new instead of going to the same restaurant every week. I'd also rather they ",
         {
           "gapId": "pdf-cd-a-3-2-4-set2-g09"
         },
@@ -31548,11 +30145,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-cd-a-3-2-4-set2-g10"
         },
-        " making plans for",
-        {
-          "break": true
-        },
-        "the weekend."
+        " making plans for the weekend."
       ],
       "items": [
         {
@@ -31637,7 +30230,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -31723,7 +30317,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -31809,7 +30404,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -31980,7 +30576,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "The old theatre ",
@@ -31991,27 +30588,15 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-pc-a-3-3-1-set2-g07"
         },
-        " recently been",
-        {
-          "break": true
-        },
-        "renovated and is now open to the public. At present, several improvements ",
+        " recently been renovated and is now open to the public. At present, several improvements ",
         {
           "gapId": "pdf-pc-a-3-3-1-set2-g08"
         },
-        " being",
-        {
-          "break": true
-        },
-        "made to the entrance. The work should ",
+        " being made to the entrance. The work should ",
         {
           "gapId": "pdf-pc-a-3-3-1-set2-g09"
         },
-        " completed by the end of the month. All",
-        {
-          "break": true
-        },
-        "visitors must ",
+        " completed by the end of the month. All visitors must ",
         {
           "gapId": "pdf-pc-a-3-3-1-set2-g10"
         },
@@ -32100,7 +30685,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -32186,7 +30772,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -32272,7 +30859,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -32443,7 +31031,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "When I started my new job, I ",
@@ -32462,11 +31051,7 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-pc-a-3-3-2-set2-g09"
         },
-        " told how to use the main computer systems. All the",
-        {
-          "break": true
-        },
-        "necessary documents were sent ",
+        " told how to use the main computer systems. All the necessary documents were sent ",
         {
           "gapId": "pdf-pc-a-3-3-2-set2-g10"
         },
@@ -32555,7 +31140,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -32641,7 +31227,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -32727,7 +31314,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -32898,18 +31486,15 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "I recently decided to ",
         {
           "gapId": "pdf-pc-a-3-3-3-set2-g06"
         },
-        " my kitchen renovated. I asked a builder to do the work, but",
-        {
-          "break": true
-        },
-        "first I had an architect ",
+        " my kitchen renovated. I asked a builder to do the work, but first I had an architect ",
         {
           "gapId": "pdf-pc-a-3-3-3-set2-g07"
         },
@@ -32917,19 +31502,11 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-pc-a-3-3-3-set2-g08"
         },
-        " check the",
-        {
-          "break": true
-        },
-        "wiring. Once everything was ready, I had the old cupboards ",
+        " check the wiring. Once everything was ready, I had the old cupboards ",
         {
           "gapId": "pdf-pc-a-3-3-3-set2-g09"
         },
-        ". The whole job took",
-        {
-          "break": true
-        },
-        "two weeks, but I was pleased to get everything ",
+        ". The whole job took two weeks, but I was pleased to get everything ",
         {
           "gapId": "pdf-pc-a-3-3-3-set2-g10"
         },
@@ -33018,7 +31595,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -33104,7 +31682,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -33190,7 +31769,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -33361,26 +31941,19 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "Over the last decade, the town centre has ",
         {
           "gapId": "pdf-pc-a-3-3-4-set2-g06"
         },
-        " transformed considerably. Several old",
-        {
-          "break": true
-        },
-        "buildings have been converted ",
+        " transformed considerably. Several old buildings have been converted ",
         {
           "gapId": "pdf-pc-a-3-3-4-set2-g07"
         },
-        " cafés and offices. The former railway station has",
-        {
-          "break": true
-        },
-        "also been turned ",
+        " cafés and offices. The former railway station has also been turned ",
         {
           "gapId": "pdf-pc-a-3-3-4-set2-g08"
         },
@@ -33388,19 +31961,11 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-pc-a-3-3-4-set2-g09"
         },
-        " an",
-        {
-          "break": true
-        },
-        "important cultural attraction. Even the streets have ",
+        " an important cultural attraction. Even the streets have ",
         {
           "gapId": "pdf-pc-a-3-3-4-set2-g10"
         },
-        " made more attractive with",
-        {
-          "break": true
-        },
-        "new trees and public spaces."
+        " made more attractive with new trees and public spaces."
       ],
       "items": [
         {
@@ -33485,7 +32050,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -33571,7 +32137,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -33657,7 +32224,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -33828,18 +32396,15 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "Last week, Peter told me that he ",
         {
           "gapId": "pdf-rs-a-3-4-1-set2-g06"
         },
-        " moving to another city the following month. He",
-        {
-          "break": true
-        },
-        "explained that he ",
+        " moving to another city the following month. He explained that he ",
         {
           "gapId": "pdf-rs-a-3-4-1-set2-g07"
         },
@@ -33847,18 +32412,11 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-rs-a-3-4-1-set2-g08"
         },
-        {
-          "break": true
-        },
-        "be living with a friend at first. I asked him whether he ",
+        " be living with a friend at first. I asked him whether he ",
         {
           "gapId": "pdf-rs-a-3-4-1-set2-g09"
         },
-        " enjoyed living in his current",
-        {
-          "break": true
-        },
-        "town, but he said he hadn't. He added that he would miss the people who lived ",
+        " enjoyed living in his current town, but he said he hadn't. He added that he would miss the people who lived ",
         {
           "gapId": "pdf-rs-a-3-4-1-set2-g10"
         },
@@ -33947,7 +32505,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -34033,7 +32592,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -34119,7 +32679,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -34290,26 +32851,19 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "The receptionist asked me ",
         {
           "gapId": "pdf-rs-a-3-4-2-set2-g06"
         },
-        " I had an appointment. When I said I didn't, she",
-        {
-          "break": true
-        },
-        "wanted to know ",
+        " I had an appointment. When I said I didn't, she wanted to know ",
         {
           "gapId": "pdf-rs-a-3-4-2-set2-g07"
         },
-        " I had come to the clinic. I explained that I needed to speak to a",
-        {
-          "break": true
-        },
-        "doctor. She asked me ",
+        " I had come to the clinic. I explained that I needed to speak to a doctor. She asked me ",
         {
           "gapId": "pdf-rs-a-3-4-2-set2-g08"
         },
@@ -34317,18 +32871,11 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-rs-a-3-4-2-set2-g09"
         },
-        {
-          "break": true
-        },
-        "switch off my mobile phone. A few minutes later, the doctor asked me ",
+        " switch off my mobile phone. A few minutes later, the doctor asked me ",
         {
           "gapId": "pdf-rs-a-3-4-2-set2-g10"
         },
-        " I had",
-        {
-          "break": true
-        },
-        "been feeling."
+        " I had been feeling."
       ],
       "items": [
         {
@@ -34413,7 +32960,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -34499,7 +33047,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -34585,7 +33134,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -34756,18 +33306,15 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         "The manager congratulated Laura ",
         {
           "gapId": "pdf-rs-a-3-4-3-set2-g06"
         },
-        " winning the competition. She thanked him and",
-        {
-          "break": true
-        },
-        "admitted ",
+        " winning the competition. She thanked him and admitted ",
         {
           "gapId": "pdf-rs-a-3-4-3-set2-g07"
         },
@@ -34775,19 +33322,11 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-rs-a-3-4-3-set2-g08"
         },
-        " arrange an",
-        {
-          "break": true
-        },
-        "interview for her. Laura promised ",
+        " arrange an interview for her. Laura promised ",
         {
           "gapId": "pdf-rs-a-3-4-3-set2-g09"
         },
-        " send him her CV the following day. Before she",
-        {
-          "break": true
-        },
-        "left, he warned her ",
+        " send him her CV the following day. Before she left, he warned her ",
         {
           "gapId": "pdf-rs-a-3-4-3-set2-g10"
         },
@@ -34876,7 +33415,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -34962,7 +33502,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -35048,7 +33589,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Foundation",
       "setLabel": "Foundation",
       "format": "choice",
-      "instruction": "Choose the correct option for each question.",
+      "heading": "",
+      "instruction": "Choose the correct option (A, B, C or D).",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -35219,16 +33761,14 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Intermediate",
       "setLabel": "Intermediate",
       "format": "open",
-      "instruction": "Write one word in each gap.",
+      "heading": "",
+      "instruction": "Fill in the gaps.",
       "wordBank": [],
       "segments": [
         {
           "gapId": "pdf-rs-a-3-4-4-set2-g06"
         },
-        " is widely believed that the ancient building was once a palace. It is also thought",
-        {
-          "break": true
-        },
+        " is widely believed that the ancient building was once a palace. It is also thought ",
         {
           "gapId": "pdf-rs-a-3-4-4-set2-g07"
         },
@@ -35236,18 +33776,11 @@ export const TRAINING_PDF_BANK = {
         {
           "gapId": "pdf-rs-a-3-4-4-set2-g08"
         },
-        {
-          "break": true
-        },
-        "become a museum. Several valuable objects are reported ",
+        " become a museum. Several valuable objects are reported ",
         {
           "gapId": "pdf-rs-a-3-4-4-set2-g09"
         },
-        " have been discovered",
-        {
-          "break": true
-        },
-        "nearby. They are believed ",
+        " have been discovered nearby. They are believed ",
         {
           "gapId": "pdf-rs-a-3-4-4-set2-g10"
         },
@@ -35336,7 +33869,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "Upper B2",
       "setLabel": "Upper B2",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [
@@ -35408,7 +33942,8 @@ export const TRAINING_PDF_BANK = {
       "difficulty": "FCE exam simulation",
       "setLabel": "FCE exam simulation",
       "format": "transformation",
-      "instruction": "Complete the second sentence so that it means the same as the first. Use two to five words, including the word given.",
+      "heading": "",
+      "instruction": "Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.",
       "wordBank": [],
       "segments": null,
       "items": [

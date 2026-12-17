@@ -34,7 +34,7 @@ const agentSuffixes = {
   title: 'Agent and profession suffixes',
   setLabel: 'Exercise 4',
   heading: 'Community Heroes',
-  instruction: 'Read the text and change the word in CAPITALS so that it fits the gap. Type one word in each gap.',
+  instruction: 'Transform the word in brackets.',
   items: [
     gap(NN_ID, 1, 'POST', ['postman'], 'The gap follows “a local”, so it needs the singular person noun: postman.'),
     gap(NN_ID, 2, 'ART', ['artists'], '“Who organise” is plural, so the person noun is artists.'),
@@ -80,7 +80,7 @@ const reportingPassives = {
   format: 'transformation',
   title: 'Reporting passives',
   setLabel: 'Reporting passives',
-  instruction: 'Complete the second sentence so that it means the same as the first. Use two to five words, including the word given. Do not change the word given.',
+  instruction: 'Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.',
   items: [
     transformation(RS_ID, 1, {
       prompt: 'People believe that the ancient temple is over 2,000 years old.',

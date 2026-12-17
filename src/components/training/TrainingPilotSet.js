@@ -151,17 +151,19 @@ export default function TrainingPilotSet({ set, nextHref = null, guest = false }
             </div>
           </div>
           <div className={styles.questions}>
-            <div className={styles.instruction}>
-              <b aria-hidden="true">i</b>
-              <span>{set.instruction}</span>
-            </div>
-            {set.wordBank?.length ? (
-              <p className={styles.bank}>Word bank: {set.wordBank.join(' · ')}</p>
+            <Instruction text={set.instruction} />
+            {set.wordBank?.length && set.format !== 'bank' ? (
+              <div className={styles.bank} aria-label="Word bank">{set.wordBank.join('   ')}</div>
             ) : null}
             {set.format === 'choice' ? (
-              <Choices set={set} answers={answers} checked={checked} onChange={updateAnswer} />
+              <>
+                {set.segments?.length ? <ChoicePassage set={set} /> : null}
+                <Choices set={set} answers={answers} checked={checked} onChange={updateAnswer} />
+              </>
             ) : set.format === 'transformation' ? (
               <Transformations set={set} answers={answers} checked={checked} onChange={updateAnswer} />
+            ) : set.format === 'bank' ? (
+              <BankPassage set={set} answers={answers} checked={checked} onChange={updateAnswer} />
             ) : (
               <WordFormation set={set} answers={answers} checked={checked} onChange={updateAnswer} />
             )}
@@ -230,18 +232,39 @@ function Feedback({ item, grade }) {
   );
 }
 
-function WordFormation({ set, answers, checked, onChange }) {
+function Instruction({ text }) {
+  const parts = String(text || '').split('2–5 words');
+  return (
+    <div className={styles.instruction}>
+      <b aria-hidden="true">i</b>
+      <span>
+        {parts.length === 2 ? <>{parts[0]}<strong>2–5 words</strong>{parts[1]}</> : text}
+      </span>
+    </div>
+  );
+}
+
+function passageParagraphs(segments) {
   const paragraphs = [[]];
-  for (const segment of set.segments) {
+  for (const segment of segments || []) {
     if (segment?.break) {
       paragraphs.push([]);
       continue;
     }
     paragraphs[paragraphs.length - 1].push(segment);
   }
+  return paragraphs.filter((parts) => parts.length);
+}
+
+function PassageTitle({ set }) {
+  return set.heading ? <h3 className={styles.passageTitle}>{set.heading}</h3> : null;
+}
+
+function WordFormation({ set, answers, checked, onChange }) {
+  const paragraphs = passageParagraphs(set.segments);
   return (
     <div className={styles.passage}>
-      <h3>{set.heading}</h3>
+      <PassageTitle set={set} />
       {paragraphs.map((parts, paragraphIndex) => (
         <p key={paragraphIndex}>
           {parts.map((part, index) => {
@@ -252,18 +275,20 @@ function WordFormation({ set, answers, checked, onChange }) {
             if (!item) return null;
             const grade = gradeItem(item, answers[item.itemId]);
             const state = checked ? (grade.correct ? styles.inputOk : styles.inputNo) : '';
+            const slim = item.base ? styles.slim : '';
             return (
-              <span key={item.itemId}>
+              <span key={item.itemId} className={styles.gap}>
+                {item.base ? null : <span className={styles.gapNo}>{item.number}</span>}
                 <input
-                  className={`${styles.input} ${styles.inline} ${state}`}
-                  aria-label={`Gap ${part.gap}, base word ${item.base}`}
+                  className={`${styles.input} ${styles.inline} ${slim} ${state}`}
+                  aria-label={item.base ? `Gap ${item.number}, base word ${item.base}` : `Gap ${item.number}`}
                   autoComplete="off"
                   spellCheck={false}
                   disabled={checked}
                   value={answers[item.itemId] || ''}
                   onChange={(event) => onChange(item.itemId, event.target.value)}
                 />
-                {item.base ? <span className={styles.base}> ({item.base})</span> : null}
+                {item.base ? <span className={styles.base}>(<b>{item.base}</b>)</span> : null}
               </span>
             );
           })}
@@ -279,14 +304,107 @@ function WordFormation({ set, answers, checked, onChange }) {
   );
 }
 
+function BankPassage({ set, answers, checked, onChange }) {
+  const [activeId, setActiveId] = useState(set.items[0]?.itemId || '');
+  const paragraphs = passageParagraphs(set.segments);
+
+  function choose(word) {
+    if (checked) return;
+    const active = set.items.find((item) => item.itemId === activeId);
+    const target = active && !answers[active.itemId]
+      ? active
+      : set.items.find((item) => !answers[item.itemId]) || active;
+    if (!target) return;
+    onChange(target.itemId, word);
+    const next = set.items.find((item) => item.itemId !== target.itemId && !answers[item.itemId]);
+    if (next) setActiveId(next.itemId);
+  }
+
+  return (
+    <div className={styles.passage}>
+      <div className={styles.bank} aria-label="Word bank">
+        {set.wordBank.map((word, index) => (
+          <button
+            key={`${word}-${index}`}
+            type="button"
+            className={styles.bankWord}
+            disabled={checked}
+            onClick={() => choose(word)}
+          >
+            {word}
+          </button>
+        ))}
+      </div>
+      <PassageTitle set={set} />
+      {paragraphs.map((parts, paragraphIndex) => (
+        <p key={paragraphIndex}>
+          {parts.map((part, index) => {
+            if (typeof part === 'string') return <span key={index}>{part}</span>;
+            const item = part.gapId
+              ? set.items.find((entry) => entry.itemId === part.gapId)
+              : set.items[part.gap - 1];
+            if (!item) return null;
+            const grade = gradeItem(item, answers[item.itemId]);
+            const state = checked ? (grade.correct ? styles.inputOk : styles.inputNo) : '';
+            const selected = answers[item.itemId] || '';
+            return (
+              <button
+                key={item.itemId}
+                type="button"
+                className={`${styles.gapChoice} ${activeId === item.itemId ? styles.gapActive : ''} ${state}`}
+                aria-label={`Gap ${item.number}${selected ? `, ${selected}` : ''}`}
+                disabled={checked}
+                onClick={() => {
+                  setActiveId(item.itemId);
+                  if (selected) onChange(item.itemId, '');
+                }}
+              >
+                {selected || item.number}
+              </button>
+            );
+          })}
+        </p>
+      ))}
+      {checked ? set.items.map((item) => (
+        <article key={item.itemId} className={styles.question}>
+          <span className={styles.qLabel}>Gap {item.number}</span>
+          <Feedback item={item} grade={gradeItem(item, answers[item.itemId])} />
+        </article>
+      )) : null}
+    </div>
+  );
+}
+
+function ChoicePassage({ set }) {
+  const paragraphs = passageParagraphs(set.segments);
+  return (
+    <div className={styles.passage}>
+      <PassageTitle set={set} />
+      {paragraphs.map((parts, paragraphIndex) => (
+        <p key={paragraphIndex}>
+          {parts.map((part, index) => {
+            if (typeof part === 'string') return <span key={index}>{part}</span>;
+            const item = part.gapId
+              ? set.items.find((entry) => entry.itemId === part.gapId)
+              : set.items[part.gap - 1];
+            if (!item) return null;
+            return <span key={item.itemId} className={styles.gapNo}>({item.number})</span>;
+          })}
+        </p>
+      ))}
+    </div>
+  );
+}
+
 function Choices({ set, answers, checked, onChange }) {
   return set.items.map((item, index) => {
     const grade = gradeItem(item, answers[item.itemId]);
+    const label = item.number || index + 1;
     return (
       <article key={item.itemId} className={styles.transform}>
-        <span className={styles.qLabel}>Question {index + 1}</span>
+        <span className={styles.qLabel}>Question {label}</span>
         <p className={styles.prompt}>{item.prompt}</p>
-        <div className={styles.options} role="radiogroup" aria-label={`Question ${index + 1}`}>
+        <div className={styles.options} role="radiogroup" aria-label={`Question ${label}`}>
           {item.options.map((option) => {
             const selected = answers[item.itemId] === option.id;
             const state = checked && option.id === item.answerLetter
@@ -323,11 +441,11 @@ function Transformations({ set, answers, checked, onChange }) {
       <article key={item.itemId} className={styles.transform}>
         <span className={styles.qLabel}>Question {item.number || index + 1}</span>
         <p className={styles.prompt}>{item.prompt}</p>
-        <span className={styles.given}>{item.given}</span>
+        <strong className={styles.given}>{item.given}</strong>
         <div className={styles.second}>
           <span>{item.prefix} </span>
           <input
-            className={`${styles.input} ${state}`}
+            className={`${styles.input} ${styles.slimWide} ${state}`}
             aria-label={`Question ${item.number || index + 1} transformation, ${item.given}`}
             autoComplete="off"
             spellCheck={false}

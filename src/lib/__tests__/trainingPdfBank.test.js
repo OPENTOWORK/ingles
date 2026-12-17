@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { TRAINING_PDF_BANK } from '@/data/trainingPdfBank.js';
 import { TRAINING_PDF_ITEMS, TRAINING_PDF_JOURNEYS } from '@/data/trainingPdfItemIndex.js';
-import { gradePilotAnswer } from '@/data/trainingPilotSets.js';
+import { gradePilotAnswer, PILOT_TRAINING_SETS } from '@/data/trainingPilotSets.js';
 import { prepareLearningItemResult } from '@/lib/learningItemResults/prepare.js';
 import { trainingJourneyPool } from '@/lib/learningItemResults/attemptCompletion.js';
 import { buildTrainingCatalog } from '@/lib/trainingCatalog.js';
@@ -121,4 +121,44 @@ test('recovered PDF keys fit the gap and the duplicated reporting items stay out
     assert.equal(answers.includes(banned), false, banned);
   }
   assert.equal(TRAINING_PDF_BANK.pending.some((row) => /EITHER/.test(row.issues.join(' '))), false);
+});
+
+test('published exercises use the design-guide format and keep their keys', () => {
+  const nouns = TRAINING_PDF_BANK.exercises.find((row) => row.exerciseId === 'pdf-nn-a-1-1-1-1-exercise1');
+  assert.equal(nouns.format, 'formation');
+  assert.equal(nouns.instruction, 'Transform the word in brackets.');
+  assert.equal(nouns.heading, 'Do you like the area where you live?');
+  assert.deepEqual(nouns.items.map((item) => item.base), ['VILLAGE', 'ART', 'MUSIC', 'POST']);
+  assert.deepEqual(nouns.items.map((item) => item.answers[0]), ['villager', 'artists', 'musician', 'postman']);
+  assert.equal(JSON.stringify(nouns.segments).includes('break'), false);
+
+  const articles = TRAINING_PDF_BANK.exercises.find((row) => row.exerciseId === 'pdf-pd-a-1-2-1-exercise1');
+  assert.equal(articles.format, 'bank');
+  assert.equal(articles.instruction, 'Choose the correct option from the word bank.');
+  assert.deepEqual(articles.wordBank, ['a', 'an', 'the', 'Ø']);
+  assert.deepEqual(articles.items.map((item) => item.answers[0]), ['an', 'a', 'an', 'the']);
+
+  const adjectives = TRAINING_PDF_BANK.exercises.find((row) => row.exerciseId === 'pdf-ad-a-1-3-1-exercise1');
+  assert.equal(adjectives.format, 'formation');
+  assert.equal(adjectives.heading, 'What kind of place would you like to visit in the future?');
+  assert.deepEqual(adjectives.items.map((item) => item.base), ['NATURE', 'FRIEND', 'HISTORY', 'CARE', 'DANGER']);
+  assert.equal(JSON.stringify(adjectives.segments).includes('Words:'), false);
+
+  const cloze = TRAINING_PDF_BANK.exercises.find((row) => row.exerciseId === 'pdf-pd-a-1-2-2-exercise1');
+  assert.equal(cloze.format, 'choice');
+  assert.equal(cloze.instruction, 'Choose the correct option (A, B, C or D).');
+  assert.equal(cloze.items[0].itemId, 'pdf-pd-a-1-2-2-exercise1-g01');
+  assert.equal(cloze.items[0].answerLetter, 'A');
+  assert.equal(cloze.items[0].answers[0], 'A (my)');
+  assert.equal(JSON.stringify(cloze.segments).includes('A. my'), false);
+
+  for (const exercise of TRAINING_PDF_BANK.exercises) {
+    if (exercise.format !== 'choice') continue;
+    for (const item of exercise.items) {
+      assert.deepEqual(item.options.map((option) => option.id), ['A', 'B', 'C', 'D'], item.itemId);
+      assert.ok(item.answerLetter, item.itemId);
+    }
+  }
+  assert.equal(PILOT_TRAINING_SETS[0].instruction, 'Transform the word in brackets.');
+  assert.equal(PILOT_TRAINING_SETS[1].instruction, 'Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.');
 });
