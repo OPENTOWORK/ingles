@@ -1,3 +1,5 @@
+import { sendGaEvent } from '@/lib/analytics/googleTag';
+
 const recent = new Map();
 
 /** Un disparo por acción. La recarga crea un contexto nuevo y vuelve a contar. */
@@ -20,6 +22,7 @@ export function pushExerciseEvent(name, params = {}, layer) {
   const payload = { event: eventName, ...safe };
   const target = layer || (typeof window !== 'undefined' ? (window.dataLayer = window.dataLayer || []) : null);
   if (target && typeof target.push === 'function') target.push(payload);
+  if (!layer) sendGaEvent(eventName, safe);
   return true;
 }
 

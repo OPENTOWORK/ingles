@@ -19,8 +19,6 @@ import PasswordInput from '@/components/PasswordInput';
 import GoogleIdentityButton from '@/components/auth/GoogleIdentityButton';
 import AppleSignInButton from '@/components/auth/AppleSignInButton';
 import { isAppleSignInCancelled, signInWithNativeApple } from '@/lib/nativeAppleAuth';
-import { readAttributionFromSearch } from '@/lib/abExperiment';
-import { trackRegistrationStart } from '@/lib/abExperimentTrack';
 import { landingFont } from '@/components/home/landing/landingFont';
 import { claimRememberedCheckout } from '@/lib/stripe/guestCheckout';
 import {
@@ -232,11 +230,6 @@ function LoginPageInner() {
       cancelled = true;
     };
   }, [router, searchParams, entryChoice]);
-
-  useEffect(() => {
-    const attribution = readAttributionFromSearch(searchParams.toString());
-    if (attribution) trackRegistrationStart(attribution);
-  }, [searchParams]);
 
   const registerHref = (() => {
     const query = searchParams.toString();

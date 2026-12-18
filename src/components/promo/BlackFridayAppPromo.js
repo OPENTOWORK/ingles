@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { X } from 'lucide-react';
 import { landingFont } from '@/components/home/landing/landingFont';
 import { useUserRole } from '@/context/UserRoleContext';
+import { sendGaEvent } from '@/lib/analytics/googleTag';
 import { BLACK_FRIDAY_APP_PROMO, isBlackFridayOfferActive } from '@/data/financialPlanConfig';
 import usePlanEntitlements from '@/hooks/usePlanEntitlements';
 import './black-friday-app-promo.css';
@@ -14,21 +15,10 @@ const RESULTS_KEY = 'dralo_bf_results_notice';
 const HIDE_MS = 48 * 60 * 60 * 1000;
 const PAID_PLANS = new Set(['starter', 'premium', 'pro']);
 
-function analyticsAllowed() {
-  if (typeof window === 'undefined') return false;
-  try {
-    const raw = window.localStorage.getItem('dralo_cookie_consent');
-    const parsed = raw ? JSON.parse(raw) : null;
-    return Boolean(parsed?.preferences?.analytics);
-  } catch {
-    return false;
-  }
-}
-
 function trackPromo(payload) {
-  if (!analyticsAllowed()) return;
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push(payload);
+  const { event, ...params } = payload || {};
+  if (!event) return;
+  sendGaEvent(event, params);
 }
 
 function bannerHidden() {

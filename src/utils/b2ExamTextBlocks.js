@@ -420,11 +420,15 @@ export function extractPart7ProfilesBlock(raw) {
 }
 
 function findAdOptionBoundary(s, nextLetter) {
-  const normal = new RegExp(`\\.\\s+${nextLetter}\\.\\s+`, 'i');
-  const newlineSep = new RegExp(`\\n\\s*${nextLetter}\\.\\s+`, 'i');
-  const glued = new RegExp(`(?<=[a-z0-9\\)])${nextLetter}\\.\\s+`, 'i');
+  const letter = String(nextLetter || '').toUpperCase();
+  if (!/^[B-D]$/.test(letter)) return -1;
+  // Labels are uppercase. A case-insensitive joined match treats the last
+  // letter of "finished." as option D and cuts the word in half.
+  const afterPunctuation = new RegExp(`\\.\\s+${letter}\\.\\s+`);
+  const afterWhitespace = new RegExp(`\\s+${letter}\\.\\s+`);
+  const glued = new RegExp(`(?<=[a-z0-9\\)])${letter}\\.\\s+`);
   let best = -1;
-  for (const re of [normal, newlineSep, glued]) {
+  for (const re of [afterPunctuation, afterWhitespace, glued]) {
     const m = re.exec(s);
     if (m && (best < 0 || m.index < best)) best = m.index;
   }
@@ -448,7 +452,7 @@ function extractAdFourOptionsFromATail(tailFromA) {
     out[cur] = rest.slice(0, boundary).trim();
     rest = rest
       .slice(boundary)
-      .replace(new RegExp(`^\\s*\\.?\\s*${nextL}\\.\\s+`, 'i'), '')
+      .replace(new RegExp(`^\\s*\\.?\\s*${nextL}\\.\\s+`), '')
       .trimStart();
   }
   return out;
@@ -479,7 +483,7 @@ export function parseReadingAdMcqChunks(questionsBody) {
     if (!header) continue;
     const questionNumber = Number(header[1]);
     const body = header[2].trim();
-    const idxA = body.search(/\bA\.\s+/i);
+    const idxA = body.search(/\bA\.\s+/);
     if (idxA < 0) continue;
     const stem = body.slice(0, idxA).trim();
     const fromA = body.slice(idxA).trimStart();

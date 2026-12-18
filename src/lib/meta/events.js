@@ -7,6 +7,7 @@ export const META_PIXEL_EVENTS = new Set([
   'PageView',
   'CompleteRegistration',
   'Subscribe',
+  'Purchase',
   'ExerciseStarted',
   'ExerciseCompleted',
 ]);
@@ -49,11 +50,23 @@ export function exerciseScorePercent(progress) {
   return Math.max(0, Math.min(100, Math.round((correct / total) * 100)));
 }
 
-export function metaCheckoutMetadata({ consent, fbp, fbc, ip, userAgent, billingCycle, iosApp = false }) {
+export function metaCheckoutMetadata({
+  consent,
+  analyticsConsent = false,
+  gaClientId = '',
+  fbp,
+  fbc,
+  ip,
+  userAgent,
+  billingCycle,
+  iosApp = false,
+}) {
   const annual = billingCycle === 'annual' || billingCycle === 'year';
   const nativeIos = iosApp === true || isIosNativeAppUserAgent(userAgent);
-  return {
+  const metadata = {
     meta_consent: consent && !nativeIos ? '1' : '0',
+    analytics_consent: analyticsConsent && !nativeIos ? '1' : '0',
+    ga_client_id: nativeIos ? '' : String(gaClientId || '').slice(0, 64),
     meta_ios_app: nativeIos ? '1' : '0',
     meta_fbp: nativeIos ? '' : String(fbp || '').slice(0, 200),
     meta_fbc: nativeIos ? '' : String(fbc || '').slice(0, 200),
@@ -61,6 +74,8 @@ export function metaCheckoutMetadata({ consent, fbp, fbc, ip, userAgent, billing
     meta_ua: String(userAgent || '').slice(0, 480),
     billing_cycle: annual ? 'annual' : 'monthly',
   };
+  if (!metadata.ga_client_id) delete metadata.ga_client_id;
+  return metadata;
 }
 
 function requestClientIp(req) {
@@ -72,6 +87,8 @@ function requestClientIp(req) {
 export function metaCheckoutMetadataFromRequest(req, meta, billingCycle) {
   return metaCheckoutMetadata({
     consent: meta?.consent === true,
+    analyticsConsent: meta?.analyticsConsent === true,
+    gaClientId: meta?.gaClientId,
     iosApp: meta?.iosApp === true,
     fbp: meta?.fbp,
     fbc: meta?.fbc,

@@ -1,13 +1,16 @@
 /** Se inyecta antes de GTM para que el píxel no reciba eventos de analítica. */
 export const META_PIXEL_GUARD_SCRIPT = `(function(){
-  var ALLOWED={PageView:1,CompleteRegistration:1,Subscribe:1,ExerciseStarted:1,ExerciseCompleted:1};
+  var ALLOWED={PageView:1,CompleteRegistration:1,Subscribe:1,Purchase:1,ExerciseStarted:1,ExerciseCompleted:1};
   function adsAllowed(){
     if(window.__DRALO_IOS_NATIVE_APP)return false;
     try{
       var raw=localStorage.getItem('dralo_cookie_consent');
       if(!raw)return false;
       var parsed=JSON.parse(raw);
-      return !!(parsed&&parsed.preferences&&parsed.preferences.personalization);
+      var prefs=parsed&&parsed.preferences;
+      if(!prefs)return false;
+      if(typeof prefs.marketing==='boolean')return prefs.marketing;
+      return parsed.mode==='all';
     }catch(e){return false;}
   }
   function eventName(args){

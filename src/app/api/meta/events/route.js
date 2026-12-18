@@ -28,7 +28,7 @@ export async function POST(req) {
     return NextResponse.json({ ok: false, skipped: true, reason: 'no-consent' });
   }
 
-  const includeMatch = eventName === 'CompleteRegistration' || eventName === 'Subscribe';
+  const includeMatch = eventName === 'CompleteRegistration' || eventName === 'Subscribe' || eventName === 'Purchase';
   const result = await sendMetaConversion({
     eventName,
     eventId,

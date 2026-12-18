@@ -54,7 +54,11 @@ export async function POST(req) {
         ...metaCheckoutMetadataFromRequest(req, body.meta, 'annual'),
       },
       subscription_data: {
-        metadata: { plan_slug: plan.slug, guest_checkout: '1' },
+        metadata: {
+          plan_slug: plan.slug,
+          guest_checkout: '1',
+          ...metaCheckoutMetadataFromRequest(req, body.meta, 'annual'),
+        },
       },
     });
 

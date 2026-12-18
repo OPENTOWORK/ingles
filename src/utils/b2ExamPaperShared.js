@@ -695,6 +695,40 @@ export function buildPart1McqGroups({
   return groups.length ? groups.sort((a, b) => a.questionNumber - b.questionNumber) : null;
 }
 
+function normaliseComparedOption(text) {
+  return String(text || '').replace(/\s+/g, ' ').trim().replace(/\.$/, '');
+}
+
+/** Full option sentences stored as `31 A) …`, when the row is not letter-only. */
+function storedOptionTextsByLetter(respuestas, questionNumber) {
+  const map = new Map();
+  for (const row of respuestas || []) {
+    const match = String(row?.respuesta || '').trim().match(/^(\d+)\s+([A-D])\)\s+(.+)$/);
+    if (match && Number(match[1]) === questionNumber) map.set(match[2].toUpperCase(), match[3]);
+  }
+  return map.size === 4 ? map : null;
+}
+
+/**
+ * Use a complete stored option only to repair a cut or duplicated label.
+ * A different published sentence is left as parsed.
+ */
+function corroborateParsedOption(parsed, stored) {
+  const published = String(parsed || '').trim();
+  const saved = String(stored || '').trim();
+  if (!saved) return published;
+  if (!published) return saved;
+  const publishedNorm = normaliseComparedOption(published);
+  const savedNorm = normaliseComparedOption(saved);
+  if (publishedNorm === savedNorm) return published;
+  if (savedNorm.startsWith(publishedNorm) && publishedNorm.length >= 12) return saved;
+  const withoutDuplicateLabel = publishedNorm.replace(/^[A-D][).]\s+/, '');
+  if (withoutDuplicateLabel !== publishedNorm && normaliseComparedOption(withoutDuplicateLabel) === savedNorm) {
+    return saved;
+  }
+  return published;
+}
+
 function buildCorrectLetterMapFromRespuestas(respuestas, pattern) {
   const map = new Map();
   for (const row of respuestas || []) {
@@ -734,9 +768,10 @@ export function buildReadingSyntheticMcqGroups(
     const groups = chunks
       .map(({ questionNumber, stem, options: byLetter }) => {
         const correctL = readingCorrectLetterByQuestion.get(questionNumber);
+        const storedByLetter = storedOptionTextsByLetter(respuestas, questionNumber);
         const opts = letters
           .map((L) => {
-            const text = byLetter[L];
+            const text = corroborateParsedOption(byLetter[L], storedByLetter?.get(L));
             if (!text || !String(text).trim()) return null;
             return {
               id: `reading-${pid}-q${questionNumber}-${L}`,

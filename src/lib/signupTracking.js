@@ -1,3 +1,5 @@
+import { hasAnalyticsConsent, hasMarketingConsent } from '@/lib/analytics/consent';
+import { sendAdsEvent, sendGaEvent } from '@/lib/analytics/googleTag';
 import { isIosNativeAppClient } from '@/lib/iosNativeApp';
 
 /** Parámetros de anuncio que deben sobrevivir al pasar de la home a /registro/. */
@@ -94,12 +96,24 @@ export function pushSignUpEvent({
 
 export function trackSignUp({ method = 'email', userId, search } = {}) {
   if (typeof window === 'undefined' || isIosNativeAppClient()) return false;
+  const analytics = hasAnalyticsConsent(window.localStorage);
+  const marketing = hasMarketingConsent(window.localStorage);
+  if (!analytics && !marketing) return false;
   window.dataLayer = window.dataLayer || [];
-  return pushSignUpEvent({
+  const sent = pushSignUpEvent({
     method,
     userId,
     search: search ?? window.location.search,
     storage: window.sessionStorage,
     layer: window.dataLayer,
   });
+  if (!sent) return false;
+  const params = { method };
+  if (analytics) sendGaEvent('sign_up', params);
+  if (marketing) sendAdsEvent('sign_up', params);
+  const source = normalizeSignupSource(
+    new URLSearchParams(String(search ?? window.location.search).replace(/^\?/, '')).get('src'),
+  );
+  if (analytics && source === 'promo_25') sendGaEvent('signup_promo_25', params);
+  return true;
 }

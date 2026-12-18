@@ -34,6 +34,7 @@ const GuestCloseRegisterPrompt = dynamic(
   { ssr: false },
 );
 import { isClarityExcludedPath } from '@/lib/clarity';
+import { normalizeStoredConsent } from '@/lib/analytics/consent';
 import { SITE_FOOTER_TAGLINE } from '@/lib/siteSeo';
 import DeferredSiteAssistant from '@/components/chat/DeferredSiteAssistant';
 import { clearAssistantDismissed } from '@/components/chat/SiteAssistantWidget';
@@ -161,6 +162,7 @@ function RootLayoutClientInner({ children }) {
     necessary: true,
     analytics: false,
     personalization: false,
+    marketing: false,
   });
   const roleFetchedForUserIdRef = useRef(null);
   const roleSettledForUserIdRef = useRef(null);
@@ -171,11 +173,10 @@ function RootLayoutClientInner({ children }) {
   // El KPI de tiempo mide estudio productivo, no mera navegación autenticada.
   // Home, login, perfil, precios, estrategias, teoría y hubs no suman minutos.
   const heartbeatEnabled = Boolean(session) && isProductiveStudyPath(pathname);
-  const clarityProjectId = process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID || '';
-  const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID || '';
+  const clarityProjectId = process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID || 'x4qtfjtnkz';
+  const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID || '1072019078553453';
   const analyticsCookiesEnabled = Boolean(cookieConsent) && Boolean(cookiePreferences.analytics);
-  const personalizationCookiesEnabled =
-    Boolean(cookieConsent) && Boolean(cookiePreferences.personalization);
+  const marketingCookiesEnabled = Boolean(cookieConsent) && Boolean(cookiePreferences.marketing);
   const iosNativeApp = isIosNativeAppClient();
   const clarityAnalyticsEnabled =
     !iosNativeApp &&
@@ -184,7 +185,7 @@ function RootLayoutClientInner({ children }) {
     !isClarityExcludedPath(pathname);
   const metaPixelEnabled =
     !iosNativeApp &&
-    personalizationCookiesEnabled &&
+    marketingCookiesEnabled &&
     Boolean(metaPixelId) &&
     !isClarityExcludedPath(pathname);
 
@@ -402,12 +403,8 @@ function RootLayoutClientInner({ children }) {
       const saved = localStorage.getItem('dralo_cookie_consent');
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (parsed?.preferences) {
-          setCookiePreferences({
-            necessary: true,
-            analytics: Boolean(parsed.preferences.analytics),
-            personalization: Boolean(parsed.preferences.personalization),
-          });
+        if (parsed?.preferences || parsed?.mode) {
+          setCookiePreferences(normalizeStoredConsent(parsed));
         }
         setCookieConsent(parsed);
       }
@@ -550,6 +547,7 @@ function RootLayoutClientInner({ children }) {
         necessary: true,
         analytics: Boolean(preferences.analytics),
         personalization: Boolean(preferences.personalization),
+        marketing: Boolean(preferences.marketing),
       },
     };
 
@@ -564,6 +562,7 @@ function RootLayoutClientInner({ children }) {
       {
         analytics: true,
         personalization: true,
+        marketing: true,
       },
       'all'
     );
@@ -574,6 +573,7 @@ function RootLayoutClientInner({ children }) {
       {
         analytics: false,
         personalization: false,
+        marketing: false,
       },
       'necessary_only'
     );
@@ -589,6 +589,8 @@ function RootLayoutClientInner({ children }) {
         clarityProjectId={clarityProjectId}
         pixelEnabled={metaPixelEnabled}
         pixelId={metaPixelId}
+        analyticsEnabled={analyticsCookiesEnabled && !iosNativeApp}
+        marketingEnabled={marketingCookiesEnabled && !iosNativeApp}
       />
 
       {isMinimalLanding ? (
@@ -639,11 +641,11 @@ function RootLayoutClientInner({ children }) {
         >
           <div className="cookie-banner-content">
             <p>
-              Este sitio web utiliza cookies y herramientas relacionadas.
-              Diferenciamos entre cookies necesarias y otras opcionales para
-              mejorar la experiencia. Puedes encontrar mas informacion en nuestra{' '}
-              <Link href="/politica-cookies">Politica de cookies</Link> y{' '}
-              <Link href="/politica-privacidad">Politica de privacidad</Link>.
+              Usamos cookies necesarias para que la web funcione. Las de analítica
+              (Google Analytics 4 y Microsoft Clarity) y las de marketing
+              (Google Ads y Meta) solo se activan si las aceptas. Más información
+              en la <Link href="/politica-cookies">Política de cookies</Link> y la{' '}
+              <Link href="/politica-privacidad">Política de privacidad</Link>.
             </p>
             <div className="cookie-banner-actions">
               <button onClick={acceptAllCookies} className="cookie-btn cookie-btn-primary" type="button">
@@ -693,6 +695,19 @@ function RootLayoutClientInner({ children }) {
             />
             Cookies de personalizacion
           </label>
+          <label>
+            <input
+              type="checkbox"
+              checked={cookiePreferences.marketing}
+              onChange={(e) =>
+                setCookiePreferences((prev) => ({
+                  ...prev,
+                  marketing: e.target.checked,
+                }))
+              }
+            />
+            Cookies de marketing (Google Ads y Meta)
+          </label>
           <div className="cookie-settings-actions">
             <button
               type="button"
@@ -702,6 +717,7 @@ function RootLayoutClientInner({ children }) {
                   {
                     analytics: cookiePreferences.analytics,
                     personalization: cookiePreferences.personalization,
+                    marketing: cookiePreferences.marketing,
                   },
                   'custom'
                 )
@@ -809,7 +825,7 @@ function RootLayoutClientInner({ children }) {
                   <span className="legal-footer-meta__sep" aria-hidden="true">
                     ·
                   </span>
-                  <span className="legal-footer-version">Versión 1.0.84</span>
+                  <span className="legal-footer-version">Versión 1.0.85</span>
                 </p>
               </div>
             </div>

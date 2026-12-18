@@ -20,8 +20,6 @@ export const AB_CTA_LABEL = 'Empezar con el Plan Plus';
 export const AB_EVENTS = {
   pageView: 'page_view',
   ctaClick: 'cta_click',
-  registrationStart: 'registration_start',
-  registrationComplete: 'registration_complete',
 };
 
 const CAMBRIDGE_B2_URL = 'https://www.cambridgeenglish.org/exams-and-tests/first/';

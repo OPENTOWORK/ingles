@@ -97,7 +97,11 @@ export async function POST(req) {
         ...metaCheckoutMetadataFromRequest(req, body.meta, interval === 'year' ? 'annual' : 'monthly'),
       },
       subscription_data: {
-        metadata: { supabase_user_id: auth.user.id, plan_slug: plan.slug },
+        metadata: {
+          supabase_user_id: auth.user.id,
+          plan_slug: plan.slug,
+          ...metaCheckoutMetadataFromRequest(req, body.meta, interval === 'year' ? 'annual' : 'monthly'),
+        },
       },
     });
 

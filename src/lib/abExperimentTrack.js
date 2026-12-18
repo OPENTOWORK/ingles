@@ -1,19 +1,8 @@
+import { hasAnalyticsConsent } from '@/lib/analytics/consent';
+import { sendGaEvent } from '@/lib/analytics/googleTag';
 import { AB_EVENTS, readAttributionFromSearch } from '@/lib/abExperiment';
 
 const STORAGE_KEY = 'dralo_ab_attribution';
-const START_FLAG = 'dralo_ab_registration_start';
-
-function analyticsAllowed() {
-  if (typeof window === 'undefined') return false;
-  try {
-    const raw = window.localStorage.getItem('dralo_cookie_consent');
-    if (!raw) return false;
-    const parsed = JSON.parse(raw);
-    return Boolean(parsed?.preferences?.analytics);
-  } catch {
-    return false;
-  }
-}
 
 export function rememberAbAttribution(attribution) {
   if (typeof window === 'undefined' || !attribution?.variant || !attribution?.pageType) return;
@@ -54,55 +43,26 @@ export function readRememberedAttribution() {
 const recentEvents = new Map();
 
 /**
- * Envía el evento al dataLayer que ya usa GTM/GA4.
- * Solo con consentimiento de analítica. No incluye datos personales.
+ * Evento del experimento, solo con consentimiento de analítica.
+ * La visita no se manda como page_view: esa la envía la etiqueta una vez por ruta.
  */
 export function trackAbEvent(eventName, attribution) {
   if (typeof window === 'undefined' || !attribution?.variant || !attribution?.pageType) return;
   if (!Object.values(AB_EVENTS).includes(eventName)) return;
-  if (!analyticsAllowed()) return;
+  if (!hasAnalyticsConsent(window.localStorage)) return;
 
-  const payload = {
-    event: eventName,
+  const outbound = eventName === AB_EVENTS.pageView ? 'ab_exposure' : eventName;
+  const params = {
     page_type: attribution.pageType,
     variant: String(attribution.variant).toUpperCase(),
     ab_source: attribution.source === 'b2-guide' ? 'b2-guide' : 'direct',
     ab_experiment: true,
   };
 
-  const dedupeKey = `${payload.event}|${payload.page_type}|${payload.variant}|${payload.ab_source}`;
+  const dedupeKey = `${outbound}|${params.page_type}|${params.variant}|${params.ab_source}`;
   const now = Date.now();
   const previous = recentEvents.get(dedupeKey) || 0;
-  if (payload.event === AB_EVENTS.pageView && now - previous < 1500) return;
+  if (outbound === 'ab_exposure' && now - previous < 1500) return;
   recentEvents.set(dedupeKey, now);
-
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push(payload);
-  if (typeof window.gtag === 'function') {
-    window.gtag('event', eventName, {
-      page_type: payload.page_type,
-      variant: payload.variant,
-      ab_source: payload.ab_source,
-      ab_experiment: true,
-    });
-  }
-}
-
-export function trackRegistrationStart(attribution) {
-  if (!attribution || typeof window === 'undefined') return;
-  rememberAbAttribution(attribution);
-  const flag = `${attribution.pageType}:${attribution.variant}:${attribution.source}`;
-  try {
-    if (window.sessionStorage.getItem(START_FLAG) === flag) return;
-    window.sessionStorage.setItem(START_FLAG, flag);
-  } catch {
-    /* si no hay sessionStorage, el evento puede repetirse en esta visita */
-  }
-  trackAbEvent(AB_EVENTS.registrationStart, attribution);
-}
-
-export function trackRegistrationComplete() {
-  const attribution = readRememberedAttribution();
-  if (!attribution) return;
-  trackAbEvent(AB_EVENTS.registrationComplete, attribution);
+  sendGaEvent(outbound, params);
 }

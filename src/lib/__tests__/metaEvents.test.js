@@ -57,7 +57,18 @@ describe('meta measurement', () => {
       }),
       false,
     );
+    assert.equal(
+      metaPixelCallAllowed({
+        command: 'track',
+        eventName: 'Purchase',
+        eventId: 'dralo-purchase-in_123',
+        consent: true,
+      }),
+      true,
+    );
     assert.match(META_PIXEL_GUARD_SCRIPT, /CompleteRegistration/);
+    assert.match(META_PIXEL_GUARD_SCRIPT, /Purchase/);
+    assert.match(META_PIXEL_GUARD_SCRIPT, /marketing/);
     assert.match(META_PIXEL_GUARD_SCRIPT, /ExerciseStarted/);
     assert.match(META_PIXEL_GUARD_SCRIPT, /dralo_cookie_consent/);
     assert.doesNotMatch(META_PIXEL_GUARD_SCRIPT, /hero_video_play/);

@@ -31,6 +31,7 @@ import {
   plusAnnualRenewalCopy,
   plusBlackFridayAccessCopy,
 } from '@/data/financialPlanConfig';
+import { sendGaEvent } from '@/lib/analytics/googleTag';
 import { SESSION_HINT_CLASS } from '@/lib/sessionHint';
 import { buildSignupHref, withAcquisitionParams } from '@/lib/signupTracking';
 import { sitePublicPath } from '@/utils/sitePublicPath';
@@ -316,43 +317,17 @@ function faqJsonLd(items) {
   }).replace(/</g, '\\u003c');
 }
 
-function analyticsAllowed() {
-  if (typeof window === 'undefined') return false;
-  try {
-    const raw = window.localStorage.getItem('dralo_cookie_consent');
-    const parsed = raw ? JSON.parse(raw) : null;
-    return Boolean(parsed?.preferences?.analytics);
-  } catch {
-    return false;
-  }
-}
-
-/** dataLayer/gtag ya usados por GA4. Solo con consentimiento de analítica. */
+/** Solo GA4, y solo con consentimiento de analítica. No se reenvían a Meta. */
 function trackHomeEvent(eventName) {
-  if (!analyticsAllowed()) return;
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({ event: eventName });
-  if (typeof window.gtag === 'function') window.gtag('event', eventName);
+  sendGaEvent(eventName);
 }
 
 function trackHomeCta(ctaId, destination) {
-  if (!analyticsAllowed()) return;
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({
-    event: 'cta_click',
-    cta_id: ctaId,
-    cta_destination: destination,
-  });
+  sendGaEvent('cta_click', { cta_id: ctaId, cta_destination: destination });
 }
 
 function trackExerciseCta(source, destination) {
-  if (!analyticsAllowed()) return;
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({
-    event: 'exercise_cta_click',
-    source,
-    cta_destination: destination,
-  });
+  sendGaEvent('exercise_cta_click', { source, cta_destination: destination });
 }
 
 function withTrackedHref(href, src, search) {

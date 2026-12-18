@@ -4,13 +4,15 @@
  * Configúralo en Stripe → Developers → Webhooks apuntando a
  *   https://www.dralo.es/api/stripe/webhook/     (con la barra final: trailingSlash)
  * con los eventos checkout.session.completed, customer.subscription.*,
- * invoice.payment_succeeded e invoice.payment_failed.
+ * invoice.paid, invoice.payment_succeeded e invoice.payment_failed.
  */
 import { NextResponse } from 'next/server';
 import { getStripe, getStripeWebhookSecret, isStripeConfigured } from '@/lib/stripe/server';
 import { syncSubscriptionFromStripe } from '@/lib/stripe/subscriptions';
 import { buildPlusSubscribeEvent } from '@/lib/meta/events';
 import { sendMetaConversion } from '@/lib/meta/conversionsApi';
+import { buildCheckoutPurchase, buildInvoicePurchase } from '@/lib/analytics/purchase';
+import { deliverPurchase } from '@/lib/analytics/deliverPurchase';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -28,6 +30,41 @@ function invoiceSubscriptionId(invoice) {
 async function retrieveSubscription(stripe, subscriptionId) {
   if (!subscriptionId) return null;
   return stripe.subscriptions.retrieve(subscriptionId);
+}
+
+function invoiceIdOf(value) {
+  if (typeof value === 'string') return value;
+  return value?.id || '';
+}
+
+/** Marca el cobro ya medido para que un reintento de Stripe no lo vuelva a enviar. */
+async function markPurchaseSent(stripe, { transactionId, invoiceId, sessionId }) {
+  const metadata = { analytics_purchase_sent: transactionId };
+  if (invoiceId) {
+    await stripe.invoices.update(invoiceId, { metadata }).catch((err) => {
+      console.error('[stripe/webhook] marca de factura', err?.message);
+    });
+  }
+  if (sessionId) {
+    await stripe.checkout.sessions.update(sessionId, { metadata }).catch((err) => {
+      console.error('[stripe/webhook] marca de sesión', err?.message);
+    });
+  }
+}
+
+async function recordPurchase(stripe, purchase, mark) {
+  if (!purchase) return;
+  const debug = mark.debug === true;
+  const result = await deliverPurchase(purchase, { debug });
+  if (result?.skipped && result.reason === 'duplicate') return;
+  const gaNeedsRetry = result?.ga?.reason === 'no-secret' || (result?.ga?.ok === false && !result?.ga?.skipped);
+  const metaNeedsRetry = result?.meta?.ok === false && !result?.meta?.skipped;
+  if (gaNeedsRetry || metaNeedsRetry) return;
+  await markPurchaseSent(stripe, {
+    transactionId: purchase.transactionId,
+    invoiceId: mark.invoiceId,
+    sessionId: mark.sessionId,
+  });
 }
 
 export async function POST(req) {
@@ -77,6 +114,12 @@ export async function POST(req) {
             consent: true,
           });
         }
+        const invoiceId = invoiceIdOf(session.invoice);
+        await recordPurchase(stripe, buildCheckoutPurchase(session), {
+          debug: event.livemode === false,
+          invoiceId,
+          sessionId: session.id,
+        });
         break;
       }
 
@@ -89,13 +132,18 @@ export async function POST(req) {
         break;
       }
 
+      case 'invoice.paid':
       case 'invoice.payment_succeeded':
       case 'invoice.payment_failed': {
-        const subscription = await retrieveSubscription(
-          stripe,
-          invoiceSubscriptionId(event.data.object),
-        );
+        const invoice = event.data.object;
+        const subscription = await retrieveSubscription(stripe, invoiceSubscriptionId(invoice));
         if (subscription) await syncSubscriptionFromStripe(subscription);
+        if (event.type !== 'invoice.payment_failed') {
+          await recordPurchase(stripe, buildInvoicePurchase(invoice, subscription), {
+            debug: event.livemode === false,
+            invoiceId: invoice.id,
+          });
+        }
         break;
       }
 

@@ -3,9 +3,9 @@
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { useMountedSearchParams } from '@/hooks/useMountedSearchParams';
-import { fireSubscribePixel } from '@/lib/meta/browser';
+import { firePurchasePixel, fireSubscribePixel } from '@/lib/meta/browser';
 
-/** El píxel de Subscribe sale al volver de Stripe, con el event_id que ya envió el webhook. */
+/** Píxel de Subscribe y Purchase al volver de Stripe, con el event_id que ya envió el webhook. */
 export default function MetaSubscribePixel() {
   const pathname = usePathname();
   const searchParams = useMountedSearchParams();
@@ -15,6 +15,7 @@ export default function MetaSubscribePixel() {
     const sessionId = searchParams.get('session_id');
     if (!success || !sessionId) return undefined;
     void fireSubscribePixel(sessionId);
+    void firePurchasePixel(sessionId);
     return undefined;
   }, [pathname, searchParams]);
 

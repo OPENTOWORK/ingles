@@ -19,9 +19,7 @@ import { FORM_LEGAL_SNIPPETS } from '@/lib/legal/legalDocuments';
 import { detectClientDeviceType } from '@/lib/clientDeviceType';
 import { readAttributionFromSearch } from '@/lib/abExperiment';
 import { PRO_LAUNCH_COPY } from '@/lib/proLaunchOffer.rules';
-import { trackRegistrationComplete, trackRegistrationStart } from '@/lib/abExperimentTrack';
 import { trackSignUp } from '@/lib/signupTracking';
-import { pushExerciseEvent } from '@/lib/guestExerciseAnalytics';
 import { readMetaBrowserContext, trackCompleteRegistration } from '@/lib/meta/browser';
 import { claimRememberedCheckout, readPaidCheckout, rememberPaidCheckoutFromSearch } from '@/lib/stripe/guestCheckout';
 import { readStoredVisitorId } from '@/lib/visitorPresence';
@@ -45,19 +43,6 @@ function loginHrefAfterSignup() {
   if (next && next.startsWith('/') && !next.startsWith('//')) query.set('next', next);
   const serialized = query.toString();
   return serialized ? `/login/?${serialized}` : '/login';
-}
-
-function trackGateSignupCompleted() {
-  try {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('src') !== 'gate') return;
-    pushExerciseEvent('signup_completed', {
-      source: 'gate',
-      gate_type: 'result_wall',
-    });
-  } catch {
-    /* el alta sigue aunque la medición falle */
-  }
 }
 
 const PASSWORD_RULES = [
@@ -88,7 +73,6 @@ export default function RegistroPage() {
     const params = new URLSearchParams(window.location.search);
     const src = params.get('src');
     if (attribution?.pageType === 'campaign' || src === 'promo_25') setFromCampaign(true);
-    if (attribution) trackRegistrationStart(attribution);
     if (params.get('pago') === 'ok') {
       rememberPaidCheckoutFromSearch(window.location.search);
       setPaidCheckout(true);
@@ -286,9 +270,7 @@ export default function RegistroPage() {
           ? 'Cuenta creada. Revisa tu correo (y la carpeta de spam) para confirmar antes de iniciar sesión.'
           : '¡Registro exitoso! Ya puedes iniciar sesión.',
       );
-      trackRegistrationComplete();
       trackSignUp({ method: 'email', userId: data?.user?.id });
-      trackGateSignupCompleted();
       trackCompleteRegistration({ userId: data?.user?.id, email: normalizedEmail });
       if (data?.session?.access_token) {
         try {
@@ -309,9 +291,7 @@ export default function RegistroPage() {
           server.data?.message ||
             'Cuenta creada. Confirma tu email desde el correo que te hemos enviado para poder entrar.',
         );
-        trackRegistrationComplete();
         trackSignUp({ method: 'email', userId: server.data?.userId });
-        trackGateSignupCompleted();
         trackCompleteRegistration({
           userId: server.data?.userId,
           email: normalizedEmail,
@@ -370,9 +350,7 @@ export default function RegistroPage() {
     if (path === '/' && phone) markOpenMainMenuAfterLogin();
     const createdMs = Date.parse(user?.created_at || '');
     if (Number.isFinite(createdMs) && Date.now() - createdMs < 3 * 60 * 1000) {
-      trackRegistrationComplete();
       trackSignUp({ method, userId: user?.id });
-      trackGateSignupCompleted();
       trackCompleteRegistration({ userId: user?.id, email: user?.email });
     }
     await persistMarketingConsent(user?.id, user?.email, acceptedMarketing);

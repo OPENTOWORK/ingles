@@ -6,6 +6,9 @@ import {
   exerciseScorePercent,
   registrationEventId,
 } from '@/lib/meta/events';
+import { hasAnalyticsConsent, hasMarketingConsent } from '@/lib/analytics/consent';
+import { gaClientIdFromCookie } from '@/lib/analytics/googleTag';
+import { claimClientPurchase } from '@/lib/analytics/purchase';
 import { isIosNativeAppClient } from '@/lib/iosNativeApp';
 
 const REGISTRATION_MARK = 'dralo_meta_registration';
@@ -13,14 +16,7 @@ const EXERCISE_MARK = 'dralo_meta_exercise';
 
 export function metaAdsConsentGranted() {
   if (typeof window === 'undefined' || isIosNativeAppClient()) return false;
-  try {
-    const raw = window.localStorage.getItem('dralo_cookie_consent');
-    if (!raw) return false;
-    const parsed = JSON.parse(raw);
-    return Boolean(parsed?.preferences?.personalization);
-  } catch {
-    return false;
-  }
+  return hasMarketingConsent(window.localStorage);
 }
 
 function readCookie(name) {
@@ -44,11 +40,13 @@ function rememberFacebookClick() {
 
 export function readMetaBrowserContext() {
   if (typeof window === 'undefined') {
-    return { consent: false, iosApp: false, fbp: '', fbc: '', eventSourceUrl: '' };
+    return { consent: false, analyticsConsent: false, gaClientId: '', iosApp: false, fbp: '', fbc: '', eventSourceUrl: '' };
   }
   if (isIosNativeAppClient()) {
     return {
       consent: false,
+      analyticsConsent: false,
+      gaClientId: '',
       iosApp: true,
       fbp: '',
       fbc: '',
@@ -57,6 +55,8 @@ export function readMetaBrowserContext() {
   }
   return {
     consent: metaAdsConsentGranted(),
+    analyticsConsent: hasAnalyticsConsent(window.localStorage),
+    gaClientId: gaClientIdFromCookie(readCookie('_ga')),
     iosApp: false,
     fbp: readCookie('_fbp'),
     fbc: rememberFacebookClick(),
@@ -189,6 +189,32 @@ export function trackCompleteRegistration({ userId, email, phone, serverSent = f
       ...ctx,
     });
   }
+  return true;
+}
+
+export async function firePurchasePixel(sessionId) {
+  if (!sessionId || !metaAdsConsentGranted()) return false;
+  let payload;
+  try {
+    const response = await fetch(`/api/meta/purchase?session_id=${encodeURIComponent(sessionId)}`);
+    payload = await response.json().catch(() => null);
+  } catch {
+    return false;
+  }
+  if (!payload?.eventId || payload.skipped) return false;
+  if (!claimClientPurchase(window.sessionStorage, payload.transactionId || sessionId)) return false;
+  firePixel(
+    'Purchase',
+    {
+      value: payload.value,
+      currency: payload.currency || 'EUR',
+      content_ids: payload.contentIds || ['plan_plus'],
+      content_name: 'Plan Plus',
+      content_type: 'product',
+    },
+    payload.eventId,
+    true,
+  );
   return true;
 }
 
