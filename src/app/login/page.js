@@ -12,7 +12,7 @@ import {
 import { completeSignIn } from '@/utils/completeSignIn';
 import { reportLoginAttempt } from '@/utils/reportLoginAttempt';
 import { ensureAppUserProfile } from '@/utils/ensureAppUserProfile';
-import { clearLogoutPending } from '@/utils/logout';
+import { clearLogoutPending, markJustLoggedIn } from '@/utils/logout';
 import toast from 'react-hot-toast';
 import SiteMascot from '@/components/SiteMascot';
 import PasswordInput from '@/components/PasswordInput';
@@ -128,6 +128,7 @@ async function resolvePostLoginPath(user, searchParams) {
 
 /** Tras el login: no bloquear por Stripe; navegar de verdad (no soft-nav). */
 async function leaveLoginAfterSuccess({ user, searchParams, onAppEntry }) {
+  markJustLoggedIn();
   void ensureAppUserProfile().catch(() => {});
   void claimRememberedCheckout()
     .then((claimed) => {

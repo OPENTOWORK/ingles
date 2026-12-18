@@ -3,6 +3,24 @@ import { clearAllRoleCaches } from '@/utils/authRoles';
 import { clearSupabaseAuthStorage } from '@/utils/clearSupabaseAuthStorage';
 
 export const LOGOUT_PENDING_KEY = 'dralo_logout_pending';
+const JUST_LOGGED_IN_KEY = 'dralo_just_logged_in_at';
+const JUST_LOGGED_IN_MS = 8000;
+
+/** El login acaba de crear la sesión. Un Logout en esos segundos no debe borrarla. */
+export function markJustLoggedIn() {
+  if (typeof window === 'undefined') return;
+  try {
+    sessionStorage.setItem(JUST_LOGGED_IN_KEY, String(Date.now()));
+  } catch {
+    /* modo privado */
+  }
+}
+
+function justLoggedInRecently() {
+  if (typeof window === 'undefined') return false;
+  const at = Number(sessionStorage.getItem(JUST_LOGGED_IN_KEY) || 0);
+  return Number.isFinite(at) && Date.now() - at < JUST_LOGGED_IN_MS;
+}
 
 export function isLogoutPending() {
   if (typeof window === 'undefined') return false;
@@ -75,19 +93,28 @@ export async function performLogout() {
     return;
   }
 
+  if (justLoggedInRecently()) return;
+
+  const { data: before } = await supabase.auth.getSession();
+  const tokenAtClick = before.session?.access_token || '';
+
   sessionStorage.setItem(LOGOUT_PENDING_KEY, String(Date.now()));
   clearAllRoleCaches();
-  clearSupabaseAuthStorage();
 
   try {
     await fetch('/api/auth/logout', {
       method: 'POST',
       credentials: 'include',
       cache: 'no-store',
+      headers: tokenAtClick ? { Authorization: `Bearer ${tokenAtClick}` } : {},
     });
   } catch {
     /* sin red */
   }
+
+  const { data: after } = await supabase.auth.getSession();
+  const tokenNow = after.session?.access_token || '';
+  if (tokenNow && tokenNow !== tokenAtClick) return;
 
   try {
     await supabase.auth.signOut({ scope: 'local' });
