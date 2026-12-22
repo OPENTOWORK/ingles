@@ -2,8 +2,6 @@
 
 .levels-b2-practice--choosing-part.levels-b2-practice--compact-toolbar,
 .levels-b2-practice--choosing-part {
-  --skill-accent: #38bdf8;
-  --skill-btn-ink: #1d1857;
   width: 100%;
   max-width: 1040px;
   margin-inline: auto;

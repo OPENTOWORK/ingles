@@ -11,7 +11,7 @@ import {
 
 const ReadingPracticeSessionContext = createContext(null);
 
-export function ReadingPracticeSessionProvider({ children, defaultInstantFeedback = true }) {
+export function ReadingPracticeSessionProvider({ children, defaultInstantFeedback = false }) {
   const [focusMode, setFocusMode] = useState(false);
   const [flaggedQuestions, setFlaggedQuestions] = useState({});
   const [timerHidden, setTimerHidden] = useState(false);
@@ -160,7 +160,7 @@ export function useReadingPracticeSession() {
       answersRevealed: false,
       revealAnswers: () => {},
       resetAnswersRevealed: () => {},
-      instantFeedback: true,
+      instantFeedback: false,
       toggleInstantFeedback: () => {},
       readingSettings: DEFAULT_READING_SETTINGS,
       updateReadingSettings: () => {},

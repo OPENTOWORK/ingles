@@ -510,8 +510,8 @@ export const NIVELES_LEVEL_HUB = {
     eyebrow: 'Exam & skills training',
     title: 'Exams',
     description:
-      'Train with level-based exam exercises and instant feedback to improve your English faster.',
-    practiceSectionTitle: 'Choose what to practise',
+      'Train with level-based exam exercises and check your answers when you submit.',
+    practiceSectionTitle: 'Exam Practice',
     mascotVariant: 4,
     accent: 'violet',
     sections: {
