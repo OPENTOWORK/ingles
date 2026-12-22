@@ -118,7 +118,7 @@ function resolveWritingPart2ChoiceKey(part, selectedQuestionByPart) {
   return id ? `b2-writing-p2-choice-${id}` : null;
 }
 
-function B2WritingExamPracticePageInner({ guestPreview = false, onGuestAttemptBlocked }) {
+function B2WritingExamPracticePageInner({ guestPreview = false, onGuestAttemptBlocked, itPreviewPlan = '' }) {
   const searchParams = useMountedSearchParams();
   const { examSlot, selectExamSlot, slotReady } = useB2ExamPracticeSlot();
   const scoreSource = resolvePracticeScoreSourceFromExamModeParam(searchParams.get('examMode'));
@@ -1068,6 +1068,7 @@ function B2WritingExamPracticePageInner({ guestPreview = false, onGuestAttemptBl
         showLevelPicker={isSkillPracticeSession}
         levelSlug="b2"
         skillRoute="exam-writing"
+        itPreviewPlan={itPreviewPlan}
         skillPracticeTheme={skillNav.skillTheme}
         practiceMode={practiceMode}
         timerVariant={isSkillPracticeSession && !examModeActive ? 'session' : 'prominent'}
@@ -1302,20 +1303,20 @@ function B2WritingExamPracticePageInner({ guestPreview = false, onGuestAttemptBl
   );
 }
 
-function B2WritingGuestGate() {
+function B2WritingGuestGate({ itPreviewPlan = '' }) {
   const { session } = useUserRole();
   const [guestBlocked, setGuestBlocked] = useState(false);
 
   useEffect(() => {
-    if (session) return;
+    if (session || itPreviewPlan) return;
     const params = new URLSearchParams(window.location.search);
     const guestExam =
       params.get('examMode') === '1' && (params.get('examen') || '1') === '1';
     if (guestExam) return;
     if (hasGuestWritingAttempt()) setGuestBlocked(true);
-  }, [session]);
+  }, [session, itPreviewPlan]);
 
-  if (!session && guestBlocked) {
+  if (!session && !itPreviewPlan && guestBlocked) {
     return (
       <main className="shell content-hub-shell">
         <GuestRegisterTeaser
@@ -1330,14 +1331,15 @@ function B2WritingGuestGate() {
     <Suspense fallback={<p style={{ padding: '2rem', textAlign: 'center' }}>Loading…</p>}>
       <ReadingPracticeSessionProvider>
         <B2WritingExamPracticePageInner
-          guestPreview={!session}
+          guestPreview={!session && !itPreviewPlan}
           onGuestAttemptBlocked={() => setGuestBlocked(true)}
+          itPreviewPlan={itPreviewPlan}
         />
       </ReadingPracticeSessionProvider>
     </Suspense>
   );
 }
 
-export default function B2WritingExamPracticePage() {
-  return <B2WritingGuestGate />;
+export default function B2WritingExamPracticePage({ itPreviewPlan = '' }) {
+  return <B2WritingGuestGate itPreviewPlan={itPreviewPlan} />;
 }

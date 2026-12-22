@@ -134,7 +134,7 @@ function resolveLongTurnPhotos(taskContext, examSlot) {
  * @param {string} props.loadingLabel
  * @param {string} props.refreshLabel
  */
-function B2SpeakingExamPracticeInner({ title, subtitle, loadingLabel, refreshLabel, lang = 'en' }) {
+function B2SpeakingExamPracticeInner({ title, subtitle, loadingLabel, refreshLabel, lang = 'en', itPreviewPlan = '' }) {
   const searchParams = useMountedSearchParams();
   const { examSlot, selectExamSlot, slotReady } = useB2ExamPracticeSlot();
   const scoreSource = resolvePracticeScoreSourceFromExamModeParam(searchParams.get('examMode'));
@@ -834,6 +834,7 @@ function B2SpeakingExamPracticeInner({ title, subtitle, loadingLabel, refreshLab
         showLevelPicker={isSkillPracticeSession}
         levelSlug="b2"
         skillRoute="exam-speaking"
+        itPreviewPlan={itPreviewPlan}
         partMinForTabLabels={B2_SPEAKING_PART_MIN}
         skillPracticeTheme={skillNav.skillTheme}
         practiceMode={practiceMode}

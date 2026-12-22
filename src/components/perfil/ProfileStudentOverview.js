@@ -4,17 +4,10 @@ import { useMemo } from 'react';
 import {
   buildOverviewModel,
   formatPercent,
-  formatScoreLabel,
   normaliseLearnerActivities,
   SECTION_LABELS,
 } from '@/lib/learnerActivityResults';
 import { useLevelsPracticeData } from '@/hooks/useLevelsPracticeData';
-
-function formatResultDate(value) {
-  const date = value instanceof Date ? value : new Date(value);
-  if (Number.isNaN(date.getTime())) return '';
-  return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-}
 
 function examsBreakdown(examsBySection = {}) {
   const parts = Object.entries(examsBySection)
@@ -79,41 +72,5 @@ export function StudentExamSummaryCards({ overview, loading, error, levelFilter 
         <p className="perfil-student__scope">This month</p>
       </article>
     </div>
-  );
-}
-
-export function StudentRecentResults({ overview, loading, onOpenExams }) {
-  if (loading) return null;
-  const recent = overview?.recent || [];
-  return (
-    <section className="perfil-student__card" aria-labelledby="student-recent-results">
-      <div className="perfil-student__row">
-        <h2 id="student-recent-results">Recent activity</h2>
-        <button type="button" className="perfil-student__text-link" onClick={onOpenExams}>
-          See exam results →
-        </button>
-      </div>
-      {overview?.partialHistory ? (
-        <p className="perfil-student__note">
-          Older saved scores show the latest stored result for each paper and part. Earlier retakes that were overwritten cannot be rebuilt.
-        </p>
-      ) : null}
-      {recent.length ? (
-        <ul className="perfil-student__results">
-          {recent.map((item) => (
-            <li key={item.id}>
-              <span>
-                <strong>{item.title}</strong>
-                <small>{item.subtitle}</small>
-              </span>
-              <strong>{item.scoreStatus === 'final' ? formatScoreLabel(item) : '—'}</strong>
-              <time dateTime={item.completedAt?.toISOString?.() || undefined}>{formatResultDate(item.completedAt)}</time>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p>No completed activities yet. Finished papers, exam parts and Training exercises will appear here.</p>
-      )}
-    </section>
   );
 }
