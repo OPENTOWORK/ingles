@@ -347,6 +347,16 @@
   color: var(--exam-card-ink, #1e628c);
 }
 
+.exam-stats__section-icon .exam-skill-icon,
+body.reading-night-mode .exam-stats__section-icon .exam-skill-icon {
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+}
+
 .exam-stats__section-copy {
   min-width: 0;
   flex: 1;
@@ -431,7 +441,6 @@
 }
 
 @media (max-width: 375px) {
-  .exam-stats__metrics,
   .exam-stats__history-list li,
   .exam-stats__part-breakdown li {
     grid-template-columns: 1fr;
@@ -471,37 +480,38 @@
 .exam-stats__metrics {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  gap: 12px;
   margin-top: 16px;
   margin-bottom: 12px;
   padding-top: 14px;
   border-top: 1px solid #eeeaf8;
+  background: transparent;
 }
 
 .exam-stats__metric {
-  text-align: center;
-  padding: 8px 6px;
-  background: #fff;
-  border-radius: 8px;
-  border: 1px solid #e2e8f0;
+  text-align: left;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
 }
 
 .exam-stats__metric-value {
   display: block;
-  font-size: 1rem;
-  font-weight: 700;
-  color: #0f172a;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #211c50;
   line-height: 1.2;
 }
 
 .exam-stats__metric-label {
   display: block;
-  margin-top: 2px;
-  font-size: 0.6875rem;
+  margin-top: 4px;
+  font-size: 0.75rem;
   font-weight: 500;
-  color: #94a3b8;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  color: #6c6886;
+  text-transform: none;
+  letter-spacing: 0;
 }
 
 .exam-stats__progress {
@@ -759,7 +769,6 @@ body.reading-night-mode .exam-stats__insight-card h4 {
 }
 
 body.reading-night-mode .exam-stats__section-card,
-body.reading-night-mode .exam-stats__metric,
 body.reading-night-mode .exam-stats__panel,
 body.reading-night-mode .exam-stats__attempt,
 body.reading-night-mode .exam-stats__insight-card,
@@ -877,7 +886,6 @@ body.reading-night-mode .exam-stats__accuracy-label {
 }
 
 @media (max-width: 375px) {
-  .exam-stats__metrics,
   .exam-stats__history-list li,
   .exam-stats__part-breakdown li {
     grid-template-columns: 1fr;

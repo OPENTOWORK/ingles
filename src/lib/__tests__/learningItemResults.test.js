@@ -38,6 +38,8 @@ import {
   buildMastery,
   MASTERY_BUILDING_MESSAGE,
   MASTERY_BUILDING_TITLE,
+  MASTERY_PLAIN_IMAGE,
+  masteryDisplayImage,
   rankForScore,
   truncateDisplayScore,
 } from '@/lib/learningItemResults/mastery.js';
@@ -1285,6 +1287,16 @@ describe('mastery score', () => {
     assert.equal(first.mastery.imagePath, '/images/dralo-levels/champion.png');
     assert.equal(first.mastery.calculationWindow.days, 30);
     assert.equal(first.mastery.lastCalculatedAt, MASTERY_NOW.toISOString());
+  });
+
+  it('uses the original Dralo until a Mastery Score is earned', () => {
+    assert.equal(MASTERY_PLAIN_IMAGE, '/mascot/6.png');
+    assert.equal(masteryDisplayImage(null), '/mascot/6.png');
+    assert.equal(masteryDisplayImage({ status: 'building', imagePath: null }), '/mascot/6.png');
+    assert.equal(
+      masteryDisplayImage({ status: 'ready', imagePath: '/images/dralo-levels/strategist.png' }),
+      '/images/dralo-levels/strategist.png',
+    );
   });
 
   it('points each level at its own public image', () => {

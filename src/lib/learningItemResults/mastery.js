@@ -14,6 +14,19 @@ export const MASTERY_IMAGES = {
   champion: '/images/dralo-levels/champion.png',
 };
 
+/** Original Dralo with no Mastery costume, used until a Mastery Score is earned. */
+export const MASTERY_PLAIN_IMAGE = '/mascot/6.png';
+
+export function masteryDisplayImage(mastery) {
+  if (mastery?.status === 'ready' && mastery.imagePath) return mastery.imagePath;
+  return MASTERY_PLAIN_IMAGE;
+}
+
+export function masteryDisplayLabel(mastery) {
+  if (mastery?.status === 'ready' && mastery.rankLabel) return mastery.rankLabel;
+  return 'Dralo';
+}
+
 const CALCULATION_WINDOW = {
   days: 30,
   perSourceLimit: 100,

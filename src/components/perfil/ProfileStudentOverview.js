@@ -23,17 +23,18 @@ function examsBreakdown(examsBySection = {}) {
   return parts.join(' · ') || 'Completed full papers in this level scope';
 }
 
-export function useStudentExamSummary(userId, enabled, { levelFilter = null } = {}) {
-  const { data, loading, error } = useLevelsPracticeData(userId, { enabled });
+export function useStudentExamSummary(userId, enabled, { levelFilter = null, previewData = null } = {}) {
+  const { data, loading, error } = useLevelsPracticeData(userId, { enabled: enabled && !previewData });
+  const practiceData = previewData || data;
   const overview = useMemo(() => {
-    if (!enabled || !data) return null;
-    return buildOverviewModel(normaliseLearnerActivities(data), { levelFilter });
-  }, [data, enabled, levelFilter]);
+    if (!enabled || !practiceData) return null;
+    return buildOverviewModel(normaliseLearnerActivities(practiceData), { levelFilter });
+  }, [practiceData, enabled, levelFilter]);
   return {
     overview,
-    loading: enabled && loading,
-    error,
-    sources: data?.sources || null,
+    loading: enabled && !previewData && loading,
+    error: previewData ? '' : error,
+    sources: practiceData?.sources || null,
   };
 }
 
