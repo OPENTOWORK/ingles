@@ -25,7 +25,7 @@ const HomeInstallAppButton = dynamic(() => import('@/components/home/HomeInstall
 const FEATURES = [
   'Interactive',
   'Personalised progress',
-  'Instant feedback',
+  'Corrections after Check',
 ];
 
 export default function HomePageClient() {

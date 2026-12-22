@@ -6,7 +6,6 @@ import { useLevelsExamAdminFlow, createAdminExamSelectHandler, buildExamSlotPick
 import { useExamSlotPlanGating } from '@/hooks/useExamSlotPlanGating';
 import A2ExamGenerationStatus from '@/components/niveles/A2ExamGenerationStatus';
 import AdminExamPartPromptBox from '@/components/admin/AdminExamPartPromptBox';
-import ReadingPracticeDictionary from '@/components/exam/ReadingPracticeDictionary';
 import { invalidateLevelExamCache } from '@/utils/levelsLevelCache';
 import { useMountedSearchParams } from '@/hooks/useMountedSearchParams';
 import LevelsCategoryTimer from '@/components/levels/LevelsCategoryTimer';
@@ -1408,7 +1407,6 @@ function UseOfEnglishExamsPageInner() {
           <SiteMascot variant={10} width={128} alt="" />
         </div>
         <p className="levels-b2-practice__subtitle">Parts 1 to 4</p>
-        <ReadingPracticeDictionary lang="en" />
       {canSeeRefreshControls && (
         <div className="levels-b2-practice__refresh">
           <button

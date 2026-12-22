@@ -16,7 +16,7 @@ export default function SkillPartPracticeHeader({
   headingAs = 'h1',
 }) {
   const TitleTag = headingAs === 'h2' ? 'h2' : 'h1';
-  const { compactToolbar, testLabel, phoneToolsMenu, sideRailMountRef } = useExamPracticeSidebarSlots();
+  const { compactToolbar, testLabel, phoneToolsMenu, sideRailMountRef, strategyMountRef } = useExamPracticeSidebarSlots();
   if (compactToolbar) {
     const testLine = testSelector || (exerciseLabel || testLabel ? (
       <p className="practice-exercise-test-label" title={unlockHint || undefined}>{exerciseLabel || testLabel}</p>
@@ -33,7 +33,9 @@ export default function SkillPartPracticeHeader({
             </div>
           ) : testLine}
         </div>
-        {phoneToolsMenu ? null : titleActions}
+        {phoneToolsMenu ? (
+          <div ref={strategyMountRef} className="practice-header-strategy" />
+        ) : titleActions}
       </div>
     );
   }

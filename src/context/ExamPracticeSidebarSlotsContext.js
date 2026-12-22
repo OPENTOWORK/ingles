@@ -5,6 +5,7 @@ import { createContext, useContext, useMemo } from 'react';
 const ExamPracticeSidebarSlotsContext = createContext({
   exerciseStars: null,
   sideRailMountRef: null,
+  strategyMountRef: null,
   overlayContainerRef: null,
   portSideRailToToolbar: false,
   sideRailToolbarMounted: true,
@@ -21,6 +22,7 @@ export function ExamPracticeSidebarSlotsProvider({
   lang = 'en',
   overlayContainerRef = null,
   sideRailMountRef = null,
+  strategyMountRef = null,
   portSideRailToToolbar = false,
   sideRailToolbarMounted = true,
   phoneToolsMenu = false,
@@ -36,12 +38,13 @@ export function ExamPracticeSidebarSlotsProvider({
       menuExerciseStars,
       lang,
       sideRailMountRef,
+      strategyMountRef,
       overlayContainerRef,
       portSideRailToToolbar,
       sideRailToolbarMounted,
       phoneToolsMenu,
     }),
-    [exerciseStars, compactToolbar, testLabel, menuHeaderTools, menuTimerTools, menuExerciseStars, lang, sideRailMountRef, overlayContainerRef, portSideRailToToolbar, sideRailToolbarMounted, phoneToolsMenu],
+    [exerciseStars, compactToolbar, testLabel, menuHeaderTools, menuTimerTools, menuExerciseStars, lang, sideRailMountRef, strategyMountRef, overlayContainerRef, portSideRailToToolbar, sideRailToolbarMounted, phoneToolsMenu],
   );
 
   return (

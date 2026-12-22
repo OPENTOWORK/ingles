@@ -19,7 +19,7 @@ export function getB2ListeningCambridgePartLabel(draloPartNumber) {
  */
 export function getB2ListeningPracticeSubtitle(draloPartNumber) {
   const task = B2_LISTENING_CAMBRIDGE_PART[Number(draloPartNumber)]?.task || 'listening tasks';
-  return `Practise ${task} with instant feedback, strategies and notes.`;
+  return `Practise ${task} with strategies, then check your answers.`;
 }
 
 /**

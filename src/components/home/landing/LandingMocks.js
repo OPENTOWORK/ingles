@@ -84,7 +84,7 @@ export function WritingFeedbackMock() {
 export function PracticePickerMock() {
   return (
     <div className="hl-mini hl-mini--practice" aria-hidden="true">
-      <p className="hl-mini__title">Choose what to practise</p>
+      <p className="hl-mini__title">Exam Practice</p>
       <div className="hl-mini__tiles">
         {PRACTICE_TILES.map(({ icon: Icon, label, second, accent, ink }) => (
           <div key={label} className="hl-mini__tile">

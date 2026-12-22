@@ -11,7 +11,6 @@ import ExamSkillIcon from '@/components/exam/ExamSkillIcon';
 import { B2ExamSlotProgressPicker } from '@/components/b2/B2ExamSlotProgressPicker';
 import LevelsPartScorePanel from '@/components/levels/LevelsPartScorePanel';
 import LevelsPartFinishBanner from '@/components/levels/LevelsPartFinishBanner';
-import ExamStudyNotesSidebar from '@/components/exam/ExamStudyNotesSidebar';
 import ExamPracticeReportError from '@/components/exam/ExamPracticeReportError';
 import ExamPracticeSurfaceStyles from '@/components/exam/ExamPracticeSurfaceStyles';
 import ExamPracticeLevelPicker from '@/components/niveles/ExamPracticeLevelPicker';
@@ -246,7 +245,7 @@ export function B2ExamPracticeChrome({
   levelSlug = null,
   skillRoute = null,
   skillPracticeTheme = null,
-  showStudyNotes = true,
+  showStudyNotes = false,
   studyNotesContext = null,
   studyNotesContextLabel = '',
   studyNotesPlacement = 'header',
@@ -415,6 +414,7 @@ export function B2ExamPracticeChrome({
   const savedPrefix = lang === 'en' ? 'Saved:' : 'Guardado:';
   const workPanelRef = useRef(null);
   const sideRailMountRef = useRef(null);
+  const strategyMountRef = useRef(null);
   const statusAreaRef = useRef(null);
   const statusRowRef = useRef(null);
   const workBodyRef = useRef(null);
@@ -733,6 +733,7 @@ export function B2ExamPracticeChrome({
                   <ArrowLeft size={15} strokeWidth={1.5} aria-hidden="true" />
                   {lang === 'es' ? 'Cambiar parte' : 'Change part'}
                 </button>
+                <div ref={strategyMountRef} className="practice-header-strategy" />
               </div>
             ) : null}
             {!hideMascot && phoneStepView === 'exercise' ? (
@@ -860,6 +861,7 @@ export function B2ExamPracticeChrome({
               lang={lang}
               overlayContainerRef={workPanelRef}
               sideRailMountRef={sideRailMountRef}
+              strategyMountRef={strategyMountRef}
               portSideRailToToolbar={showSidebarTopRail || phoneSkillChrome}
               phoneToolsMenu={phoneSkillChrome}
               sideRailToolbarMounted={
@@ -883,11 +885,6 @@ export function B2ExamPracticeChrome({
                     <div className="practice-compact-toolbar__fallback">{headerTools}</div>
                   )}
                   {showHeaderFinishNotice ? <PracticeHeaderFinishNotice notice={resolvedPartFinishNotice} lang={lang} /> : null}
-                  {showStudyNotesInHeader ? (
-                    <ExamStudyNotesSidebar overlayContainerRef={workPanelRef}
-                      context={studyNotesContext} contextLabel={studyNotesContextLabel || title}
-                      lang={lang === 'es' ? 'es' : 'en'} />
-                  ) : null}
                   {examModeSaveControls}
                 </div>
               );
@@ -969,14 +966,6 @@ export function B2ExamPracticeChrome({
                   />
                 ) : null}
 
-                {showStudyNotesInHeader ? (
-                  <ExamStudyNotesSidebar
-                    overlayContainerRef={workPanelRef}
-                    context={studyNotesContext}
-                    contextLabel={studyNotesContextLabel || title}
-                    lang={lang === 'es' ? 'es' : 'en'}
-                  />
-                ) : null}
               </div>
             ) : null}
               </div>

@@ -595,7 +595,10 @@ body:not(.reading-night-mode):has(.levels-b2-practice--skill-compact[data-skill-
   font-size: .82rem;
   line-height: 1.5;
 }
-.practice-paper-actions { display: flex; align-items: center; gap: .75rem; }
+.practice-paper-actions { display: flex; align-items: center; gap: .75rem; margin-left: auto; }
+.practice-header-strategy { display: flex; align-items: center; flex: 0 0 auto; }
+.practice-header-strategy:empty { display: none; }
+.levels-exam-split-card__title-row--title-mode .levels-exam-split-card__part-title-block { min-width: 0; flex: 1 1 auto; }
 .practice-paper-level { font-size: .8rem; color: #64748b; font-weight: 600; }
 .practice-change-part,
 .practice-more-tools > summary {
