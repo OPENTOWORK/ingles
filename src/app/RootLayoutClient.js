@@ -35,6 +35,9 @@ const GuestCloseRegisterPrompt = dynamic(
 );
 import { isClarityExcludedPath } from '@/lib/clarity';
 import { normalizeStoredConsent } from '@/lib/analytics/consent';
+import { activateAdClickCookies } from '@/lib/attributionStore';
+import { isMarketingMeasurementHost } from '@/lib/marketingHost';
+import { readOrCreateVisitorId } from '@/lib/visitorPresence';
 import { SITE_FOOTER_TAGLINE } from '@/lib/siteSeo';
 import DeferredSiteAssistant from '@/components/chat/DeferredSiteAssistant';
 import { clearAssistantDismissed } from '@/components/chat/SiteAssistantWidget';
@@ -153,7 +156,6 @@ function RootLayoutClientInner({ children }) {
   const [cookieConsent, setCookieConsent] = useState(null);
   /** Evita renderizar el banner en SSR (LinkedIn y otros crawlers leían los botones como título). */
   const [cookieConsentHydrated, setCookieConsentHydrated] = useState(false);
-  /** El aviso espera 5 s para no competir con la primera pintura, sobre todo en el móvil. */
   const [cookieBannerVisible, setCookieBannerVisible] = useState(false);
   const [showCookieSettings, setShowCookieSettings] = useState(false);
   /** Bloque Legal/Privacidad del footer: plegado por defecto en móvil. */
@@ -183,10 +185,13 @@ function RootLayoutClientInner({ children }) {
     analyticsCookiesEnabled &&
     Boolean(clarityProjectId) &&
     !isClarityExcludedPath(pathname);
+  const marketingHostOk =
+    typeof window !== 'undefined' && isMarketingMeasurementHost(window.location.hostname);
   const metaPixelEnabled =
     !iosNativeApp &&
     marketingCookiesEnabled &&
     Boolean(metaPixelId) &&
+    marketingHostOk &&
     !isClarityExcludedPath(pathname);
 
   useActivityHeartbeat(session, heartbeatEnabled);
@@ -420,8 +425,8 @@ function RootLayoutClientInner({ children }) {
       setCookieBannerVisible(false);
       return undefined;
     }
-    const timer = window.setTimeout(() => setCookieBannerVisible(true), 5000);
-    return () => window.clearTimeout(timer);
+    setCookieBannerVisible(true);
+    return undefined;
   }, [cookieConsentHydrated, cookieConsent]);
 
   useEffect(() => {
@@ -555,6 +560,21 @@ function RootLayoutClientInner({ children }) {
     setCookiePreferences(payload.preferences);
     setCookieConsent(payload);
     setShowCookieSettings(false);
+    if (payload.preferences.marketing) activateAdClickCookies();
+    const visitorId = readOrCreateVisitorId();
+    if (visitorId) {
+      void fetch('/api/analytics/consent/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          visitorId,
+          mode,
+          analytics: payload.preferences.analytics,
+          marketing: payload.preferences.marketing,
+        }),
+        keepalive: true,
+      }).catch(() => {});
+    }
   };
 
   const acceptAllCookies = () => {
@@ -589,8 +609,8 @@ function RootLayoutClientInner({ children }) {
         clarityProjectId={clarityProjectId}
         pixelEnabled={metaPixelEnabled}
         pixelId={metaPixelId}
-        analyticsEnabled={analyticsCookiesEnabled && !iosNativeApp}
-        marketingEnabled={marketingCookiesEnabled && !iosNativeApp}
+        analyticsEnabled={analyticsCookiesEnabled && !iosNativeApp && marketingHostOk}
+        marketingEnabled={marketingCookiesEnabled && !iosNativeApp && marketingHostOk}
       />
 
       {isMinimalLanding ? (
@@ -822,7 +842,7 @@ function RootLayoutClientInner({ children }) {
                   <span className="legal-footer-meta__sep" aria-hidden="true">
                     ·
                   </span>
-                  <span className="legal-footer-version">Versión 1.0.92</span>
+                  <span className="legal-footer-version">Versión 1.0.93</span>
                 </p>
               </div>
             </div>

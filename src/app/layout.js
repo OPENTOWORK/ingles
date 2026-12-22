@@ -94,6 +94,9 @@ export const metadata = {
   manifest: '/manifest.webmanifest',
   verification: {
     google: 'LEd0Wokm5GitDKhVkVRHhyRNmLRp-xnAaCyPLMCW-8M',
+    ...(process.env.NEXT_PUBLIC_META_DOMAIN_VERIFICATION
+      ? { other: { 'facebook-domain-verification': process.env.NEXT_PUBLIC_META_DOMAIN_VERIFICATION } }
+      : {}),
   },
 };
 

@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { sendMetaConversion } from '@/lib/meta/conversionsApi';
 import { META_PIXEL_EVENTS } from '@/lib/meta/events';
 import { isIosNativeAppUserAgent } from '@/lib/iosNativeApp';
+import { isMarketingMeasurementHost, requestHostname } from '@/lib/marketingHost';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -19,6 +20,9 @@ export async function POST(req) {
   const userAgent = req.headers.get('user-agent') || '';
   if (body?.iosApp === true || isIosNativeAppUserAgent(userAgent)) {
     return NextResponse.json({ ok: false, skipped: true, reason: 'ios-app' });
+  }
+  if (!isMarketingMeasurementHost(requestHostname(req))) {
+    return NextResponse.json({ ok: false, skipped: true, reason: 'preview-host' });
   }
   const consent = body?.consent === true;
   if (!META_PIXEL_EVENTS.has(eventName) || eventName === 'PageView' || !eventId.startsWith('dralo-')) {

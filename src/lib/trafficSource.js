@@ -1,3 +1,4 @@
+import { readStoredAttribution } from '@/lib/attributionStore';
 import { isIosNativeAppClient, stripAdClickParams } from '@/lib/iosNativeApp';
 
 /** Clasifica de dónde llegó una visita: buscador, red social, IA o anuncio. */
@@ -103,7 +104,7 @@ export function classifyTrafficSource(input = {}) {
     .trim()
     .toLowerCase();
   const gclid = String(input.gclid || landing?.searchParams.get('gclid') || '').trim();
-  const fbclid = landing?.searchParams.get('fbclid') || '';
+  const fbclid = String(input.fbclid || landing?.searchParams.get('fbclid') || '').trim();
   const ttclid = landing?.searchParams.get('ttclid') || '';
   const msclkid = landing?.searchParams.get('msclkid') || '';
   const refHost = hostFromUrl(input.referrer);
@@ -305,17 +306,20 @@ export function landingLabelFromAcquisitionProfile(profile) {
 export function readBrowserTrafficFields() {
   if (typeof window === 'undefined') return {};
   const params = new URLSearchParams(window.location.search);
+  const stored = readStoredAttribution();
   const iosApp = isIosNativeAppClient();
+  const currentLanding = `${window.location.pathname}${window.location.search}`;
   const landing = iosApp
-    ? stripAdClickParams(`${window.location.pathname}${window.location.search}`)
-    : `${window.location.pathname}${window.location.search}`;
+    ? stripAdClickParams(stored.landing || currentLanding)
+    : stored.landing || currentLanding;
   return {
-    landingPage: landing.slice(0, 500),
-    referrer: String(document.referrer || '').slice(0, 500),
-    utmSource: params.get('utm_source') || '',
-    utmMedium: params.get('utm_medium') || '',
-    utmCampaign: params.get('utm_campaign') || '',
-    utmContent: params.get('utm_content') || '',
-    gclid: iosApp ? '' : params.get('gclid') || '',
+    landingPage: String(landing || '').slice(0, 500),
+    referrer: String(stored.referrer || document.referrer || '').slice(0, 500),
+    utmSource: params.get('utm_source') || stored.utm_source || '',
+    utmMedium: params.get('utm_medium') || stored.utm_medium || '',
+    utmCampaign: params.get('utm_campaign') || stored.utm_campaign || '',
+    utmContent: params.get('utm_content') || stored.utm_content || '',
+    gclid: iosApp ? '' : params.get('gclid') || stored.gclid || '',
+    fbclid: iosApp ? '' : params.get('fbclid') || stored.fbclid || '',
   };
 }

@@ -12,6 +12,9 @@ import { isValidVisitorId } from '@/lib/marketing/crm/constants';
 import { registrationEventId } from '@/lib/meta/events';
 import { sendMetaConversion } from '@/lib/meta/conversionsApi';
 import { isIosNativeAppUserAgent } from '@/lib/iosNativeApp';
+import { persistSignupAttribution, fbcFromClick } from '@/lib/signupAttribution';
+import { queueGoogleOfflineSignup } from '@/lib/google/offlineConversions';
+import { isMarketingMeasurementHost, requestHostname } from '@/lib/marketingHost';
 import {
   inferDeviceTypeFromUserAgent,
   normalizeRegistrationDeviceType,
@@ -283,6 +286,16 @@ export async function POST(req) {
       if (linkError) console.error('api/auth/register visitor link:', linkError);
     }
 
+    try {
+      await persistSignupAttribution(adminClient, {
+        userId,
+        visitorId,
+        body,
+      });
+    } catch (err) {
+      console.error('api/auth/register attribution:', err);
+    }
+
     // A partir de aquí la cuenta ya existe: ningún fallo posterior puede
     // devolver error, o el usuario quedaría sin poder registrarse ni entrar.
     let confirmationEmailSent = false;
@@ -395,10 +408,12 @@ export async function POST(req) {
     const iosRegistration =
       body?.meta?.iosApp === true || isIosNativeAppUserAgent(registrationUserAgent);
     const metaConsent = !iosRegistration && body?.meta?.consent === true;
+    const hostOk = isMarketingMeasurementHost(requestHostname(req));
     const metaEventId = metaConsent ? registrationEventId(userId) : '';
     let metaSent = false;
-    if (metaEventId) {
+    if (metaEventId && hostOk) {
       const forwarded = req.headers.get('x-forwarded-for');
+      const attribution = body?.attribution && typeof body.attribution === 'object' ? body.attribution : {};
       const metaResult = await sendMetaConversion({
         eventName: 'CompleteRegistration',
         eventId: metaEventId,
@@ -406,7 +421,11 @@ export async function POST(req) {
         email,
         phone: body?.phone || body?.meta?.phone || '',
         fbp: body?.meta?.fbp,
-        fbc: body?.meta?.fbc,
+        fbc: fbcFromClick({
+          fbc: body?.meta?.fbc,
+          fbclid: attribution.fbclid || body?.fbclid,
+          capturedAt: attribution.capturedAt,
+        }),
         clientIpAddress: forwarded ? forwarded.split(',')[0].trim() : req.headers.get('x-real-ip') || '',
         clientUserAgent: registrationUserAgent,
         iosApp: iosRegistration,
@@ -415,6 +434,11 @@ export async function POST(req) {
       }).catch(() => ({ ok: false }));
       metaSent = Boolean(metaResult?.ok);
     }
+
+    await queueGoogleOfflineSignup({
+      gclid: body?.attribution?.gclid || body?.gclid,
+      marketingConsent: metaConsent,
+    });
 
     return NextResponse.json({
       ok: true,

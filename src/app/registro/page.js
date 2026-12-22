@@ -21,6 +21,7 @@ import { readAttributionFromSearch } from '@/lib/abExperiment';
 import { PRO_LAUNCH_COPY } from '@/lib/proLaunchOffer.rules';
 import { trackSignUp } from '@/lib/signupTracking';
 import { readMetaBrowserContext, trackCompleteRegistration } from '@/lib/meta/browser';
+import { buildSignupCompleteBody, reportSignupComplete } from '@/lib/signupCompleteClient';
 import { claimRememberedCheckout, readPaidCheckout, rememberPaidCheckoutFromSearch } from '@/lib/stripe/guestCheckout';
 import { readStoredVisitorId } from '@/lib/visitorPresence';
 import { completeSignIn } from '@/utils/completeSignIn';
@@ -202,6 +203,7 @@ export default function RegistroPage() {
             referralToken: storedRef || undefined,
             deviceType: registrationDevice,
             visitorId: readStoredVisitorId() || undefined,
+            ...buildSignupCompleteBody(),
             meta: readMetaBrowserContext(),
           }),
         });
@@ -271,8 +273,17 @@ export default function RegistroPage() {
           ? 'Cuenta creada. Revisa tu correo (y la carpeta de spam) para confirmar antes de iniciar sesión.'
           : '¡Registro exitoso! Ya puedes iniciar sesión.',
       );
-      trackSignUp({ method: 'email', userId: data?.user?.id });
-      trackCompleteRegistration({ userId: data?.user?.id, email: normalizedEmail });
+      const complete = await reportSignupComplete({
+        userId: data?.user?.id,
+        email: normalizedEmail,
+        accessToken: data?.session?.access_token,
+      });
+      trackSignUp({ method: 'email', userId: data?.user?.id, email: normalizedEmail });
+      trackCompleteRegistration({
+        userId: data?.user?.id,
+        email: normalizedEmail,
+        serverSent: Boolean(complete?.metaSent),
+      });
       if (data?.session?.access_token) {
         try {
           await claimRememberedCheckout();
@@ -292,7 +303,7 @@ export default function RegistroPage() {
           server.data?.message ||
             'Cuenta creada. Confirma tu email desde el correo que te hemos enviado para poder entrar.',
         );
-        trackSignUp({ method: 'email', userId: server.data?.userId });
+        trackSignUp({ method: 'email', userId: server.data?.userId, email: normalizedEmail });
         trackCompleteRegistration({
           userId: server.data?.userId,
           email: normalizedEmail,
@@ -351,8 +362,18 @@ export default function RegistroPage() {
     if (path === '/' && phone) markOpenMainMenuAfterLogin();
     const createdMs = Date.parse(user?.created_at || '');
     if (Number.isFinite(createdMs) && Date.now() - createdMs < 3 * 60 * 1000) {
-      trackSignUp({ method, userId: user?.id });
-      trackCompleteRegistration({ userId: user?.id, email: user?.email });
+      const session = (await supabase.auth.getSession()).data?.session;
+      const complete = await reportSignupComplete({
+        userId: user?.id,
+        email: user?.email,
+        accessToken: session?.access_token,
+      });
+      trackSignUp({ method, userId: user?.id, email: user?.email });
+      trackCompleteRegistration({
+        userId: user?.id,
+        email: user?.email,
+        serverSent: Boolean(complete?.metaSent),
+      });
       // Solo al crear la cuenta: sin marcar la casilla, quien se dio de baja volvería a quedar suscrito.
       await persistMarketingConsent(user?.id, user?.email, acceptedMarketing);
     }

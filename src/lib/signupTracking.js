@@ -1,6 +1,8 @@
 import { hasAnalyticsConsent, hasMarketingConsent } from '@/lib/analytics/consent';
-import { sendAdsEvent, sendGaEvent } from '@/lib/analytics/googleTag';
+import { sendAdsSignupConversion, sendGaEvent } from '@/lib/analytics/googleTag';
+import { readStoredAttribution } from '@/lib/attributionStore';
 import { isIosNativeAppClient } from '@/lib/iosNativeApp';
+import { registrationEventId } from '@/lib/meta/events';
 
 /** Parámetros de anuncio que deben sobrevivir al pasar de la home a /registro/. */
 export const SIGNUP_ACQUISITION_KEYS = [
@@ -94,7 +96,7 @@ export function pushSignUpEvent({
   return true;
 }
 
-export function trackSignUp({ method = 'email', userId, search } = {}) {
+export function trackSignUp({ method = 'email', userId, search, email } = {}) {
   if (typeof window === 'undefined' || isIosNativeAppClient()) return false;
   const analytics = hasAnalyticsConsent(window.localStorage);
   const marketing = hasMarketingConsent(window.localStorage);
@@ -108,9 +110,18 @@ export function trackSignUp({ method = 'email', userId, search } = {}) {
     layer: window.dataLayer,
   });
   if (!sent) return false;
-  const params = { method };
+  const eventId = registrationEventId(userId);
+  const stored = readStoredAttribution();
+  const params = { method, event_id: eventId || undefined };
   if (analytics) sendGaEvent('sign_up', params);
-  if (marketing) sendAdsEvent('sign_up', params);
+  if (marketing) {
+    void sendAdsSignupConversion({
+      email,
+      eventId,
+      gclid: stored.gclid || '',
+      method,
+    });
+  }
   const source = normalizeSignupSource(
     new URLSearchParams(String(search ?? window.location.search).replace(/^\?/, '')).get('src'),
   );

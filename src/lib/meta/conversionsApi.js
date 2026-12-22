@@ -1,6 +1,7 @@
 import { hashMetaEmail, hashMetaPhone } from '@/lib/meta/hash';
 import { META_PIXEL_ID } from '@/lib/meta/events';
 import { isIosNativeAppUserAgent } from '@/lib/iosNativeApp';
+import { isMarketingMeasurementUrl } from '@/lib/marketingHost';
 
 function pixelId() {
   return String(process.env.NEXT_PUBLIC_META_PIXEL_ID || META_PIXEL_ID).trim();
@@ -33,6 +34,9 @@ export async function sendMetaConversion({
   }
   if (!consent) return { ok: false, skipped: true, reason: 'no-consent' };
   if (!eventName || !eventId) return { ok: false, skipped: true, reason: 'missing-event' };
+  if (eventSourceUrl && !isMarketingMeasurementUrl(eventSourceUrl)) {
+    return { ok: false, skipped: true, reason: 'preview-host' };
+  }
   const token = accessToken();
   if (!token) return { ok: false, skipped: true, reason: 'no-token' };
 

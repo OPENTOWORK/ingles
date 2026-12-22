@@ -10,12 +10,15 @@ import { hasAnalyticsConsent, hasMarketingConsent } from '@/lib/analytics/consen
 import { gaClientIdFromCookie } from '@/lib/analytics/googleTag';
 import { claimClientPurchase } from '@/lib/analytics/purchase';
 import { isIosNativeAppClient } from '@/lib/iosNativeApp';
+import { activateAdClickCookies, buildFbcFromStoredClick, readStoredAttribution } from '@/lib/attributionStore';
+import { isMarketingMeasurementHost } from '@/lib/marketingHost';
 
 const REGISTRATION_MARK = 'dralo_meta_registration';
 const EXERCISE_MARK = 'dralo_meta_exercise';
 
 export function metaAdsConsentGranted() {
   if (typeof window === 'undefined' || isIosNativeAppClient()) return false;
+  if (!isMarketingMeasurementHost(window.location.hostname)) return false;
   return hasMarketingConsent(window.localStorage);
 }
 
@@ -26,9 +29,11 @@ function readCookie(name) {
 
 function rememberFacebookClick() {
   try {
-    const fbclid = new URLSearchParams(window.location.search).get('fbclid');
-    if (!fbclid) return readCookie('_fbc') || window.sessionStorage.getItem('dralo_fbc') || '';
+    activateAdClickCookies();
+    const fbclid =
+      new URLSearchParams(window.location.search).get('fbclid') || readStoredAttribution().fbclid || '';
     const existing = readCookie('_fbc') || window.sessionStorage.getItem('dralo_fbc') || '';
+    if (!fbclid) return existing || buildFbcFromStoredClick('');
     if (existing.includes(fbclid)) return existing;
     const fbc = `fb.1.${Date.now()}.${fbclid}`;
     window.sessionStorage.setItem('dralo_fbc', fbc);

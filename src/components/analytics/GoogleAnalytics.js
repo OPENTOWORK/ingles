@@ -11,6 +11,8 @@ import {
   sendGaEvent,
 } from '@/lib/analytics/googleTag';
 import { isIosNativeAppClient } from '@/lib/iosNativeApp';
+import { activateAdClickCookies } from '@/lib/attributionStore';
+import { isMarketingMeasurementHost } from '@/lib/marketingHost';
 
 /**
  * GA4 y Google Ads solo después del consentimiento.
@@ -23,11 +25,13 @@ export default function GoogleAnalytics({
   adsId = GOOGLE_ADS_ID,
 }) {
   const pathname = usePathname();
-  const analytics = analyticsEnabled && Boolean(measurementId) && !isIosNativeAppClient();
-  const marketing = marketingEnabled && Boolean(adsId) && !isIosNativeAppClient();
+  const hostOk = typeof window !== 'undefined' && isMarketingMeasurementHost(window.location.hostname);
+  const analytics = analyticsEnabled && Boolean(measurementId) && !isIosNativeAppClient() && hostOk;
+  const marketing = marketingEnabled && Boolean(adsId) && !isIosNativeAppClient() && hostOk;
 
   useEffect(() => {
     if (!analytics && !marketing) return undefined;
+    if (marketing) activateAdClickCookies();
     configGoogleTags({ analytics, marketing });
     return undefined;
   }, [analytics, marketing]);

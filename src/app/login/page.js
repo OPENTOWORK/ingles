@@ -21,6 +21,9 @@ import AppleSignInButton from '@/components/auth/AppleSignInButton';
 import { isAppleSignInCancelled, signInWithNativeApple } from '@/lib/nativeAppleAuth';
 import { landingFont } from '@/components/home/landing/landingFont';
 import { claimRememberedCheckout } from '@/lib/stripe/guestCheckout';
+import { trackSignUp } from '@/lib/signupTracking';
+import { trackCompleteRegistration } from '@/lib/meta/browser';
+import { reportSignupComplete } from '@/lib/signupCompleteClient';
 import {
   clearRememberedLoginNext,
   readRememberedLoginNext,
@@ -130,6 +133,22 @@ async function resolvePostLoginPath(user, searchParams) {
 async function leaveLoginAfterSuccess({ user, searchParams, onAppEntry }) {
   markJustLoggedIn();
   void ensureAppUserProfile().catch(() => {});
+  const createdMs = Date.parse(user?.created_at || '');
+  if (Number.isFinite(createdMs) && Date.now() - createdMs < 3 * 60 * 1000) {
+    const session = (await supabase.auth.getSession()).data?.session;
+    const complete = await reportSignupComplete({
+      userId: user?.id,
+      email: user?.email,
+      accessToken: session?.access_token,
+    });
+    const method = user?.app_metadata?.provider || 'google';
+    trackSignUp({ method, userId: user?.id, email: user?.email });
+    trackCompleteRegistration({
+      userId: user?.id,
+      email: user?.email,
+      serverSent: Boolean(complete?.metaSent),
+    });
+  }
   void claimRememberedCheckout()
     .then((claimed) => {
       if (claimed) toast.success('El año de Plus ya está activo en tu cuenta.');

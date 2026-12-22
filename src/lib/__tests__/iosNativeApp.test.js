@@ -46,7 +46,11 @@ function runAttribution(iosApp, search) {
   const context = {
     URLSearchParams,
     location: { pathname: '/precios/', search },
+    document: { cookie: '', referrer: 'https://l.instagram.com/' },
     sessionStorage: {
+      getItem(key) {
+        return stored[key] || null;
+      },
       setItem(key, value) {
         stored[key] = value;
       },
@@ -110,7 +114,9 @@ describe('iOS app advertising cutoff', () => {
     assert.equal(web.gclid, 'abc');
     assert.equal(web.fbclid, 'fb');
     assert.equal(web.ttclid, 'tt');
-    assert.equal(runAttribution(true, '?fbclid=only'), null);
+    const iosFbOnly = runAttribution(true, '?fbclid=only');
+    assert.equal(iosFbOnly.fbclid, undefined);
+    assert.equal(iosFbOnly.landing.includes('fbclid'), false);
   });
 
   it('drops click ids from an iOS visit before they can be saved', () => {

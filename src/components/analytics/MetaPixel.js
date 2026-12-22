@@ -4,6 +4,8 @@ import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { deferUntilIdle } from '@/lib/deferUntilIdle';
 import { isIosNativeAppClient } from '@/lib/iosNativeApp';
+import { activateAdClickCookies } from '@/lib/attributionStore';
+import { isMarketingMeasurementHost } from '@/lib/marketingHost';
 
 const META_PIXEL_SCRIPT_ATTR = 'data-meta-pixel';
 
@@ -16,12 +18,18 @@ function trackMetaPageView() {
 export default function MetaPixel({ enabled = false, pixelId = '' }) {
   const pathname = usePathname();
   const skipNextPathViewRef = useRef(true);
-  const allowPixel = enabled && Boolean(pixelId) && !isIosNativeAppClient();
+  const allowPixel =
+    enabled &&
+    Boolean(pixelId) &&
+    !isIosNativeAppClient() &&
+    typeof window !== 'undefined' &&
+    isMarketingMeasurementHost(window.location.hostname);
 
   useEffect(() => {
     if (!allowPixel) return undefined;
 
     return deferUntilIdle(() => {
+      activateAdClickCookies();
       if (!document.head.querySelector(`script[${META_PIXEL_SCRIPT_ATTR}]`)) {
         !(function bootstrapMetaPixel(f, b, e, v) {
           if (f.fbq) return;

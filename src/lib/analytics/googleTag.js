@@ -4,6 +4,7 @@ import { isIosNativeAppClient } from '@/lib/iosNativeApp';
 export const GA_MEASUREMENT_ID =
   process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || 'G-ELSL12SBGQ';
 export const GOOGLE_ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || 'AW-18408143082';
+export const GOOGLE_ADS_SIGNUP_LABEL = process.env.NEXT_PUBLIC_GOOGLE_ADS_SIGNUP_LABEL || '';
 
 const GA_SCRIPT_ATTR = 'data-google-analytics-gtag';
 const configuredTags = new Set();
@@ -79,5 +80,39 @@ export function sendAdsEvent(eventName, params = {}) {
   if (!eventName || !hasMarketingConsent(window.localStorage)) return false;
   configTag(GOOGLE_ADS_ID, { send_page_view: false });
   window.gtag('event', eventName, { ...params, send_to: GOOGLE_ADS_ID });
+  return true;
+}
+
+export async function sha256HexBrowser(value) {
+  const normalized = String(value || '').trim().toLowerCase();
+  if (!normalized || typeof crypto === 'undefined' || !crypto.subtle) return '';
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(normalized));
+  return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
+/**
+ * Conversión «Registro» de Google Ads, con email cifrado y gclid si los hay.
+ * Sin etiqueta de conversión se envía igual el evento sign_up al identificador AW-.
+ */
+export async function sendAdsSignupConversion({ email, eventId, gclid, method } = {}) {
+  if (typeof window === 'undefined' || isIosNativeAppClient()) return false;
+  if (!hasMarketingConsent(window.localStorage)) return false;
+  configTag(GOOGLE_ADS_ID, { send_page_view: false });
+  const hashedEmail = await sha256HexBrowser(email);
+  if (hashedEmail) {
+    window.gtag('set', 'user_data', { sha256_email_address: hashedEmail });
+  }
+  const payload = {
+    transaction_id: eventId || undefined,
+    method: method || undefined,
+  };
+  if (gclid) payload.gclid = gclid;
+  if (GOOGLE_ADS_SIGNUP_LABEL) {
+    window.gtag('event', 'conversion', {
+      ...payload,
+      send_to: `${GOOGLE_ADS_ID}/${GOOGLE_ADS_SIGNUP_LABEL}`,
+    });
+  }
+  window.gtag('event', 'sign_up', { ...payload, send_to: GOOGLE_ADS_ID });
   return true;
 }

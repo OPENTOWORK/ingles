@@ -49,6 +49,7 @@ export function omitAdClicksFromIosVisit(body, userAgent) {
   return {
     ...body,
     gclid: '',
+    fbclid: '',
     landingPage: stripAdClickParams(body.landingPage),
   };
 }

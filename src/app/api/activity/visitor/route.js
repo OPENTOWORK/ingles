@@ -112,6 +112,7 @@ function classifyVisit(body) {
     utmCampaign: body?.utmCampaign,
     utmContent: body?.utmContent,
     gclid: body?.gclid,
+    fbclid: body?.fbclid,
   });
 }
 
@@ -155,13 +156,26 @@ async function persistVisitorAcquisition(db, visitorId, body, seenAt) {
     last_utm_campaign: String(body?.utmCampaign || '').slice(0, 180) || null,
     last_utm_content: String(body?.utmContent || '').slice(0, 180) || null,
     last_gclid: String(body?.gclid || '').slice(0, 256) || null,
+    last_fbclid: String(body?.fbclid || '').slice(0, 256) || null,
+    last_referrer: String(body?.referrer || '').slice(0, 500) || null,
   };
+  const lastTouchLegacy = { ...lastTouch };
+  delete lastTouchLegacy.last_fbclid;
+  delete lastTouchLegacy.last_referrer;
 
   if (existing?.first_source) {
     const { error } = await db
       .from('marketing_acquisition_profiles')
       .update(lastTouch)
       .eq('visitor_id', visitorId);
+    if (error?.code === 'PGRST204') {
+      const retry = await db
+        .from('marketing_acquisition_profiles')
+        .update(lastTouchLegacy)
+        .eq('visitor_id', visitorId);
+      if (retry.error) console.error('[activity/visitor] acquisition last', retry.error);
+      return;
+    }
     if (error) console.error('[activity/visitor] acquisition last', error);
     return;
   }
@@ -180,9 +194,33 @@ async function persistVisitorAcquisition(db, visitorId, body, seenAt) {
       first_utm_campaign: String(body?.utmCampaign || '').slice(0, 180) || null,
       first_utm_content: String(body?.utmContent || '').slice(0, 180) || null,
       first_gclid: String(body?.gclid || '').slice(0, 256) || null,
+      first_fbclid: String(body?.fbclid || '').slice(0, 256) || null,
+      first_referrer: String(body?.referrer || '').slice(0, 500) || null,
       ...lastTouch,
     },
     { onConflict: 'visitor_id' },
   );
+  if (error?.code === 'PGRST204') {
+    const retry = await db.from('marketing_acquisition_profiles').upsert(
+      {
+        visitor_id: visitorId,
+        first_source: classified.key,
+        first_medium: classified.medium,
+        first_campaign: classified.campaign,
+        first_content: classified.referrerHost,
+        first_landing_page: String(body?.landingPage || '').slice(0, 500) || null,
+        first_timestamp: seenAt,
+        first_utm_source: String(body?.utmSource || '').slice(0, 120) || null,
+        first_utm_medium: String(body?.utmMedium || '').slice(0, 120) || null,
+        first_utm_campaign: String(body?.utmCampaign || '').slice(0, 180) || null,
+        first_utm_content: String(body?.utmContent || '').slice(0, 180) || null,
+        first_gclid: String(body?.gclid || '').slice(0, 256) || null,
+        ...lastTouchLegacy,
+      },
+      { onConflict: 'visitor_id' },
+    );
+    if (retry.error) console.error('[activity/visitor] acquisition first', retry.error);
+    return;
+  }
   if (error) console.error('[activity/visitor] acquisition first', error);
 }

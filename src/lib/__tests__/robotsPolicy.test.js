@@ -139,6 +139,7 @@ test('public indexable URLs stay crawlable and private or auth URLs do not', () 
     '/speaking/',
     '/api/admin/users/',
     '/api/auth/register',
+    '/api/analytics/consent',
     '/api/cron/founding-survey/',
     '/api/dralo/experience',
     '/api/dralo/experience/',

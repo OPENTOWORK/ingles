@@ -79,6 +79,7 @@ const PRIVATE_ROUTE_ROOTS = [
   '/api/plan-objetivos',
   '/api/invitations',
   '/api/activity',
+  '/api/analytics',
   '/api/ai',
   '/api/estudio',
   '/api/formularios',
