@@ -896,13 +896,8 @@ function UseOfEnglishExamsPageInner() {
 
   useEffect(() => {
     lastSavedPartSigRef.current = '';
-    const saved = progressBySlot[examSlot]?.parts?.[partNumberUoe];
-    if (saved?.total || saved?.itemTotal) {
-      setPartFinishNotice(buildPartFinishNoticeDisplay(saved, partNumberUoe, { saved: true }));
-    } else {
-      setPartFinishNotice(null);
-    }
-  }, [examSlot, selectedPart?.id, partNumberUoe, progressBySlot]);
+    setPartFinishNotice(null);
+  }, [examSlot, selectedPart?.id, partNumberUoe]);
 
   const trySavePartAfterAnswer = useCallback(
     async (stateOverride = {}) => {

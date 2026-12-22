@@ -64,7 +64,7 @@ export default function LevelHubPage({ config }) {
       <div data-tour="level-hub-hero">
         <PageHero
           eyebrow={examHubHero ? undefined : config.eyebrow}
-          title={examHubHero ? 'Practise for your exam' : config.title}
+          title={examHubHero ? 'Exam Practice' : config.title}
           description={
             examHubHero
               ? 'Choose an exam skill, complete a test and learn from the feedback.'

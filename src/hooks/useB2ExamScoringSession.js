@@ -196,14 +196,9 @@ export function useB2ExamScoringSession({
     [trySavePartProgress],
   );
 
-  const resetPartNoticeOnPartChange = useCallback((examSlot, partNumber, progressBySlotLocal) => {
+  const resetPartNoticeOnPartChange = useCallback(() => {
     lastSavedPartSigRef.current = '';
-    const saved = progressBySlotLocal?.[examSlot]?.parts?.[partNumber];
-    if (saved?.total || saved?.itemTotal) {
-      setPartFinishNotice(buildPartFinishNoticeDisplay(saved, partNumber, { saved: true }));
-    } else {
-      setPartFinishNotice(null);
-    }
+    setPartFinishNotice(null);
   }, []);
 
   return {

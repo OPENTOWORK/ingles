@@ -54,7 +54,9 @@ export function useLevelExamPracticeSlot(slug) {
       } catch {
         /* ignore */
       }
-      router.replace(`${pathname}?examen=${v}`, { scroll: false });
+      const params = new URLSearchParams(window.location.search);
+      params.set('examen', String(v));
+      router.replace(`${pathname}?${params.toString()}`, { scroll: false });
     },
     [pathname, router, storageKey],
   );

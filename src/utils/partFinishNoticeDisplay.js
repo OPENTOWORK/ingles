@@ -67,16 +67,7 @@ export function formatPartSavedScoreLabel(saved, partNumber = 0) {
   return `${earned}/${total}${saved.passed ? ' ✓' : ''}`;
 }
 
-/** Aviso de parte ya guardada en progreso (mismo render que llega progressBySlot). */
-export function resolvePartFinishNoticeFromProgress(
-  partFinishNotice,
-  progressBySlot,
-  examSlot,
-  partNumber,
-) {
-  if (partFinishNotice) return partFinishNotice;
-  if (!examSlot || !partNumber) return null;
-  const saved = progressBySlot?.[examSlot]?.parts?.[partNumber];
-  if (!saved?.total && !saved?.itemTotal) return null;
-  return buildPartFinishNoticeDisplay(saved, partNumber, { saved: true });
+/** Show a pass/fail notice only for the current graded attempt. */
+export function resolvePartFinishNoticeFromProgress(partFinishNotice) {
+  return partFinishNotice || null;
 }

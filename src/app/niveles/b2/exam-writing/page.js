@@ -3,12 +3,22 @@ import PracticeSsrHeading from '@/components/b2/PracticeSsrHeading';
 import { GuestModuleLock } from '@/components/exercises/GuestPracticeShell';
 import B2WritingExamPracticePage from '@/components/b2/B2WritingExamPracticePage';
 import { hasPracticeSession } from '@/lib/guestExerciseSession';
+import { normalizeItPreviewPlan } from '@/lib/itPreviewRole';
 
 export const dynamic = 'force-dynamic';
 
-export default async function B2WritingExamsPage() {
+function queryValue(query, key) {
+  const value = query?.[key];
+  return Array.isArray(value) ? value[0] : value;
+}
+
+export default async function B2WritingExamsPage({ searchParams }) {
+  const query = await Promise.resolve(searchParams);
+  const previewPlan = normalizeItPreviewPlan(queryValue(query, 'itPreviewPlan'));
+  const previewAccount = queryValue(query, '_itPreview') != null
+    && (previewPlan === 'plus' || previewPlan === 'free');
   const session = await hasPracticeSession();
-  if (!session) {
+  if (!session && !previewAccount) {
     return (
       <GuestModuleLock
         title="Writing"
@@ -27,7 +37,7 @@ export default async function B2WritingExamsPage() {
         note="Loading B2 Writing…"
       />
       <Suspense fallback={null}>
-        <B2WritingExamPracticePage />
+        <B2WritingExamPracticePage itPreviewPlan={previewAccount ? previewPlan : ''} />
       </Suspense>
     </>
   );

@@ -100,16 +100,8 @@ export function useLevelExamScoringSession({
     currentExamenIdRef.current = examenId;
   }, []);
 
-  const resetPartNoticeOnPartChange = useCallback((examSlot, partNumber, progressBySlotLocal) => {
-    const saved = progressBySlotLocal?.[examSlot]?.parts?.[partNumber];
-    if (saved?.total) {
-      setPartFinishNotice({
-        type: 'saved',
-        text: `Última nota guardada: ${saved.correct}/${saved.total}`,
-      });
-    } else {
-      setPartFinishNotice(null);
-    }
+  const resetPartNoticeOnPartChange = useCallback(() => {
+    setPartFinishNotice(null);
   }, []);
 
   const trySavePartProgress = useCallback(

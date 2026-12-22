@@ -36,6 +36,17 @@ import { useUserRole } from '@/context/UserRoleContext';
 import { isExamModeSectionKeyBlockedForStudent } from '@/constants/studentFeatureAccess';
 import GuestRegisterTeaser from '@/components/auth/GuestRegisterTeaser';
 
+function withCurrentPreviewParams(href) {
+  if (typeof window === 'undefined' || !href) return href;
+  const current = new URLSearchParams(window.location.search);
+  const next = new URL(href, window.location.origin);
+  ['_itPreview', 'itPreviewRole', 'itPreviewPlan', 'itPreviewApp', 'itPreviewPlatform'].forEach((key) => {
+    const value = current.get(key);
+    if (value && !next.searchParams.get(key)) next.searchParams.set(key, value);
+  });
+  return `${next.pathname}${next.search}`;
+}
+
 function formatMinutes(m) {
   const h = Math.floor(m / 60);
   const min = m % 60;
@@ -176,7 +187,7 @@ function LevelExamModePracticeInner({ slug }) {
       refreshProgress();
       selectExamSlot(slot);
       setPickedSlot(true);
-      router.push(`/niveles/${slug}/exam-mode?examen=${slot}`);
+      router.push(withCurrentPreviewParams(`/niveles/${slug}/exam-mode?examen=${slot}`));
     },
     [slug, userId, examSlot, examenIdBySlot, resetExam, selectExamSlot, router, refreshProgress, userRole],
   );
@@ -422,7 +433,7 @@ function LevelExamModePracticeInner({ slug }) {
                 const isLocked = !isBlocked && status === 'locked';
                 const isDone = !isBlocked && status === 'completed';
                 const isActive = !isBlocked && status === 'active';
-                const href = buildExamModePracticeHref(sec.href, examSlot);
+                const href = withCurrentPreviewParams(buildExamModePracticeHref(sec.href, examSlot));
                 const sectionScore = resolveSectionScoreDisplay(sec.scores);
                 const sectionStars = isDone ? resolveSectionStars(sec.scores) : 0;
                 const cardState = isBlocked

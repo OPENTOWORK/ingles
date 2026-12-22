@@ -331,25 +331,9 @@ export function B2ExamPracticeChrome({
     (!hideScorePanel && scorePanelOverride) ||
     (!hidePracticeScorePanel && !scorePanelOverride && partScoreMetrics);
 
-  const skillExercisePartNumberEarly = useMemo(() => {
-    if (!showLevelPicker || !selectedPartId || !partsData?.length) return null;
-    const part = partsData.find((p) => p.id === selectedPartId);
-    if (!part) return null;
-    const n = Number(
-      part.partNumber || String(part.nombre || part.nombre_parte || '').match(/\d+/)?.[0] || 0,
-    );
-    return n > 0 ? n : null;
-  }, [showLevelPicker, selectedPartId, partsData]);
-
   const resolvedPartFinishNotice = useMemo(
-    () =>
-      resolvePartFinishNoticeFromProgress(
-        partFinishNotice,
-        progressBySlot,
-        examSlot,
-        skillExercisePartNumberEarly,
-      ),
-    [partFinishNotice, progressBySlot, examSlot, skillExercisePartNumberEarly],
+    () => resolvePartFinishNoticeFromProgress(partFinishNotice),
+    [partFinishNotice],
   );
 
   const partLockHref = useCallback((partNumber) => {

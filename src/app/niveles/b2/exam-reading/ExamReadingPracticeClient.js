@@ -1440,8 +1440,8 @@ function B2ReadingExamsPageInner({
 
   useEffect(() => {
     if (!scoring.examPracticeOpen) return;
-    scoring.resetPartNoticeOnPartChange(examSlot, partNumberReading, scoring.progressBySlot);
-  }, [examSlot, partNumberReading, selectedPart?.id, scoring.examPracticeOpen, scoring.progressBySlot]);
+    scoring.resetPartNoticeOnPartChange();
+  }, [examSlot, partNumberReading, selectedPart?.id, scoring.examPracticeOpen]);
 
   const handleExamModeFinish = useCallback(
     (redirectTo) => {
