@@ -22455,9 +22455,51 @@ body.dark .profile-collapse--open .profile-collapse__head {
   line-height: 1.5;
 }
 .practice-paper-actions { display: flex; align-items: center; gap: .75rem; margin-left: auto; }
-.practice-header-strategy { display: flex; align-items: center; flex: 0 0 auto; }
-.practice-header-strategy:empty { display: none; }
+.practice-header-actions,
+.practice-header-tools,
+.practice-header-strategy { display: flex; align-items: center; flex: 0 0 auto; gap: .5rem; }
+.practice-header-strategy:empty,
+.practice-header-tools:empty { display: none; }
+.practice-header-strategy .levels-listening-strategy__toggle,
+.practice-header-tools .practice-more-tools > summary,
+.practice-header-tools .practice-phone-tools-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 8px 14px;
+  background: var(--skill-btn-soft, #fff);
+  border: 1.5px solid var(--skill-btn-border, #e2e8f0);
+  border-radius: 999px;
+  color: var(--skill-btn-ink, #475569);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  box-shadow: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.practice-header-strategy .levels-listening-strategy__toggle:hover,
+.practice-header-tools .practice-more-tools > summary:hover,
+.practice-header-tools .practice-phone-tools-trigger:hover {
+  background: var(--skill-btn-hover, #0284c7);
+  border-color: var(--skill-btn-hover-border, #0369a1);
+  color: #ffffff;
+}
 .levels-exam-split-card__title-row--title-mode .levels-exam-split-card__part-title-block { min-width: 0; flex: 1 1 auto; }
+.levels-exam-split-card__title-row--title-mode .practice-header-actions {
+  margin-left: auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.practice-header-strategy .levels-listening-strategy__toggle:focus-visible,
+.practice-header-tools .practice-more-tools > summary:focus-visible,
+.practice-header-tools .practice-phone-tools-trigger:focus-visible {
+  outline: 2px solid var(--skill-btn-hover, #0284c7);
+  outline-offset: 2px;
+}
 .practice-paper-level { font-size: .8rem; color: #64748b; font-weight: 600; }
 .practice-change-part,
 .practice-more-tools > summary {

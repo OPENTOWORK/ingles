@@ -53,6 +53,51 @@
   --skill-btn-hover-border: #0369a1;
 }
 
+.levels-b2-practice--skill-compact[data-skill-theme='writing'] {
+  --skill-header-surface: #f4faf6;
+  --skill-accent: #1b9a62;
+  --skill-accent-dark: #15784e;
+  --skill-surface: #f3faf6;
+  --skill-surface-2: #e7f3eb;
+  --skill-border: #d3e8dc;
+  --skill-ink: #145c40;
+  --skill-btn-soft: #e8f5ee;
+  --skill-btn-border: #d3e8dc;
+  --skill-btn-ink: #1a6b48;
+  --skill-btn-hover: #1b9a62;
+  --skill-btn-hover-border: #15784e;
+}
+
+.levels-b2-practice--skill-compact[data-skill-theme='listening'] {
+  --skill-header-surface: #fffdf8;
+  --skill-accent: #d97706;
+  --skill-accent-dark: #b45309;
+  --skill-surface: #fffbeb;
+  --skill-surface-2: #fef3c7;
+  --skill-border: #fde68a;
+  --skill-ink: #78350f;
+  --skill-btn-soft: #fff4e8;
+  --skill-btn-border: #f6e2c8;
+  --skill-btn-ink: #a15c12;
+  --skill-btn-hover: #d97706;
+  --skill-btn-hover-border: #b45309;
+}
+
+.levels-b2-practice--skill-compact[data-skill-theme='speaking'] {
+  --skill-header-surface: #fffbfd;
+  --skill-accent: #db2777;
+  --skill-accent-dark: #be185d;
+  --skill-surface: #fdf2f8;
+  --skill-surface-2: #fce7f3;
+  --skill-border: #f9a8d4;
+  --skill-ink: #831843;
+  --skill-btn-soft: #fdf1f6;
+  --skill-btn-border: #f6d6e5;
+  --skill-btn-ink: #b4256c;
+  --skill-btn-hover: #db2777;
+  --skill-btn-hover-border: #be185d;
+}
+
 .levels-b2-practice--skill-compact[data-skill-theme] {
   --skill-border: #e2e8f0;
   --skill-ink: #1d1857;
@@ -596,9 +641,58 @@ body:not(.reading-night-mode):has(.levels-b2-practice--skill-compact[data-skill-
   line-height: 1.5;
 }
 .practice-paper-actions { display: flex; align-items: center; gap: .75rem; margin-left: auto; }
-.practice-header-strategy { display: flex; align-items: center; flex: 0 0 auto; }
-.practice-header-strategy:empty { display: none; }
+.practice-header-actions,
+.practice-header-tools,
+.practice-header-strategy { display: flex; align-items: center; flex: 0 0 auto; gap: .5rem; }
+.practice-header-strategy:empty,
+.practice-header-tools:empty { display: none; }
+.practice-header-strategy .levels-listening-strategy__toggle,
+.practice-header-tools .practice-more-tools > summary,
+.practice-header-tools .practice-phone-tools-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 8px 14px;
+  background: var(--skill-btn-soft, #fff);
+  border: 1.5px solid var(--skill-btn-border, #e2e8f0);
+  border-radius: 999px;
+  color: var(--skill-btn-ink, #475569);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  box-shadow: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.practice-header-strategy .levels-listening-strategy__toggle:hover,
+.practice-header-tools .practice-more-tools > summary:hover,
+.practice-header-tools .practice-phone-tools-trigger:hover {
+  background: var(--skill-btn-hover, #0284c7);
+  border-color: var(--skill-btn-hover-border, #0369a1);
+  color: #ffffff;
+}
+.levels-exam-split-card__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+}
 .levels-exam-split-card__title-row--title-mode .levels-exam-split-card__part-title-block { min-width: 0; flex: 1 1 auto; }
+.levels-exam-split-card__title-row--title-mode .practice-header-actions {
+  margin-left: auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.practice-header-strategy .levels-listening-strategy__toggle:focus-visible,
+.practice-header-tools .practice-more-tools > summary:focus-visible,
+.practice-header-tools .practice-phone-tools-trigger:focus-visible {
+  outline: 2px solid var(--skill-btn-hover, #0284c7);
+  outline-offset: 2px;
+}
 .practice-paper-level { font-size: .8rem; color: #64748b; font-weight: 600; }
 .practice-change-part,
 .practice-more-tools > summary {

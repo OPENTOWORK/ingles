@@ -22,10 +22,7 @@ import {
 import ExamPracticeSkillPicker from '@/components/niveles/ExamPracticeSkillPicker';
 import { getLevelSkillPracticeHref } from '@/data/nivelesLevelHub';
 import { ExamPracticeToolsProvider } from '@/context/ExamPracticeToolsContext';
-import {
-  ExamPracticeSidebarSlotsProvider,
-  useExamPracticeSidebarSlots,
-} from '@/context/ExamPracticeSidebarSlotsContext';
+import { ExamPracticeSidebarSlotsProvider } from '@/context/ExamPracticeSidebarSlotsContext';
 import { useUserRole } from '@/context/UserRoleContext';
 import { useGuestGateLinks } from '@/components/exercises/GuestPracticeShell';
 import { resolvePartFinishNoticeFromProgress } from '@/utils/partFinishNoticeDisplay';
@@ -180,20 +177,12 @@ function ExamPracticeToolbarSubRail({
   partFinishNotice,
   lang,
 }) {
-  const { sideRailMountRef } = useExamPracticeSidebarSlots();
-
+  if (!showToolbarFinishNotice) return null;
   return (
     <div className="levels-b2-practice__toolbar-sub-rail">
-      <div
-        ref={sideRailMountRef}
-        className="levels-b2-practice__toolbar-sub-rail-side"
-        data-exam-practice-side-rail-mount=""
-      />
-      {showToolbarFinishNotice ? (
-        <div className="levels-b2-practice__toolbar-sub-rail-item levels-b2-practice__toolbar-sub-rail-finish">
-          <PracticeHeaderFinishNotice notice={partFinishNotice} lang={lang} />
-        </div>
-      ) : null}
+      <div className="levels-b2-practice__toolbar-sub-rail-item levels-b2-practice__toolbar-sub-rail-finish">
+        <PracticeHeaderFinishNotice notice={partFinishNotice} lang={lang} />
+      </div>
     </div>
   );
 }
@@ -718,6 +707,7 @@ export function B2ExamPracticeChrome({
                   {lang === 'es' ? 'Cambiar parte' : 'Change part'}
                 </button>
                 <div ref={strategyMountRef} className="practice-header-strategy" />
+                <div ref={sideRailMountRef} className="practice-header-tools" />
               </div>
             ) : null}
             {!hideMascot && phoneStepView === 'exercise' ? (

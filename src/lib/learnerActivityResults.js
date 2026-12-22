@@ -70,6 +70,11 @@ export function examSlotFromName(name) {
   return match ? Number(match[1]) : null;
 }
 
+export function examSlotFromId(examId) {
+  const match = String(examId || '').match(/(?:examen|exam|test)[-_]?(\d+)/i);
+  return match ? Number(match[1]) : null;
+}
+
 export function displayExamName(examName, examSlot = null) {
   const slot = examSlot || examSlotFromName(examName);
   if (slot) return `Test ${slot}`;
@@ -257,7 +262,7 @@ function fromStoredAttempt(row, examNames = {}) {
     levelSlug: strictLevelSlug(row.level_slug) || 'b2',
     section: row.section,
     examId: row.exam_id,
-    examSlot: row.exam_slot || examSlotFromName(examName),
+    examSlot: row.exam_slot || examSlotFromName(examName) || examSlotFromId(row.exam_id),
     examName,
     partNumber: row.part_number,
     parentAttemptId: row.parent_attempt_id,
@@ -305,7 +310,7 @@ function fromPuntuacionRow(row, examNames = {}) {
     levelSlug,
     section,
     examId,
-    examSlot: examSlotFromName(examName),
+    examSlot: examSlotFromName(examName) || examSlotFromId(examId),
     examName,
     partNumber,
     scoreSource,
@@ -405,7 +410,7 @@ function trainingFromCompletions({ completions = [], itemResults = [] } = {}) {
         pointsMax: max > 0 ? max : null,
         scoreStatus: max > 0 ? SCORE_STATUS.FINAL : SCORE_STATUS.MISSING,
         completedAt: row.completed_at,
-        title: exerciseId || 'Training exercise',
+        title: row.title || exerciseId || 'Training exercise',
       });
       return {
         ...activity,
@@ -546,9 +551,7 @@ export function buildOverviewModel(normalised, { levelFilter = null, now = new D
     ...papers,
     ...filterActivities(normalised.standalone, { levelFilter, period: 'all', now }),
     ...normalised.training,
-  ]
-    .sort(historySort)
-    .slice(0, 3);
+  ].sort(historySort);
 
   return {
     levelFilter: strictLevelSlug(levelFilter),

@@ -11,6 +11,7 @@ import ProfileNightModeSetting from '@/components/perfil/ProfileNightModeSetting
 import ProfileSubscriptionCard from '@/components/perfil/ProfileSubscriptionCard';
 import {
   StudentExamSummaryCards,
+  StudentRecentResults,
   useStudentExamSummary,
 } from '@/components/perfil/ProfileStudentOverview';
 import ErrorAnalyticsPanel from '@/components/perfil/ErrorAnalyticsPanel';
@@ -111,6 +112,7 @@ export default function ProfileStudentSections(props) {
     user,
     showProgressTracking,
     onOpenSubscription,
+    onOpenExams,
   } = props;
   const examSummary = useStudentExamSummary(
     user?.id,
@@ -147,6 +149,7 @@ export default function ProfileStudentSections(props) {
           {showProgressTracking ? (
             <>
               <StudentExamSummaryCards {...examSummary} />
+              <StudentRecentResults {...examSummary} onOpenExams={onOpenExams} />
               <div className="perfil-student__split">
                 <section className="perfil-student__card">
                   <h2>Recommended practice</h2>

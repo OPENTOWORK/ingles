@@ -28,13 +28,15 @@ export default function SkillPartPracticeHeader({
           {phoneToolsMenu ? (
             <div className="practice-phone-test-row">
               {testLine}
-              <div ref={sideRailMountRef} className="practice-phone-tools-mount" />
               {titleActions}
             </div>
           ) : testLine}
         </div>
         {phoneToolsMenu ? (
-          <div ref={strategyMountRef} className="practice-header-strategy" />
+          <div className="practice-header-actions">
+            <div ref={strategyMountRef} className="practice-header-strategy" />
+            <div ref={sideRailMountRef} className="practice-header-tools practice-phone-tools-mount" />
+          </div>
         ) : titleActions}
       </div>
     );
