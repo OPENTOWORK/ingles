@@ -206,9 +206,76 @@ describe('overview and exam statistics share one cohort', () => {
     assert.equal(overview.examsCompleted, 1);
     assert.equal(overview.recent.length, 1);
     assert.equal(overview.recent[0].activityType, 'full_paper');
+    assert.equal(overview.recent[0].examSlot, 1);
     assert.equal(papers.sections.reading.completedAttempts, 1);
     assert.equal(papers.partsBySection.reading.length, 7);
     assert.equal(standalone.sections.reading.completedAttempts, 0);
+  });
+
+  it('lists each completed paper, part and Training exercise as its own recent row', () => {
+    const normalised = normaliseLearnerActivities({
+      examNames,
+      storedAttempts: [
+        {
+          id: 'paper-1',
+          attempt_id: '99999999-9999-4999-8999-999999999999',
+          activity_type: 'full_paper',
+          resource_key: 'exam:reading-exam-1:paper:reading:source:exam_mode',
+          level_slug: 'b2',
+          section: 'reading',
+          exam_id: 'reading-exam-1',
+          score_source: 'exam_mode',
+          points_awarded: 56,
+          points_max: 70,
+          score_status: 'final',
+          completed_at: '2026-12-20T12:00:00.000Z',
+        },
+        {
+          id: 'reading-part-4',
+          attempt_id: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb',
+          activity_type: 'standalone_part',
+          resource_key: 'exam:reading-exam-2:part:4:source:skill_practice',
+          level_slug: 'b2',
+          section: 'reading',
+          exam_id: 'reading-exam-2',
+          part_number: 4,
+          score_source: 'skill_practice',
+          points_awarded: 4,
+          points_max: 6,
+          score_status: 'final',
+          completed_at: '2026-12-19T12:00:00.000Z',
+        },
+      ],
+      completions: [
+        {
+          id: 'training-nouns',
+          source: 'training',
+          attempt_id: 'training-nouns',
+          resource_key: 'exercise:nouns',
+          completed_at: '2026-12-18T12:00:00.000Z',
+          title: 'Training · Nouns',
+        },
+      ],
+      itemResults: [
+        {
+          source: 'training',
+          attempt_id: 'training-nouns',
+          points_awarded: 7,
+          points_max: 8,
+        },
+      ],
+    });
+    const overview = buildOverviewModel(normalised, { levelFilter: 'b2' });
+    assert.equal(overview.recent.length, 3);
+    assert.deepEqual(
+      overview.recent.map((item) => item.activityType),
+      ['full_paper', 'standalone_part', 'training'],
+    );
+    assert.equal(overview.recent[0].examSlot, 1);
+    assert.equal(overview.recent[1].partNumber, 4);
+    assert.equal(overview.recent[1].examSlot, 2);
+    assert.equal(overview.recent[2].pointsAwarded, 7);
+    assert.equal(overview.recent[2].title, 'Training · Nouns');
   });
 
   it('does not turn separately completed parts into a full-paper completion', () => {
