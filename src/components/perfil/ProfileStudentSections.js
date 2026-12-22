@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { CheckCircle2, Gift, Info } from 'lucide-react';
 import ExamStatistics from '@/components/ExamStatistics';
@@ -19,15 +19,28 @@ import ProfileFavouriteExercisesPanel from '@/components/perfil/ProfileFavourite
 import ProfileStudyNotesPanel from '@/components/perfil/ProfileStudyNotesPanel';
 import { profileHelpHref, studentProfileHeading } from '@/lib/studentProfileNav';
 import TrainingExperienceSection from '@/components/training/TrainingExperienceSection';
+import { loadLearningProgress } from '@/lib/learningItemResults/client';
+import { masteryDisplayImage, masteryDisplayLabel } from '@/lib/learningItemResults/mastery';
 
-function SectionHeading({ tabId, detail }) {
+function SectionHeading({ tabId, detail, mastery = null, showMastery = false }) {
   const section = studentProfileHeading(tabId);
   if (!section) return null;
   return (
     <header className="perfil-student__heading">
       <p className="perfil-student__eyebrow">Profile / {section.label}</p>
-      <h1>{section.label}</h1>
-      {detail ? <p>{detail}</p> : null}
+      <div className={`perfil-student__heading-main${showMastery ? ' perfil-student__heading-main--mastery' : ''}`}>
+        <div>
+          <h1>{section.label}</h1>
+          {detail ? <p>{detail}</p> : null}
+        </div>
+        {showMastery ? (
+          <img
+            className="perfil-student__mastery"
+            src={masteryDisplayImage(mastery)}
+            alt={masteryDisplayLabel(mastery)}
+          />
+        ) : null}
+      </div>
     </header>
   );
 }
@@ -104,14 +117,35 @@ export default function ProfileStudentSections(props) {
   const examSummary = useStudentExamSummary(
     user?.id,
     Boolean(showProgressTracking && (activeTab === 'overview' || activeTab === 'exam-statistics')),
-    { levelFilter: null },
+    { levelFilter: null, previewData: props.previewPracticeData || null },
   );
+  const [mastery, setMastery] = useState(props.previewMastery || null);
+
+  useEffect(() => {
+    if (props.previewMastery !== undefined) {
+      setMastery(props.previewMastery);
+      return undefined;
+    }
+    if (!props.accessToken || activeTab !== 'overview') return undefined;
+    let cancelled = false;
+    loadLearningProgress(props.accessToken).then((result) => {
+      if (!cancelled) setMastery(result?.mastery || null);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [props.previewMastery, props.accessToken, activeTab]);
 
   return (
     <div className="perfil-student__sections">
       {activeTab === 'overview' ? (
         <>
-          <SectionHeading tabId="overview" detail="Your B2 First practice and progress." />
+          <SectionHeading
+            tabId="overview"
+            detail="Your B2 First practice and progress."
+            mastery={mastery}
+            showMastery
+          />
           {showProgressTracking ? (
             <>
               <StudentExamSummaryCards {...examSummary} />
@@ -144,7 +178,7 @@ export default function ProfileStudentSections(props) {
         <>
           <SectionHeading tabId="exam-statistics" detail="Your scores and completed attempts." />
           {showProgressTracking ? (
-            <ExamStatistics userId={user?.id} embedded />
+            <ExamStatistics userId={user?.id} embedded previewData={props.previewPracticeData || null} />
           ) : (
             <PlanCards {...props} />
           )}

@@ -39,7 +39,7 @@ function formatResultDate(value) {
   return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
-export default function ExamStatistics({ userId, embedded = false }) {
+export default function ExamStatistics({ userId, embedded = false, previewData = null }) {
   const [timeRange, setTimeRange] = useState('all');
   const [activityScope, setActivityScope] = useState('standalone');
   const [levelSlug, setLevelSlug] = useState('all');
@@ -47,15 +47,18 @@ export default function ExamStatistics({ userId, embedded = false }) {
   const [historyLimit, setHistoryLimit] = useState(20);
   const [expandedSection, setExpandedSection] = useState('');
 
-  const { data: levelsData, loading, error } = useLevelsPracticeData(userId);
+  const { data: levelsData, loading, error } = useLevelsPracticeData(userId, {
+    enabled: !previewData,
+  });
+  const practiceData = previewData || levelsData;
 
   const statistics = useMemo(() => {
-    return buildExamStatisticsModel(normaliseLearnerActivities(levelsData || {}), {
+    return buildExamStatisticsModel(normaliseLearnerActivities(practiceData || {}), {
       levelFilter: levelSlug === 'all' ? null : levelSlug,
       period: timeRange,
       activityScope,
     });
-  }, [levelsData, levelSlug, timeRange, activityScope]);
+  }, [practiceData, levelSlug, timeRange, activityScope]);
 
   useEffect(() => {
     const next = readInitialScope();

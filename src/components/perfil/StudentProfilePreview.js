@@ -9,6 +9,10 @@ import {
   buildStudentProfileHistoryUrl,
   resolveStudentProfileTab,
 } from '@/lib/studentProfileNav';
+import {
+  previewMasteryFromQuery,
+  STUDENT_PROFILE_PREVIEW_DATA,
+} from '@/lib/studentProfilePreviewData';
 
 const PREVIEW_USER = {
   id: null,
@@ -29,11 +33,13 @@ export default function StudentProfilePreview() {
   const [inviteEmail, setInviteEmail] = useState('');
   const [inviteMessage, setInviteMessage] = useState('');
   const [inviteFeedback, setInviteFeedback] = useState(null);
+  const [previewMastery, setPreviewMastery] = useState(() => previewMasteryFromQuery(''));
 
   useEffect(() => {
     const apply = () => {
-      const tab = new URLSearchParams(window.location.search).get('tab');
-      setActiveTab(resolveStudentProfileTab(tab));
+      const params = new URLSearchParams(window.location.search);
+      setActiveTab(resolveStudentProfileTab(params.get('tab')));
+      setPreviewMastery(previewMasteryFromQuery(params.get('mastery')));
     };
     apply();
     window.addEventListener('popstate', apply);
@@ -79,6 +85,8 @@ export default function StudentProfilePreview() {
           }}
           onOpenErrorAnalytics={() => handleSelectTab('error-analytics')}
           accessToken=""
+          previewPracticeData={STUDENT_PROFILE_PREVIEW_DATA}
+          previewMastery={previewMastery}
           fullName={fullName}
           setFullName={setFullName}
           birthDate={birthDate}
