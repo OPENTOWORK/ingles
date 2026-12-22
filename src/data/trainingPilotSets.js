@@ -79,7 +79,7 @@ const reportingPassives = {
   skillId: 'RS',
   format: 'transformation',
   title: 'Reporting passives',
-  setLabel: 'Exercise 4',
+  setLabel: 'Exercise 5',
   instruction: 'Complete the second sentence using the word given. Use 2–5 words, including the word given. Do not change the word given.',
   items: [
     transformation(RS_ID, 1, {

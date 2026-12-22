@@ -134,13 +134,25 @@ export function useB2ExamScoringSession({
         return { saved: true, progress };
       }
 
+      let learningAttemptId = progress.learningAttemptId || null;
+      if (scoreSource !== LEVELS_SCORE_SOURCE.EXAM_MODE) {
+        const { resolveSkillPracticeAttemptId } = await import('@/utils/recordLearnerActivityAttempt');
+        const startNew = Boolean(lastSavedPartSigRef.current);
+        learningAttemptId = resolveSkillPracticeAttemptId({
+          userId: uid,
+          examSlot,
+          partNumber,
+          startNew,
+        });
+      }
+
       const result = await saveB2PartPuntuacionIfComplete({
         userId: uid,
         preguntaId,
         parteId,
         examenId,
         partNumber,
-        progress,
+        progress: { ...progress, examSlot, learningAttemptId },
         scoreSource,
       });
 

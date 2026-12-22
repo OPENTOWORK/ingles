@@ -1,0 +1,311 @@
+{
+  "label": "baseline",
+  "case_id": "G-05",
+  "task_type": "article",
+  "part": 9,
+  "model_config": {
+    "model": "gpt-4o-2024-08-06",
+    "snapshot_id": "gpt-4o-2024-08-06",
+    "temperature": 0,
+    "response_format": "json_schema"
+  },
+  "expected_marks": {
+    "content": 5,
+    "communicative_achievement": 3,
+    "organisation": 3,
+    "language": 3
+  },
+  "latency_ms": 76888,
+  "persisted": false,
+  "v3": {
+    "ok": true,
+    "code": null,
+    "error": null,
+    "validation_status": "passed",
+    "scores": {
+      "content": 5,
+      "communication": 3,
+      "organisation": 3,
+      "language": 2,
+      "total": 13,
+      "wordCount": 190
+    },
+    "assessment_marks": {
+      "content": 5,
+      "communicative_achievement": 3,
+      "organisation": 3,
+      "language": 2,
+      "raw_total": 13
+    },
+    "retries": 3,
+    "usage": [
+      {
+        "execution_id": null,
+        "stage": "task_analysis",
+        "attempt": 1,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 757,
+        "output_tokens": 190,
+        "total_tokens": 947,
+        "latency_ms": 2096,
+        "retry": false,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUmkX0nhVLWggIWTrivdNKPRcJ9p",
+          "system_fingerprint": "fp_edb8e19150",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.0037925,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "observation",
+        "attempt": 1,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 3483,
+        "output_tokens": 2577,
+        "total_tokens": 6060,
+        "latency_ms": 19543,
+        "retry": false,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUmm5rn8JMHReXTgHmenTxEXDaZj",
+          "system_fingerprint": "fp_54bffa46ff",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.034477499999999994,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "observation",
+        "attempt": 2,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 3483,
+        "output_tokens": 2401,
+        "total_tokens": 5884,
+        "latency_ms": 17980,
+        "retry": true,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUn6yq4zrA0ymLAww38OziGtal3p",
+          "system_fingerprint": "fp_54bffa46ff",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.0327175,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "observation",
+        "attempt": 3,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 3483,
+        "output_tokens": 2248,
+        "total_tokens": 5731,
+        "latency_ms": 16930,
+        "retry": true,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUnOy0jcPMIxLNL4y6Jg9aENV1Xc",
+          "system_fingerprint": "fp_54bffa46ff",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.0311875,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "assessment",
+        "attempt": 1,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 6155,
+        "output_tokens": 1125,
+        "total_tokens": 7280,
+        "latency_ms": 7605,
+        "retry": false,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUneefd9C1KP5kZzEhhYvlxlZZvc",
+          "system_fingerprint": "fp_80af543338",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.0266375,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "assessment",
+        "attempt": 2,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 6225,
+        "output_tokens": 1210,
+        "total_tokens": 7435,
+        "latency_ms": 8351,
+        "retry": true,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUnmpQUirVYgAXTQ9tVBDeqHZ98X",
+          "system_fingerprint": "fp_80af543338",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.0276625,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "feedback_composition",
+        "attempt": 1,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 3119,
+        "output_tokens": 588,
+        "total_tokens": 3707,
+        "latency_ms": 4335,
+        "retry": false,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUnuym9rw0AFIrR5zIcmknNSJGPj",
+          "system_fingerprint": "fp_bfeb120610",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.013677499999999999,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      }
+    ]
+  },
+  "feedback": {
+    "marks_match": true,
+    "feedback_marks": {
+      "content": 5,
+      "communicative_achievement": 3,
+      "organisation": 3,
+      "language": 2,
+      "raw_total": 13
+    },
+    "criteria": [
+      {
+        "key": "content",
+        "mark": 5,
+        "summary": "All content points are fully addressed.",
+        "what_limited": "There were no limitations in this criterion as all content points were fully addressed.",
+        "next_focus": "Continue to ensure all content points are addressed in future tasks, as you did well here."
+      },
+      {
+        "key": "communicative_achievement",
+        "mark": 3,
+        "summary": "The article communicates straightforward ideas but lacks engaging elements.",
+        "what_limited": "The article could be more engaging by including elements like a catchy title or rhetorical questions to better hold the reader's attention.",
+        "next_focus": "Work on incorporating engaging elements such as rhetorical questions or anecdotes to capture the reader's interest more effectively."
+      },
+      {
+        "key": "organisation",
+        "mark": 3,
+        "summary": "The text is generally well organised but lacks variety in cohesive devices.",
+        "what_limited": "Some sentences are short and abrupt, affecting the flow, and there is some repetition that does not add new information.",
+        "next_focus": "Focus on using a wider variety of cohesive devices to improve the flow and coherence of your writing."
+      },
+      {
+        "key": "language",
+        "mark": 2,
+        "summary": "The response uses everyday vocabulary but contains frequent errors.",
+        "what_limited": "Frequent spelling and grammatical errors affect the overall impression and control of language.",
+        "next_focus": "Pay attention to spelling and grammatical accuracy to improve the overall quality of your writing."
+      }
+    ],
+    "content_highlights": []
+  },
+  "learner": {
+    "outcome": "v3_feedback",
+    "engine": "v3",
+    "marks": {
+      "content": 5,
+      "communication": 3,
+      "organisation": 3,
+      "language": 2,
+      "total": 13,
+      "wordCount": 190
+    },
+    "reason": null
+  },
+  "legacy_ok": null,
+  "raw_responses": [
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"target_reader\":null,\"target_reader_evidence_quote\":null,\"communicative_purpose\":\"To share a personal experience about the most useful thing the writer has learned, explaining who taught it to them and why it is useful, in an engaging manner suitable for publication on a website.\",\"register\":\"neutral to semi-formal, reader-facing\",\"tone\":null,\"mandatory_content_points\":[{\"point\":\"Identify the most useful thing you have learned.\",\"evidence_quote\":\"What is the most useful thing you have learned?\"},{\"point\":\"Explain who you learned it from.\",\"evidence_quote\":\"Who did you learn it from?\"},{\"point\":\"Explain why it is useful.\",\"evidence_quote\":\"Why is it useful?\"}],\"required_functions\":[{\"function\":\"Describe a personal learning experience.\",\"evidence_quote\":\"Write us an article answering these questions.\"}],\"task_specific_mandatory_conventions\":[],\"ambiguities\":[],\"inferred_task_type\":\"article\"}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"base_correction_strategy\":\"focused\",\"principal_focus\":\"grammar\",\"strategy_rationale\":\"The text contains several grammatical issues that affect clarity and reliability, such as verb forms and subject-verb agreement. Addressing these will improve the overall coherence and readability of the article. Other issues like spelling and punctuation are present but less impactful on the reader's understanding.\",\"observations\":[{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"i have learned\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"I have learned\",\"diagnosis\":\"The pronoun 'I' should always be capitalized in English.\",\"suggested_change\":\"I have learned\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"repeated_in_script\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Capitalization of 'I'\",\"teaching_prompt\":\"Remember to always capitalize the pronoun 'I' in English.\"},\"teacher_dna_rule_ids\":[\"R17\"] ,\"pattern_key\":\"capitalization_i\"},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"I’ve been studing\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"I’ve been studying\",\"diagnosis\":\"The verb 'studing' is a misspelling of 'studying'.\",\"suggested_change\":\"I’ve been studying\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_lapse\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Spelling of '-ing' forms\",\"teaching_prompt\":\"Check the spelling of '-ing' forms, especially when they follow 'have been'.\"},\"teacher_dna_rule_ids\":[\"R17\"] ,\"pattern_key\":null},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"these language\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"this language\",\"diagnosis\":\"The demonstrative 'these' is plural, but 'language' is singular, so 'this' should be used.\",\"suggested_change\":\"this language\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Demonstrative pronouns\",\"teaching_prompt\":\"Match demonstrative pronouns with the number of the noun they modify.\"},\"teacher_dna_rule_ids\":[\"R17\"] ,\"pattern_key\":null},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"i learn English\",\"occurrence_index\":1,\"supporting_quotes\":[{\"quote\":\"i learn English\",\"occurrence_index\":1},{\"quote\":\"i learn English, watching movies\",\"occurrence_index\":2}],\"intended_meaning\":\"I learn English\",\"diagnosis\":\"The pronoun 'I' should always be capitalized in English.\",\"suggested_change\":\"I learn English\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"repeated_in_script\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Capitalization of 'I'\",\"teaching_prompt\":\"Remember to always capitalize the pronoun 'I' in English.\"},\"teacher_dna_rule_ids\":[\"R17\"] ,\"pattern_key\":\"capitalization_i\"},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"i learn English, watching movies\",\"occurrence_index\":2,\"supporting_quotes\":[],\"intended_meaning\":\"I learn English by watching movies\",\"diagnosis\":\"The sentence structure suggests a need for a preposition to clarify the means of learning.\",\"suggested_change\":\"I learn English by watching movies\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Using prepositions to indicate means\",\"teaching_prompt\":\"Use 'by' to indicate the means or method of doing something.\"},\"teacher_dna_rule_ids\":[\"R17\"] ,\"pattern_key\":null},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"Allso cartoons\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"Also cartoons\",\"diagnosis\":\"The word 'Allso' is a misspelling of 'Also'.\",\"suggested_change\":\"Also cartoons\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_lapse\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Spelling of common adverbs\",\"teaching_prompt\":\"Check the spelling of common adverbs like 'also'.\"},\"teacher_dna_rule_ids\":[\"R17\"] ,\"pattern_key\":null},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"wathing TV and movies on English\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"watching TV and movies in English\",\"diagnosis\":\"The preposition 'on' is incorrect here; 'in' should be used to indicate the language.\",\"suggested_change\":\"watching TV and movies in English\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Prepositions for language context\",\"teaching_prompt\":\"Use 'in' to indicate the language something is in.\"},\"teacher_dna_rule_ids\":[\"R17\"] ,\"pattern_key\":null},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"i’ll defenetly need English\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"I'll definitely need English\",\"diagnosis\":\"The word 'defenetly' is a misspelling of 'definitely'.\",\"suggested_change\":\"I'll definitely need English\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_lapse\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Spelling of 'definitely'\",\"teaching_prompt\":\"Check the spelling of 'definitely', a commonly misspelled word.\"},\"teacher_dna_rule_ids\":[\"R17\"] ,\"pattern_key\":null},{\"domain\":\"organisation_cohesion\",\"observation_type\":\"organisation_issue\",\"polarity\":\"negative\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"The most useful thing I have ever learned\",\"occurrence_index\":0},{\"quote\":\"English is the most spoken language across the world.\",\"occurrence_index\":0},{\"quote\":\"All in all, i enjoy speaking it, writing it, and I’m very glad I got to learn it, i find it very useful.\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The text lacks clear paragraph divisions, which makes it harder for the reader to follow the progression of ideas.\",\"suggested_change\":\"Divide the text into paragraphs that separate the introduction, main points, and conclusion.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Paragraph structure\",\"teaching_prompt\":\"Use paragraphs to organize ideas and guide the reader through your text.\"},\"teacher_dna_rule_ids\":[\"R25\",\"R27\"] ,\"pattern_key\":null},{\"domain\":\"content_development\",\"observation_type\":\"development_opportunity\",\"polarity\":\"neutral\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"The most useful thing i have learned is surely speaking English.\",\"occurrence_index\":0},{\"quote\":\"I’ve been studing English for nine years till now.\",\"occurrence_index\":0},{\"quote\":\"I want to study abroad when i finish highschool, so i’ll defenetly need English.\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The text mentions several reasons why English is useful but could benefit from more specific examples or personal anecdotes to engage the reader further.\",\"suggested_change\":\"Include specific examples or anecdotes about how learning English has helped you in specific situations.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Developing content with examples\",\"teaching_prompt\":\"Add specific examples or anecdotes to illustrate your points and engage the reader.\"},\"teacher_dna_rule_ids\":[\"R14\",\"R15\"] ,\"pattern_key\":null},{\"domain\":\"strength\",\"observation_type\":\"strength\",\"polarity\":\"positive\",\"scope\":\"local\",\"text_quote\":\"I’m a swimmer, so i go on competissions in many countries, and in all of those countries i speak English.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":null,\"diagnosis\":\"The writer effectively connects their personal experience as a swimmer with the usefulness of English, providing a concrete example of its application.\",\"suggested_change\":null,\"voice_preservation\":null,\"communicative_impact\":\"none\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"not_applicable\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":null,\"teacher_dna_rule_ids\":[\"R45\",\"R46\"] ,\"pattern_key\":null}]}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"base_correction_strategy\":\"focused\",\"principal_focus\":\"grammar\",\"strategy_rationale\":\"The text contains several grammatical issues, particularly with verb forms and sentence structure, which affect clarity and reliability. Addressing these will improve overall communication. Other issues like spelling and punctuation are present but secondary.\",\"observations\":[{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"i have learned is surely speaking English\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"I have learned that speaking English is surely the most useful thing.\",\"diagnosis\":\"The sentence structure is awkward and lacks clarity. The phrase 'is surely speaking English' is not correctly structured.\",\"suggested_change\":\"I have learned that speaking English is surely the most useful thing.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"unreliable\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct sentence structure for clarity.\",\"teaching_prompt\":\"Ensure that the sentence structure clearly conveys the intended meaning.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R41\"],\"pattern_key\":null},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"i have learned\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"I have learned\",\"diagnosis\":\"The pronoun 'I' should always be capitalized.\",\"suggested_change\":\"I have learned\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"repeated_in_script\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Capitalization of pronouns.\",\"teaching_prompt\":\"Remember to capitalize 'I' in all contexts.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R17\",\"R41\"],\"pattern_key\":\"capitalization_i\"},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"I’ve been studing English\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"I’ve been studying English\",\"diagnosis\":\"The verb 'studing' is misspelled; it should be 'studying'.\",\"suggested_change\":\"I’ve been studying English\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct spelling of gerunds.\",\"teaching_prompt\":\"Ensure correct spelling of verbs ending in '-ing'.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R17\",\"R41\"],\"pattern_key\":null},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"i learn English in school\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"I learn English at school\",\"diagnosis\":\"The preposition 'in' is incorrect in this context; 'at' is more appropriate for 'school'.\",\"suggested_change\":\"I learn English at school\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct use of prepositions with 'school'.\",\"teaching_prompt\":\"Use 'at' when referring to a place like 'school'.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R12\",\"R41\"],\"pattern_key\":null},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"i learn English, watching movies, TV shows.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"I learn English by watching movies and TV shows.\",\"diagnosis\":\"The sentence structure is incorrect. The use of commas is inappropriate here.\",\"suggested_change\":\"I learn English by watching movies and TV shows.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"unreliable\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct use of gerunds and sentence structure.\",\"teaching_prompt\":\"Use 'by' with gerunds to indicate the method of learning.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R12\",\"R41\"],\"pattern_key\":null},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"i enjoy wathing TV and movies on English.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"I enjoy watching TV and movies in English.\",\"diagnosis\":\"The phrase 'on English' is incorrect; it should be 'in English'.\",\"suggested_change\":\"I enjoy watching TV and movies in English.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"unreliable\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct preposition use with languages.\",\"teaching_prompt\":\"Use 'in' when referring to languages.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R12\",\"R41\"],\"pattern_key\":null},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"i’ll defenetly need English.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"I'll definitely need English.\",\"diagnosis\":\"The word 'defenetly' is misspelled; it should be 'definitely'.\",\"suggested_change\":\"I'll definitely need English.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct spelling of 'definitely'.\",\"teaching_prompt\":\"Ensure correct spelling of commonly misspelled words like 'definitely'.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R17\",\"R41\"],\"pattern_key\":null},{\"domain\":\"organisation_cohesion\",\"observation_type\":\"organisation_issue\",\"polarity\":\"negative\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"The most useful thing I have ever learned\",\"occurrence_index\":0},{\"quote\":\"English is the most spoken language across the world.\",\"occurrence_index\":0},{\"quote\":\"All in all, i enjoy speaking it, writing it, and I’m very glad I got to learn it, i find it very useful.\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The text lacks clear paragraph structure, making it difficult to follow the progression of ideas.\",\"suggested_change\":\"Organize the text into clear paragraphs, each focusing on a specific point or idea.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Effective paragraphing.\",\"teaching_prompt\":\"Use paragraphs to separate different ideas or points.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R25\",\"R27\"],\"pattern_key\":null},{\"domain\":\"content_development\",\"observation_type\":\"development_opportunity\",\"polarity\":\"neutral\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"The most useful thing I have ever learned\",\"occurrence_index\":0},{\"quote\":\"English is the most spoken language across the world.\",\"occurrence_index\":0},{\"quote\":\"All in all, i enjoy speaking it, writing it, and I’m very glad I got to learn it, i find it very useful.\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The text could benefit from more specific examples or anecdotes to illustrate the usefulness of learning English.\",\"suggested_change\":\"Include specific examples or anecdotes to illustrate how learning English has been useful.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Use of specific examples to enhance content.\",\"teaching_prompt\":\"Provide specific examples or anecdotes to illustrate points.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R14\",\"R15\"],\"pattern_key\":null},{\"domain\":\"strength\",\"observation_type\":\"strength\",\"polarity\":\"positive\",\"scope\":\"local\",\"text_quote\":\"I’m a swimmer, so i go on competissions in many countries, and in all of those countries i speak English.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":null,\"diagnosis\":\"The writer effectively connects personal experience with the usefulness of learning English, providing a concrete example.\",\"suggested_change\":null,\"voice_preservation\":null,\"communicative_impact\":\"none\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"not_applicable\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":null,\"teacher_dna_rule_ids\":[\"R01\",\"R45\",\"R46\"],\"pattern_key\":null}]}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"base_correction_strategy\":\"focused\",\"principal_focus\":\"grammar\",\"strategy_rationale\":\"The text contains several grammatical issues, particularly with verb forms and sentence structure, which affect clarity and reliability. Addressing these will improve overall communication. Other issues like spelling and punctuation are present but secondary.\",\"observations\":[{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"i have learned is surely speaking English\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"I have learned that speaking English is surely the most useful thing.\",\"diagnosis\":\"The sentence structure is awkward and lacks clarity. The phrase 'is surely speaking English' is not correctly structured.\",\"suggested_change\":\"I have learned that speaking English is surely the most useful thing.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"unreliable\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct sentence structure for clarity.\",\"teaching_prompt\":\"Ensure the sentence structure clearly conveys the intended meaning.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R41\"] ,\"pattern_key\":null},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"I’ve been studing English for nine years till now.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"I’ve been studying English for nine years up to now.\",\"diagnosis\":\"The verb 'studing' is misspelled and should be 'studying'. The phrase 'till now' is less formal and can be replaced with 'up to now'.\",\"suggested_change\":\"I’ve been studying English for nine years up to now.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct spelling and formal phrasing.\",\"teaching_prompt\":\"Use 'studying' and consider 'up to now' for formality.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R41\"],\"pattern_key\":null},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"i learn English in school\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"I learn English at school.\",\"diagnosis\":\"The verb tense is incorrect for the context. 'Learn' should be 'learned' to match the past context.\",\"suggested_change\":\"I learned English at school.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"unreliable\",\"within_script_frequency\":\"repeated_in_script\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct verb tense for past actions.\",\"teaching_prompt\":\"Use past tense for actions completed in the past.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R17\"],\"pattern_key\":\"verb_tense_past\"},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"i learn English, watching movies, TV shows.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"I learned English by watching movies and TV shows.\",\"diagnosis\":\"The sentence structure is incorrect. The use of commas is inappropriate, and the gerund 'watching' should be preceded by 'by'.\",\"suggested_change\":\"I learned English by watching movies and TV shows.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"unreliable\",\"within_script_frequency\":\"repeated_in_script\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct use of gerunds and prepositions.\",\"teaching_prompt\":\"Use 'by' before gerunds to indicate means or method.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R17\"],\"pattern_key\":\"verb_tense_past\"},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"i enjoy wathing TV and movies on English.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"I enjoy watching TV and movies in English.\",\"diagnosis\":\"The verb 'wathing' is misspelled and should be 'watching'. The preposition 'on' is incorrect; 'in' should be used for languages.\",\"suggested_change\":\"I enjoy watching TV and movies in English.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct spelling and preposition use for languages.\",\"teaching_prompt\":\"Use 'in' for languages and ensure correct spelling.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R41\"],\"pattern_key\":null},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"i’ll defenetly need English.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"I'll definitely need English.\",\"diagnosis\":\"The word 'defenetly' is misspelled and should be 'definitely'.\",\"suggested_change\":\"I'll definitely need English.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct spelling of 'definitely'.\",\"teaching_prompt\":\"Ensure correct spelling of common adverbs.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R41\"],\"pattern_key\":null},{\"domain\":\"punctuation\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"Allso cartoons when i was younger.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"Also, cartoons when I was younger.\",\"diagnosis\":\"The word 'Allso' is misspelled and should be 'Also'. The sentence lacks a main verb, making it a fragment.\",\"suggested_change\":\"Also, I watched cartoons when I was younger.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"unreliable\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct spelling and sentence structure.\",\"teaching_prompt\":\"Ensure sentences have a subject and a verb.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R41\"],\"pattern_key\":null},{\"domain\":\"organisation_cohesion\",\"observation_type\":\"organisation_issue\",\"polarity\":\"negative\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"The most useful thing I have ever learned\",\"occurrence_index\":0},{\"quote\":\"English is the most spoken language across the world.\",\"occurrence_index\":0},{\"quote\":\"All in all, i enjoy speaking it, writing it, and I’m very glad I got to learn it, i find it very useful.\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The text lacks clear paragraphing, which affects the flow and clarity of ideas. Each paragraph should focus on a specific point or idea.\",\"suggested_change\":\"Divide the text into clear paragraphs, each focusing on a specific point or idea.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Effective paragraphing for clarity and flow.\",\"teaching_prompt\":\"Organise ideas into clear paragraphs.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R25\"],\"pattern_key\":null},{\"domain\":\"strength\",\"observation_type\":\"strength\",\"polarity\":\"positive\",\"scope\":\"local\",\"text_quote\":\"I’m a swimmer, so i go on competissions in many countries, and in all of those countries i speak English.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":null,\"diagnosis\":\"The sentence effectively connects personal experience with the usefulness of English, providing a concrete example.\",\"suggested_change\":null,\"voice_preservation\":null,\"communicative_impact\":\"none\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"not_applicable\",\"transferability\":\"very_local\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":null,\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R45\"],\"pattern_key\":null}]}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"assessable\":true,\"unassessable_reason\":null,\"overall_confidence\":\"high\",\"criteria\":[{\"criterion\":\"content\",\"mark\":5,\"band_anchor\":\"band5\",\"positive_evidence\":[\"The response identifies the most useful thing learned: 'speaking English.'\",\"The response explains who the candidate learned it from: 'my teacher is awesome but strict,' and 'watching movies, TV shows.'\",\"The response explains why it is useful: 'English is the most spoken language across the world,' and 'I want to study abroad when I finish highschool, so I’ll defenetly need English.'\"],\"limiting_evidence\":[],\"text_evidence\":[{\"quote\":\"The most useful thing i have learned is surely speaking English.\",\"occurrence_index\":0},{\"quote\":\"my teacher is awesome but strict, so i have to study constantly.\",\"occurrence_index\":0},{\"quote\":\"watching movies, TV shows.\",\"occurrence_index\":0},{\"quote\":\"English is the most spoken language across the world.\",\"occurrence_index\":1},{\"quote\":\"I want to study abroad when i finish highschool, so i’ll defenetly need English.\",\"occurrence_index\":1}],\"why_not_higher\":\"Band 5 is the highest band and the descriptor is met.\",\"why_not_lower\":null,\"adjacent_band_evidence\":null,\"confidence\":\"high\",\"confidence_reason\":\"All mandatory content points are clearly addressed and developed.\" ,\"source_rule_ids\":[\"C01\",\"C03\",\"C12\"],\"evidence_observation_ids\":[]},{\"criterion\":\"communicative_achievement\",\"mark\":3,\"band_anchor\":\"band3\",\"positive_evidence\":[\"The article uses a suitable register for an English-language website.\",\"The response communicates straightforward ideas effectively, such as the usefulness of English for international communication.\"],\"limiting_evidence\":[\"The article lacks engaging elements that would make it more suitable for publication on a website.\",\"The response does not fully exploit opportunities to engage the reader with more complex ideas or personal anecdotes.\"],\"text_evidence\":[{\"quote\":\"The most useful thing i have learned is surely speaking English.\",\"occurrence_index\":0},{\"quote\":\"English is the most spoken language across the world.\",\"occurrence_index\":1}],\"why_not_higher\":\"The response does not consistently engage the reader with more complex ideas or personal anecdotes, which limits its effectiveness for publication.\",\"why_not_lower\":\"The response uses the conventions of an article to communicate straightforward ideas effectively, maintaining reader attention.\",\"adjacent_band_evidence\":null,\"confidence\":\"high\",\"confidence_reason\":\"The response clearly meets the Band 3 descriptor but lacks the engaging elements for Band 4.\",\"source_rule_ids\":[\"CA03\",\"CA06\",\"CA12\"],\"evidence_observation_ids\":[]},{\"criterion\":\"organisation\",\"mark\":3,\"band_anchor\":\"band3\",\"positive_evidence\":[\"The text is generally well organised with a clear structure.\",\"There is a logical progression from identifying the useful thing learned to explaining who taught it and why it is useful.\"],\"limiting_evidence\":[\"Some transitions between ideas are abrupt, such as the shift from learning sources to the usefulness of English.\",\"The response lacks more sophisticated organisational patterns that would enhance coherence.\"],\"text_evidence\":[{\"quote\":\"The most useful thing i have learned is surely speaking English.\",\"occurrence_index\":0},{\"quote\":\"English is the most spoken language across the world.\",\"occurrence_index\":1}],\"why_not_higher\":\"The response lacks more sophisticated organisational patterns and some transitions are abrupt, limiting coherence.\",\"why_not_lower\":\"The text is generally well organised with a clear structure, allowing the reader to follow the progression of ideas.\",\"adjacent_band_evidence\":null,\"confidence\":\"high\",\"confidence_reason\":\"The response clearly meets the Band 3 descriptor with a coherent structure but lacks higher-band organisational features.\",\"source_rule_ids\":[\"O01\",\"O03\",\"O13\"],\"evidence_observation_ids\":[]},{\"criterion\":\"language\",\"mark\":2,\"band_anchor\":\"band2\",\"positive_evidence\":[\"The response uses everyday vocabulary generally appropriately, such as 'speaking English' and 'study abroad.'\",\"Simple grammatical forms are used with some degree of control.\"],\"limiting_evidence\":[\"There are noticeable errors in spelling and grammar, such as 'studing,' 'Allso,' and 'defenetly,' which affect the overall control.\",\"The response lacks a range of complex grammatical forms and less common lexis.\"],\"text_evidence\":[{\"quote\":\"I’ve been studing English for nine years till now.\",\"occurrence_index\":0},{\"quote\":\"Allso cartoons when i was younger.\",\"occurrence_index\":0},{\"quote\":\"so i’ll defenetly need English.\",\"occurrence_index\":1}],\"why_not_higher\":\"The response lacks a range of complex grammatical forms and less common lexis, and there are noticeable errors affecting control.\",\"why_not_lower\":\"The response demonstrates some range beyond basic vocabulary and grammar, with generally appropriate use of everyday vocabulary.\",\"adjacent_band_evidence\":{\"lower_band_reference\":\"L18\",\"lower_band_evidence\":\"Some range beyond the Band 1 anchor is visible, but control, breadth or sentence reliability is too uneven for Band 3.\",\"higher_band_reference\":\"L16\",\"higher_band_evidence\":\"The response lacks substantial high-band evidence and contains noticeable errors affecting reliability.\"},\"confidence\":\"high\",\"confidence_reason\":\"The evidence clearly supports a Band 2 decision due to the presence of errors and limited range.\",\"source_rule_ids\":[\"L02\",\"L03\",\"L06\"],\"evidence_observation_ids\":[]}]}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"assessable\":true,\"unassessable_reason\":null,\"overall_confidence\":\"high\",\"criteria\":[{\"criterion\":\"content\",\"mark\":5,\"band_anchor\":\"All content is relevant to the task. Target reader is fully informed.\",\"positive_evidence\":[\"The response identifies the most useful thing learned: 'speaking English.'\",\"The response explains who the candidate learned it from: 'my teacher is awesome but strict' and 'watching movies, TV shows.'\",\"The response explains why it is useful: 'English is the most spoken language across the world' and 'I want to study abroad when I finish highschool, so I’ll definitely need English.'\"],\"limiting_evidence\":[],\"text_evidence\":[{\"quote\":\"The most useful thing i have learned is surely speaking English.\",\"occurrence_index\":1},{\"quote\":\"my teacher is awesome but strict\",\"occurrence_index\":1},{\"quote\":\"watching movies, TV shows.\",\"occurrence_index\":1},{\"quote\":\"English is the most spoken language across the world.\",\"occurrence_index\":2},{\"quote\":\"I want to study abroad when i finish highschool, so i’ll defenetly need English.\",\"occurrence_index\":2}],\"why_not_higher\":\"Band 5 is the top of the scale and the descriptor is met.\",\"why_not_lower\":\"All mandatory content points are addressed and developed, leaving no meaningful information gap.\",\"adjacent_band_evidence\":null,\"confidence\":\"high\",\"confidence_reason\":\"The response clearly addresses all mandatory content points with sufficient development.\" ,\"source_rule_ids\":[\"C01\",\"C03\",\"C12\"],\"evidence_observation_ids\":[]},{\"criterion\":\"communicative_achievement\",\"mark\":3,\"band_anchor\":\"Uses the conventions of the communicative task to hold the target reader’s attention and communicate straightforward ideas.\",\"positive_evidence\":[\"The article uses a suitable register for an English-language website.\",\"The response communicates straightforward ideas about learning English and its usefulness.\"],\"limiting_evidence\":[\"The article lacks engaging elements such as a catchy title or rhetorical questions, which could enhance reader engagement.\",\"The response is mainly straightforward and does not attempt more complex ideas.\"],\"text_evidence\":[{\"quote\":\"The most useful thing I have ever learned\",\"occurrence_index\":0},{\"quote\":\"The most useful thing i have learned is surely speaking English.\",\"occurrence_index\":1}],\"why_not_higher\":\"The response does not consistently engage the reader with more complex ideas or engaging elements.\",\"why_not_lower\":\"The response uses the conventions of an article and communicates straightforward ideas effectively.\",\"adjacent_band_evidence\":null,\"confidence\":\"high\",\"confidence_reason\":\"The response clearly meets the Band 3 descriptor but lacks the complexity and engagement for Band 4.\" ,\"source_rule_ids\":[\"CA03\",\"CA06\",\"CA12\"],\"evidence_observation_ids\":[]},{\"criterion\":\"organisation\",\"mark\":3,\"band_anchor\":\"Text is generally well organised and coherent, using a variety of linking words and cohesive devices.\",\"positive_evidence\":[\"The response is divided into paragraphs that separate different ideas about learning English and its usefulness.\",\"There is a logical progression from learning English to its usefulness.\"],\"limiting_evidence\":[\"Some sentences are short and abrupt, affecting the flow of the text.\",\"There is some repetition, such as 'I enjoy speaking it, writing it,' which does not add new information.\"],\"text_evidence\":[{\"quote\":\"The most useful thing i have learned is surely speaking English.\",\"occurrence_index\":1},{\"quote\":\"English is the most spoken language across the world.\",\"occurrence_index\":2}],\"why_not_higher\":\"The response lacks the flexibility and variety of cohesive devices needed for Band 4.\",\"why_not_lower\":\"The text is generally coherent and organised, with a clear structure and logical progression.\",\"adjacent_band_evidence\":null,\"confidence\":\"high\",\"confidence_reason\":\"The response clearly meets the Band 3 descriptor with a coherent structure and logical progression.\" ,\"source_rule_ids\":[\"O01\",\"O03\",\"O13\"],\"evidence_observation_ids\":[]},{\"criterion\":\"language\",\"mark\":2,\"band_anchor\":\"Performance shares features of Bands 1 and 3.\",\"positive_evidence\":[\"The response uses everyday vocabulary generally appropriately, such as 'speaking English' and 'study abroad.'\",\"There is some attempt at more complex grammatical structures, such as 'I want to study abroad when I finish highschool.'\"],\"limiting_evidence\":[\"There are frequent spelling errors, such as 'studing,' 'Allso,' and 'defenetly,' which affect the overall impression.\",\"Some grammatical errors are present, such as 'i have learned' and 'i learn English.'\"],\"text_evidence\":[{\"quote\":\"I’ve been studing English for nine years till now.\",\"occurrence_index\":1},{\"quote\":\"Allso cartoons when i was younger.\",\"occurrence_index\":1},{\"quote\":\"i’ll defenetly need English.\",\"occurrence_index\":2}],\"why_not_higher\":\"The response lacks the control and flexibility needed for Band 3 due to frequent errors.\",\"why_not_lower\":\"The response demonstrates some range beyond basic vocabulary and grammar, exceeding Band 1.\",\"adjacent_band_evidence\":{\"lower_band_reference\":\"Uses basic vocabulary reasonably appropriately. Uses simple grammatical forms with some degree of control. Errors may impede meaning at times.\",\"lower_band_evidence\":\"The response uses some basic vocabulary and simple grammatical forms, but errors are frequent.\",\"higher_band_reference\":\"Uses everyday vocabulary generally appropriately, while occasionally overusing certain lexis. Uses simple grammatical forms with a good degree of control. While errors are noticeable, meaning can still be determined.\",\"higher_band_evidence\":\"The response lacks the control and appropriacy needed for Band 3 due to frequent errors.\"},\"confidence\":\"high\",\"confidence_reason\":\"The frequent errors and limited control clearly place the response in Band 2.\" ,\"source_rule_ids\":[\"L01\",\"L03\",\"L18\"],\"evidence_observation_ids\":[]}]}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"opening_strengths\":[],\"annotations\":[],\"criterion_feedback\":[{\"criterion\":\"content\",\"summary\":\"All content points are fully addressed.\",\"what_worked\":\"You clearly identified the most useful thing you have learned, which is speaking English. You also explained who taught you, mentioning both your teacher and media like movies and TV shows. Additionally, you provided reasons why learning English is useful, such as its global prevalence and your future plans to study abroad.\",\"what_limited_the_band\":\"There were no limitations in this criterion as all content points were fully addressed.\",\"evidence_indices\":[0,1,2,3,4],\"next_focus\":\"Continue to ensure all content points are addressed in future tasks, as you did well here.\"},{\"criterion\":\"communicative_achievement\",\"summary\":\"The article communicates straightforward ideas but lacks engaging elements.\",\"what_worked\":\"Your article uses a suitable register for an English-language website and communicates straightforward ideas about learning English and its usefulness.\",\"what_limited_the_band\":\"The article could be more engaging by including elements like a catchy title or rhetorical questions to better hold the reader's attention.\",\"evidence_indices\":[0,1],\"next_focus\":\"Work on incorporating engaging elements such as rhetorical questions or anecdotes to capture the reader's interest more effectively.\"},{\"criterion\":\"organisation\",\"summary\":\"The text is generally well organised but lacks variety in cohesive devices.\",\"what_worked\":\"Your response is divided into paragraphs that separate different ideas, and there is a logical progression from learning English to its usefulness.\",\"what_limited_the_band\":\"Some sentences are short and abrupt, affecting the flow, and there is some repetition that does not add new information.\",\"evidence_indices\":[0,1],\"next_focus\":\"Focus on using a wider variety of cohesive devices to improve the flow and coherence of your writing.\"},{\"criterion\":\"language\",\"summary\":\"The response uses everyday vocabulary but contains frequent errors.\",\"what_worked\":\"You used everyday vocabulary appropriately and attempted some complex grammatical structures.\",\"what_limited_the_band\":\"Frequent spelling and grammatical errors affect the overall impression and control of language.\",\"evidence_indices\":[0,1,2],\"next_focus\":\"Pay attention to spelling and grammatical accuracy to improve the overall quality of your writing.\"}],\"review_next\":[{\"concept\":\"Engaging the reader\",\"reason\":\"Incorporating engaging elements like rhetorical questions or anecdotes can make your writing more captivating and hold the reader's attention better.\",\"source\":\"assessment_limitation\",\"source_ids\":[\"communicative_achievement\"]},{\"concept\":\"Variety of cohesive devices\",\"reason\":\"Using a wider range of cohesive devices can enhance the flow and coherence of your writing, making it easier for the reader to follow your ideas.\",\"source\":\"assessment_limitation\",\"source_ids\":[\"organisation\"]},{\"concept\":\"Spelling and grammatical accuracy\",\"reason\":\"Improving accuracy in spelling and grammar will enhance the clarity and professionalism of your writing.\",\"source\":\"assessment_limitation\",\"source_ids\":[\"language\"]}]}"
+    }
+  ]
+}

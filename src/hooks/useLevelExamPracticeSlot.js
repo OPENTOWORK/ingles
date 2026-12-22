@@ -1,16 +1,17 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useLayoutEffect, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { useMountedSearchParams } from '@/hooks/useMountedSearchParams';
-import { clampB2ExamSlot } from '@/utils/b2ResolveExam';
+import { resolveMountedExamSlot } from '@/utils/examContentLoad';
 
 export function levelExamPracticeSlotKey(slug) {
   return `${String(slug || 'level').toLowerCase()}-exam-practice-slot`;
 }
 
 /**
- * Examen 1–5 en páginas de práctica por nivel (URL ?examen= + sessionStorage).
+ * Examen 1–20 en páginas de práctica por nivel (URL ?examen= + sessionStorage).
+ * No aplica el test guardado hasta leer la query real.
  */
 export function useLevelExamPracticeSlot(slug) {
   const router = useRouter();
@@ -19,27 +20,34 @@ export function useLevelExamPracticeSlot(slug) {
   const queryString = searchParams.toString();
   const storageKey = levelExamPracticeSlotKey(slug);
   const [examSlot, setExamSlotState] = useState(1);
+  const [slotReady, setSlotReady] = useState(false);
 
-  useEffect(() => {
-    const params = new URLSearchParams(queryString);
-    const q = params.get('examen');
-    let next = 1;
-    if (q !== null && q !== '') {
-      next = clampB2ExamSlot(q);
-    } else {
-      try {
-        const stored = sessionStorage.getItem(storageKey);
-        if (stored !== null && stored !== '') next = clampB2ExamSlot(stored);
-      } catch {
-        /* ignore */
-      }
+  useLayoutEffect(() => {
+    let stored = null;
+    try {
+      stored = sessionStorage.getItem(storageKey);
+    } catch {
+      stored = null;
     }
-    setExamSlotState(next);
-  }, [queryString, storageKey]);
+    const params = new URLSearchParams(window.location.search);
+    const next = resolveMountedExamSlot({
+      searchReady: true,
+      queryExamen: params.get('examen'),
+      storedSlot: stored,
+      preferStored: true,
+      initialSlot: 1,
+    });
+    setExamSlotState((prev) => (prev === next.slot ? prev : next.slot));
+    setSlotReady(true);
+  }, [pathname, queryString, storageKey]);
 
   const selectExamSlot = useCallback(
     (n) => {
-      const v = clampB2ExamSlot(n);
+      const v = resolveMountedExamSlot({
+        searchReady: true,
+        queryExamen: String(n),
+        preferStored: false,
+      }).slot;
       setExamSlotState(v);
       try {
         sessionStorage.setItem(storageKey, String(v));
@@ -51,5 +59,5 @@ export function useLevelExamPracticeSlot(slug) {
     [pathname, router, storageKey],
   );
 
-  return { examSlot, selectExamSlot };
+  return { examSlot, selectExamSlot, slotReady };
 }

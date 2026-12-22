@@ -9,7 +9,7 @@ import { buildClientApiUrl } from '@/utils/clientApiUrl';
 /**
  * @param {{ hint?: { loading?: boolean, error?: string | null, text?: string | null } }} props
  */
-export default function LevelsAnswerJustification({ hint, ruoeReview = false, expandReview = false, readingReview = false, readingPassage = '', readingGap, exactEvidence = '', hideEvidence = false, evidenceOnly = false, onOpenReview }) {
+export default function LevelsAnswerJustification({ hint, skillLabel = '', ruoeReview = false, expandReview = false, readingReview = false, readingPassage = '', readingGap, exactEvidence = '', hideEvidence = false, evidenceOnly = false, onOpenReview }) {
   const [spanish, setSpanish] = useState('');
   const [showSpanish, setShowSpanish] = useState(false);
   const [translating, setTranslating] = useState(false);
@@ -94,7 +94,7 @@ export default function LevelsAnswerJustification({ hint, ruoeReview = false, ex
     ...(!hideEvidence ? [{ title: 'Evidence in the text', text: evidence, empty: 'No exact quotation is available for this answer.' }] : []),
     ...(!evidenceOnly ? [{ title: 'Why it’s correct', text: reason, empty: 'Explanation temporarily unavailable.' }] : []),
   ] : review && [
-    { title: 'What it tests', text: review.focus, empty: 'A skill label is unavailable for this question.' },
+    { title: 'What it tests', text: skillLabel || review.focus, empty: 'A skill label is unavailable for this question.' },
     { title: 'Why it’s correct', text: review.reason, empty: 'Explanation temporarily unavailable.' },
   ];
   return (

@@ -1,10 +1,15 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useMountedSearchParams } from '@/hooks/useMountedSearchParams';
 import { useB2ExamPracticeSlot } from '@/hooks/useB2ExamPracticeSlot';
 import { useLevelExamPracticeSlot } from '@/hooks/useLevelExamPracticeSlot';
+import {
+  createExamContentLoadGate,
+  examQuestionsAreInteractive,
+  shouldApplyExamLoad,
+} from '@/utils/examContentLoad';
 import { useB2AutoOpenExamFromUrl } from '@/hooks/useB2AutoOpenExamFromUrl';
 import { usePhoneViewport } from '@/hooks/usePhoneViewport';
 import { B2ExamPracticeChrome, B2ExamPracticeLayout } from '@/components/b2/B2ExamPracticeChrome';
@@ -28,6 +33,7 @@ import { usePartPracticeTimer } from '@/hooks/usePartPracticeTimer';
 import { computeB2PartScoreMetrics } from '@/utils/levelsPaperScoreMetrics';
 import { getLevelsPartScoring } from '@/utils/levelsA2PartScoring';
 import { isB2RuoeV2SessionPersistenceBlocked } from '@/lib/b2ScoringV2FeatureFlag';
+import { applyPendingRuoeOpenRows } from '@/lib/ruoeErrorAnalytics/contentCorrections';
 import { postLevelsAnswerJustification } from '@/utils/levelsJustifyClient';
 import {
   buildLevelsJustificationPayload,
@@ -376,6 +382,7 @@ function B2ExamPaperPracticePageInner({
   const levelSlot = useLevelExamPracticeSlot(levelSlug);
   const examSlot = levelSlug === 'b2' ? b2Slot.examSlot : levelSlot.examSlot;
   const selectExamSlot = levelSlug === 'b2' ? b2Slot.selectExamSlot : levelSlot.selectExamSlot;
+  const slotReady = levelSlug === 'b2' ? b2Slot.slotReady : levelSlot.slotReady;
   const b2Scoring = useB2ExamScoringSession({ partMin, partMax, scoreSource });
   const levelScoring = useLevelExamScoringSession({ slug: levelSlug, partMin, partMax, scoreSource });
   const scoring = levelSlug === 'b2' ? b2Scoring : levelScoring;
@@ -411,6 +418,7 @@ function B2ExamPaperPracticePageInner({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [partsData, setPartsData] = useState([]);
+  const [loadedExamSlot, setLoadedExamSlot] = useState(null);
   const [selectedPartId, setSelectedPartId] = useState(null);
   const [selectedQuestionByPart, setSelectedQuestionByPart] = useState({});
   const [selectedOptions, setSelectedOptions] = useState({});
@@ -429,6 +437,9 @@ function B2ExamPaperPracticePageInner({
   }, [levelSlug, scoring.examenIdBySlot]);
 
   const mountedRef = useRef(true);
+  const loadGateRef = useRef(null);
+  if (!loadGateRef.current) loadGateRef.current = createExamContentLoadGate();
+  const contentInteractiveRef = useRef(false);
   const partsDataRef = useRef([]);
   const selectedPartIdRef = useRef(null);
   const selectedQuestionByPartRef = useRef({});
@@ -437,7 +448,15 @@ function B2ExamPaperPracticePageInner({
   const partsShellRef = useRef([]);
 
   const loadData = useCallback(async (slotOverride) => {
-    const targetSlot = slotOverride ?? examSlot;
+    const targetSlot = Number(slotOverride ?? examSlot);
+    const attempt = loadGateRef.current.begin(targetSlot);
+    const stillCurrent = () => shouldApplyExamLoad({
+      attemptCurrent: attempt.isCurrent(),
+      mounted: mountedRef.current,
+      requestedSlot: targetSlot,
+      payloadSlot: attempt.slot,
+    });
+    setLoadedExamSlot(null);
     setLoading(true);
     setError('');
     const { reviewMode: isReview, examModeActive: isExam } = examContextRef.current;
@@ -524,6 +543,7 @@ function B2ExamPaperPracticePageInner({
       let questionsData = [];
       let answersByQuestion = {};
       let openAnswersByQuestion = {};
+      let resolvedExamenId = null;
       /** @type {Record<string, Array<{ id: string, url: string, titulo: string, orden: unknown }>>} */
       let audioClipsByPreguntaId = {};
 
@@ -539,9 +559,8 @@ function B2ExamPaperPracticePageInner({
           );
         }
 
-        if (mountedRef.current) {
-          scoring.setExamenContext(examenId);
-        }
+        if (!stillCurrent()) return;
+        resolvedExamenId = examenId;
 
         const { data: rawQuestions, error: questionsError } = await fetchB2PreguntasByExamen(supabase, {
           examenId,
@@ -586,8 +605,8 @@ function B2ExamPaperPracticePageInner({
           if (audioRes.error) {
             const msg = audioRes.error.message || audioRes.error.details || String(audioRes.error);
             console.warn('No se pudieron obtener audios (levels_preguntas_audios):', audioRes.error);
-            if (mountedRef.current) setPreguntaAudiosError(msg);
-          } else if (mountedRef.current) {
+            if (mountedRef.current && stillCurrent()) setPreguntaAudiosError(msg);
+          } else if (mountedRef.current && stillCurrent()) {
             setPreguntaAudiosError('');
             const sorted = [...(audioRes.data || [])].sort((a, b) => {
               if (a.pregunta_id !== b.pregunta_id) {
@@ -673,7 +692,7 @@ function B2ExamPaperPracticePageInner({
         );
       }
 
-      if (!mountedRef.current) return;
+      if (!mountedRef.current || !stillCurrent()) return;
 
       const prevParts = partsDataRef.current;
       const prevPartId = selectedPartIdRef.current;
@@ -698,6 +717,8 @@ function B2ExamPaperPracticePageInner({
       }
 
       setPartsData(normalizedParts);
+      setLoadedExamSlot(targetSlot);
+      if (resolvedExamenId) scoring.setExamenContext(resolvedExamenId);
       partsDataRef.current = normalizedParts;
 
       const urlPart = Number(searchParams.get('part'));
@@ -759,9 +780,12 @@ function B2ExamPaperPracticePageInner({
       setSelectedQuestionByPart(nextQuestionByPart);
       selectedQuestionByPartRef.current = nextQuestionByPart;
     } catch (err) {
-      if (mountedRef.current) setError(err.message || 'Error cargando datos.');
+      if (stillCurrent()) {
+        setLoadedExamSlot(null);
+        setError(err.message || 'Error cargando datos.');
+      }
     } finally {
-      if (mountedRef.current) setLoading(false);
+      if (mountedRef.current && stillCurrent()) setLoading(false);
     }
   }, [emptyErrorMessage, examSlot, partMax, partMin, levelSlug, levelTag, applyExamContentSync, searchParams]);
 
@@ -791,7 +815,9 @@ function B2ExamPaperPracticePageInner({
 
   const beginExamSlotChange = useCallback(
     (slot) => {
+      setLoadedExamSlot(null);
       setLoading(true);
+      setError('');
       scoring.handleSelectExam(selectExamSlot, slot);
       void loadData(slot);
     },
@@ -886,18 +912,24 @@ function B2ExamPaperPracticePageInner({
     selectedQuestionByPartRef.current = selectedQuestionByPart;
   }, [partsData, selectedPartId, selectedQuestionByPart]);
 
+  useLayoutEffect(() => {
+    if (loadedExamSlot == null) return;
+    if (Number(loadedExamSlot) !== Number(examSlot)) {
+      setLoadedExamSlot(null);
+      setLoading(true);
+    }
+  }, [examSlot, loadedExamSlot]);
+
+  useEffect(() => () => {
+    mountedRef.current = false;
+  }, []);
+
   useEffect(() => {
     mountedRef.current = true;
-    if (skillNav.active && (!skillNav.practiceReady || !skillNav.entrySlotReady)) {
-      return () => {
-        mountedRef.current = false;
-      };
-    }
+    if (!slotReady) return;
+    if (skillNav.active && (!skillNav.practiceReady || !skillNav.entrySlotReady)) return;
     loadData();
-    return () => {
-      mountedRef.current = false;
-    };
-  }, [loadData, skillNav.active, skillNav.practiceReady, skillNav.entrySlotReady]);
+  }, [loadData, skillNav.active, skillNav.practiceReady, skillNav.entrySlotReady, slotReady]);
 
   useEffect(() => {
     const qPart = searchParams.get('part');
@@ -1672,15 +1704,23 @@ function B2ExamPaperPracticePageInner({
     [selectedQuestion?.enunciado, partNumber],
   );
 
+  const gradedOpenRows = useMemo(
+    () => (
+      levelSlug === 'b2'
+        ? applyPendingRuoeOpenRows(examSlot, partNumber, selectedQuestion?.respuestasAbiertas || [])
+        : (selectedQuestion?.respuestasAbiertas || [])
+    ),
+    [levelSlug, examSlot, partNumber, selectedQuestion?.respuestasAbiertas],
+  );
   const openAnswerMap = useMemo(
     () =>
       getOpenAnswerMap(
-        selectedQuestion?.respuestasAbiertas || [],
+        gradedOpenRows,
         selectedQuestion?.respuestas || [],
         inferredOpenQuestionNumbers,
       ),
     [
-      selectedQuestion?.respuestasAbiertas,
+      gradedOpenRows,
       selectedQuestion?.respuestas,
       inferredOpenQuestionNumbers,
     ],
@@ -2788,6 +2828,7 @@ function B2ExamPaperPracticePageInner({
 
   const handleA2McqOptionSelect = useCallback(
     ({ group, groupIndex, option, questionKey }) => {
+      if (!contentInteractiveRef.current) return;
       if (!hideFeedbackResolved && checkedQuestions[questionKey]) return;
 
       const nextSelected = { ...selectedOptions, [questionKey]: option.id };
@@ -3058,6 +3099,7 @@ function B2ExamPaperPracticePageInner({
   );
 
   const handleCheckAllAnswers = useCallback(() => {
+    if (!contentInteractiveRef.current) return;
     if (!selectedPart?.id) return;
 
     const { nextOpenChecks, nextChecked, hasAnyAnswer } = buildBulkAnswerCheckUpdate({
@@ -3156,6 +3198,7 @@ function B2ExamPaperPracticePageInner({
 
   const handleExamModeFinish = useCallback(
     (redirectTo) => {
+      if (!contentInteractiveRef.current) return;
       void persistPartSessionTime();
       const pn = Number(selectedPart?.nombre.match(/\d+/)?.[0] || 0);
       if (pn && selectedPart) {
@@ -3174,6 +3217,7 @@ function B2ExamPaperPracticePageInner({
         examDraftRef,
       });
       const { scores, partSnapshots } = scoreExamModeDrafts({
+        examNumber: levelSlug === 'b2' ? examSlot : null,
         partMin: finishPayload.scorePartMin,
         partMax: finishPayload.scorePartMax,
         partsData,
@@ -3207,6 +3251,7 @@ function B2ExamPaperPracticePageInner({
       scoring.currentExamenId,
       scoring.examenIdBySlot,
       examSlot,
+      levelSlug,
       examSection,
       resultsHref,
       persistPartSessionTime,
@@ -3693,12 +3738,15 @@ function B2ExamPaperPracticePageInner({
       };
     }
     return scoreExamModeDrafts({
+      examNumber: levelSlug === 'b2' ? examSlot : null,
       partMin,
       partMax,
       partsData,
       draftByPart,
     }).scores;
   }, [
+    examSlot,
+    levelSlug,
     partNumber,
     selectedPart,
     selectedQuestion?.preguntaId,
@@ -3786,6 +3834,15 @@ function B2ExamPaperPracticePageInner({
     />
   );
 
+  const questionsMatchSlot = examQuestionsAreInteractive({
+    requestedSlot: examSlot,
+    loadedSlot: loadedExamSlot,
+    loading,
+    error,
+  });
+  const showExamQuestions = questionsMatchSlot;
+  contentInteractiveRef.current = showExamQuestions;
+
   return (
     <B2ExamPracticeLayout examPracticeOpen={layoutPracticeOpen}>
       {adminFlow.canRegenerateExams ? (
@@ -3840,14 +3897,14 @@ function B2ExamPaperPracticePageInner({
         timerLabel={categoryTimer.label}
         timerControls={categoryTimer}
         refreshLabel={refreshLabel}
-        loading={loading}
+        loading={loading || !questionsMatchSlot}
         onRefresh={() => loadData()}
         partScoreMetrics={scorePanelProps}
         hideScorePanel={isExamSimulationMode(practiceMode) && !reviewMode}
         partFinishNotice={isExamSimulationMode(practiceMode) && !reviewMode ? null : scoring.partFinishNotice}
         partFinishNoticePlacement={showPracticeSideRail ? 'header' : 'main'}
         studyNotesPlacement={showPracticeSideRail ? 'sidebar-top' : 'header'}
-        partsData={!loading && !error ? tabPartsData : []}
+        partsData={showExamQuestions ? tabPartsData : []}
         selectedPartId={selectedPartId}
         onSelectPart={handleSelectPart}
         getPartSavedScoreLabel={(part) => scoring.getPartSavedScoreLabel(part, examSlot)}
@@ -3882,12 +3939,15 @@ function B2ExamPaperPracticePageInner({
         />
       ) : null}
       <section style={{ maxWidth: sectionMaxWidth, margin: '0 auto', width: '100%' }}>
-        {loading && <p style={{ textAlign: 'center' }}>{loadingLabel}</p>}
+        {(loading || !questionsMatchSlot) && !error && <p style={{ textAlign: 'center' }}>{loadingLabel}</p>}
         {!loading && error && (
-          <p style={{ textAlign: 'center', color: '#c53030', fontWeight: 600 }}>{error}</p>
+          <p style={{ textAlign: 'center', color: '#c53030', fontWeight: 600 }}>
+            {error}{' '}
+            <button type="button" onClick={() => loadData(examSlot)}>Retry test {examSlot}</button>
+          </p>
         )}
 
-        {!loading && !error && (
+        {showExamQuestions && (
           <>
             {showA2ReadingToolsRail || showA2ListeningToolsRail || showA2SpeakingToolsRail ? (
               <ExamPracticeSessionSideRail

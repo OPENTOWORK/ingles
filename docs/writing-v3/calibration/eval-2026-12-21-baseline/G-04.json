@@ -1,0 +1,281 @@
+{
+  "label": "baseline",
+  "case_id": "G-04",
+  "task_type": "review",
+  "part": 9,
+  "model_config": {
+    "model": "gpt-4o-2024-08-06",
+    "snapshot_id": "gpt-4o-2024-08-06",
+    "temperature": 0,
+    "response_format": "json_schema"
+  },
+  "expected_marks": {
+    "content": 5,
+    "communicative_achievement": 3,
+    "organisation": 3,
+    "language": 3
+  },
+  "latency_ms": 46256,
+  "persisted": false,
+  "v3": {
+    "ok": true,
+    "code": null,
+    "error": null,
+    "validation_status": "passed",
+    "scores": {
+      "content": 5,
+      "communication": 3,
+      "organisation": 3,
+      "language": 3,
+      "total": 14,
+      "wordCount": 203
+    },
+    "assessment_marks": {
+      "content": 5,
+      "communicative_achievement": 3,
+      "organisation": 3,
+      "language": 3,
+      "raw_total": 14
+    },
+    "retries": 2,
+    "usage": [
+      {
+        "execution_id": null,
+        "stage": "task_analysis",
+        "attempt": 1,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 793,
+        "output_tokens": 273,
+        "total_tokens": 1066,
+        "latency_ms": 2036,
+        "retry": false,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUm0DDItKQVVJzYW0VzHuWOlj443",
+          "system_fingerprint": "fp_edb8e19150",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.0047125,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "observation",
+        "attempt": 1,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 3369,
+        "output_tokens": 1502,
+        "total_tokens": 4871,
+        "latency_ms": 10528,
+        "retry": false,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUm2epL0Iex1Mb3Pl7b5jfXNQZwq",
+          "system_fingerprint": "fp_54bffa46ff",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.023442499999999998,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "observation",
+        "attempt": 2,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 3369,
+        "output_tokens": 1447,
+        "total_tokens": 4816,
+        "latency_ms": 12152,
+        "retry": true,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUmCnsZkU1EXx6EzjeOprGETDcfr",
+          "system_fingerprint": "fp_54bffa46ff",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.0228925,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "observation",
+        "attempt": 3,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 3369,
+        "output_tokens": 1374,
+        "total_tokens": 4743,
+        "latency_ms": 11357,
+        "retry": true,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUmOcpfzp2K5B9IqzuUwGl7RTwtL",
+          "system_fingerprint": "fp_54bffa46ff",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.0221625,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "assessment",
+        "attempt": 1,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 6043,
+        "output_tokens": 1022,
+        "total_tokens": 7065,
+        "latency_ms": 6261,
+        "retry": false,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUma8BzPogQX53szRPY6fMa2tbkN",
+          "system_fingerprint": "fp_80af543338",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.0253275,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "feedback_composition",
+        "attempt": 1,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 3044,
+        "output_tokens": 538,
+        "total_tokens": 3582,
+        "latency_ms": 3884,
+        "retry": false,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUmg23WwNJFQBFYVB4zZmd0e3OBm",
+          "system_fingerprint": "fp_bfeb120610",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.012989999999999998,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      }
+    ]
+  },
+  "feedback": {
+    "marks_match": true,
+    "feedback_marks": {
+      "content": 5,
+      "communicative_achievement": 3,
+      "organisation": 3,
+      "language": 3,
+      "raw_total": 14
+    },
+    "criteria": [
+      {
+        "key": "content",
+        "mark": 5,
+        "summary": "The content fully meets the task requirements.",
+        "what_limited": "Band 5 is the highest level, and your response meets all the criteria for this band.",
+        "next_focus": "Continue to ensure all parts of the task are addressed as thoroughly as you have done here."
+      },
+      {
+        "key": "communicative_achievement",
+        "mark": 3,
+        "summary": "The review communicates straightforward ideas effectively but lacks complexity.",
+        "what_limited": "The review does not fully explore the implications of the main character's actions, limiting the complexity of the evaluation.",
+        "next_focus": "Work on developing more complex evaluations and exploring the implications of the main character's actions in your reviews."
+      },
+      {
+        "key": "organisation",
+        "mark": 3,
+        "summary": "The organisation is clear but could be more sophisticated.",
+        "what_limited": "Some transitions between ideas could be smoother, and the organisation could be more sophisticated.",
+        "next_focus": "Focus on using a wider variety of cohesive devices to create smoother transitions between ideas."
+      },
+      {
+        "key": "language",
+        "mark": 3,
+        "summary": "The language is generally appropriate but contains noticeable errors.",
+        "what_limited": "There are noticeable errors in vocabulary and grammar, such as 'fasilities' and 'High recommended,' which affect the overall impression.",
+        "next_focus": "Pay attention to spelling and ensure that vocabulary and grammar are used accurately."
+      }
+    ],
+    "content_highlights": []
+  },
+  "learner": {
+    "outcome": "v3_feedback",
+    "engine": "v3",
+    "marks": {
+      "content": 5,
+      "communication": 3,
+      "organisation": 3,
+      "language": 3,
+      "total": 14,
+      "wordCount": 203
+    },
+    "reason": null
+  },
+  "legacy_ok": null,
+  "raw_responses": [
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"target_reader\":\"readers of the college English-language magazine\",\"target_reader_evidence_quote\":\"You see this announcement in your college English-language magazine.\",\"communicative_purpose\":\"To provide an evaluation of a book, focusing on the surprising behavior of the main character, and to offer a recommendation to potential readers.\",\"register\":\"neutral to semi-formal, reader-facing\",\"tone\":null,\"mandatory_content_points\":[{\"point\":\"Explain what the main character did.\",\"evidence_quote\":\"explaining what the main character did\"},{\"point\":\"Explain why the main character's behavior was surprising.\",\"evidence_quote\":\"and why it was surprising\"},{\"point\":\"Tell whether or not you would recommend this book to other people.\",\"evidence_quote\":\"Tell us whether or not you would recommend this book to other people.\"}],\"required_functions\":[{\"function\":\"Describe the main character's surprising behavior.\",\"evidence_quote\":\"explaining what the main character did and why it was surprising\"},{\"function\":\"Evaluate the book and provide a recommendation.\",\"evidence_quote\":\"Tell us whether or not you would recommend this book to other people.\"}],\"task_specific_mandatory_conventions\":[{\"convention\":\"Give a clear recommendation or final judgement.\",\"evidence_quote\":\"Tell us whether or not you would recommend this book to other people.\"}],\"ambiguities\":[],\"inferred_task_type\":\"review\"}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"base_correction_strategy\":\"focused\",\"principal_focus\":\"content_development\",\"strategy_rationale\":\"The response addresses the task but lacks depth in content development, particularly in explaining why the main character's behavior was surprising. This is crucial for fulfilling the task's communicative purpose. Other issues, such as grammar and vocabulary, are present but secondary to the need for more detailed content.\",\"observations\":[{\"domain\":\"content_development\",\"observation_type\":\"development_opportunity\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"Surprisingly, it didn’t work that way for little Gautama who in the future would be a Buddah.\",\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"Explain why the main character's behavior was surprising.\",\"occurrence_index\":0}],\"intended_meaning\":\"The main character, Gautama, did not follow the expected path of enjoying royal privileges, which was surprising.\",\"diagnosis\":\"The explanation of why Gautama's behavior was surprising is underdeveloped. The text states that it was surprising but does not elaborate on the reasons or context that make it surprising.\",\"suggested_change\":\"Expand on why Gautama's rejection of royal life was unexpected, perhaps by contrasting it with typical expectations for a prince.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Developing explanations for surprising behavior in characters.\",\"teaching_prompt\":\"Why was Gautama's behavior surprising compared to typical expectations for a prince?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R04\",\"R14\",\"R15\",\"R16\"],\"pattern_key\":null},{\"domain\":\"content_development\",\"observation_type\":\"development_opportunity\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"This book is suitable for you who like to read about someone’s autobiography and life’s lesson.\",\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"Tell whether or not you would recommend this book to other people.\",\"occurrence_index\":0}],\"intended_meaning\":\"The book is recommended for readers interested in autobiographies and life lessons.\",\"diagnosis\":\"The recommendation is present but lacks a clear evaluative statement or personal insight that would strengthen the recommendation.\",\"suggested_change\":\"Include a more explicit recommendation, perhaps by stating what makes the book particularly valuable or unique.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Providing clear recommendations with supporting reasons.\",\"teaching_prompt\":\"What specific aspects of the book make it worth recommending?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R04\",\"R14\",\"R15\",\"R16\"] ,\"pattern_key\":null},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"fasilities\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"facilities\",\"diagnosis\":\"Spelling error likely due to phonetic approximation.\",\"suggested_change\":\"facilities\",\"voice_preservation\":null,\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_lapse\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":null,\"teacher_dna_rule_ids\":[\"R01\",\"R03\",\"R17\"],\"pattern_key\":null},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"High recommended\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"Highly recommended\",\"diagnosis\":\"Incorrect adverb form used; 'high' should be 'highly' to modify 'recommended'.\",\"suggested_change\":\"Highly recommended\",\"voice_preservation\":null,\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_lapse\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":null,\"teacher_dna_rule_ids\":[\"R01\",\"R03\",\"R17\"],\"pattern_key\":null},{\"domain\":\"organisation_cohesion\",\"observation_type\":\"organisation_issue\",\"polarity\":\"negative\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"What would you do if you were born as a prince with all the exclusive fasilities to enjoy this material world?\",\"occurrence_index\":0},{\"quote\":\"In the book “Life of Buddha”, it is told that Gautama was born as a prince.\",\"occurrence_index\":0},{\"quote\":\"This book is suitable for you who like to read about someone’s autobiography and life’s lesson.\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The review lacks clear paragraphing and transitions between sections, which affects the flow and clarity of the text.\",\"suggested_change\":\"Use paragraphs to separate the introduction, main character's actions, and the recommendation. Add transitions to guide the reader through the review.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"systematic_in_script\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Using paragraphs and transitions to improve text organisation.\",\"teaching_prompt\":\"How can you use paragraphs to structure your review more clearly?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R25\",\"R27\"],\"pattern_key\":null},{\"domain\":\"strength\",\"observation_type\":\"strength\",\"polarity\":\"positive\",\"scope\":\"local\",\"text_quote\":\"As a reader I can say that I learn a lot from this book.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":null,\"diagnosis\":\"The writer includes a personal reflection, which adds authenticity and engagement to the review.\",\"suggested_change\":null,\"voice_preservation\":null,\"communicative_impact\":\"none\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"not_applicable\",\"transferability\":\"very_local\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":null,\"teacher_dna_rule_ids\":[\"R45\",\"R46\"],\"pattern_key\":null}]}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"base_correction_strategy\":\"focused\",\"principal_focus\":\"content_development\",\"strategy_rationale\":\"The response addresses the task but lacks depth in explaining why the main character's behavior was surprising and in providing a clear recommendation. These areas are crucial for fulfilling the task requirements and engaging the reader effectively.\",\"observations\":[{\"domain\":\"content_development\",\"observation_type\":\"development_opportunity\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"Surprisingly, it didn’t work that way for little Gautama who in the future would be a Buddah.\",\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"The king didn’t allow him to get out from the palace for outside of the palace is the place of real life happened.\",\"occurrence_index\":0},{\"quote\":\"One day, the king asked him to get married but the prince rejected it and decided to leave the palace instead.\",\"occurrence_index\":0}],\"intended_meaning\":\"The main character, Gautama, did not follow the expected path of enjoying royal privileges and instead chose a spiritual journey.\",\"diagnosis\":\"The explanation of why Gautama's behavior was surprising is underdeveloped. The text mentions his rejection of royal life but does not elaborate on the expectations or pressures he faced, which would clarify why his actions were unexpected.\",\"suggested_change\":\"Expand on the societal and familial expectations placed on Gautama and how his actions defied these norms.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Developing explanations for surprising behavior in character analysis.\",\"teaching_prompt\":\"What specific expectations did Gautama defy, and why was this surprising?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R04\",\"R14\",\"R15\",\"R16\",\"R31\",\"R32\"],\"pattern_key\":null},{\"domain\":\"content_development\",\"observation_type\":\"development_opportunity\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"High recommended as something to read before going to bed!\",\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"This book is suitable for you who like to read about someone’s autobiography and life’s lesson.\",\"occurrence_index\":0}],\"intended_meaning\":\"The book is highly recommended for readers interested in autobiographies and life lessons.\",\"diagnosis\":\"The recommendation lacks specificity and a clear rationale. It does not fully address why the book is recommended or what makes it particularly valuable or unique.\",\"suggested_change\":\"Provide specific reasons for recommending the book, such as its insights into personal growth or its engaging narrative style.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Providing specific and reasoned recommendations in reviews.\",\"teaching_prompt\":\"What specific aspects of the book make it worth recommending?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R04\",\"R14\",\"R15\",\"R16\",\"R31\",\"R32\"] ,\"pattern_key\":null},{\"domain\":\"organisation_cohesion\",\"observation_type\":\"organisation_issue\",\"polarity\":\"negative\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"What would you do if you were born as a prince with all the exclusive fasilities to enjoy this material world?\",\"occurrence_index\":0},{\"quote\":\"In the book “Life of Buddha”, it is told that Gautama was born as a prince.\",\"occurrence_index\":0},{\"quote\":\"This book is suitable for you who like to read about someone’s autobiography and life’s lesson.\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The review lacks clear paragraph transitions and logical progression. The introduction, character description, and recommendation sections are not clearly delineated, which can confuse the reader.\",\"suggested_change\":\"Use clear paragraph breaks and transitions to separate the introduction, character analysis, and recommendation sections.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"medium\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Using paragraph structure to guide the reader through a review.\",\"teaching_prompt\":\"How can you use paragraphs to separate different parts of your review?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R04\",\"R25\",\"R27\",\"R31\"] ,\"pattern_key\":null},{\"domain\":\"vocabulary_collocation\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"fasilities\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"facilities\",\"diagnosis\":\"The word 'fasilities' is a misspelling of 'facilities'.\",\"suggested_change\":\"facilities\",\"voice_preservation\":null,\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_lapse\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":null,\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R04\",\"R17\"] ,\"pattern_key\":null},{\"domain\":\"strength\",\"observation_type\":\"strength\",\"polarity\":\"positive\",\"scope\":\"local\",\"text_quote\":\"What would you do if you were born as a prince with all the exclusive fasilities to enjoy this material world?\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":null,\"diagnosis\":\"The opening question effectively engages the reader by prompting them to consider the situation of the main character, creating interest in the review.\",\"suggested_change\":null,\"voice_preservation\":null,\"communicative_impact\":\"none\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"not_applicable\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":null,\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R04\",\"R29\",\"R45\",\"R46\"] ,\"pattern_key\":null}]}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"base_correction_strategy\":\"focused\",\"principal_focus\":\"content_development\",\"strategy_rationale\":\"The response addresses the task but lacks depth in explaining why the main character's behavior was surprising, which is a key content point. This affects the overall development of the review. Other issues, such as grammar and vocabulary, are present but secondary to the content development focus.\",\"observations\":[{\"domain\":\"content_development\",\"observation_type\":\"development_opportunity\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"Surprisingly, it didn’t work that way for little Gautama who in the future would be a Buddah.\",\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"One day, the king asked him to get married but the prince rejected it and decided to leave the palace instead.\",\"occurrence_index\":0}],\"intended_meaning\":\"The main character, Gautama, did not follow the expected path of enjoying royal privileges and instead chose a spiritual journey.\",\"diagnosis\":\"The explanation of why Gautama's behavior was surprising is underdeveloped. The text mentions that he did not enjoy royal privileges but does not elaborate on why this is surprising or how it contrasts with expectations.\",\"suggested_change\":\"Expand on why Gautama's rejection of royal life and pursuit of spirituality is surprising, perhaps by contrasting it with typical expectations for a prince.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Developing explanations for surprising behavior in character analysis.\",\"teaching_prompt\":\"How can you expand on why a character's actions are surprising? Consider expectations and context.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R04\",\"R14\",\"R15\",\"R16\",\"R57\"],\"pattern_key\":null},{\"domain\":\"organisation_cohesion\",\"observation_type\":\"organisation_issue\",\"polarity\":\"negative\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"What would you do if you were born as a prince with all the exclusive fasilities to enjoy this material world?\",\"occurrence_index\":0},{\"quote\":\"In the book “Life of Buddha”, it is told that Gautama was born as a prince.\",\"occurrence_index\":0},{\"quote\":\"This book is suitable for you who like to read about someone’s autobiography and life’s lesson.\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The review lacks clear paragraph transitions and logical progression between ideas, making it difficult for the reader to follow the evaluation and recommendation.\",\"suggested_change\":\"Use clear paragraphing and transitions to guide the reader through the description of the character's behavior, the evaluation of the book, and the recommendation.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Using paragraphing and transitions to improve text cohesion.\",\"teaching_prompt\":\"How can you use paragraphing to improve the flow of your review?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R25\",\"R27\",\"R31\"] ,\"pattern_key\":null},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"most of people will celebrate\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"most people will celebrate\",\"diagnosis\":\"The phrase \\\"most of people\\\" is incorrect. The correct phrase is \\\"most people.\\\"\",\"suggested_change\":\"most people will celebrate\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_lapse\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct use of quantifiers with nouns.\",\"teaching_prompt\":\"What is the correct way to use quantifiers with nouns?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R17\",\"R42\"] ,\"pattern_key\":null},{\"domain\":\"vocabulary_collocation\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"fasilities\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"facilities\",\"diagnosis\":\"The word \\\"fasilities\\\" is a spelling error. The correct spelling is \\\"facilities.\\\"\",\"suggested_change\":\"facilities\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_lapse\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct spelling of common vocabulary.\",\"teaching_prompt\":\"Check the spelling of common words to ensure accuracy.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R17\",\"R42\"] ,\"pattern_key\":null},{\"domain\":\"strength\",\"observation_type\":\"strength\",\"polarity\":\"positive\",\"scope\":\"local\",\"text_quote\":\"High recommended as something to read before going to bed!\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":null,\"diagnosis\":\"The writer provides a clear and enthusiastic recommendation, which is an effective way to conclude the review and engage the reader.\",\"suggested_change\":null,\"voice_preservation\":null,\"communicative_impact\":\"none\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"not_applicable\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":null,\"teacher_dna_rule_ids\":[\"R45\",\"R46\"] ,\"pattern_key\":null}]}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"assessable\":true,\"unassessable_reason\":null,\"overall_confidence\":\"high\",\"criteria\":[{\"criterion\":\"content\",\"mark\":5,\"band_anchor\":\"5\",\"positive_evidence\":[\"The response explains what the main character did: 'the prince rejected it and decided to leave the palace instead.'\",\"The response explains why the behavior was surprising: 'Surprisingly, it didn’t work that way for little Gautama who in the future would be a Buddah.'\",\"The response provides a recommendation: 'High recommended as something to read before going to bed!'\"],\"limiting_evidence\":[],\"text_evidence\":[{\"quote\":\"the prince rejected it and decided to leave the palace instead.\",\"occurrence_index\":1},{\"quote\":\"Surprisingly, it didn’t work that way for little Gautama who in the future would be a Buddah.\",\"occurrence_index\":1},{\"quote\":\"High recommended as something to read before going to bed!\",\"occurrence_index\":1}],\"why_not_higher\":\"Band 5 is the top of the scale and the descriptor is met.\",\"why_not_lower\":\"All content is relevant to the task. Target reader is fully informed.\",\"adjacent_band_evidence\":null,\"confidence\":\"high\",\"confidence_reason\":\"The response clearly addresses all mandatory content points with sufficient development.\",\"source_rule_ids\":[\"C01\",\"C03\",\"C12\"],\"evidence_observation_ids\":[]},{\"criterion\":\"communicative_achievement\",\"mark\":3,\"band_anchor\":\"3\",\"positive_evidence\":[\"The review uses a suitable register for an English-language magazine.\",\"The response holds the reader's attention by explaining the surprising behavior of the main character and providing a recommendation.\"],\"limiting_evidence\":[\"The review lacks some complexity in its evaluation and does not fully explore the implications of the main character's actions.\"],\"text_evidence\":[{\"quote\":\"What would you do if you were born as a prince with all the exclusive fasilities to enjoy this material world?\",\"occurrence_index\":1},{\"quote\":\"High recommended as something to read before going to bed!\",\"occurrence_index\":1}],\"why_not_higher\":\"The response does not fully exploit the opportunity to communicate complex ideas about the book's themes and implications.\",\"why_not_lower\":\"The conventions of the review are used to hold the reader's attention and communicate straightforward ideas effectively.\",\"adjacent_band_evidence\":null,\"confidence\":\"high\",\"confidence_reason\":\"The response clearly uses the conventions of a review to communicate straightforward ideas, but lacks complexity.\",\"source_rule_ids\":[\"CA03\",\"CA06\",\"CA12\"],\"evidence_observation_ids\":[]},{\"criterion\":\"organisation\",\"mark\":3,\"band_anchor\":\"3\",\"positive_evidence\":[\"The text is generally well organised with a clear introduction, body, and conclusion.\",\"Linking words and cohesive devices are used to connect ideas, such as 'Surprisingly' and 'As a reader I can say that.'\"],\"limiting_evidence\":[\"Some transitions between ideas could be smoother, and the organisation could be more sophisticated.\"],\"text_evidence\":[{\"quote\":\"Surprisingly, it didn’t work that way for little Gautama who in the future would be a Buddah.\",\"occurrence_index\":1},{\"quote\":\"As a reader I can say that I learn a lot from this book.\",\"occurrence_index\":1}],\"why_not_higher\":\"The organisation is clear but lacks the variety and sophistication needed for Band 5.\",\"why_not_lower\":\"The text is coherent and generally well organised, using a variety of linking words and cohesive devices.\",\"adjacent_band_evidence\":null,\"confidence\":\"high\",\"confidence_reason\":\"The response demonstrates clear organisation and coherence, fitting well within Band 3.\",\"source_rule_ids\":[\"O01\",\"O03\",\"O13\"],\"evidence_observation_ids\":[]},{\"criterion\":\"language\",\"mark\":3,\"band_anchor\":\"3\",\"positive_evidence\":[\"Uses everyday vocabulary generally appropriately, such as 'facilities,' 'spiritual journey,' and 'self realization.'\",\"Uses simple grammatical forms with a good degree of control.\"],\"limiting_evidence\":[\"Errors are noticeable, such as 'fasilities' and 'High recommended,' but meaning can still be determined.\"],\"text_evidence\":[{\"quote\":\"facilities\",\"occurrence_index\":1},{\"quote\":\"spiritual journey\",\"occurrence_index\":1},{\"quote\":\"self realization\",\"occurrence_index\":1},{\"quote\":\"fasilities\",\"occurrence_index\":1},{\"quote\":\"High recommended\",\"occurrence_index\":1}],\"why_not_higher\":\"The response lacks the range and flexibility needed for Band 4, with some errors in vocabulary and grammar.\",\"why_not_lower\":\"The response uses everyday vocabulary generally appropriately and simple grammatical forms with a good degree of control.\",\"adjacent_band_evidence\":null,\"confidence\":\"high\",\"confidence_reason\":\"The language used is consistent with Band 3, with clear evidence of control and appropriate vocabulary.\",\"source_rule_ids\":[\"L01\",\"L03\",\"L15\"],\"evidence_observation_ids\":[]}]}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"opening_strengths\":[],\"annotations\":[],\"criterion_feedback\":[{\"criterion\":\"content\",\"summary\":\"The content fully meets the task requirements.\",\"what_worked\":\"Your review effectively explains the surprising behavior of the main character and provides a clear recommendation, which fully informs the reader.\",\"what_limited_the_band\":\"Band 5 is the highest level, and your response meets all the criteria for this band.\",\"evidence_indices\":[0,1,2],\"next_focus\":\"Continue to ensure all parts of the task are addressed as thoroughly as you have done here.\"},{\"criterion\":\"communicative_achievement\",\"summary\":\"The review communicates straightforward ideas effectively but lacks complexity.\",\"what_worked\":\"You maintained a suitable register for the magazine and held the reader's attention by explaining the surprising behavior and providing a recommendation.\",\"what_limited_the_band\":\"The review does not fully explore the implications of the main character's actions, limiting the complexity of the evaluation.\",\"evidence_indices\":[0,1],\"next_focus\":\"Work on developing more complex evaluations and exploring the implications of the main character's actions in your reviews.\"},{\"criterion\":\"organisation\",\"summary\":\"The organisation is clear but could be more sophisticated.\",\"what_worked\":\"Your review is generally well organised with a clear structure and uses linking words to connect ideas.\",\"what_limited_the_band\":\"Some transitions between ideas could be smoother, and the organisation could be more sophisticated.\",\"evidence_indices\":[0,1],\"next_focus\":\"Focus on using a wider variety of cohesive devices to create smoother transitions between ideas.\"},{\"criterion\":\"language\",\"summary\":\"The language is generally appropriate but contains noticeable errors.\",\"what_worked\":\"You used everyday vocabulary appropriately and controlled simple grammatical forms well.\",\"what_limited_the_band\":\"There are noticeable errors in vocabulary and grammar, such as 'fasilities' and 'High recommended,' which affect the overall impression.\",\"evidence_indices\":[0,1,2,3,4],\"next_focus\":\"Pay attention to spelling and ensure that vocabulary and grammar are used accurately.\"}],\"review_next\":[{\"concept\":\"Developing complex evaluations\",\"reason\":\"Your review could benefit from exploring the implications of the main character's actions more deeply, which would enhance the communicative achievement.\",\"source\":\"assessment_limitation\",\"source_ids\":[\"communicative_achievement\"]},{\"concept\":\"Using cohesive devices\",\"reason\":\"Improving the variety and sophistication of your transitions will help create a more fluid and engaging text.\",\"source\":\"assessment_limitation\",\"source_ids\":[\"organisation\"]},{\"concept\":\"Spelling and vocabulary accuracy\",\"reason\":\"Ensuring accuracy in spelling and vocabulary will improve the clarity and professionalism of your writing.\",\"source\":\"assessment_limitation\",\"source_ids\":[\"language\"]}]}"
+    }
+  ]
+}

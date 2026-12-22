@@ -237,7 +237,38 @@ function applyLocalCorrection(parsed, report) {
   if (!correction) return parsed;
 
   const audited = parsed.acceptedAnswers;
-  const missing = correction.removedAnswers.filter((answer) => !audited.includes(answer));
+  if (correction.addedAnswers?.length && !correction.removedAnswers?.length) {
+    const base = correction.acceptedAnswers.filter((answer) => !correction.addedAnswers.includes(answer));
+    const matches = audited.length === base.length
+      && audited.every((answer, index) => answer === base[index]);
+    if (!matches) {
+      report.correctionProblems.push({
+        tagId: parsed.tagId,
+        reason: 'approved-correction-does-not-match-audited-answers',
+        auditedAnswers: audited,
+      });
+      return null;
+    }
+    report.contentCorrections.push({
+      tagId: parsed.tagId,
+      exam: parsed.exam,
+      part: parsed.part,
+      item: parsed.item,
+      addedAnswers: [...correction.addedAnswers],
+      acceptedAnswers: [...correction.acceptedAnswers],
+      writtenToDatabase: false,
+    });
+    return {
+      ...parsed,
+      acceptedAnswers: [...correction.acceptedAnswers],
+      contentCorrection: {
+        addedAnswers: [...correction.addedAnswers],
+        auditedAnswers: [...audited],
+      },
+    };
+  }
+
+  const missing = (correction.removedAnswers || []).filter((answer) => !audited.includes(answer));
   const next = audited.filter((answer) => !correction.removedAnswers.includes(answer));
   const matches =
     missing.length === 0 &&

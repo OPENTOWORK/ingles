@@ -1,5 +1,5 @@
 'use client';
-import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useLevelsExamAdminFlow, createAdminExamSelectHandler, buildExamSlotPickerProps, reloadExamNamesBySlot } from '@/hooks/useLevelsExamAdminFlow';
 import { useSkillPartFirstNavigation } from '@/hooks/useSkillPartFirstNavigation';
 import A2ExamGenerationStatus from '@/components/niveles/A2ExamGenerationStatus';
@@ -7,6 +7,11 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useMountedSearchParams } from '@/hooks/useMountedSearchParams';
 import '@/components/b2/readingLongParts.css';
 import { useB2ExamPracticeSlot } from '@/hooks/useB2ExamPracticeSlot';
+import {
+  createExamContentLoadGate,
+  examQuestionsAreInteractive,
+  shouldApplyExamLoad,
+} from '@/utils/examContentLoad';
 import { useB2AutoOpenExamFromUrl } from '@/hooks/useB2AutoOpenExamFromUrl';
 import { B2ExamPracticeChrome, B2ExamPracticeLayout } from '@/components/b2/B2ExamPracticeChrome';
 import { useB2ExamScoringSession } from '@/hooks/useB2ExamScoringSession';
@@ -14,6 +19,7 @@ import { computeB2PartProgressFromState } from '@/utils/recordLevelsB2PartScore'
 import { getActiveB2RuoePartScoring } from '@/utils/levelsB2PartScoring';
 import { isB2ScoringV2Enabled, isB2RuoeV2SessionPersistenceBlocked } from '@/lib/b2ScoringV2FeatureFlag';
 import { parseB2KeyWordAnswerKeyRows } from '@/lib/parseB2KeyWordAnswerKey';
+import { applyPendingRuoeOpenRows } from '@/lib/ruoeErrorAnalytics/contentCorrections';
 import { gradeB2Part4Gap } from '@/lib/b2Part4Grading';
 import { usePartPracticeTimer } from '@/hooks/usePartPracticeTimer';
 import { useMetaExerciseStart } from '@/hooks/useMetaExerciseStart';
@@ -220,7 +226,7 @@ function B2ReadingExamsPageInner({
   const partMax = isCombinedPaper ? 7 : 7;
   const hasInitialParts = Array.isArray(initialParts) && initialParts.length > 0;
 
-  const { examSlot, selectExamSlot } = useB2ExamPracticeSlot(initialExamSlot, { preferStored: preferStoredSlot });
+  const { examSlot, selectExamSlot, slotReady } = useB2ExamPracticeSlot(initialExamSlot, { preferStored: preferStoredSlot });
   const scoreSource = resolvePracticeScoreSourceFromExamModeParam(searchParams.get('examMode'));
   const scoring = useB2ExamScoringSession({
     partMin,
@@ -256,6 +262,9 @@ function B2ReadingExamsPageInner({
   const [examLabelsBySlot, setExamLabelsBySlot] = useState({});
   const [error, setError] = useState('');
   const [partsData, setPartsData] = useState(() => initialParts || []);
+  const [loadedExamSlot, setLoadedExamSlot] = useState(() => (
+    hasInitialParts ? Number(initialExamSlot) : null
+  ));
   const [selectedPartId, setSelectedPartId] = useState(() => {
     const parts = initialParts || [];
     if (!parts.length) return null;
@@ -295,6 +304,9 @@ function B2ReadingExamsPageInner({
   const guestRestoredRef = useRef(false);
 
   const mountedRef = useRef(true);
+  const loadGateRef = useRef(null);
+  if (!loadGateRef.current) loadGateRef.current = createExamContentLoadGate();
+  const contentInteractiveRef = useRef(false);
   const skipInitialLoadRef = useRef(hasInitialParts);
   const partsDataRef = useRef([]);
   const selectedPartIdRef = useRef(null);
@@ -308,8 +320,16 @@ function B2ReadingExamsPageInner({
 
 
   const loadReadingData = useCallback(async (slotOverride) => {
-    const targetSlot = slotOverride ?? examSlot;
+    const targetSlot = Number(slotOverride ?? examSlot);
+    const attempt = loadGateRef.current.begin(targetSlot);
+    const stillCurrent = () => shouldApplyExamLoad({
+      attemptCurrent: attempt.isCurrent(),
+      mounted: mountedRef.current,
+      requestedSlot: targetSlot,
+      payloadSlot: attempt.slot,
+    });
     if (guestSample) {
+      if (!stillCurrent()) return;
       setLoading(false);
       if (Number(targetSlot) !== FREE_SAMPLE.exam) {
         router.push(guestLinks.registerHref);
@@ -317,6 +337,7 @@ function B2ReadingExamsPageInner({
       return;
     }
     readingSession.resetAnswersRevealed();
+    setLoadedExamSlot(null);
     setLoading(true);
     setError('');
     setSelectedOptions({});
@@ -331,6 +352,7 @@ function B2ReadingExamsPageInner({
       const { data: levelData, error: levelError } = await getCachedB2Level(supabase);
 
       if (levelError || !levelData) throw new Error('No se pudo obtener el nivel B2.');
+      if (!stillCurrent()) return;
 
       const { examenId, error: examResolveError } = await resolveB2ExamenId(supabase, levelData.id, {
         slot: targetSlot,
@@ -345,9 +367,7 @@ function B2ReadingExamsPageInner({
         );
       }
 
-      if (mountedRef.current) {
-        scoring.setExamenContext(examenId);
-      }
+      if (!stillCurrent()) return;
 
       const { data: questionsData, error: questionsError } = await fetchB2PreguntasByExamen(supabase, {
         examenId,
@@ -441,7 +461,7 @@ function B2ReadingExamsPageInner({
         );
       }
 
-      if (!mountedRef.current) return;
+      if (!mountedRef.current || !stillCurrent()) return;
 
       const visibleParts = lockedPartNumber
         ? normalizedParts.filter(
@@ -457,6 +477,8 @@ function B2ReadingExamsPageInner({
       const prevQuestionByPart = selectedQuestionByPartRef.current;
 
       setPartsData(visibleParts);
+      setLoadedExamSlot(targetSlot);
+      scoring.setExamenContext(examenId);
       partsDataRef.current = visibleParts;
       const nextPartId = resolvePartIdAfterExamReload(visibleParts, prevPartId, prevParts);
       setSelectedPartId(nextPartId);
@@ -468,9 +490,12 @@ function B2ReadingExamsPageInner({
       setSelectedQuestionByPart(nextQuestionSelection);
       selectedQuestionByPartRef.current = nextQuestionSelection;
     } catch (err) {
-      if (mountedRef.current) setError(err.message || 'Error cargando Reading.');
+      if (stillCurrent()) {
+        setLoadedExamSlot(null);
+        setError(err.message || 'Error cargando Reading.');
+      }
     } finally {
-      if (mountedRef.current) setLoading(false);
+      if (mountedRef.current && stillCurrent()) setLoading(false);
     }
   }, [examSlot, isCombinedPaper, partMin, partMax, lockedPartNumber, guestSample, guestLinks.registerHref, router]);
 
@@ -485,7 +510,9 @@ function B2ReadingExamsPageInner({
 
   const beginExamSlotChange = useCallback(
     (slot) => {
+      setLoadedExamSlot(null);
       setLoading(true);
+      setError('');
       scoring.handleSelectExam(selectExamSlot, slot);
       void loadReadingData(slot);
     },
@@ -564,24 +591,37 @@ function B2ReadingExamsPageInner({
     selectedQuestionByPartRef.current = selectedQuestionByPart;
   }, [partsData, selectedPartId, selectedQuestionByPart]);
 
+  useLayoutEffect(() => {
+    if (loadedExamSlot == null) return;
+    if (Number(loadedExamSlot) !== Number(examSlot)) {
+      setLoadedExamSlot(null);
+      setLoading(true);
+    }
+  }, [examSlot, loadedExamSlot]);
+
+  useEffect(() => () => {
+    mountedRef.current = false;
+  }, []);
+
   useEffect(() => {
     mountedRef.current = true;
-    if (skillNav.active && (!skillNav.practiceReady || !skillNav.entrySlotReady)) {
-      return () => {
-        mountedRef.current = false;
-      };
-    }
-    if (skipInitialLoadRef.current) {
+    if (!slotReady) return;
+    if (skillNav.active && (!skillNav.practiceReady || !skillNav.entrySlotReady)) return;
+    if (skipInitialLoadRef.current && Number(examSlot) === Number(initialExamSlot)) {
       skipInitialLoadRef.current = false;
-      return () => {
-        mountedRef.current = false;
-      };
+      return;
     }
+    skipInitialLoadRef.current = false;
     loadReadingData();
-    return () => {
-      mountedRef.current = false;
-    };
-  }, [loadReadingData, skillNav.active, skillNav.practiceReady, skillNav.entrySlotReady]);
+  }, [
+    loadReadingData,
+    skillNav.active,
+    skillNav.practiceReady,
+    skillNav.entrySlotReady,
+    slotReady,
+    examSlot,
+    initialExamSlot,
+  ]);
 
   useEffect(() => {
     const qPart = searchParams.get('part');
@@ -869,12 +909,17 @@ function B2ReadingExamsPageInner({
   const isOpenClozePart = isCombinedPaper && partNumberReading >= 2 && partNumberReading <= 4;
   const isKeyWordPart = isCombinedPaper && partNumberReading === 4;
   const scoringV2Part4 = isB2ScoringV2Enabled() && isKeyWordPart;
+  const gradedOpenRows = useMemo(
+    () => applyPendingRuoeOpenRows(
+      examSlot,
+      partNumberReading,
+      selectedQuestion?.respuestasAbiertas || [],
+    ),
+    [examSlot, partNumberReading, selectedQuestion?.respuestasAbiertas],
+  );
   const part4ParsedKeys = useMemo(
-    () =>
-      scoringV2Part4
-        ? parseB2KeyWordAnswerKeyRows(selectedQuestion?.respuestasAbiertas || [])
-        : new Map(),
-    [scoringV2Part4, selectedQuestion?.respuestasAbiertas, selectedQuestion?.preguntaId],
+    () => (scoringV2Part4 ? parseB2KeyWordAnswerKeyRows(gradedOpenRows) : new Map()),
+    [scoringV2Part4, gradedOpenRows, selectedQuestion?.preguntaId],
   );
   const isInlinePassagePart = isOpenClozePart;
   const isUoePart1 = isCombinedPaper && partNumberReading === 1;
@@ -975,19 +1020,23 @@ function B2ReadingExamsPageInner({
 
   const requestAiJustification = useCallback(
     (storageKey, payload) => {
+      const token = loadGateRef.current.currentToken();
+      const preguntaId = selectedQuestion?.preguntaId;
       setAiHintsByKey((prev) => ({ ...prev, [storageKey]: { loading: true, error: null, text: null } }));
       void (async () => {
         try {
           const text = await postLevelsAnswerJustification({
             ...payload,
-            preguntaId: selectedQuestion?.preguntaId,
+            preguntaId,
             contextSnippet: contextSnippetForAi,
           });
+          if (!loadGateRef.current.isTokenCurrent(token)) return;
           setAiHintsByKey((prev) => ({
             ...prev,
             [storageKey]: { loading: false, error: null, text: text || '—' },
           }));
         } catch (e) {
+          if (!loadGateRef.current.isTokenCurrent(token)) return;
           const msg = e?.message || 'No se pudo obtener la explicación.';
           setAiHintsByKey((prev) => ({
             ...prev,
@@ -1179,13 +1228,13 @@ function B2ReadingExamsPageInner({
   const openAnswerMap = useMemo(
     () =>
       getOpenAnswerMap(
-        selectedQuestion?.respuestasAbiertas || [],
+        gradedOpenRows,
         selectedQuestion?.respuestas || [],
         inferredOpenQuestionNumbers,
       ),
     [
+      gradedOpenRows,
       inferredOpenQuestionNumbers,
-      selectedQuestion?.respuestasAbiertas,
       selectedQuestion?.respuestas,
     ],
   );
@@ -1398,6 +1447,7 @@ function B2ReadingExamsPageInner({
 
   const handleExamModeFinish = useCallback(
     (redirectTo) => {
+      if (!contentInteractiveRef.current) return;
       if (partNumberReading && selectedPart) {
         examDraftRef.current[partNumberReading] = {
           preguntaId: selectedQuestion?.preguntaId,
@@ -1414,6 +1464,7 @@ function B2ReadingExamsPageInner({
         examDraftRef,
       });
       const { scores, partSnapshots, evaluations } = scoreExamModeDrafts({
+        examNumber: examSlot,
         partMin: finishPayload.scorePartMin,
         partMax: finishPayload.scorePartMax,
         partsData,
@@ -1510,12 +1561,14 @@ function B2ReadingExamsPageInner({
       };
     }
     return scoreExamModeDrafts({
+      examNumber: examSlot,
       partMin,
       partMax,
       partsData,
       draftByPart,
     }).scores;
   }, [
+    examSlot,
     partNumberReading,
     selectedPart,
     selectedQuestion?.preguntaId,
@@ -1630,6 +1683,7 @@ function B2ReadingExamsPageInner({
 
   const handlePart1McqOptionSelect = useCallback(
     ({ group, option, questionKey }) => {
+      if (!contentInteractiveRef.current) return;
       if (guestSample && !readingSession.answersRevealed) {
         if (readingSession.instantFeedback && checkedQuestions[questionKey]) return;
         const nextSelected = { ...selectedOptions, [questionKey]: option.id };
@@ -1744,6 +1798,8 @@ function B2ReadingExamsPageInner({
 
   const handleOpenGapCheck = useCallback(
     (questionNumber, questionKey, currentValue) => {
+      if (!contentInteractiveRef.current) return;
+      if (!String(currentValue || '').trim()) return;
       if (committedOpenGapsRef.current.has(questionKey)) return;
       if (scoringV2Part4) {
         if (openGrades[questionKey] && typeof openGrades[questionKey].score === 'number') return;
@@ -1917,6 +1973,7 @@ function B2ReadingExamsPageInner({
   );
 
   const handleCheckAllAnswers = useCallback(() => {
+    if (!contentInteractiveRef.current) return;
     if (!selectedPart?.id) return;
 
     const bulkUpdate = buildBulkAnswerCheckUpdate({
@@ -2353,7 +2410,7 @@ function B2ReadingExamsPageInner({
       if (!visibleEntries.length) return null;
       const panel = (
         <SkillPartExplanationsPanel
-          ruoeReview={{ part: partNumberReading, passage: selectedPartContent.texto }}
+          ruoeReview={{ exam: examSlot, part: partNumberReading, passage: selectedPartContent.texto }}
           entries={visibleEntries}
           aiHintsByKey={aiHintsByKey}
           onRequestExplanation={onRequestExplanation}
@@ -2416,6 +2473,7 @@ function B2ReadingExamsPageInner({
 
     return null;
   }, [
+    examSlot,
     partNumberReading,
     useAnchoredAnswerReview,
     answerReviewSelection,
@@ -2483,7 +2541,7 @@ function B2ReadingExamsPageInner({
       return (
         <RuoeAnchoredReview selection={answerReviewSelection} onClose={closeAnswerReview}>
           <SkillPartExplanationsPanel
-            ruoeReview={{ part: partNumberReading, passage: selectedPartContent.texto, passageEvidenceId: activeMatchingEvidence?.id }}
+            ruoeReview={{ exam: examSlot, part: partNumberReading, passage: selectedPartContent.texto, passageEvidenceId: activeMatchingEvidence?.id }}
             entries={entries}
             aiHintsByKey={aiHintsByKey}
             onRequestExplanation={handleReadingMcqExplanationRequest}
@@ -2792,6 +2850,15 @@ function B2ReadingExamsPageInner({
       }
     : null;
 
+  const questionsMatchSlot = examQuestionsAreInteractive({
+    requestedSlot: examSlot,
+    loadedSlot: loadedExamSlot,
+    loading,
+    error,
+  });
+  const showExamQuestions = questionsMatchSlot;
+  contentInteractiveRef.current = showExamQuestions;
+
   return (
     <B2ExamPracticeLayout examPracticeOpen={layoutPracticeOpen}>
       {adminFlow.canRegenerateExams ? (
@@ -2841,14 +2908,14 @@ function B2ReadingExamsPageInner({
           isCombinedPaper ? 'Refresh Reading and Use of English (1–7)' : 'Refresh Reading (5–7)'
         }
         lang="en"
-        loading={loading}
+        loading={loading || !questionsMatchSlot}
         onRefresh={() => loadReadingData()}
         partScoreMetrics={scorePanelProps}
         hideScorePanel={isExamSimulationMode(practiceMode) && !reviewMode}
         partFinishNotice={isExamSimulationMode(practiceMode) && !reviewMode ? null : scoring.partFinishNotice}
         partFinishNoticePlacement={showPracticeSideRail ? 'header' : 'main'}
         studyNotesPlacement={showPracticeSideRail ? 'sidebar-top' : 'header'}
-        partsData={!loading && !error ? tabPartsData : []}
+        partsData={showExamQuestions ? tabPartsData : []}
         selectedPartId={selectedPartId}
         onSelectPart={handleSelectPart}
         getPartSavedScoreLabel={(part) => scoring.getPartSavedScoreLabel(part, examSlot)}
@@ -2889,10 +2956,17 @@ function B2ReadingExamsPageInner({
         style={readingSession.readingAreaStyle}
       >
       <section style={{ margin: '0 auto', width: '100%' }}>
-        {loading && <RuoePracticeSkeleton />}
-        {!loading && error && <p style={{ textAlign: 'center', color: '#c53030', fontWeight: 600 }}>{error}</p>}
+        {(loading || !questionsMatchSlot) && !error && <RuoePracticeSkeleton />}
+        {!loading && error && (
+          <p style={{ textAlign: 'center', color: '#c53030', fontWeight: 600 }}>
+            {error}{' '}
+            <button type="button" onClick={() => loadReadingData(examSlot)}>
+              Retry test {examSlot}
+            </button>
+          </p>
+        )}
 
-        {!loading && !error && (
+        {showExamQuestions && (
           <>
             {selectedPart && selectedQuestion && (
               <B2ExamPracticeContent
@@ -3019,6 +3093,7 @@ function B2ReadingExamsPageInner({
                   ) : isKeyWordPart ? (
                     <B2ExamInlineKeyWordPassage
                       answerReview={guestSample ? undefined : answerReview}
+                      key={`part4-${examSlot}-${selectedQuestion.preguntaId}`}
                       text={selectedPartContent.texto}
                       activeQuestionNumbers={openQuestionNumbers}
                       getQuestionKey={(questionNumber) =>
@@ -3042,6 +3117,7 @@ function B2ReadingExamsPageInner({
                   ) : isInlinePassagePart ? (
                     <B2ExamInlineOpenClozePassage
                       answerReview={guestSample ? undefined : answerReview}
+                      key={`open-${examSlot}-${selectedQuestion.preguntaId}`}
                       text={selectedPartContent.texto}
                       activeQuestionNumbers={openQuestionNumbers}
                       getQuestionKey={(questionNumber) =>

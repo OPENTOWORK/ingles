@@ -16,6 +16,28 @@ import {
   resolveB2Part1ExaminerReply,
 } from '../../domain/b2-examiner-prompts';
 import { B2_SPEAKING_PART_MIN } from '../../domain/b2-speaking-exam-parts';
+import { resolveB2SpeakingExaminerReply } from '../../domain/b2-speaking-paper';
+
+function scriptedB2ExamReply(p: ExamTurnParams): string | null {
+  if (p.cefr !== 'B2' || !p.b2PartNumber) return null;
+  if (p.b2PartNumber === B2_SPEAKING_PART_MIN) {
+    return resolveB2Part1ExaminerReply({
+      isOpening: p.isOpening,
+      transcript: p.transcript,
+      taskContext: p.taskContext,
+      history: p.history,
+    });
+  }
+  if (p.b2PartNumber > B2_SPEAKING_PART_MIN && p.b2PartNumber <= 17) {
+    return resolveB2SpeakingExaminerReply({
+      b2PartNumber: p.b2PartNumber,
+      isOpening: p.isOpening,
+      taskContext: p.taskContext,
+      history: p.history,
+    });
+  }
+  return null;
+}
 
 export type PracticeTurnParams = {
   cefr: CefrLevel;
@@ -114,14 +136,8 @@ export class MockLLMAdapter {
 
   async examReply(p: ExamTurnParams): Promise<string> {
     await delay(250);
-    if (p.cefr === 'B2' && p.b2PartNumber === B2_SPEAKING_PART_MIN) {
-      return resolveB2Part1ExaminerReply({
-        isOpening: p.isOpening,
-        transcript: p.transcript,
-        taskContext: p.taskContext,
-        history: p.history,
-      });
-    }
+    const scripted = scriptedB2ExamReply(p);
+    if (scripted) return scripted;
     if (p.isOpening) {
       const openers: Record<number, string> = {
         1: 'Good morning. My name is Emma. And what is your name?',
@@ -174,14 +190,8 @@ export class OpenAILLMAdapter extends MockLLMAdapter {
   }
 
   override async examReply(p: ExamTurnParams): Promise<string> {
-    if (p.cefr === 'B2' && p.b2PartNumber === B2_SPEAKING_PART_MIN) {
-      return resolveB2Part1ExaminerReply({
-        isOpening: p.isOpening,
-        transcript: p.transcript,
-        taskContext: p.taskContext,
-        history: p.history,
-      });
-    }
+    const scripted = scriptedB2ExamReply(p);
+    if (scripted) return scripted;
     const system = resolveExaminerSystem(p);
     const { text } = await cambridgeSpeakingExaminerTurn({
       system,

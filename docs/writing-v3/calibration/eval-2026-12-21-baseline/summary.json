@@ -1,0 +1,379 @@
+{
+  "label": "baseline",
+  "generated_at": "2026-12-21T10:30:30.134Z",
+  "model_config": {
+    "model": "gpt-4o-2024-08-06",
+    "snapshot_id": "gpt-4o-2024-08-06",
+    "temperature": 0,
+    "response_format": "json_schema"
+  },
+  "persist": false,
+  "cases": [
+    {
+      "case_id": "G-01",
+      "expected_marks": {
+        "content": 4,
+        "communicative_achievement": 3,
+        "organisation": 3,
+        "language": 3
+      },
+      "assessment_marks": {
+        "content": 3,
+        "communicative_achievement": 3,
+        "organisation": 2,
+        "language": 2,
+        "raw_total": 10
+      },
+      "v3_ok": true,
+      "v3_error": null,
+      "learner_outcome": "v3_feedback",
+      "learner_marks": {
+        "content": 3,
+        "communication": 3,
+        "organisation": 2,
+        "language": 2,
+        "total": 10,
+        "wordCount": 184
+      },
+      "marks_match": true,
+      "retries": 1
+    },
+    {
+      "case_id": "G-02",
+      "expected_marks": {
+        "content": 3,
+        "communicative_achievement": 3,
+        "organisation": 3,
+        "language": 3
+      },
+      "assessment_marks": {
+        "content": 3,
+        "communicative_achievement": 2,
+        "organisation": 2,
+        "language": 2,
+        "raw_total": 9
+      },
+      "v3_ok": true,
+      "v3_error": null,
+      "learner_outcome": "v3_feedback",
+      "learner_marks": {
+        "content": 3,
+        "communication": 2,
+        "organisation": 2,
+        "language": 2,
+        "total": 9,
+        "wordCount": 250
+      },
+      "marks_match": true,
+      "retries": 2
+    },
+    {
+      "case_id": "G-03",
+      "expected_marks": {
+        "content": 5,
+        "communicative_achievement": 5,
+        "organisation": 4,
+        "language": 5
+      },
+      "assessment_marks": {
+        "content": 5,
+        "communicative_achievement": 4,
+        "organisation": 3,
+        "language": 4,
+        "raw_total": 16
+      },
+      "v3_ok": true,
+      "v3_error": null,
+      "learner_outcome": "v3_feedback",
+      "learner_marks": {
+        "content": 5,
+        "communication": 4,
+        "organisation": 3,
+        "language": 4,
+        "total": 16,
+        "wordCount": 204
+      },
+      "marks_match": true,
+      "retries": 4
+    },
+    {
+      "case_id": "G-04",
+      "expected_marks": {
+        "content": 5,
+        "communicative_achievement": 3,
+        "organisation": 3,
+        "language": 3
+      },
+      "assessment_marks": {
+        "content": 5,
+        "communicative_achievement": 3,
+        "organisation": 3,
+        "language": 3,
+        "raw_total": 14
+      },
+      "v3_ok": true,
+      "v3_error": null,
+      "learner_outcome": "v3_feedback",
+      "learner_marks": {
+        "content": 5,
+        "communication": 3,
+        "organisation": 3,
+        "language": 3,
+        "total": 14,
+        "wordCount": 203
+      },
+      "marks_match": true,
+      "retries": 2
+    },
+    {
+      "case_id": "G-05",
+      "expected_marks": {
+        "content": 5,
+        "communicative_achievement": 3,
+        "organisation": 3,
+        "language": 3
+      },
+      "assessment_marks": {
+        "content": 5,
+        "communicative_achievement": 3,
+        "organisation": 3,
+        "language": 2,
+        "raw_total": 13
+      },
+      "v3_ok": true,
+      "v3_error": null,
+      "learner_outcome": "v3_feedback",
+      "learner_marks": {
+        "content": 5,
+        "communication": 3,
+        "organisation": 3,
+        "language": 2,
+        "total": 13,
+        "wordCount": 190
+      },
+      "marks_match": true,
+      "retries": 3
+    },
+    {
+      "case_id": "G-06",
+      "expected_marks": {
+        "content": 5,
+        "communicative_achievement": 3,
+        "organisation": 4,
+        "language": 3
+      },
+      "assessment_marks": {
+        "content": 5,
+        "communicative_achievement": 4,
+        "organisation": 3,
+        "language": 3,
+        "raw_total": 15
+      },
+      "v3_ok": true,
+      "v3_error": null,
+      "learner_outcome": "v3_feedback",
+      "learner_marks": {
+        "content": 5,
+        "communication": 4,
+        "organisation": 3,
+        "language": 3,
+        "total": 15,
+        "wordCount": 157
+      },
+      "marks_match": true,
+      "retries": 4
+    },
+    {
+      "case_id": "G-07",
+      "expected_marks": {
+        "content": 5,
+        "communicative_achievement": 2,
+        "organisation": 2,
+        "language": 2
+      },
+      "assessment_marks": {
+        "content": 3,
+        "communicative_achievement": 3,
+        "organisation": 2,
+        "language": 2,
+        "raw_total": 10
+      },
+      "v3_ok": true,
+      "v3_error": null,
+      "learner_outcome": "v3_feedback",
+      "learner_marks": {
+        "content": 3,
+        "communication": 3,
+        "organisation": 2,
+        "language": 2,
+        "total": 10,
+        "wordCount": 134
+      },
+      "marks_match": true,
+      "retries": 2
+    },
+    {
+      "case_id": "G-08",
+      "expected_marks": {
+        "content": 5,
+        "communicative_achievement": 3,
+        "organisation": 4,
+        "language": 3
+      },
+      "assessment_marks": null,
+      "v3_ok": false,
+      "v3_error": "content: evidence quote quote_not_found (requested_occurrence_index=1, occurrences_found=0): \"the industry can increase the price of clothes, forcing people who don’t want to be “old-fashioned” to buy and pay a large amount of money.\"",
+      "learner_outcome": "legacy_fallback",
+      "learner_marks": {
+        "content": 3,
+        "communication": 2,
+        "organisation": 3,
+        "language": 2,
+        "total": 10,
+        "passed": false,
+        "required": 12,
+        "cefr": "B1+",
+        "wordCount": 160
+      },
+      "marks_match": null,
+      "retries": 4
+    },
+    {
+      "case_id": "G-09",
+      "expected_marks": {
+        "content": 5,
+        "communicative_achievement": 5,
+        "organisation": 5,
+        "language": 5
+      },
+      "assessment_marks": {
+        "content": 4,
+        "communicative_achievement": 3,
+        "organisation": 3,
+        "language": 3,
+        "raw_total": 13
+      },
+      "v3_ok": true,
+      "v3_error": null,
+      "learner_outcome": "v3_feedback",
+      "learner_marks": {
+        "content": 4,
+        "communication": 3,
+        "organisation": 3,
+        "language": 3,
+        "total": 13,
+        "wordCount": 246
+      },
+      "marks_match": true,
+      "retries": 4
+    },
+    {
+      "case_id": "G-10",
+      "expected_marks": {
+        "content": 5,
+        "communicative_achievement": 4,
+        "organisation": 4,
+        "language": 3
+      },
+      "assessment_marks": {
+        "content": 5,
+        "communicative_achievement": 4,
+        "organisation": 4,
+        "language": 3,
+        "raw_total": 16
+      },
+      "v3_ok": true,
+      "v3_error": null,
+      "learner_outcome": "v3_feedback",
+      "learner_marks": {
+        "content": 5,
+        "communication": 4,
+        "organisation": 4,
+        "language": 3,
+        "total": 16,
+        "wordCount": 208
+      },
+      "marks_match": true,
+      "retries": 3
+    },
+    {
+      "case_id": "G-11",
+      "expected_marks": {
+        "content": 4,
+        "communicative_achievement": 3,
+        "organisation": 2,
+        "language": 2
+      },
+      "assessment_marks": {
+        "content": 3,
+        "communicative_achievement": 3,
+        "organisation": 2,
+        "language": 2,
+        "raw_total": 10
+      },
+      "v3_ok": true,
+      "v3_error": null,
+      "learner_outcome": "v3_feedback",
+      "learner_marks": {
+        "content": 3,
+        "communication": 3,
+        "organisation": 2,
+        "language": 2,
+        "total": 10,
+        "wordCount": 139
+      },
+      "marks_match": true,
+      "retries": 2
+    },
+    {
+      "case_id": "G-12",
+      "expected_marks": {
+        "content": 5,
+        "communicative_achievement": 3,
+        "organisation": 4,
+        "language": 3
+      },
+      "assessment_marks": null,
+      "v3_ok": false,
+      "v3_error": "the review item \"Verb forms and agreement\" cites assessment_limitation evidence that does not exist; the review item \"Smooth transitions\" cites assessment_limitation evidence that does not exist",
+      "learner_outcome": "legacy_fallback",
+      "learner_marks": {
+        "content": 3,
+        "communication": 3,
+        "organisation": 3,
+        "language": 2,
+        "total": 11,
+        "passed": false,
+        "required": 12,
+        "cefr": "B1+",
+        "wordCount": 178
+      },
+      "marks_match": null,
+      "retries": 2
+    },
+    {
+      "case_id": "OMIT-01",
+      "expected_marks": null,
+      "assessment_marks": {
+        "content": 2,
+        "communicative_achievement": 3,
+        "organisation": 2,
+        "language": 3,
+        "raw_total": 10
+      },
+      "v3_ok": true,
+      "v3_error": null,
+      "learner_outcome": "v3_feedback",
+      "learner_marks": {
+        "content": 2,
+        "communication": 3,
+        "organisation": 2,
+        "language": 3,
+        "total": 10,
+        "wordCount": 63
+      },
+      "marks_match": true,
+      "retries": 2
+    }
+  ]
+}

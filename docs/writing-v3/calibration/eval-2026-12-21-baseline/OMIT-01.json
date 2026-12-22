@@ -1,0 +1,276 @@
+{
+  "label": "baseline",
+  "case_id": "OMIT-01",
+  "task_type": "essay",
+  "part": 8,
+  "model_config": {
+    "model": "gpt-4o-2024-08-06",
+    "snapshot_id": "gpt-4o-2024-08-06",
+    "temperature": 0,
+    "response_format": "json_schema"
+  },
+  "expected_marks": null,
+  "latency_ms": 42196,
+  "persisted": false,
+  "v3": {
+    "ok": true,
+    "code": null,
+    "error": null,
+    "validation_status": "passed",
+    "scores": {
+      "content": 2,
+      "communication": 3,
+      "organisation": 2,
+      "language": 3,
+      "total": 10,
+      "wordCount": 63
+    },
+    "assessment_marks": {
+      "content": 2,
+      "communicative_achievement": 3,
+      "organisation": 2,
+      "language": 3,
+      "raw_total": 10
+    },
+    "retries": 2,
+    "usage": [
+      {
+        "execution_id": null,
+        "stage": "task_analysis",
+        "attempt": 1,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 756,
+        "output_tokens": 247,
+        "total_tokens": 1003,
+        "latency_ms": 2454,
+        "retry": false,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUwHxZbJhlcKjInbIxAoI4fhQrER",
+          "system_fingerprint": "fp_edb8e19150",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.00436,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "observation",
+        "attempt": 1,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 3215,
+        "output_tokens": 1007,
+        "total_tokens": 4222,
+        "latency_ms": 10293,
+        "retry": false,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUwJ3Me1KQbL9wJXYZoKpeJw1nE2",
+          "system_fingerprint": "fp_54bffa46ff",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.0181075,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "observation",
+        "attempt": 2,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 3215,
+        "output_tokens": 1013,
+        "total_tokens": 4228,
+        "latency_ms": 8379,
+        "retry": true,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUwUCEBMsGnZaIm30pWKvuTBU9yT",
+          "system_fingerprint": "fp_54bffa46ff",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.0181675,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "observation",
+        "attempt": 3,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 3215,
+        "output_tokens": 1005,
+        "total_tokens": 4220,
+        "latency_ms": 8630,
+        "retry": true,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUwcmiJ92FpAvuW6tp4mC2xts6Mq",
+          "system_fingerprint": "fp_54bffa46ff",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.0180875,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "assessment",
+        "attempt": 1,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 5892,
+        "output_tokens": 1043,
+        "total_tokens": 6935,
+        "latency_ms": 7572,
+        "retry": false,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUwlPbVk61804gCw9ni1Aqqeykpa",
+          "system_fingerprint": "fp_80af543338",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.025160000000000002,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "feedback_composition",
+        "attempt": 1,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 2730,
+        "output_tokens": 544,
+        "total_tokens": 3274,
+        "latency_ms": 4841,
+        "retry": false,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUws2t9VUzykdxIR4eBSdtCs61JC",
+          "system_fingerprint": "fp_bfeb120610",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.012265,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      }
+    ]
+  },
+  "feedback": {
+    "marks_match": true,
+    "feedback_marks": {
+      "content": 2,
+      "communicative_achievement": 3,
+      "organisation": 2,
+      "language": 3,
+      "raw_total": 10
+    },
+    "criteria": [
+      {
+        "key": "content",
+        "mark": 2,
+        "summary": "The response partially addresses the task.",
+        "what_limited": "The essay does not discuss the impact of cars on shops and businesses, nor does it include an additional idea related to the topic, leaving substantial content gaps.",
+        "next_focus": "Ensure all task points are covered, including the impact on shops and businesses and adding your own idea."
+      },
+      {
+        "key": "communicative_achievement",
+        "mark": 3,
+        "summary": "The response communicates a straightforward opinion.",
+        "what_limited": "The essay does not attempt to communicate more complex ideas or provide a detailed justification, which limits its effectiveness.",
+        "next_focus": "Develop more complex ideas and provide detailed justifications for your opinions."
+      },
+      {
+        "key": "organisation",
+        "mark": 2,
+        "summary": "The response has a basic structure but lacks coherence.",
+        "what_limited": "The essay lacks clear paragraphing and cohesive devices to connect ideas, making the progression of ideas limited and list-like.",
+        "next_focus": "Use clear paragraphing and cohesive devices to connect your ideas more effectively."
+      },
+      {
+        "key": "language",
+        "mark": 3,
+        "summary": "The response uses everyday vocabulary appropriately.",
+        "what_limited": "The essay does not demonstrate a wide range of vocabulary or complex grammatical forms, limiting its range and flexibility.",
+        "next_focus": "Expand your vocabulary and try to use more complex grammatical structures."
+      }
+    ],
+    "content_highlights": []
+  },
+  "learner": {
+    "outcome": "v3_feedback",
+    "engine": "v3",
+    "marks": {
+      "content": 2,
+      "communication": 3,
+      "organisation": 2,
+      "language": 3,
+      "total": 10,
+      "wordCount": 63
+    },
+    "reason": null
+  },
+  "legacy_ok": null,
+  "raw_responses": [
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"target_reader\":null,\"target_reader_evidence_quote\":null,\"communicative_purpose\":\"To present and justify a personal viewpoint on whether cars should be banned from city centres, using provided notes and an additional idea.\",\"register\":\"neutral to semi-formal\",\"tone\":null,\"mandatory_content_points\":[{\"point\":\"Discuss the impact of cars on pollution in city centres.\",\"evidence_quote\":\"Write about: 1. pollution\"},{\"point\":\"Discuss the impact of cars on shops and businesses in city centres.\",\"evidence_quote\":\"Write about: 2. shops and businesses\"},{\"point\":\"Include an additional idea related to the topic of banning cars from city centres.\",\"evidence_quote\":\"Write about: 3. .................... (your own idea)\"}],\"required_functions\":[{\"function\":\"Express and justify a personal opinion on banning cars from city centres.\",\"evidence_quote\":\"Some people say that cars should be banned from city centres. Do you agree?\"}],\"task_specific_mandatory_conventions\":[{\"convention\":\"Use all the notes provided in the task.\",\"evidence_quote\":\"Write an essay using all the notes and giving reasons for your point of view.\"}],\"ambiguities\":[],\"inferred_task_type\":\"essay\"}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"base_correction_strategy\":\"focused\",\"principal_focus\":\"content_development\",\"strategy_rationale\":\"The response addresses the task but lacks depth in content development, particularly in discussing the impact of cars on shops and businesses and providing an additional idea. These areas are crucial for fulfilling the task requirements and improving the essay's overall effectiveness.\",\"observations\":[{\"domain\":\"content_development\",\"observation_type\":\"development_opportunity\",\"polarity\":\"negative\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"Traffic makes the air dirty and people get ill.\",\"occurrence_index\":0},{\"quote\":\"Pollution is the main reason I support the ban.\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The response mentions pollution but does not develop the point with specific examples or detailed explanation. This limits the depth of the argument.\",\"suggested_change\":\"Expand on how cars contribute to pollution in city centres, possibly by mentioning specific pollutants or health impacts.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Developing points with specific examples or explanations.\",\"teaching_prompt\":\"How can you expand on the impact of pollution caused by cars?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R14\",\"R15\",\"R16\",\"R57\"] ,\"pattern_key\":null},{\"domain\":\"content_development\",\"observation_type\":\"development_opportunity\",\"polarity\":\"negative\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"Buses can still bring people into town, so nobody needs a private car on the high street.\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The response does not address the impact of cars on shops and businesses, which is a mandatory content point.\",\"suggested_change\":\"Include a discussion on how banning cars might affect shops and businesses in city centres, such as changes in customer access or delivery logistics.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Addressing all mandatory content points in a task.\",\"teaching_prompt\":\"What are the potential effects of banning cars on city centre businesses?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R14\",\"R15\",\"R16\",\"R57\"],\"pattern_key\":null},{\"domain\":\"content_development\",\"observation_type\":\"development_opportunity\",\"polarity\":\"negative\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"If cars stay outside the centre, the streets will be quieter and safer for children walking to school.\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The response lacks an additional idea related to the topic, which is a mandatory content point.\",\"suggested_change\":\"Introduce an additional idea, such as the potential for increased public transport use or environmental benefits beyond pollution reduction.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Including additional ideas to enrich the argument.\",\"teaching_prompt\":\"What other benefits or challenges might arise from banning cars in city centres?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R14\",\"R15\",\"R16\",\"R57\"],\"pattern_key\":null},{\"domain\":\"strength\",\"observation_type\":\"strength\",\"polarity\":\"positive\",\"scope\":\"local\",\"text_quote\":\"I agree that cars should be banned from city centres.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":null,\"diagnosis\":\"The response clearly states a personal opinion at the beginning, which aligns with the task requirement to express and justify a personal viewpoint.\",\"suggested_change\":null,\"voice_preservation\":null,\"communicative_impact\":\"none\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":null,\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R45\",\"R46\"],\"pattern_key\":null}]}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"base_correction_strategy\":\"focused\",\"principal_focus\":\"content_development\",\"strategy_rationale\":\"The response addresses the task but lacks depth in content development, particularly in discussing the impact on shops and businesses and providing an additional idea. This is a higher priority than grammar or vocabulary, which are generally controlled.\",\"observations\":[{\"domain\":\"content_development\",\"observation_type\":\"development_opportunity\",\"polarity\":\"negative\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"Traffic makes the air dirty and people get ill.\",\"occurrence_index\":0},{\"quote\":\"Pollution is the main reason I support the ban.\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The response mentions pollution but does not develop the point with specific examples or data. It lacks depth in discussing how pollution affects city centres.\",\"suggested_change\":\"Expand on how pollution from cars specifically impacts city centres, possibly by mentioning health statistics or environmental data.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Developing ideas with specific examples or data.\",\"teaching_prompt\":\"How can you support your point about pollution with specific examples or data?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R14\",\"R15\",\"R16\",\"R57\"] ,\"pattern_key\":null},{\"domain\":\"content_development\",\"observation_type\":\"development_opportunity\",\"polarity\":\"negative\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"If cars stay outside the centre, the streets will be quieter and safer for children walking to school.\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The response does not address the impact of cars on shops and businesses in city centres, which is a mandatory content point.\",\"suggested_change\":\"Include a discussion on how banning cars might affect shops and businesses, such as changes in customer access or delivery logistics.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Addressing all mandatory content points in a task.\",\"teaching_prompt\":\"What impact might banning cars have on shops and businesses in city centres?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R14\",\"R15\",\"R16\",\"R57\"],\"pattern_key\":null},{\"domain\":\"content_development\",\"observation_type\":\"development_opportunity\",\"polarity\":\"negative\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"Buses can still bring people into town, so nobody needs a private car on the high street.\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The response lacks an additional idea related to the topic of banning cars from city centres, which is a mandatory content point.\",\"suggested_change\":\"Introduce an additional idea, such as the potential for increased public transport efficiency or the creation of pedestrian zones.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Including an additional idea in a structured argument.\",\"teaching_prompt\":\"What additional idea could you introduce about banning cars from city centres?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R14\",\"R15\",\"R16\",\"R57\"],\"pattern_key\":null},{\"domain\":\"strength\",\"observation_type\":\"strength\",\"polarity\":\"positive\",\"scope\":\"local\",\"text_quote\":\"I agree that cars should be banned from city centres.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":null,\"diagnosis\":\"The response clearly states a personal opinion at the beginning, which aligns with the task requirement to express and justify a personal viewpoint.\",\"suggested_change\":null,\"voice_preservation\":null,\"communicative_impact\":\"none\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":null,\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R45\",\"R46\"],\"pattern_key\":null}]}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"base_correction_strategy\":\"focused\",\"principal_focus\":\"content_development\",\"strategy_rationale\":\"The response addresses the task but lacks depth in content development, particularly in discussing the impact on shops and businesses and providing an additional idea. This is a higher priority than grammar or vocabulary, which are generally controlled.\",\"observations\":[{\"domain\":\"content_development\",\"observation_type\":\"development_opportunity\",\"polarity\":\"negative\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"Traffic makes the air dirty and people get ill.\",\"occurrence_index\":0},{\"quote\":\"Pollution is the main reason I support the ban.\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The response mentions pollution but does not develop the point with specific examples or consequences. It lacks depth in discussing how pollution affects city centres.\",\"suggested_change\":\"Expand on how pollution from cars affects city centres, possibly by discussing health impacts or environmental consequences.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Developing content with specific examples and consequences.\",\"teaching_prompt\":\"How does pollution from cars specifically affect city centres and their inhabitants?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R14\",\"R15\",\"R16\",\"R57\"] ,\"pattern_key\":null},{\"domain\":\"content_development\",\"observation_type\":\"development_opportunity\",\"polarity\":\"negative\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":1,\"supporting_quotes\":[{\"quote\":\"Buses can still bring people into town, so nobody needs a private car on the high street.\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The response does not address the impact of cars on shops and businesses in city centres, which is a mandatory content point.\",\"suggested_change\":\"Include a discussion on how banning cars might affect shops and businesses, such as changes in customer access or delivery logistics.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Addressing all mandatory content points in a task.\",\"teaching_prompt\":\"How might banning cars from city centres impact local shops and businesses?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R14\",\"R15\",\"R16\",\"R57\"],\"pattern_key\":null},{\"domain\":\"content_development\",\"observation_type\":\"development_opportunity\",\"polarity\":\"negative\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":2,\"supporting_quotes\":[{\"quote\":\"If cars stay outside the centre, the streets will be quieter and safer for children walking to school.\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The response does not include an additional idea related to the topic, which is a mandatory content point.\",\"suggested_change\":\"Introduce an additional idea, such as the potential for increased public transport use or the creation of pedestrian zones.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Including additional ideas to enrich content.\",\"teaching_prompt\":\"What other benefits or challenges might arise from banning cars in city centres?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R14\",\"R15\",\"R16\",\"R57\"],\"pattern_key\":null},{\"domain\":\"strength\",\"observation_type\":\"strength\",\"polarity\":\"positive\",\"scope\":\"local\",\"text_quote\":\"I agree that cars should be banned from city centres.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":null,\"diagnosis\":\"The response clearly states a personal opinion at the beginning, which aligns with the task requirement to express and justify a personal viewpoint.\",\"suggested_change\":null,\"voice_preservation\":null,\"communicative_impact\":\"none\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":null,\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R45\",\"R46\"],\"pattern_key\":null}]}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"assessable\":true,\"unassessable_reason\":null,\"overall_confidence\":\"high\",\"criteria\":[{\"criterion\":\"content\",\"mark\":2,\"band_anchor\":\"band 2\",\"positive_evidence\":[\"The response mentions pollution as a reason for banning cars, fulfilling part of the task requirement.\",\"The response expresses a personal opinion on banning cars from city centres.\"],\"limiting_evidence\":[\"The response does not discuss the impact of cars on shops and businesses.\",\"The response does not include an additional idea related to the topic.\"],\"text_evidence\":[{\"quote\":\"Pollution is the main reason I support the ban.\",\"occurrence_index\":0},{\"quote\":\"I agree that cars should be banned from city centres.\",\"occurrence_index\":0}],\"why_not_higher\":\"The response does not address the impact of cars on shops and businesses, nor does it include an additional idea related to the topic, leaving substantial content gaps.\",\"why_not_lower\":\"The response provides more than minimal information by addressing pollution and expressing a personal opinion, which exceeds the minimal information requirement of Band 1.\",\"adjacent_band_evidence\":{\"lower_band_reference\":\"C01\",\"lower_band_evidence\":\"The response provides some relevant information about pollution and expresses a personal opinion, which is more than minimal.\",\"higher_band_reference\":\"C14\",\"higher_band_evidence\":\"The response lacks discussion on shops and businesses and an additional idea, leaving a real information gap.\"},\"confidence\":\"high\",\"confidence_reason\":\"The task analysis clearly outlines the requirements, and the response's content gaps are evident.\",\"source_rule_ids\":[\"C01\",\"C03\",\"C14\",\"C18\"],\"evidence_observation_ids\":[]},{\"criterion\":\"communicative_achievement\",\"mark\":3,\"band_anchor\":\"band 3\",\"positive_evidence\":[\"The response uses the conventions of an essay to communicate a straightforward opinion.\",\"The reader can follow the argument about pollution and the personal opinion on banning cars.\"],\"limiting_evidence\":[\"The response does not attempt to communicate more complex ideas or provide a detailed justification.\"],\"text_evidence\":[{\"quote\":\"I agree that cars should be banned from city centres.\",\"occurrence_index\":0},{\"quote\":\"Pollution is the main reason I support the ban.\",\"occurrence_index\":0}],\"why_not_higher\":\"The response does not attempt to communicate more complex ideas or provide a detailed justification, which limits its effectiveness.\",\"why_not_lower\":\"The response uses the conventions of an essay to communicate a straightforward opinion, which is suitable for Band 3.\",\"adjacent_band_evidence\":null,\"confidence\":\"high\",\"confidence_reason\":\"The response clearly communicates a straightforward opinion, which aligns with Band 3.\",\"source_rule_ids\":[\"CA03\",\"CA06\",\"CA12\"],\"evidence_observation_ids\":[]},{\"criterion\":\"organisation\",\"mark\":2,\"band_anchor\":\"band 2\",\"positive_evidence\":[\"The response has a basic structure with an introduction and some development.\"],\"limiting_evidence\":[\"The response lacks clear paragraphing and cohesive devices to connect ideas.\",\"The progression of ideas is limited and list-like.\"],\"text_evidence\":[{\"quote\":\"I agree that cars should be banned from city centres. Traffic makes the air dirty and people get ill.\",\"occurrence_index\":0}],\"why_not_higher\":\"The response lacks clear paragraphing and cohesive devices to connect ideas, limiting its coherence.\",\"why_not_lower\":\"The response has a basic structure with an introduction and some development, which exceeds the minimal coherence of Band 1.\",\"adjacent_band_evidence\":{\"lower_band_reference\":\"O01\",\"lower_band_evidence\":\"The response has a basic structure with an introduction and some development, which is more than minimal.\",\"higher_band_reference\":\"O13\",\"higher_band_evidence\":\"The response lacks clear paragraphing and cohesive devices, limiting its coherence to Band 2.\"},\"confidence\":\"high\",\"confidence_reason\":\"The organisational limitations are clear, and the response fits well within Band 2.\",\"source_rule_ids\":[\"O01\",\"O08\",\"O13\"],\"evidence_observation_ids\":[]},{\"criterion\":\"language\",\"mark\":3,\"band_anchor\":\"band 3\",\"positive_evidence\":[\"The response uses everyday vocabulary generally appropriately.\",\"Simple grammatical forms are used with a good degree of control.\"],\"limiting_evidence\":[\"The response does not demonstrate a wide range of vocabulary or complex grammatical forms.\"],\"text_evidence\":[{\"quote\":\"Traffic makes the air dirty and people get ill.\",\"occurrence_index\":0},{\"quote\":\"Buses can still bring people into town, so nobody needs a private car on the high street.\",\"occurrence_index\":0}],\"why_not_higher\":\"The response does not demonstrate a wide range of vocabulary or complex grammatical forms, limiting its range and flexibility.\",\"why_not_lower\":\"The response uses everyday vocabulary generally appropriately and simple grammatical forms with a good degree of control, which is suitable for Band 3.\",\"adjacent_band_evidence\":null,\"confidence\":\"high\",\"confidence_reason\":\"The language used is clear and appropriate for Band 3, with no significant errors impacting communication.\",\"source_rule_ids\":[\"L01\",\"L03\",\"L15\"],\"evidence_observation_ids\":[]}]}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"opening_strengths\":[],\"annotations\":[],\"criterion_feedback\":[{\"criterion\":\"content\",\"summary\":\"The response partially addresses the task.\",\"what_worked\":\"The essay mentions pollution as a reason for banning cars and expresses a personal opinion, which are both relevant to the task.\",\"what_limited_the_band\":\"The essay does not discuss the impact of cars on shops and businesses, nor does it include an additional idea related to the topic, leaving substantial content gaps.\",\"evidence_indices\":[0,1],\"next_focus\":\"Ensure all task points are covered, including the impact on shops and businesses and adding your own idea.\"},{\"criterion\":\"communicative_achievement\",\"summary\":\"The response communicates a straightforward opinion.\",\"what_worked\":\"The essay uses the conventions of an essay to communicate a straightforward opinion, and the reader can follow the argument about pollution and the personal opinion on banning cars.\",\"what_limited_the_band\":\"The essay does not attempt to communicate more complex ideas or provide a detailed justification, which limits its effectiveness.\",\"evidence_indices\":[0,1],\"next_focus\":\"Develop more complex ideas and provide detailed justifications for your opinions.\"},{\"criterion\":\"organisation\",\"summary\":\"The response has a basic structure but lacks coherence.\",\"what_worked\":\"The essay has a basic structure with an introduction and some development.\",\"what_limited_the_band\":\"The essay lacks clear paragraphing and cohesive devices to connect ideas, making the progression of ideas limited and list-like.\",\"evidence_indices\":[0],\"next_focus\":\"Use clear paragraphing and cohesive devices to connect your ideas more effectively.\"},{\"criterion\":\"language\",\"summary\":\"The response uses everyday vocabulary appropriately.\",\"what_worked\":\"The essay uses everyday vocabulary generally appropriately and simple grammatical forms with a good degree of control.\",\"what_limited_the_band\":\"The essay does not demonstrate a wide range of vocabulary or complex grammatical forms, limiting its range and flexibility.\",\"evidence_indices\":[0,1],\"next_focus\":\"Expand your vocabulary and try to use more complex grammatical structures.\"}],\"review_next\":[{\"concept\":\"Covering all task points\",\"reason\":\"The essay did not address the impact of cars on shops and businesses or include an additional idea, which are essential for fulfilling the task requirements.\",\"source\":\"assessment_limitation\",\"source_ids\":[\"content\"]},{\"concept\":\"Developing complex ideas\",\"reason\":\"The essay communicates a straightforward opinion but lacks complex ideas and detailed justifications, which are important for a higher communicative achievement.\",\"source\":\"assessment_limitation\",\"source_ids\":[\"communicative_achievement\"]},{\"concept\":\"Using cohesive devices\",\"reason\":\"The essay lacks clear paragraphing and cohesive devices, which are necessary for better organisation and coherence.\",\"source\":\"assessment_limitation\",\"source_ids\":[\"organisation\"]}]}"
+    }
+  ]
+}

@@ -1,0 +1,281 @@
+{
+  "label": "candidate",
+  "case_id": "G-02",
+  "task_type": "essay",
+  "part": 8,
+  "model_config": {
+    "model": "gpt-4o-2024-08-06",
+    "snapshot_id": "gpt-4o-2024-08-06",
+    "temperature": 0,
+    "response_format": "json_schema"
+  },
+  "expected_marks": {
+    "content": 3,
+    "communicative_achievement": 3,
+    "organisation": 3,
+    "language": 3
+  },
+  "latency_ms": 66040,
+  "persisted": false,
+  "v3": {
+    "ok": true,
+    "code": null,
+    "error": null,
+    "validation_status": "passed",
+    "scores": {
+      "content": 3,
+      "communication": 2,
+      "organisation": 2,
+      "language": 2,
+      "total": 9,
+      "wordCount": 250
+    },
+    "assessment_marks": {
+      "content": 3,
+      "communicative_achievement": 2,
+      "organisation": 2,
+      "language": 2,
+      "raw_total": 9
+    },
+    "retries": 2,
+    "usage": [
+      {
+        "execution_id": null,
+        "stage": "task_analysis",
+        "attempt": 1,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 765,
+        "output_tokens": 220,
+        "total_tokens": 985,
+        "latency_ms": 2268,
+        "retry": false,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUz9zNT3FKXJRYUkl4j6kazGs9ll",
+          "system_fingerprint": "fp_edb8e19150",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.0041125,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "observation",
+        "attempt": 1,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 3413,
+        "output_tokens": 1882,
+        "total_tokens": 5295,
+        "latency_ms": 13164,
+        "retry": false,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUzC3USiEuE6MC5CmHIax8rCdqxp",
+          "system_fingerprint": "fp_54bffa46ff",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.027352500000000002,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "observation",
+        "attempt": 2,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 3413,
+        "output_tokens": 2562,
+        "total_tokens": 5975,
+        "latency_ms": 17694,
+        "retry": true,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUzPQlPB51N1xmT7XPncto8EgbtM",
+          "system_fingerprint": "fp_54bffa46ff",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.0341525,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "observation",
+        "attempt": 3,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 3413,
+        "output_tokens": 2607,
+        "total_tokens": 6020,
+        "latency_ms": 18131,
+        "retry": true,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUzhBXhHwalCk1fIG5gH4e7DnGJ2",
+          "system_fingerprint": "fp_54bffa46ff",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.0346025,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "assessment",
+        "attempt": 1,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 6140,
+        "output_tokens": 1439,
+        "total_tokens": 7579,
+        "latency_ms": 8380,
+        "retry": false,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUzz4z1hxUvCrBsmGEi9D3TBtG0j",
+          "system_fingerprint": "fp_80af543338",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.02974,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "feedback_composition",
+        "attempt": 1,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 3266,
+        "output_tokens": 590,
+        "total_tokens": 3856,
+        "latency_ms": 6357,
+        "retry": false,
+        "provider_metadata": {
+          "id": "chatcmpl-ExV07Rqa1HtuJjWKlFo2R3JJEz5a3",
+          "system_fingerprint": "fp_bfeb120610",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.014065,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      }
+    ]
+  },
+  "feedback": {
+    "marks_match": true,
+    "feedback_marks": {
+      "content": 3,
+      "communicative_achievement": 2,
+      "organisation": 2,
+      "language": 2,
+      "raw_total": 9
+    },
+    "criteria": [
+      {
+        "key": "content",
+        "mark": 3,
+        "summary": "The response addresses the task but lacks full development.",
+        "what_limited": "The personal idea related to environmental problems was not fully developed, and the reasons for your viewpoint were not detailed enough.",
+        "next_focus": "Focus on developing your ideas more fully and providing detailed reasons for your viewpoints."
+      },
+      {
+        "key": "communicative_achievement",
+        "mark": 2,
+        "summary": "The response attempts to communicate a viewpoint but lacks clarity and consistency.",
+        "what_limited": "The essay lacked clarity and consistency in presenting your viewpoint, and the argumentation was not well-structured, affecting reader engagement.",
+        "next_focus": "Work on clearly expressing your viewpoint and structuring your argument to maintain reader interest."
+      },
+      {
+        "key": "organisation",
+        "mark": 2,
+        "summary": "The response has a basic structure but lacks cohesion and progression.",
+        "what_limited": "The coherence was mainly local, with limited cohesion between paragraphs and ideas, leading to a list-like development.",
+        "next_focus": "Practice connecting your ideas more clearly and ensuring a logical progression throughout your essay."
+      },
+      {
+        "key": "language",
+        "mark": 2,
+        "summary": "The response uses basic vocabulary and grammar but contains errors that affect meaning.",
+        "what_limited": "Noticeable errors sometimes impeded meaning, and the range of vocabulary and grammar was limited.",
+        "next_focus": "Expand your vocabulary and practice using a wider range of grammatical structures to improve clarity and precision."
+      }
+    ],
+    "content_highlights": []
+  },
+  "learner": {
+    "outcome": "v3_feedback",
+    "engine": "v3",
+    "marks": {
+      "content": 3,
+      "communication": 2,
+      "organisation": 2,
+      "language": 2,
+      "total": 9,
+      "wordCount": 250
+    },
+    "reason": null
+  },
+  "legacy_ok": null,
+  "raw_responses": [
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"target_reader\":null,\"target_reader_evidence_quote\":null,\"communicative_purpose\":\"To present and justify a personal viewpoint on whether environmental problems related to pollution and damage can be solved, using specified notes and an additional idea.\",\"register\":\"neutral to semi-formal\",\"tone\":null,\"mandatory_content_points\":[{\"point\":\"Discuss the role of transport in environmental problems.\",\"evidence_quote\":\"Write about: 1. transport\"},{\"point\":\"Discuss the role of rivers and seas in environmental problems.\",\"evidence_quote\":\"Write about: 2. rivers and seas\"},{\"point\":\"Include your own idea related to environmental problems.\",\"evidence_quote\":\"Write about: 3. ...................................... (your own idea)\"}],\"required_functions\":[{\"function\":\"Present a personal viewpoint on whether environmental problems can be solved.\",\"evidence_quote\":\"Do you think these problems can be solved?\"},{\"function\":\"Provide reasons for the viewpoint presented.\",\"evidence_quote\":\"giving reasons for your point of view\"}],\"task_specific_mandatory_conventions\":[],\"ambiguities\":[],\"inferred_task_type\":\"essay\"}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"base_correction_strategy\":\"focused\",\"principal_focus\":\"content_development\",\"strategy_rationale\":\"The response addresses the task but lacks depth in content development, particularly in providing reasons for the viewpoint and expanding on the additional idea. This focus will help the student develop more specific and supported arguments, which is crucial for essay writing.\",\"observations\":[{\"domain\":\"content_development\",\"observation_type\":\"development_opportunity\",\"polarity\":\"neutral\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"We have big problems with transport because there are too much cars in our country.\",\"occurrence_index\":0},{\"quote\":\"So, what about the rivers and the seas? Yeah, there are some really good and clean rivers and seas where you can go, but there are not many of them.\",\"occurrence_index\":0},{\"quote\":\"I don’t know what should we do. Maybe we should just open our eyes and look what we did.\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The essay mentions transport and rivers/seas but lacks detailed reasons or examples to support the viewpoint on solving environmental problems. The additional idea is also underdeveloped.\",\"suggested_change\":\"Expand on each point with specific examples or reasons. For instance, explain how reducing car usage could improve air quality, or discuss specific measures to clean rivers.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Developing ideas with specific examples and reasons.\",\"teaching_prompt\":\"How can you provide more detailed reasons or examples for each point?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R08\",\"R14\",\"R15\",\"R16\",\"R57\"],\"pattern_key\":null},{\"domain\":\"organisation_cohesion\",\"observation_type\":\"organisation_issue\",\"polarity\":\"negative\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"I think that my country has problems with pollution to the environment like all other countries.\",\"occurrence_index\":0},{\"quote\":\"So, what about the rivers and the seas?\",\"occurrence_index\":0},{\"quote\":\"So, the best idea is look around and try to do something good for our planet and for us and our children.\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The essay lacks clear paragraphing and transitions between ideas, making it difficult to follow the argument.\",\"suggested_change\":\"Use clear paragraphing to separate different points and ensure smooth transitions between them.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Using paragraphing and transitions to organise ideas.\",\"teaching_prompt\":\"How can you use paragraphs to organise your essay more clearly?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R25\",\"R27\",\"R31\"] ,\"pattern_key\":null},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"there are too much cars\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"there are too many cars\",\"diagnosis\":\"The phrase 'too much cars' is incorrect because 'cars' is a countable noun and should use 'many'.\",\"suggested_change\":\"there are too many cars\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct use of 'much' and 'many' with countable and uncountable nouns.\",\"teaching_prompt\":\"When do you use 'much' versus 'many'?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R17\",\"R41\"] ,\"pattern_key\":null},{\"domain\":\"vocabulary_collocation\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"atmospeer\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"atmosphere\",\"diagnosis\":\"The word 'atmospeer' is a misspelling of 'atmosphere'.\",\"suggested_change\":\"atmosphere\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_lapse\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":null,\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R17\"] ,\"pattern_key\":null},{\"domain\":\"vocabulary_collocation\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"bycicle\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"bicycle\",\"diagnosis\":\"The word 'bycicle' is a misspelling of 'bicycle'.\",\"suggested_change\":\"bicycle\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_lapse\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":null,\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R17\"] ,\"pattern_key\":null},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"I stil remember that in some places it was not blue, it was green or purple I didn’t really understand because it had different colours.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"I still remember that in some places it was not blue; it was green or purple. I didn’t really understand because it had different colours.\",\"diagnosis\":\"The sentence is a run-on, lacking proper punctuation to separate independent clauses.\",\"suggested_change\":\"I still remember that in some places it was not blue; it was green or purple. I didn’t really understand because it had different colours.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Using punctuation to separate independent clauses.\",\"teaching_prompt\":\"How can you use punctuation to avoid run-on sentences?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R28\"] ,\"pattern_key\":null},{\"domain\":\"strength\",\"observation_type\":\"strength\",\"polarity\":\"positive\",\"scope\":\"local\",\"text_quote\":\"I’ve heard about tradition of one country. They don’t go anywhere by car one day a month or a year, they just use bycicle or their feet. I think it could be very good if we had a tradition like that.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":null,\"diagnosis\":\"The student introduces an interesting idea about adopting a tradition from another country to reduce car usage, which adds originality to the essay.\",\"suggested_change\":null,\"voice_preservation\":null,\"communicative_impact\":\"none\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"not_applicable\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":null,\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R05\",\"R45\",\"R46\"] ,\"pattern_key\":null}]}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"base_correction_strategy\":\"focused\",\"principal_focus\":\"content_development\",\"strategy_rationale\":\"The response addresses the task but lacks depth in content development, particularly in providing reasons for the viewpoint and expanding on the additional idea. This focus will help the student develop more specific and supported arguments, which is crucial for essay writing.\",\"observations\":[{\"domain\":\"content_development\",\"observation_type\":\"development_opportunity\",\"polarity\":\"neutral\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"We have big problems with transport because there are too much cars in our country.\",\"occurrence_index\":0},{\"quote\":\"And because of that we have problems with atmospeer, air in my city and in all Russia is really dirty\",\"occurrence_index\":0},{\"quote\":\"So, what about the rivers and the seas? Yeah, there are some really good and clean rivers and seas where you can go, but there are not many of them.\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The essay mentions transport and rivers/seas but lacks detailed reasons or examples to support the claims about their roles in environmental problems.\",\"suggested_change\":\"Expand on the role of transport and rivers/seas by providing specific examples or data, and explain how these contribute to environmental issues.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Developing arguments with specific examples and reasons.\",\"teaching_prompt\":\"How can you support your points with specific examples or data?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R08\",\"R14\",\"R15\",\"R16\",\"R57\"],\"pattern_key\":null},{\"domain\":\"content_development\",\"observation_type\":\"development_opportunity\",\"polarity\":\"neutral\",\"scope\":\"local\",\"text_quote\":\"I’ve heard about tradition of one country. They don’t go anywhere by car one day a month or a year, they just use bycicle or their feet. I think it could be very good if we had a tradition like that.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"Some countries have a tradition of not using cars one day a month or year, which could be beneficial if adopted in Russia.\",\"diagnosis\":\"The additional idea about a car-free day is introduced but not fully developed or connected to the main argument about solving environmental problems.\",\"suggested_change\":\"Explain how adopting a car-free day could specifically help reduce pollution and improve environmental conditions in Russia.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Connecting additional ideas to the main argument.\",\"teaching_prompt\":\"How can you link your additional idea to the main argument about solving environmental problems?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R08\",\"R14\",\"R15\",\"R16\",\"R57\"],\"pattern_key\":null},{\"domain\":\"organisation_cohesion\",\"observation_type\":\"organisation_issue\",\"polarity\":\"negative\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"I think that my country has problems with pollution to the environment like all other countries.\",\"occurrence_index\":0},{\"quote\":\"So, what about the rivers and the seas?\",\"occurrence_index\":0},{\"quote\":\"So, the best idea is look around and try to do something good for our planet and for us and our children.\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The essay lacks clear paragraphing and transitions between ideas, making it difficult to follow the argument's progression.\",\"suggested_change\":\"Use clear paragraphing to separate different points and ensure smooth transitions between ideas.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Using paragraphing and transitions to organise ideas.\",\"teaching_prompt\":\"How can you use paragraphing to organise your essay more clearly?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R25\",\"R27\",\"R31\"],\"pattern_key\":null},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"there are too much cars in our country.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"there are too many cars in our country.\",\"diagnosis\":\"The phrase 'too much cars' is incorrect because 'cars' is a countable noun and should use 'many'.\",\"suggested_change\":\"there are too many cars in our country.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Using 'many' with countable nouns.\",\"teaching_prompt\":\"When should you use 'many' instead of 'much'?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R17\"],\"pattern_key\":null},{\"domain\":\"spelling\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"atmospeer\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"atmosphere\",\"diagnosis\":\"The word 'atmospeer' is a misspelling of 'atmosphere'.\",\"suggested_change\":\"atmosphere\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_lapse\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct spelling of 'atmosphere'.\",\"teaching_prompt\":\"Check the spelling of 'atmosphere'.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\"],\"pattern_key\":null},{\"domain\":\"spelling\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"bycicle\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"bicycle\",\"diagnosis\":\"The word 'bycicle' is a misspelling of 'bicycle'.\",\"suggested_change\":\"bicycle\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_lapse\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct spelling of 'bicycle'.\",\"teaching_prompt\":\"Check the spelling of 'bicycle'.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\"],\"pattern_key\":null},{\"domain\":\"spelling\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"stil\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"still\",\"diagnosis\":\"The word 'stil' is a misspelling of 'still'.\",\"suggested_change\":\"still\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_lapse\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct spelling of 'still'.\",\"teaching_prompt\":\"Check the spelling of 'still'.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\"],\"pattern_key\":null},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"I don’t know what should we do.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"I don’t know what we should do.\",\"diagnosis\":\"The word order in the indirect question is incorrect. It should be 'what we should do'.\",\"suggested_change\":\"I don’t know what we should do.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct word order in indirect questions.\",\"teaching_prompt\":\"How do you form indirect questions correctly?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R17\"],\"pattern_key\":null},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"an that’s all.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"and that’s all.\",\"diagnosis\":\"The word 'an' is a misspelling of 'and'.\",\"suggested_change\":\"and that’s all.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_lapse\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct spelling of 'and'.\",\"teaching_prompt\":\"Check the spelling of 'and'.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\"],\"pattern_key\":null},{\"domain\":\"strength\",\"observation_type\":\"strength\",\"polarity\":\"positive\",\"scope\":\"local\",\"text_quote\":\"So, the best idea is look around and try to do something good for our planet and for us and our children.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":null,\"diagnosis\":\"The conclusion effectively summarizes the essay's main message and encourages action, which is a strong way to end the essay.\",\"suggested_change\":null,\"voice_preservation\":null,\"communicative_impact\":\"none\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"not_applicable\",\"transferability\":\"very_local\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":null,\"teacher_dna_rule_ids\":[\"R45\",\"R46\"],\"pattern_key\":null}]}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"base_correction_strategy\":\"focused\",\"principal_focus\":\"content_development\",\"strategy_rationale\":\"The response addresses the task but lacks depth in content development, particularly in providing reasons for the viewpoint and expanding on the additional idea. This focus will help the student develop more specific and supported arguments, which is crucial for essay writing.\",\"observations\":[{\"domain\":\"content_development\",\"observation_type\":\"development_opportunity\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"We have big problems with transport because there are too much cars in our country.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"There are too many cars in our country, which causes significant transport-related environmental problems.\",\"diagnosis\":\"The statement identifies a problem but lacks specific examples or explanations of how transport contributes to environmental issues.\",\"suggested_change\":\"Expand on how transport contributes to pollution, such as emissions from cars and traffic congestion.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Developing ideas with specific examples and explanations.\",\"teaching_prompt\":\"How can you expand on the role of transport in environmental problems with specific examples?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R08\",\"R14\",\"R15\",\"R16\"] ,\"pattern_key\":null},{\"domain\":\"content_development\",\"observation_type\":\"development_opportunity\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"Once I saw the river OB in my city, it was about two years ago but I stil remember that in some places it was not blue, it was green or purple I didn’t really understand because it had different colours.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"I saw the river OB in my city, and it was discolored, which indicates pollution.\",\"diagnosis\":\"The anecdote about the river OB is a good starting point but lacks analysis or connection to broader environmental issues.\",\"suggested_change\":\"Explain why the river's discoloration is a problem and how it relates to broader environmental issues.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Connecting personal observations to broader environmental issues.\",\"teaching_prompt\":\"How can you connect your observation of the river to larger environmental problems?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R08\",\"R14\",\"R15\",\"R16\"],\"pattern_key\":null},{\"domain\":\"content_development\",\"observation_type\":\"development_opportunity\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"I don’t know what should we do. Maybe we should just open our eyes and look what we did.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"I am unsure of the solution, but awareness of the problem is important.\",\"diagnosis\":\"The statement lacks a concrete proposal or solution, which is necessary for a persuasive essay.\",\"suggested_change\":\"Propose a specific action or solution to address environmental problems.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Proposing specific solutions in essays.\",\"teaching_prompt\":\"What specific actions can be proposed to solve environmental problems?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R08\",\"R14\",\"R15\",\"R16\"],\"pattern_key\":null},{\"domain\":\"organisation_cohesion\",\"observation_type\":\"organisation_issue\",\"polarity\":\"negative\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"I think that my country has problems with pollution to the environment like all other countries.\",\"occurrence_index\":0},{\"quote\":\"So, what about the rivers and the seas?\",\"occurrence_index\":1},{\"quote\":\"So, the best idea is look around and try to do something good for our planet and for us and our children.\",\"occurrence_index\":2}],\"intended_meaning\":null,\"diagnosis\":\"The essay lacks clear paragraph structure and transitions between ideas, making it difficult to follow the argument.\",\"suggested_change\":\"Organize the essay into clear paragraphs with topic sentences and transitions between ideas.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Using paragraph structure to organize essays.\",\"teaching_prompt\":\"How can you use paragraphs to organize your ideas more clearly?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R08\",\"R25\",\"R27\"],\"pattern_key\":null},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"there are too much cars in our country.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"there are too many cars in our country.\",\"diagnosis\":\"The phrase 'too much cars' is grammatically incorrect; 'much' should be 'many' when referring to countable nouns like 'cars'.\",\"suggested_change\":\"Replace 'too much cars' with 'too many cars'.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Using 'many' with countable nouns.\",\"teaching_prompt\":\"When should you use 'many' instead of 'much'?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R17\"],\"pattern_key\":\"much_many_confusion\"},{\"domain\":\"spelling\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"atmospeer\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"atmosphere\",\"diagnosis\":\"The word 'atmospeer' is a misspelling of 'atmosphere'.\",\"suggested_change\":\"Correct the spelling to 'atmosphere'.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct spelling of 'atmosphere'.\",\"teaching_prompt\":\"How do you spell 'atmosphere'?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R17\"],\"pattern_key\":\"spelling_error\"},{\"domain\":\"spelling\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"bycicle\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"bicycle\",\"diagnosis\":\"The word 'bycicle' is a misspelling of 'bicycle'.\",\"suggested_change\":\"Correct the spelling to 'bicycle'.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct spelling of 'bicycle'.\",\"teaching_prompt\":\"How do you spell 'bicycle'?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R17\"],\"pattern_key\":\"spelling_error\"},{\"domain\":\"spelling\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"stil\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"still\",\"diagnosis\":\"The word 'stil' is a misspelling of 'still'.\",\"suggested_change\":\"Correct the spelling to 'still'.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct spelling of 'still'.\",\"teaching_prompt\":\"How do you spell 'still'?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R17\"],\"pattern_key\":\"spelling_error\"},{\"domain\":\"spelling\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"an that’s all.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"and that’s all.\",\"diagnosis\":\"The word 'an' is a misspelling of 'and'.\",\"suggested_change\":\"Correct the spelling to 'and'.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct spelling of 'and'.\",\"teaching_prompt\":\"How do you spell 'and'?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R17\"],\"pattern_key\":\"spelling_error\"},{\"domain\":\"strength\",\"observation_type\":\"strength\",\"polarity\":\"positive\",\"scope\":\"local\",\"text_quote\":\"I’ve heard about tradition of one country. They don’t go anywhere by car one day a month or a year, they just use bycicle or their feet. I think it could be very good if we had a tradition like that.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":null,\"diagnosis\":\"The student introduces an interesting idea about adopting a tradition from another country to reduce car usage, which adds originality to the essay.\",\"suggested_change\":null,\"voice_preservation\":null,\"communicative_impact\":\"none\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"not_applicable\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":null,\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R05\",\"R06\",\"R08\",\"R14\",\"R16\"],\"pattern_key\":null}]}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"assessable\":true,\"unassessable_reason\":null,\"overall_confidence\":\"medium\",\"criteria\":[{\"criterion\":\"content\",\"mark\":3,\"band_anchor\":\"Band 3\",\"positive_evidence\":[\"The response discusses the role of transport in environmental problems, mentioning 'too much cars' and 'problems with atmospeer' (1).\",\"The role of rivers and seas is addressed with an example of the river OB being 'green or purple' (2).\",\"The candidate presents a personal viewpoint on whether environmental problems can be solved, suggesting 'the best idea is look around and try to do something good for our planet' (3).\"],\"limiting_evidence\":[\"The response lacks a fully developed personal idea related to environmental problems, as the suggestion to 'look around and try to do something good' is vague and lacks specific development (3).\",\"The reasons for the viewpoint that environmental problems can be solved are not fully developed, with only a brief mention of a tradition of using bicycles (1).\"],\"text_evidence\":[{\"quote\":\"We have big problems with transport because there are too much cars in our country.\",\"occurrence_index\":1},{\"quote\":\"Once I saw the river OB in my city, it was about two years ago but I stil remember that in some places it was not blue, it was green or purple\",\"occurrence_index\":2},{\"quote\":\"So, the best idea is look around and try to do something good for our planet and for us and our children.\",\"occurrence_index\":3}],\"why_not_higher\":\"The response does not fully develop the personal idea related to environmental problems, and the reasons for the viewpoint are not sufficiently detailed.\",\"why_not_lower\":\"The response addresses all mandatory content points, providing some information on transport, rivers and seas, and a personal viewpoint, even if not fully developed.\",\"adjacent_band_evidence\":null,\"confidence\":\"medium\",\"confidence_reason\":\"The response addresses all mandatory points but lacks depth in development, making the decision between Band 3 and Band 4 less clear-cut.\",\"source_rule_ids\":[\"C03\",\"C14\",\"C18\"],\"evidence_observation_ids\":[]},{\"criterion\":\"communicative_achievement\",\"mark\":2,\"band_anchor\":\"Band 2\",\"positive_evidence\":[\"The response uses a generally appropriate register for an essay, maintaining a neutral to semi-formal tone.\",\"The candidate attempts to communicate a personal viewpoint on environmental problems.\"],\"limiting_evidence\":[\"The response lacks clarity and consistency in presenting the viewpoint, with statements like 'I don’t know what should we do' and 'Maybe we should just open our eyes' (1).\",\"The essay does not effectively hold the reader's attention due to unclear expression and lack of structured argumentation.\"],\"text_evidence\":[{\"quote\":\"I don’t know what should we do. Maybe we should just open our eyes and look what we did.\",\"occurrence_index\":1}],\"why_not_higher\":\"The response lacks clarity and consistency in presenting the viewpoint, and the argumentation is not well-structured, which affects reader engagement.\",\"why_not_lower\":\"The response uses a generally appropriate register and attempts to communicate a personal viewpoint, which exceeds minimal achievement.\",\"adjacent_band_evidence\":{\"lower_band_reference\":\"CA01\",\"lower_band_evidence\":\"The response uses a generally appropriate register and attempts to communicate a personal viewpoint, which exceeds minimal achievement.\",\"higher_band_reference\":\"CA06\",\"higher_band_evidence\":\"The response lacks clarity and consistency in presenting the viewpoint, and the argumentation is not well-structured, which affects reader engagement.\"},\"confidence\":\"medium\",\"confidence_reason\":\"The response shows some attempt at fulfilling the communicative purpose, but the lack of clarity and structure makes the decision between Band 2 and Band 3 less certain.\",\"source_rule_ids\":[\"CA06\",\"CA12\",\"CA18\"],\"evidence_observation_ids\":[]},{\"criterion\":\"organisation\",\"mark\":2,\"band_anchor\":\"Band 2\",\"positive_evidence\":[\"The response has a recognisable structure with an introduction, body, and conclusion.\",\"Basic linking words are used, such as 'So' and 'But'.\"],\"limiting_evidence\":[\"The coherence is mainly local, with limited cohesion between paragraphs and ideas.\",\"The development is list-like, with ideas presented without clear progression or connection.\"],\"text_evidence\":[{\"quote\":\"So, what about the rivers and the seas?\",\"occurrence_index\":1},{\"quote\":\"But Russian people don’t care about the world around them many people care only about themselves an that’s all.\",\"occurrence_index\":2}],\"why_not_higher\":\"The response lacks clear progression and connection between ideas, resulting in list-like development and limited cohesion.\",\"why_not_lower\":\"The response has a recognisable structure and uses basic linking words, which exceeds minimal coherence.\",\"adjacent_band_evidence\":{\"lower_band_reference\":\"O01\",\"lower_band_evidence\":\"The response has a recognisable structure and uses basic linking words, which exceeds minimal coherence.\",\"higher_band_reference\":\"O08\",\"higher_band_evidence\":\"The response lacks clear progression and connection between ideas, resulting in list-like development and limited cohesion.\"},\"confidence\":\"medium\",\"confidence_reason\":\"The response shows some organisation but lacks clear progression, making the decision between Band 2 and Band 3 less certain.\",\"source_rule_ids\":[\"O02\",\"O08\",\"O16\"],\"evidence_observation_ids\":[]},{\"criterion\":\"language\",\"mark\":2,\"band_anchor\":\"Band 2\",\"positive_evidence\":[\"The response uses basic vocabulary reasonably appropriately, such as 'problems with transport' and 'clean rivers and seas'.\",\"Simple grammatical forms are used with some degree of control.\"],\"limiting_evidence\":[\"Errors are noticeable and sometimes impede meaning, such as 'atmospeer' and 'I can’t make a sigh'.\",\"The range of vocabulary and grammar is limited, with reliance on simple structures.\"],\"text_evidence\":[{\"quote\":\"problems with transport\",\"occurrence_index\":1},{\"quote\":\"clean rivers and seas\",\"occurrence_index\":2},{\"quote\":\"atmospeer\",\"occurrence_index\":3},{\"quote\":\"I can’t make a sigh\",\"occurrence_index\":4}],\"why_not_higher\":\"The response contains noticeable errors that sometimes impede meaning, and the range of vocabulary and grammar is limited.\",\"why_not_lower\":\"The response uses basic vocabulary reasonably appropriately and simple grammatical forms with some degree of control, which exceeds minimal communication.\",\"adjacent_band_evidence\":{\"lower_band_reference\":\"L01\",\"lower_band_evidence\":\"The response uses basic vocabulary reasonably appropriately and simple grammatical forms with some degree of control, which exceeds minimal communication.\",\"higher_band_reference\":\"L03\",\"higher_band_evidence\":\"The response contains noticeable errors that sometimes impede meaning, and the range of vocabulary and grammar is limited.\"},\"confidence\":\"medium\",\"confidence_reason\":\"The response shows some control of basic language but contains errors that affect meaning, making the decision between Band 2 and Band 3 less certain.\",\"source_rule_ids\":[\"L01\",\"L02\",\"L06\"],\"evidence_observation_ids\":[]}] }"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"opening_strengths\":[],\"annotations\":[],\"criterion_feedback\":[{\"criterion\":\"content\",\"summary\":\"The response addresses the task but lacks full development.\",\"what_worked\":\"You addressed the required points about transport and rivers and seas, and you included a personal viewpoint on solving environmental problems.\",\"what_limited_the_band\":\"The personal idea related to environmental problems was not fully developed, and the reasons for your viewpoint were not detailed enough.\",\"evidence_indices\":[0,1,2],\"next_focus\":\"Focus on developing your ideas more fully and providing detailed reasons for your viewpoints.\"},{\"criterion\":\"communicative_achievement\",\"summary\":\"The response attempts to communicate a viewpoint but lacks clarity and consistency.\",\"what_worked\":\"You maintained a generally appropriate register for an essay and attempted to communicate a personal viewpoint.\",\"what_limited_the_band\":\"The essay lacked clarity and consistency in presenting your viewpoint, and the argumentation was not well-structured, affecting reader engagement.\",\"evidence_indices\":[0],\"next_focus\":\"Work on clearly expressing your viewpoint and structuring your argument to maintain reader interest.\"},{\"criterion\":\"organisation\",\"summary\":\"The response has a basic structure but lacks cohesion and progression.\",\"what_worked\":\"Your essay has a recognisable structure with an introduction, body, and conclusion, and you used basic linking words.\",\"what_limited_the_band\":\"The coherence was mainly local, with limited cohesion between paragraphs and ideas, leading to a list-like development.\",\"evidence_indices\":[0,1],\"next_focus\":\"Practice connecting your ideas more clearly and ensuring a logical progression throughout your essay.\"},{\"criterion\":\"language\",\"summary\":\"The response uses basic vocabulary and grammar but contains errors that affect meaning.\",\"what_worked\":\"You used basic vocabulary reasonably appropriately and controlled simple grammatical forms to some extent.\",\"what_limited_the_band\":\"Noticeable errors sometimes impeded meaning, and the range of vocabulary and grammar was limited.\",\"evidence_indices\":[0,1,2,3],\"next_focus\":\"Expand your vocabulary and practice using a wider range of grammatical structures to improve clarity and precision.\"}],\"review_next\":[{\"concept\":\"Developing ideas\",\"reason\":\"Your essay would benefit from more fully developed ideas and detailed reasoning, which would strengthen your argument and make your viewpoint clearer.\",\"source\":\"assessment_limitation\",\"source_ids\":[\"content\"]},{\"concept\":\"Structuring arguments\",\"reason\":\"Improving the structure of your arguments will help maintain reader interest and make your essay more persuasive.\",\"source\":\"assessment_limitation\",\"source_ids\":[\"communicative_achievement\"]},{\"concept\":\"Cohesion and progression\",\"reason\":\"Enhancing the cohesion and progression of your ideas will make your essay more coherent and easier to follow.\",\"source\":\"assessment_limitation\",\"source_ids\":[\"organisation\"]},{\"concept\":\"Vocabulary and grammar range\",\"reason\":\"Expanding your vocabulary and using a wider range of grammatical structures will help you express your ideas more clearly and accurately.\",\"source\":\"assessment_limitation\",\"source_ids\":[\"language\"]}]}"
+    }
+  ]
+}

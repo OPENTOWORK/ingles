@@ -805,9 +805,6 @@ function RootLayoutClientInner({ children }) {
                     <Link href="/precios">Pricing</Link>
                   </li>
                   <li>
-                    <Link href="/ejercicios-b2-first/">Ejercicios B2 First</Link>
-                  </li>
-                  <li>
                     <Link href="/blog">Blog</Link>
                   </li>
                   <li>
@@ -825,7 +822,7 @@ function RootLayoutClientInner({ children }) {
                   <span className="legal-footer-meta__sep" aria-hidden="true">
                     ·
                   </span>
-                  <span className="legal-footer-version">Versión 1.0.86</span>
+                  <span className="legal-footer-version">Versión 1.0.87</span>
                 </p>
               </div>
             </div>

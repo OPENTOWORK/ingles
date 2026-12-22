@@ -2,6 +2,7 @@
 
 import dynamic from 'next/dynamic';
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createExamContentLoadGate } from '@/utils/examContentLoad';
 import { useMountedSearchParams } from '@/hooks/useMountedSearchParams';
 import { useB2ExamPracticeSlot } from '@/hooks/useB2ExamPracticeSlot';
 import { useB2AutoOpenExamFromUrl } from '@/hooks/useB2AutoOpenExamFromUrl';
@@ -121,7 +122,7 @@ function resolveWritingPart2ChoiceKey(part, selectedQuestionByPart) {
 
 function B2WritingExamPracticePageInner({ guestPreview = false, onGuestAttemptBlocked }) {
   const searchParams = useMountedSearchParams();
-  const { examSlot, selectExamSlot } = useB2ExamPracticeSlot();
+  const { examSlot, selectExamSlot, slotReady } = useB2ExamPracticeSlot();
   const scoreSource = resolvePracticeScoreSourceFromExamModeParam(searchParams.get('examMode'));
   const scoring = useB2ExamScoringSession({ partMin: PART_MIN, partMax: PART_MAX, scoreSource });
   const examMode = useExamModeStrict({
@@ -155,6 +156,8 @@ function B2WritingExamPracticePageInner({ guestPreview = false, onGuestAttemptBl
   const [writingLiveCorrect, setWritingLiveCorrect] = useState(null);
   const [examLabelsBySlot, setExamLabelsBySlot] = useState({});
   const mountedRef = useRef(true);
+  const loadGateRef = useRef(null);
+  if (!loadGateRef.current) loadGateRef.current = createExamContentLoadGate();
   const partsShellRef = useRef([]);
   const examModePartScoresRef = useRef({});
   const examDraftRef = useRef({});
@@ -166,7 +169,10 @@ function B2WritingExamPracticePageInner({ guestPreview = false, onGuestAttemptBl
     void reloadExamNamesBySlot('b2').then(({ names }) => setExamLabelsBySlot(names));
   }, [scoring.examenIdBySlot]);
 
-  const loadData = useCallback(async () => {
+  const loadData = useCallback(async (slotOverride) => {
+    const targetSlot = Number(slotOverride ?? examSlot);
+    const attempt = loadGateRef.current.begin(targetSlot);
+    const stillCurrent = () => attempt.isCurrent();
     setLoading(true);
     setError('');
 
@@ -224,9 +230,10 @@ function B2WritingExamPracticePageInner({ guestPreview = false, onGuestAttemptBl
         return acc;
       }, {});
 
+      let resolvedExamenId = null;
       try {
         const { examenId, error: examResolveError } = await resolveB2ExamenId(supabase, levelData.id, {
-          slot: examSlot,
+          slot: targetSlot,
         });
         if (examResolveError || !examenId) {
           throw new Error(
@@ -235,7 +242,8 @@ function B2WritingExamPracticePageInner({ guestPreview = false, onGuestAttemptBl
           );
         }
 
-        if (mountedRef.current) setExamenContextRef.current(examenId);
+        if (!stillCurrent()) return;
+        resolvedExamenId = examenId;
 
         const { data: rawQuestions, error: questionsError } = await fetchB2PreguntasByExamen(supabase, {
           examenId,
@@ -263,8 +271,9 @@ function B2WritingExamPracticePageInner({ guestPreview = false, onGuestAttemptBl
         throw new Error('No B2 Writing parts defined in Supabase (parts 8–9).');
       }
 
-      if (!mountedRef.current) return;
+      if (!mountedRef.current || !stillCurrent()) return;
 
+      if (resolvedExamenId) setExamenContextRef.current(resolvedExamenId);
       setPartsData(normalizedParts);
       setSelectedPartId((prev) => prev || normalizedParts[0]?.id || null);
 
@@ -275,9 +284,9 @@ function B2WritingExamPracticePageInner({ guestPreview = false, onGuestAttemptBl
       }, {});
       setSelectedQuestionByPart((prev) => ({ ...initialQuestionSelection, ...prev }));
     } catch (err) {
-      if (mountedRef.current) setError(err.message || 'Error loading data.');
+      if (mountedRef.current && stillCurrent()) setError(err.message || 'Error loading data.');
     } finally {
-      if (mountedRef.current) setLoading(false);
+      if (mountedRef.current && stillCurrent()) setLoading(false);
     }
   }, [examSlot]);
 
@@ -295,7 +304,7 @@ function B2WritingExamPracticePageInner({ guestPreview = false, onGuestAttemptBl
     () =>
       createAdminExamSelectHandler(adminFlow, (slot) => {
         scoring.handleSelectExam(selectExamSlot, slot);
-        void loadData();
+        void loadData(slot);
       }),
     [adminFlow, scoring, selectExamSlot, loadData],
   );
@@ -305,7 +314,7 @@ function B2WritingExamPracticePageInner({ guestPreview = false, onGuestAttemptBl
     adminFlow,
     onSelectSlot: (slot) => {
       scoring.handleSelectExam(selectExamSlot, slot);
-      void loadData();
+      void loadData(slot);
     },
   });
 
@@ -381,7 +390,7 @@ function B2WritingExamPracticePageInner({ guestPreview = false, onGuestAttemptBl
   }, [skillNav.active, skillNav.selectedPartNumber, tabPartsData, selectedPartId]);
 
   useEffect(() => {
-    if (skillNav.active && !skillNav.entrySlotReady) {
+    if (!slotReady || (skillNav.active && !skillNav.entrySlotReady)) {
       return () => {
         mountedRef.current = false;
       };
@@ -391,7 +400,7 @@ function B2WritingExamPracticePageInner({ guestPreview = false, onGuestAttemptBl
     return () => {
       mountedRef.current = false;
     };
-  }, [loadData, skillNav.active, skillNav.entrySlotReady]);
+  }, [loadData, skillNav.active, skillNav.entrySlotReady, slotReady]);
 
   const selectedPart =
     tabPartsData.find((p) => p.id === selectedPartId) || tabPartsData[0] || null;

@@ -1236,6 +1236,16 @@ html.has-stored-session:not(.nav-auth-ready) .site-header__nav {
   text-decoration: none;
 }
 
+.app-nav__link.app-nav__link--training,
+.app-side-menu__link.app-nav__link--training {
+  color: var(--brand-purple);
+}
+
+body.reading-night-mode .app-side-menu__link.app-nav__link--training,
+body.reading-night-mode .app-side-menu__link.app-nav__link--training:hover {
+  color: #c4b5fd;
+}
+
 .app-nav__dropdown-wrap {
   position: relative;
   display: inline-flex;

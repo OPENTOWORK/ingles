@@ -11,6 +11,7 @@ import { getExamSectionPartTitle } from '@/utils/formatLevelsPartDisplayName';
 import TheoryLevelStars from '@/components/theory/TheoryLevelStars';
 import { BlackFridayResultsNotice } from '@/components/promo/BlackFridayAppPromo';
 import { starsFromLevelsEarnedMax } from '@/lib/levelsStars';
+import { clampB2ExamSlot } from '@/utils/b2ResolveExam';
 import styles from './ExamModeResultsView.module.css';
 
 function resolveSectionScoreDisplay(scores) {
@@ -354,7 +355,7 @@ function formatAttemptDate(iso) {
 function ExamModeResultsViewInner({ slug }) {
   const config = getNivelesLevelHub(slug);
   const searchParams = useSearchParams();
-  const examSlot = Math.min(5, Math.max(1, Number(searchParams.get('examen') || 1)));
+  const examSlot = clampB2ExamSlot(searchParams.get('examen') || 1);
   const { rows, stats, generalStats, attemptHistory, session, ready, repeatExam, repeatSection, repeatPart, rescoreBusy } =
     useExamModeStatistics(slug, examSlot);
 

@@ -8,6 +8,7 @@ import {
 } from '@/lib/b2ScoringV2FeatureFlag';
 import { starsFromLevelsEarnedMax } from '@/lib/levelsStars';
 import { createLearningAttemptId, isLearningAttemptId } from '@/lib/learningItemResults/attemptId';
+import { clampB2ExamSlot } from '@/utils/b2ResolveExam';
 
 export const EXAM_MODE_SESSION_VERSION = 1;
 
@@ -485,7 +486,7 @@ export function buildExamModePracticeHref(
  */
 export function getExamModeHubNav(slug = 'b2', examSlot = 1, lang = 'en') {
   const key = String(slug || 'b2').toLowerCase();
-  const slot = Math.min(5, Math.max(1, Number(examSlot) || 1));
+  const slot = clampB2ExamSlot(examSlot);
   const isEn = lang === 'en';
   const levelTag = key.toUpperCase();
   return {

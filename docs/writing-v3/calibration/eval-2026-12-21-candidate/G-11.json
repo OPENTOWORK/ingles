@@ -1,0 +1,221 @@
+{
+  "label": "candidate",
+  "case_id": "G-11",
+  "task_type": "article",
+  "part": 9,
+  "model_config": {
+    "model": "gpt-4o-2024-08-06",
+    "snapshot_id": "gpt-4o-2024-08-06",
+    "temperature": 0,
+    "response_format": "json_schema"
+  },
+  "expected_marks": {
+    "content": 4,
+    "communicative_achievement": 3,
+    "organisation": 2,
+    "language": 2
+  },
+  "latency_ms": 35238,
+  "persisted": false,
+  "v3": {
+    "ok": true,
+    "code": null,
+    "error": null,
+    "validation_status": "passed",
+    "scores": {
+      "content": 3,
+      "communication": 3,
+      "organisation": 2,
+      "language": 2,
+      "total": 10,
+      "wordCount": 139
+    },
+    "assessment_marks": {
+      "content": 3,
+      "communicative_achievement": 3,
+      "organisation": 2,
+      "language": 2,
+      "raw_total": 10
+    },
+    "retries": 0,
+    "usage": [
+      {
+        "execution_id": null,
+        "stage": "task_analysis",
+        "attempt": 1,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 750,
+        "output_tokens": 169,
+        "total_tokens": 919,
+        "latency_ms": 1969,
+        "retry": false,
+        "provider_metadata": {
+          "id": "chatcmpl-ExV8Oxo4jAPr6drlMFoJvTi9Gei0B",
+          "system_fingerprint": "fp_edb8e19150",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.0035649999999999996,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "observation",
+        "attempt": 1,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 3399,
+        "output_tokens": 2354,
+        "total_tokens": 5753,
+        "latency_ms": 16892,
+        "retry": false,
+        "provider_metadata": {
+          "id": "chatcmpl-ExV8Q34tvvbkcl5OQs1aJtapTnaX4",
+          "system_fingerprint": "fp_54bffa46ff",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.032037500000000003,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "assessment",
+        "attempt": 1,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 6949,
+        "output_tokens": 1525,
+        "total_tokens": 8474,
+        "latency_ms": 8412,
+        "retry": false,
+        "provider_metadata": {
+          "id": "chatcmpl-ExV8hQg77ULMmpI0Px7v71G8IwAuN",
+          "system_fingerprint": "fp_80af543338",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.0326225,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "feedback_composition",
+        "attempt": 1,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 4267,
+        "output_tokens": 1058,
+        "total_tokens": 5325,
+        "latency_ms": 7927,
+        "retry": false,
+        "provider_metadata": {
+          "id": "chatcmpl-ExV8prYnWtRy04mKldVVDPWsrrgZ5",
+          "system_fingerprint": "fp_bfeb120610",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.0212475,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      }
+    ]
+  },
+  "feedback": {
+    "marks_match": true,
+    "feedback_marks": {
+      "content": 3,
+      "communicative_achievement": 3,
+      "organisation": 2,
+      "language": 2,
+      "raw_total": 10
+    },
+    "criteria": [
+      {
+        "key": "content",
+        "mark": 3,
+        "summary": "The task is substantially completed, but lacks depth in explaining how music is chosen at different times.",
+        "what_limited": "The explanation of how you choose music at different times is limited, with only a brief mention of listening to music on the bus to wake up. More specific examples or reasons for choosing certain types of music would enhance the response.",
+        "next_focus": "Focus on providing more detailed explanations and examples of how you choose music at different times to add depth to your writing."
+      },
+      {
+        "key": "communicative_achievement",
+        "mark": 3,
+        "summary": "The article uses a personal tone and maintains reader engagement, but ideas are straightforward.",
+        "what_limited": "The article communicates straightforward ideas without exploring more complex or nuanced aspects of music listening habits, limiting its depth and engagement.",
+        "next_focus": "Try incorporating more engaging techniques, such as rhetorical questions or vivid descriptions, to enhance reader interest."
+      },
+      {
+        "key": "organisation",
+        "mark": 2,
+        "summary": "The response has a recognisable structure but limited cohesion and coherence.",
+        "what_limited": "The organisation is mainly local, with limited cohesion across the text. The list-like development when mentioning music genres affects overall coherence.",
+        "next_focus": "Work on improving the flow of your ideas by using more varied linking words and ensuring each paragraph connects logically to the next."
+      },
+      {
+        "key": "language",
+        "mark": 2,
+        "summary": "The response shows some range but has inconsistent control and several errors.",
+        "what_limited": "Inconsistent use of vocabulary and grammar, with errors like 'satisfy’s' and 'anoy’s', impacts the clarity of your message.",
+        "next_focus": "Focus on improving grammatical accuracy, particularly with verb forms and prepositions, to enhance clarity and reliability in your writing."
+      }
+    ],
+    "content_highlights": []
+  },
+  "learner": {
+    "outcome": "v3_feedback",
+    "engine": "v3",
+    "marks": {
+      "content": 3,
+      "communication": 3,
+      "organisation": 2,
+      "language": 2,
+      "total": 10,
+      "wordCount": 139
+    },
+    "reason": null
+  },
+  "legacy_ok": null,
+  "raw_responses": [
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"target_reader\":null,\"target_reader_evidence_quote\":null,\"communicative_purpose\":\"To share personal experiences and preferences related to listening to music, engaging the reader by answering specific questions about when and how music is chosen.\",\"register\":\"neutral to semi-formal, reader-facing\",\"tone\":null,\"mandatory_content_points\":[{\"point\":\"Describe when you listen to music.\",\"evidence_quote\":\"When do you listen to music?\"},{\"point\":\"Explain how you choose what to listen to at different times.\",\"evidence_quote\":\"How do you choose what to listen to at different times?\"}],\"required_functions\":[{\"function\":\"Answer questions about personal music listening habits.\",\"evidence_quote\":\"Write us an article answering these questions.\"}],\"task_specific_mandatory_conventions\":[],\"ambiguities\":[],\"inferred_task_type\":\"article\"}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"base_correction_strategy\":\"focused\",\"principal_focus\":\"grammar\",\"strategy_rationale\":\"The text contains several grammatical issues that affect clarity and naturalness, such as subject-verb agreement and incorrect verb forms. Addressing these will improve the overall readability and coherence of the article. Other issues like vocabulary and punctuation are present but less frequent and impactful.\",\"observations\":[{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"satisfy’s\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"satisfies\",\"diagnosis\":\"The word 'satisfy’s' is an incorrect form. The correct third-person singular form of the verb 'satisfy' is 'satisfies'.\",\"suggested_change\":\"satisfies\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct use of third-person singular verb forms.\",\"teaching_prompt\":\"Review the rules for forming third-person singular verbs in the present simple tense.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R17\",\"R41\"] ,\"pattern_key\":\"third_person_singular_verb_form\"},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"so I could wake up\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"so I can wake up\",\"diagnosis\":\"The use of 'could' is incorrect in this context. The present tense 'can' is more appropriate for expressing a purpose or result that is ongoing or habitual.\",\"suggested_change\":\"so I can wake up\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Use of modal verbs to express purpose or ability.\",\"teaching_prompt\":\"Clarify the difference between 'can' and 'could' in expressing ability or purpose.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R17\",\"R41\"] ,\"pattern_key\":\"modal_verb_purpose\"},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"It just anoy’s me\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"It just annoys me\",\"diagnosis\":\"The word 'anoy’s' is a misspelling and incorrect form. The correct spelling and form is 'annoys'.\",\"suggested_change\":\"annoys\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct spelling and form of verbs in the third person singular.\",\"teaching_prompt\":\"Review the spelling rules for verbs ending in 'y' when forming the third person singular.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R17\",\"R41\"] ,\"pattern_key\":\"third_person_singular_verb_form\"},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"Of all the songs I can listen,\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"Of all the songs I can listen to,\",\"diagnosis\":\"The preposition 'to' is missing after 'listen'. The correct phrase is 'listen to'.\",\"suggested_change\":\"Of all the songs I can listen to,\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct use of prepositions with verbs.\",\"teaching_prompt\":\"Review common verb-preposition combinations, such as 'listen to'.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R17\",\"R41\"] ,\"pattern_key\":\"verb_preposition_combination\"},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"Everybody has his own taste\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"Everybody has their own taste\",\"diagnosis\":\"The pronoun 'his' is not inclusive. 'Their' is more appropriate for gender neutrality when referring to 'everybody'.\",\"suggested_change\":\"Everybody has their own taste\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Use of gender-neutral pronouns.\",\"teaching_prompt\":\"Discuss the use of 'their' as a singular, gender-neutral pronoun.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R17\",\"R41\"] ,\"pattern_key\":\"gender_neutral_pronoun\"},{\"domain\":\"punctuation\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"wherever I go I have my headphones on my ears.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"wherever I go, I have my headphones on my ears.\",\"diagnosis\":\"A comma is needed after 'wherever I go' to separate the clauses and improve readability.\",\"suggested_change\":\"wherever I go, I have my headphones on my ears.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_lapse\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Use of commas to separate clauses.\",\"teaching_prompt\":\"Review the rules for using commas to separate dependent and independent clauses.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R28\",\"R41\"] ,\"pattern_key\":\"comma_separation_clauses\"},{\"domain\":\"vocabulary_collocation\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"I’m proud of myself that I’m listening to what I’m listening.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"I’m proud of myself for listening to what I listen to.\",\"diagnosis\":\"The phrase 'proud of myself that I’m listening to what I’m listening' is awkward. The correct collocation is 'proud of myself for listening to'.\",\"suggested_change\":\"I’m proud of myself for listening to what I listen to.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct use of collocations with 'proud'.\",\"teaching_prompt\":\"Discuss common collocations with 'proud', such as 'proud of' and 'proud for'.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R12\",\"R13\",\"R41\"] ,\"pattern_key\":\"proud_of_collocation\"},{\"domain\":\"content_development\",\"observation_type\":\"development_opportunity\",\"polarity\":\"neutral\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"I always listen to music, wherever I go I have my headphones on my ears.\",\"occurrence_index\":0},{\"quote\":\"Listening to what I like satisfy’s me and makes me calm all the time.\",\"occurrence_index\":0},{\"quote\":\"When the bus is taking me to school I listen to the music so I could wake up.\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The text provides some personal experiences but lacks depth in explaining how music is chosen at different times. More specific examples or reasons for choosing certain types of music could enhance engagement.\",\"suggested_change\":null,\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"not_applicable\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Developing content with specific examples.\",\"teaching_prompt\":\"Encourage providing specific examples or reasons for music choices to enhance engagement.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R08\",\"R14\",\"R15\"] ,\"pattern_key\":null},{\"domain\":\"strength\",\"observation_type\":\"strength\",\"polarity\":\"positive\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"I love to listen to classical music, jazz, rock, hip-hop, dubstep, pop music.\",\"occurrence_index\":0},{\"quote\":\"Of all the songs I can listen, I adore pop and dubstep the most.\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The writer effectively shares personal preferences and a variety of music genres, which adds interest and personal voice to the article.\",\"suggested_change\":null,\"voice_preservation\":null,\"communicative_impact\":\"none\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"not_applicable\",\"transferability\":\"very_local\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":null,\"teacher_dna_rule_ids\":[\"R01\",\"R45\",\"R46\"] ,\"pattern_key\":null}]}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"assessable\":true,\"unassessable_reason\":null,\"overall_confidence\":\"high\",\"criteria\":[{\"criterion\":\"content\",\"mark\":3,\"band_anchor\":\"The task is substantially completed, but at least one notable point, function or required development is missing, limited or only indirectly addressed.\",\"positive_evidence\":[\"The response describes when the writer listens to music, such as 'wherever I go I have my headphones on my ears' and 'When the bus is taking me to school I listen to the music so I could wake up.'\",\"The response mentions different music genres the writer listens to, such as 'classical music, jazz, rock, hip-hop, dubstep, pop music.'\"],\"limiting_evidence\":[\"The explanation of how music is chosen at different times is limited, with only a brief mention of listening to music on the bus to wake up.\",\"The response lacks depth in explaining how music is chosen at different times, with no specific examples or reasons for choosing certain types of music.\"],\"text_evidence\":[{\"quote\":\"I always listen to music, wherever I go I have my headphones on my ears.\",\"occurrence_index\":0},{\"quote\":\"When the bus is taking me to school I listen to the music so I could wake up.\",\"occurrence_index\":3},{\"quote\":\"I love to listen to classical music, jazz, rock, hip-hop, dubstep, pop music.\",\"occurrence_index\":4}],\"why_not_higher\":\"The response lacks depth in explaining how music is chosen at different times, with no specific examples or reasons for choosing certain types of music.\",\"why_not_lower\":\"The response addresses both mandatory content points by describing when the writer listens to music and mentioning different music genres.\",\"adjacent_band_evidence\":null,\"confidence\":\"high\",\"confidence_reason\":\"The task analysis and response provide clear evidence for the Content mark, with identifiable strengths and limitations.\",\"source_rule_ids\":[\"C03\",\"C14\"],\"evidence_observation_ids\":[\"obs_fbf72ae3584f\",\"obs_6a77bbc08a71\"]},{\"criterion\":\"communicative_achievement\",\"mark\":3,\"band_anchor\":\"Uses the conventions of the communicative task to hold the target reader’s attention and communicate straightforward ideas.\",\"positive_evidence\":[\"The article uses a personal and engaging tone, sharing personal preferences and experiences with music.\",\"The response maintains a reader-facing tone suitable for an English-language website.\"],\"limiting_evidence\":[\"The article primarily communicates straightforward ideas without exploring more complex or nuanced aspects of music listening habits.\",\"There is limited use of engaging techniques such as rhetorical questions or colourful language.\"],\"text_evidence\":[{\"quote\":\"I always listen to music, wherever I go I have my headphones on my ears.\",\"occurrence_index\":0},{\"quote\":\"Everybody has his own taste for music, somebody likes rock, somebody likes rap or something else, and that’s ok.\",\"occurrence_index\":9}],\"why_not_higher\":\"The article primarily communicates straightforward ideas without exploring more complex or nuanced aspects of music listening habits.\",\"why_not_lower\":\"The article uses a personal and engaging tone, sharing personal preferences and experiences with music, which holds the reader's attention.\",\"adjacent_band_evidence\":null,\"confidence\":\"high\",\"confidence_reason\":\"The response clearly demonstrates the ability to engage the reader with straightforward ideas, fitting the task requirements.\",\"source_rule_ids\":[\"CA06\",\"CA12\"],\"evidence_observation_ids\":[\"obs_6a77bbc08a71\"]},{\"criterion\":\"organisation\",\"mark\":2,\"band_anchor\":\"A recognisable structure exists, but coherence is mainly local. Limited or misused cohesion, list-like development, repetition or weak paragraph relationships regularly make the reader reconstruct the progression.\",\"positive_evidence\":[\"The response has a recognisable structure with an introduction and a conclusion.\",\"There is some use of linking words, such as 'but' and 'and', to connect ideas.\"],\"limiting_evidence\":[\"The organisation is mainly local, with limited cohesion across the text.\",\"The response has a list-like development when mentioning music genres, which affects the overall coherence.\"],\"text_evidence\":[{\"quote\":\"I love to listen to classical music, jazz, rock, hip-hop, dubstep, pop music.\",\"occurrence_index\":4},{\"quote\":\"Everybody has his own taste for music, somebody likes rock, somebody likes rap or something else, and that’s ok.\",\"occurrence_index\":9}],\"why_not_higher\":\"The organisation is mainly local, with limited cohesion across the text, and the response has a list-like development when mentioning music genres.\",\"why_not_lower\":\"The response has a recognisable structure with an introduction and a conclusion, and there is some use of linking words to connect ideas.\",\"adjacent_band_evidence\":{\"lower_band_reference\":\"A recognisable structure exists, but coherence is mainly local.\",\"lower_band_evidence\":\"The organisation is mainly local, with limited cohesion across the text.\",\"higher_band_reference\":\"Text is generally well organised and coherent, using a variety of linking words and cohesive devices.\",\"higher_band_evidence\":\"The response lacks a variety of linking words and cohesive devices, and the list-like development affects coherence.\"},\"confidence\":\"high\",\"confidence_reason\":\"The evidence clearly supports the Organisation mark, with identifiable strengths and limitations in structure and cohesion.\",\"source_rule_ids\":[\"O02\",\"O08\"],\"evidence_observation_ids\":[\"obs_6a77bbc08a71\"]},{\"criterion\":\"language\",\"mark\":2,\"band_anchor\":\"Some range beyond the Band 1 anchor is visible, but control, breadth or sentence reliability is too uneven for Band 3.\",\"positive_evidence\":[\"The response uses a range of vocabulary related to music genres, such as 'classical music, jazz, rock, hip-hop, dubstep, pop music.'\",\"There is some attempt to use more complex grammatical structures, such as 'wherever I go I have my headphones on my ears.'\"],\"limiting_evidence\":[\"There are several grammatical errors that affect meaning, such as 'satisfy’s' and 'anoy’s'.\",\"The use of vocabulary and grammar is inconsistent, with errors impacting the clarity of the message.\"],\"text_evidence\":[{\"quote\":\"satisfy’s\",\"occurrence_index\":1},{\"quote\":\"anoy’s\",\"occurrence_index\":6},{\"quote\":\"so I could wake up\",\"occurrence_index\":3}],\"why_not_higher\":\"The use of vocabulary and grammar is inconsistent, with errors impacting the clarity of the message.\",\"why_not_lower\":\"The response uses a range of vocabulary related to music genres and attempts more complex grammatical structures.\",\"adjacent_band_evidence\":{\"lower_band_reference\":\"Uses basic vocabulary reasonably appropriately. Uses simple grammatical forms with some degree of control.\",\"lower_band_evidence\":\"There are several grammatical errors that affect meaning, such as 'satisfy’s' and 'anoy’s'.\",\"higher_band_reference\":\"Uses everyday vocabulary generally appropriately, while occasionally overusing certain lexis. Uses simple grammatical forms with a good degree of control.\",\"higher_band_evidence\":\"The use of vocabulary and grammar is inconsistent, with errors impacting the clarity of the message.\"},\"confidence\":\"high\",\"confidence_reason\":\"The response provides clear evidence of language use, with identifiable strengths and limitations in range and control.\",\"source_rule_ids\":[\"L02\",\"L06\"],\"evidence_observation_ids\":[\"obs_3ef83dc4bcb4\",\"obs_4cc7f626b347\",\"obs_9993cc3d50c2\"]}]}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"opening_strengths\":[],\"annotations\":[{\"observation_id\":\"obs_3ef83dc4bcb4\",\"feedback_kind\":\"correction\",\"local_explanation\":\"The word 'satisfy’s' is an incorrect form. The correct third-person singular form of the verb 'satisfy' is 'satisfies'.\",\"suggested_change\":\"satisfies\",\"teaching_prompt\":null},{\"observation_id\":\"obs_9993cc3d50c2\",\"feedback_kind\":\"correction\",\"local_explanation\":\"The use of 'could' is incorrect in this context. The present tense 'can' is more appropriate for expressing a purpose or result that is ongoing or habitual.\",\"suggested_change\":\"so I can wake up\",\"teaching_prompt\":null},{\"observation_id\":\"obs_4cc7f626b347\",\"feedback_kind\":\"correction\",\"local_explanation\":\"The word 'anoy’s' is a misspelling and incorrect form. The correct spelling and form is 'annoys'.\",\"suggested_change\":\"annoys\",\"teaching_prompt\":null},{\"observation_id\":\"obs_e30daed38162\",\"feedback_kind\":\"correction\",\"local_explanation\":\"The preposition 'to' is missing after 'listen'. The correct phrase is 'listen to'.\",\"suggested_change\":\"Of all the songs I can listen to,\",\"teaching_prompt\":null},{\"observation_id\":\"obs_3dae796062c9\",\"feedback_kind\":\"correction\",\"local_explanation\":\"The pronoun 'his' is not inclusive. 'Their' is more appropriate for gender neutrality when referring to 'everybody'.\",\"suggested_change\":\"Everybody has their own taste\",\"teaching_prompt\":null},{\"observation_id\":\"obs_80450b1e512b\",\"feedback_kind\":\"suggestion\",\"local_explanation\":\"The phrase 'proud of myself that I’m listening to what I’m listening' is awkward. The correct collocation is 'proud of myself for listening to'.\",\"suggested_change\":\"I’m proud of myself for listening to what I listen to.\",\"teaching_prompt\":null}],\"criterion_feedback\":[{\"criterion\":\"content\",\"summary\":\"The task is substantially completed, but lacks depth in explaining how music is chosen at different times.\",\"what_worked\":\"You effectively described when you listen to music and mentioned various music genres you enjoy, which addresses the task requirements.\",\"what_limited_the_band\":\"The explanation of how you choose music at different times is limited, with only a brief mention of listening to music on the bus to wake up. More specific examples or reasons for choosing certain types of music would enhance the response.\",\"evidence_indices\":[0,1,2],\"next_focus\":\"Focus on providing more detailed explanations and examples of how you choose music at different times to add depth to your writing.\"},{\"criterion\":\"communicative_achievement\",\"summary\":\"The article uses a personal tone and maintains reader engagement, but ideas are straightforward.\",\"what_worked\":\"Your personal and engaging tone, along with sharing your music preferences, helps hold the reader's attention and suits the article format.\",\"what_limited_the_band\":\"The article communicates straightforward ideas without exploring more complex or nuanced aspects of music listening habits, limiting its depth and engagement.\",\"evidence_indices\":[0,1],\"next_focus\":\"Try incorporating more engaging techniques, such as rhetorical questions or vivid descriptions, to enhance reader interest.\"},{\"criterion\":\"organisation\",\"summary\":\"The response has a recognisable structure but limited cohesion and coherence.\",\"what_worked\":\"There is a clear structure with an introduction and conclusion, and some use of linking words like 'but' and 'and' to connect ideas.\",\"what_limited_the_band\":\"The organisation is mainly local, with limited cohesion across the text. The list-like development when mentioning music genres affects overall coherence.\",\"evidence_indices\":[0,1],\"next_focus\":\"Work on improving the flow of your ideas by using more varied linking words and ensuring each paragraph connects logically to the next.\"},{\"criterion\":\"language\",\"summary\":\"The response shows some range but has inconsistent control and several errors.\",\"what_worked\":\"You used a range of vocabulary related to music genres and attempted more complex grammatical structures.\",\"what_limited_the_band\":\"Inconsistent use of vocabulary and grammar, with errors like 'satisfy’s' and 'anoy’s', impacts the clarity of your message.\",\"evidence_indices\":[0,1,2],\"next_focus\":\"Focus on improving grammatical accuracy, particularly with verb forms and prepositions, to enhance clarity and reliability in your writing.\"}],\"review_next\":[{\"concept\":\"grammar accuracy\",\"reason\":\"Improving grammatical accuracy, especially with verb forms and prepositions, will help enhance clarity and reliability in your writing.\",\"source\":\"assessment_limitation\",\"source_ids\":[\"language\"]},{\"concept\":\"content development\",\"reason\":\"Providing more detailed explanations and examples of how you choose music at different times will add depth to your writing.\",\"source\":\"assessment_limitation\",\"source_ids\":[\"content\"]},{\"concept\":\"cohesion and coherence\",\"reason\":\"Improving the flow of your ideas by using varied linking words and ensuring logical connections between paragraphs will enhance the organisation of your writing.\",\"source\":\"assessment_limitation\",\"source_ids\":[\"organisation\"]}]}"
+    }
+  ]
+}

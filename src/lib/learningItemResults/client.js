@@ -366,7 +366,7 @@ export async function recordTrainingSetCompletion({
   return settleBefore(trainingItemTail, async () => {
     const attemptId = currentTrainingAttemptId({ userId, exerciseId, skillId });
     if (!attemptId) return { ok: true, skipped: true, reason: 'no-attempt' };
-    return postCompletion({
+    const result = await postCompletion({
       source: 'training',
       attemptId,
       exerciseId,
@@ -374,6 +374,20 @@ export async function recordTrainingSetCompletion({
       sessionSize,
       itemKeys,
     });
+    if (result?.ok) {
+      try {
+        const { recordTrainingActivityAttempt } = await import('@/utils/recordLearnerActivityAttempt');
+        await recordTrainingActivityAttempt({
+          attemptId,
+          exerciseId,
+          skillId,
+          title: exerciseId,
+        });
+      } catch {
+        /* Profile history can still read the completion row. */
+      }
+    }
+    return result;
   });
 }
 

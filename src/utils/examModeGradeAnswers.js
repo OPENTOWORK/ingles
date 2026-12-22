@@ -22,6 +22,7 @@ import {
 } from '@/utils/b2ExamPaperShared';
 import { isMcqSelectionCorrect } from '@/utils/b2ExamTextBlocks';
 import { parseB2KeyWordAnswerKeyRows } from '@/lib/parseB2KeyWordAnswerKey';
+import { applyPendingRuoeOpenRows } from '@/lib/ruoeErrorAnalytics/contentCorrections';
 import { computeSilentPart4OpenGrades } from '@/lib/b2Part4Grading';
 
 /**
@@ -47,6 +48,7 @@ export function collectRuoePartEvaluations({
     for (const questionNumber of openQuestionNumbers || []) {
       const key = getQuestionKey(partId, questionNumber, 'open');
       const studentAnswer = String(openInputs?.[key] || '');
+      if (!studentAnswer.trim()) continue;
       if (usePart4V2Grading) {
         const grade = openGrades?.[key];
         if (!grade || typeof grade.score !== 'number') continue;
@@ -394,9 +396,17 @@ export function gradePartFromAnswerState(opts) {
  * @param {number} params.partMax
  * @param {Array<{ id: string, nombre: string, questions: Array<{ preguntaId: string, enunciado?: string, respuestas?: unknown[], respuestasAbiertas?: unknown[] }> }>} params.partsData
  * @param {Record<number, { preguntaId?: string, selectedOptions?: Record<string, string>, openInputs?: Record<string, string>, checkedQuestions?: Record<string, boolean> }>} params.draftByPart
+ * @param {number | null} [params.examNumber]
  * @param {boolean} [params.scoringV2Enabled]
  */
-export function scoreExamModeDrafts({ partMin, partMax, partsData, draftByPart, scoringV2Enabled }) {
+export function scoreExamModeDrafts({
+  examNumber = null,
+  partMin,
+  partMax,
+  partsData,
+  draftByPart,
+  scoringV2Enabled,
+}) {
   /** @type {Record<number, { draft: object, progress: ReturnType<typeof computeB2PartProgressFromState> }>} */
   const partSnapshots = {};
 
@@ -419,8 +429,9 @@ export function scoreExamModeDrafts({ partMin, partMax, partsData, draftByPart, 
       groupedAnswers,
     } = resolveExamModePartScoringMode(p, question, part.descripcion || '');
 
+    const openRows = applyPendingRuoeOpenRows(examNumber, p, question.respuestasAbiertas || []);
     const openMap = getOpenAnswerMap(
-      question.respuestasAbiertas || [],
+      openRows,
       question.respuestas || [],
       openNums,
     );
@@ -434,11 +445,11 @@ export function scoreExamModeDrafts({ partMin, partMax, partsData, draftByPart, 
 
     if (useOpen) {
       if (usePart4V2Grading) {
-        const openRows = (question.respuestasAbiertas || []).map((row) => ({
+        const parsedRows = openRows.map((row) => ({
           respuesta_texto: row.respuesta_texto ?? row.respuestaTexto,
           grading_metadata: row.grading_metadata ?? row.gradingMetadata,
         }));
-        const parsedKeys = parseB2KeyWordAnswerKeyRows(openRows);
+        const parsedKeys = parseB2KeyWordAnswerKeyRows(parsedRows);
         openGrades = computeSilentPart4OpenGrades(
           draft.openInputs || {},
           parsedKeys,

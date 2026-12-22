@@ -204,7 +204,15 @@ function answerText(item) {
 function Feedback({ item, grade }) {
   return (
     <div className={grade.correct ? styles.feedbackOk : styles.feedbackNo} role="status">
-      <strong>{grade.correct ? 'Correct' : `Not correct. Correct answer: ${answerText(item)}`}</strong>
+      <strong>
+        {grade.correct ? (
+          'Correct'
+        ) : (
+          <>
+            <span className={styles.notCorrect}>Not correct.</span> Correct answer: {answerText(item)}
+          </>
+        )}
+      </strong>
       {item.explanation ? (
         <details open={!grade.correct}>
           <summary>Why this is correct</summary>

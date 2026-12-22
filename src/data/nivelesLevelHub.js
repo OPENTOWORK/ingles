@@ -784,8 +784,15 @@ export function getNivelesLevelHub(slug) {
   return NIVELES_LEVEL_HUB[String(slug || '').toLowerCase()] || null;
 }
 
+/** /exam-practice/… es la URL pública de /niveles/… (rewrite en next.config.js). */
+function toNivelesPath(path) {
+  return String(path || '')
+    .toLowerCase()
+    .replace(/^\/exam-practice(?=\/|$)/, '/niveles');
+}
+
 function pathMatchesBlockedExamSkill(path, href) {
-  const skillPath = String(href || '').toLowerCase();
+  const skillPath = toNivelesPath(href);
   if (!skillPath) return false;
   if (path === skillPath || path.startsWith(`${skillPath}?`) || path.startsWith(`${skillPath}/`)) {
     return true;
@@ -802,7 +809,7 @@ function pathMatchesBlockedExamSkill(path, href) {
 
 /** Skill practice blocked for students (from hub examLinks.enabledForStudents). */
 export function getStudentBlockedExamSkillFromPath(pathname) {
-  const path = String(pathname || '').toLowerCase();
+  const path = toNivelesPath(pathname);
   const match = path.match(/^\/niveles\/([a-z0-9-]+)\//);
   if (!match) return null;
 

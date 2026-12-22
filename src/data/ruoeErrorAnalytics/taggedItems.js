@@ -659,8 +659,17 @@ export const RUOE_TAGGED_ITEMS = [
     "liveQuestionUuid": "e6af31c9-091a-46e7-a250-3db5b8167831",
     "tag": "IF",
     "acceptedAnswers": [
-      "regret not telling him"
-    ]
+      "regret not telling him",
+      "regret not having told him"
+    ],
+    "contentCorrection": {
+      "addedAnswers": [
+        "regret not having told him"
+      ],
+      "auditedAnswers": [
+        "regret not telling him"
+      ]
+    }
   },
   {
     "tagId": "EX002P402PC",
@@ -3563,8 +3572,17 @@ export const RUOE_TAGGED_ITEMS = [
     "liveQuestionUuid": "ea4fac99-934e-47d1-bb6c-0243d9760b25",
     "tag": "IF",
     "acceptedAnswers": [
-      "regret not asking"
-    ]
+      "regret not asking",
+      "regret not having asked"
+    ],
+    "contentCorrection": {
+      "addedAnswers": [
+        "regret not having asked"
+      ],
+      "auditedAnswers": [
+        "regret not asking"
+      ]
+    }
   },
   {
     "tagId": "EX010P403QC",

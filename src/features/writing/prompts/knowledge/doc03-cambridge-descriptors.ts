@@ -53,14 +53,14 @@ const CONTENT: CriterionDescriptorSet = {
       kind: 'official_descriptor',
       official: 'All content is relevant to the task. Target reader is fully informed.',
       operational:
-        'Every mandatory point and function is recognisably fulfilled and developed to the degree required. No meaningful content gap remains. Minor linguistic ambiguity belongs elsewhere unless it prevents the content from being understood.',
+        'The target reader is fully informed. Every required point and function is fulfilled. Brief coverage is enough when it fulfils the requirement and the reader is informed. A point that is absent, or so thin that the reader is not informed about it, is a content gap. Minor linguistic ambiguity belongs elsewhere unless it prevents the content from being understood.',
     },
     {
       band: 4,
       kind: 'mixed_profile',
       official: 'Performance shares features of Bands 3 and 5.',
       operational:
-        'The response is close to complete but contains a limited omission, underdeveloped point or small relevance problem. The reader is more than merely "on the whole" informed, but not unequivocally fully informed.',
+        'Most of the response fully informs the reader, while a limited omission or a point the reader is not fully informed about remains. Brief but sufficient coverage of a required point is not that limitation.',
     },
     {
       band: 3,
@@ -68,7 +68,7 @@ const CONTENT: CriterionDescriptorSet = {
       official:
         'Minor irrelevances and/or omissions may be present. Target reader is on the whole informed.',
       operational:
-        'The task is substantially completed, but at least one notable point, function or required development is missing, limited or only indirectly addressed. The reader understands the response but has a real information gap.',
+        'Minor irrelevances and/or omissions may be present, and the target reader is on the whole informed. Band 3 does not require a notable point to be missing or only indirect. Use it when the reader understands the response overall but is not fully informed.',
     },
     {
       band: 2,
@@ -95,7 +95,7 @@ const CONTENT: CriterionDescriptorSet = {
   ],
   invalid_rationale: [
     'The rationale mentions grammar or vocabulary quality instead of task fulfilment.',
-    'Band 5 is awarded while a mandatory task point or function remains missing or underdeveloped.',
+    'Band 5 is awarded while a required point is absent or so thin that the reader is not informed about it.',
     'Band 0 is awarded without explicitly showing total irrelevance.',
   ],
 };
@@ -128,7 +128,7 @@ const COMMUNICATIVE_ACHIEVEMENT: CriterionDescriptorSet = {
       official:
         'Uses the conventions of the communicative task to hold the target reader’s attention and communicate straightforward ideas.',
       operational:
-        'The requested genre and register are recognisable and suitable overall. The reader can follow and remains engaged, but communication relies mainly on straightforward ideas or shows some inconsistency when more demanding ideas are attempted.',
+        'The requested genre and register are recognisable and suitable. Attention is held and straightforward ideas are communicated. Band 3 does not require an inconsistent attempt at more demanding ideas. Complex ideas that the task calls for and the reader can follow belong with the higher bands.',
     },
     {
       band: 2,
@@ -173,7 +173,7 @@ const ORGANISATION: CriterionDescriptorSet = {
       official:
         'Text is well organised and coherent, using a variety of cohesive devices and organisational patterns to generally good effect.',
       operational:
-        'The reader can follow the whole text easily. Connections operate within and across paragraphs through more than explicit linkers. Organisational choices support the task and are flexible enough to avoid mechanical repetition.',
+        'The text is well organised and coherent. A variety of cohesive devices and organisational patterns is used to generally good effect. A few ordinary or local links do not block Band 5 when the reader can follow the whole text.',
     },
     {
       band: 4,
@@ -246,9 +246,9 @@ const LANGUAGE: CriterionDescriptorSet = {
       band: 3,
       kind: 'official_descriptor',
       official:
-        'Uses everyday vocabulary generally appropriately, while occasionally overusing certain lexis. Uses simple grammatical forms with a good degree of control. While errors are noticeable, meaning can still be determined.',
+        'Uses a range of everyday vocabulary appropriately, with occasional inappropriate use of less common lexis. Uses a range of simple and some complex grammatical forms with a good degree of control. Errors do not impede communication.',
       operational:
-        'The writer has a functional B2 range and can use some more demanding resources. Errors are visible but meaning remains clear.',
+        'Everyday vocabulary has range and is appropriate, with some controlled complex grammar. Occasional inappropriate less common lexis may appear. Errors do not impede communication. Noticeable errors that still leave meaning recoverable are the Band 1 description, not this one.',
     },
     {
       band: 2,
@@ -261,9 +261,9 @@ const LANGUAGE: CriterionDescriptorSet = {
       band: 1,
       kind: 'official_descriptor',
       official:
-        'Uses basic vocabulary reasonably appropriately. Uses simple grammatical forms with some degree of control. Errors may impede meaning at times.',
+        'Uses everyday vocabulary generally appropriately, while occasionally overusing certain lexis. Uses simple grammatical forms with a good degree of control. While errors are noticeable, meaning can still be determined.',
       operational:
-        'The response communicates using mainly simple resources. The reader can determine meaning, but range and/or control remain B1-like.',
+        'Vocabulary is everyday and sometimes overused. Grammar is mainly simple, with enough control for meaning to be determined. Errors may be noticeable. This is not a failure of communication, and it is not the Band 3 range of everyday vocabulary plus some complex forms.',
     },
     {
       band: 0,

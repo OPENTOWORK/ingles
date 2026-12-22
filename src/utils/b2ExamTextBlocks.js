@@ -97,6 +97,10 @@ export function extractTextoBloque(raw, partNumber, options = {}) {
       const after = joined.slice(txMatch.index + txMatch[0].length);
       return after.trim();
     }
+    const profile = joined.search(/(?:^|\n)\s*A\s*[–-]\s*\S/);
+    if (profile >= 0) {
+      return joined.slice(profile + (joined[profile] === '\n' ? 1 : 0)).trim();
+    }
     const wpMatch = joined.match(/(?:^|\n)\s*Which person/im);
     if (wpMatch) {
       const wp = wpMatch.index + (wpMatch[0].startsWith('\n') ? 1 : 0);
@@ -390,7 +394,9 @@ export function extractPart7PromptStemBlob(raw) {
   if (!t) return '';
   t = stripAnswerKeyBlock(t);
   const txIdx = t.search(/\n\s*Texts\s*\n/im);
-  const beforeTexts = txIdx >= 0 ? t.slice(0, txIdx) : t;
+  const profileIdx = t.search(/(?:^|\n)\s*A\s*[–-]\s*\S/);
+  const cut = [txIdx, profileIdx].filter((index) => index >= 0).sort((a, b) => a - b)[0];
+  const beforeTexts = cut >= 0 ? t.slice(0, cut) : t;
   const wpMatch = beforeTexts.match(/(?:^|\n)\s*(?:Which person|Who)\b/im);
   if (wpMatch) {
     const wp = wpMatch.index + (wpMatch[0].startsWith('\n') ? 1 : 0);
@@ -416,7 +422,10 @@ export function extractPart7ProfilesBlock(raw) {
   if (!t) return '';
   t = stripAnswerKeyBlock(t);
   const m = t.match(/\n\s*Texts\s*\n([\s\S]*)$/im);
-  return m ? m[1].trim() : '';
+  if (m) return m[1].trim();
+  // Tests 17–20 store the four speakers without a Texts heading.
+  const profile = t.search(/(?:^|\n)\s*A\s*[–-]\s*\S/);
+  return profile >= 0 ? t.slice(profile).trim() : '';
 }
 
 function findAdOptionBoundary(s, nextLetter) {
@@ -541,7 +550,10 @@ export function parseReadingPart6SentencePool(block) {
 export function parsePart7NumberedStems(stemBlob) {
   const s = String(stemBlob || '').replace(/\u2026|…/g, '...').replace(/\r\n/g, '\n').trim();
   if (!s) return [];
-  const matches = [...s.matchAll(/\b(\d{1,2})\s+/g)];
+  const matches = [...s.matchAll(/\b(\d{1,2})\s+/g)].filter((match) => {
+    const num = Number(match[1]);
+    return num >= 43 && num <= 52;
+  });
   const out = [];
   for (let i = 0; i < matches.length; i++) {
     const num = Number(matches[i][1]);

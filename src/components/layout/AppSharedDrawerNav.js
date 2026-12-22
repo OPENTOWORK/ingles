@@ -117,6 +117,8 @@ export function AppSharedDrawerNav({
             key={item.href}
             href={guestEntryHref || item.href}
             className={`${linkClass}${
+              item.tourId === 'nav-training' ? ' app-nav__link--training' : ''
+            }${
               item.menuItems && examStrategiesLocked ? ' app-nav__link--locked-preview' : ''
             }`}
             onClick={onNavigate}

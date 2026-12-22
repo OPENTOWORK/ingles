@@ -1,0 +1,281 @@
+{
+  "label": "candidate",
+  "case_id": "G-09",
+  "task_type": "essay",
+  "part": 8,
+  "model_config": {
+    "model": "gpt-4o-2024-08-06",
+    "snapshot_id": "gpt-4o-2024-08-06",
+    "temperature": 0,
+    "response_format": "json_schema"
+  },
+  "expected_marks": {
+    "content": 5,
+    "communicative_achievement": 5,
+    "organisation": 5,
+    "language": 5
+  },
+  "latency_ms": 57034,
+  "persisted": false,
+  "v3": {
+    "ok": true,
+    "code": null,
+    "error": null,
+    "validation_status": "passed",
+    "scores": {
+      "content": 3,
+      "communication": 3,
+      "organisation": 3,
+      "language": 3,
+      "total": 12,
+      "wordCount": 246
+    },
+    "assessment_marks": {
+      "content": 3,
+      "communicative_achievement": 3,
+      "organisation": 3,
+      "language": 3,
+      "raw_total": 12
+    },
+    "retries": 2,
+    "usage": [
+      {
+        "execution_id": null,
+        "stage": "task_analysis",
+        "attempt": 1,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 768,
+        "output_tokens": 201,
+        "total_tokens": 969,
+        "latency_ms": 2447,
+        "retry": false,
+        "provider_metadata": {
+          "id": "chatcmpl-ExV6RaCVXOl4aKS5T4zJ0KWNdL6aQ",
+          "system_fingerprint": "fp_edb8e19150",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.00393,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "observation",
+        "attempt": 1,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 3378,
+        "output_tokens": 1998,
+        "total_tokens": 5376,
+        "latency_ms": 15926,
+        "retry": false,
+        "provider_metadata": {
+          "id": "chatcmpl-ExV6TS9wrAF8s8JjCmsHECxUu5tcn",
+          "system_fingerprint": "fp_54bffa46ff",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.028425,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "observation",
+        "attempt": 2,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 3378,
+        "output_tokens": 1405,
+        "total_tokens": 4783,
+        "latency_ms": 11831,
+        "retry": true,
+        "provider_metadata": {
+          "id": "chatcmpl-ExV6j4IrMzEqjw93XMZQfmFpRmw90",
+          "system_fingerprint": "fp_54bffa46ff",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.022495,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "observation",
+        "attempt": 3,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 3378,
+        "output_tokens": 1458,
+        "total_tokens": 4836,
+        "latency_ms": 12693,
+        "retry": true,
+        "provider_metadata": {
+          "id": "chatcmpl-ExV6vouCKuAhLAs2zVhhyYVr8T09e",
+          "system_fingerprint": "fp_54bffa46ff",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.023025,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "assessment",
+        "attempt": 1,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 6108,
+        "output_tokens": 1197,
+        "total_tokens": 7305,
+        "latency_ms": 9048,
+        "retry": false,
+        "provider_metadata": {
+          "id": "chatcmpl-ExV78ZrGREBL25tTzz6qvlozc3iaI",
+          "system_fingerprint": "fp_80af543338",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.02724,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "feedback_composition",
+        "attempt": 1,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 3256,
+        "output_tokens": 675,
+        "total_tokens": 3931,
+        "latency_ms": 5067,
+        "retry": false,
+        "provider_metadata": {
+          "id": "chatcmpl-ExV7HSsVFsoXVkoOioiXFh5755sGw",
+          "system_fingerprint": "fp_bfeb120610",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.014890000000000002,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      }
+    ]
+  },
+  "feedback": {
+    "marks_match": true,
+    "feedback_marks": {
+      "content": 3,
+      "communicative_achievement": 3,
+      "organisation": 3,
+      "language": 3,
+      "raw_total": 12
+    },
+    "criteria": [
+      {
+        "key": "content",
+        "mark": 3,
+        "summary": "The response addresses all three content points but lacks depth.",
+        "what_limited": "The discussion on each point is not fully developed. For example, the importance of appearance and the price of clothes are mentioned but not explored in depth, leaving some information gaps.",
+        "next_focus": "Focus on developing each content point more fully by providing detailed explanations and examples."
+      },
+      {
+        "key": "communicative_achievement",
+        "mark": 3,
+        "summary": "The essay communicates straightforward ideas but lacks complexity.",
+        "what_limited": "The argument lacks complexity and depth, as it mainly presents straightforward ideas without exploring them in detail.",
+        "next_focus": "Work on developing more complex ideas and arguments to enhance the depth of your essay."
+      },
+      {
+        "key": "organisation",
+        "mark": 3,
+        "summary": "The essay is generally well organised but lacks sophisticated cohesion.",
+        "what_limited": "The cohesion within paragraphs is sometimes weak, and the response relies on basic linking words without more sophisticated organisational patterns.",
+        "next_focus": "Practice using a wider variety of cohesive devices and organisational patterns to improve the flow of your writing."
+      },
+      {
+        "key": "language",
+        "mark": 3,
+        "summary": "The language used is generally appropriate but lacks range and control.",
+        "what_limited": "There are noticeable errors, such as 'the material, world' and 'it put into a good use', and the response occasionally overuses certain lexis.",
+        "next_focus": "Expand your range of vocabulary and work on controlling more complex grammatical structures to enhance your writing."
+      }
+    ],
+    "content_highlights": []
+  },
+  "learner": {
+    "outcome": "v3_feedback",
+    "engine": "v3",
+    "marks": {
+      "content": 3,
+      "communication": 3,
+      "organisation": 3,
+      "language": 3,
+      "total": 12,
+      "wordCount": 246
+    },
+    "reason": null
+  },
+  "legacy_ok": null,
+  "raw_responses": [
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"target_reader\":null,\"target_reader_evidence_quote\":null,\"communicative_purpose\":\"To present a reasoned argument about whether the fashion industry has a bad effect on people's lives, using the provided notes and the writer's own idea.\",\"register\":\"neutral to semi-formal\",\"tone\":null,\"mandatory_content_points\":[{\"point\":\"Discuss whether people's appearance is important.\",\"evidence_quote\":\"Write about: 1. whether people’s appearance is important\"},{\"point\":\"Discuss the price of clothes.\",\"evidence_quote\":\"Write about: 2. the price of clothes\"},{\"point\":\"Include your own idea related to the topic.\",\"evidence_quote\":\"Write about: 3. …………………… (your own idea)\"}],\"required_functions\":[{\"function\":\"Present a reasoned argument.\",\"evidence_quote\":\"Write an essay using all the notes and giving reasons for your point of view.\"}],\"task_specific_mandatory_conventions\":[],\"ambiguities\":[],\"inferred_task_type\":\"essay\"}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"base_correction_strategy\":\"focused\",\"principal_focus\":\"content_development\",\"strategy_rationale\":\"The response addresses the task but lacks depth in discussing the mandatory content points, particularly the importance of appearance and the price of clothes. The argument could be more developed with specific examples or further reasoning. Other issues, such as grammar and vocabulary, are present but secondary to the need for more comprehensive content development.\",\"observations\":[{\"domain\":\"content_development\",\"observation_type\":\"development_opportunity\",\"polarity\":\"negative\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"Discuss whether people's appearance is important.\",\"occurrence_index\":0},{\"quote\":\"Discuss the price of clothes.\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The essay touches on the importance of appearance and the price of clothes but lacks depth and specific examples. The argument could be more developed with further reasoning or examples.\",\"suggested_change\":\"Expand on the discussion of appearance and clothing prices with specific examples or further reasoning to strengthen the argument.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Developing arguments with specific examples or reasoning.\",\"teaching_prompt\":\"How can you expand your argument with specific examples or further reasoning?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R08\",\"R14\",\"R15\",\"R16\",\"R31\",\"R32\"] ,\"pattern_key\":null},{\"domain\":\"organisation_cohesion\",\"observation_type\":\"organisation_issue\",\"polarity\":\"negative\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"The society we live today is characterised by technology in constant development, fast speed processes, information travelling and getting to people at a blink of an eye and a complex web of social networking.\",\"occurrence_index\":0},{\"quote\":\"On one hand, the fashion industry is undeniably a source of profit and income.\",\"occurrence_index\":0},{\"quote\":\"Nevertheless, for those who are neither impressed nor motivated by numbers and figures, the fashion industry is seen as one which segregates people, isolating those who not fit their laws and commands.\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The essay lacks clear paragraph transitions and topic sentences that guide the reader through the argument. The introduction is broad and does not clearly lead into the specific topic of the fashion industry's impact.\",\"suggested_change\":\"Use clear topic sentences and transitions to guide the reader through the argument, ensuring each paragraph has a clear focus related to the task.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Using topic sentences and transitions to guide the reader.\",\"teaching_prompt\":\"How can you use topic sentences and transitions to improve the flow of your essay?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R25\",\"R26\",\"R27\"] ,\"pattern_key\":null},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"The society we live today is characterised by technology in constant development, fast speed processes, information travelling and getting to people at a blink of an eye and a complex web of social networking.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"The society we live in today is characterized by rapidly developing technology, fast processes, information traveling and reaching people in the blink of an eye, and a complex web of social networking.\",\"diagnosis\":\"The sentence lacks the preposition 'in' after 'live', and 'at a blink of an eye' should be 'in the blink of an eye'.\",\"suggested_change\":\"The society we live in today is characterized by rapidly developing technology, fast processes, information traveling and reaching people in the blink of an eye, and a complex web of social networking.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_lapse\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct use of prepositions and idiomatic expressions.\",\"teaching_prompt\":\"What is the correct preposition to use with 'live' in this context?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R17\"] ,\"pattern_key\":null},{\"domain\":\"vocabulary_collocation\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"fast speed processes\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"fast processes\",\"diagnosis\":\"The phrase 'fast speed processes' is redundant. 'Fast processes' is more concise and natural.\",\"suggested_change\":\"fast processes\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_lapse\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Avoiding redundancy in phrases.\",\"teaching_prompt\":\"How can you make this phrase more concise?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R12\",\"R13\"] ,\"pattern_key\":null},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"those who not fit their laws and commands\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"those who do not fit their laws and commands\",\"diagnosis\":\"The sentence is missing the auxiliary verb 'do' for negation in the present tense.\",\"suggested_change\":\"those who do not fit their laws and commands\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_lapse\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Using auxiliary verbs for negation in the present tense.\",\"teaching_prompt\":\"What auxiliary verb is needed for negation in the present tense?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R17\"] ,\"pattern_key\":null},{\"domain\":\"punctuation\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"that, it put into a good use, it can save lives.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"that, if put to good use, it can save lives.\",\"diagnosis\":\"The phrase 'it put into a good use' is missing 'if' and should be 'put to good use'.\",\"suggested_change\":\"that, if put to good use, it can save lives.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_lapse\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct use of conditional phrases and idiomatic expressions.\",\"teaching_prompt\":\"What is the correct way to express this conditional idea?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R28\"] ,\"pattern_key\":null},{\"domain\":\"strength\",\"observation_type\":\"strength\",\"polarity\":\"positive\",\"scope\":\"local\",\"text_quote\":\"On one hand, the fashion industry is undeniably a source of profit and income. It hires millions of people all over the world and generates millions of dollars every year.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":null,\"diagnosis\":\"The writer effectively presents a balanced view by acknowledging the economic benefits of the fashion industry, which adds depth to the argument.\",\"suggested_change\":null,\"voice_preservation\":null,\"communicative_impact\":\"none\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"not_applicable\",\"transferability\":\"very_local\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":null,\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R45\",\"R46\"] ,\"pattern_key\":null}]}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"base_correction_strategy\":\"focused\",\"principal_focus\":\"content_development\",\"strategy_rationale\":\"The response addresses the task but lacks depth in content development, particularly in discussing the mandatory content points. The organisation is generally clear, but the development of ideas needs more focus to ensure a reasoned argument is presented. Grammar and vocabulary issues are present but do not significantly impede understanding, so content development is prioritized for teaching.\",\"observations\":[{\"domain\":\"content_development\",\"observation_type\":\"development_opportunity\",\"polarity\":\"negative\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"Discuss whether people's appearance is important.\",\"occurrence_index\":0},{\"quote\":\"Discuss the price of clothes.\",\"occurrence_index\":0},{\"quote\":\"Include your own idea related to the topic.\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The response touches on the importance of appearance and the price of clothes but lacks depth and specific examples to fully develop these points. The own idea is present but not clearly linked to the task.\",\"suggested_change\":\"Expand on each mandatory content point with specific examples or arguments. For instance, discuss how societal values influence the importance of appearance or provide examples of how high clothing prices affect different demographics.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Developing content with specific examples and arguments.\",\"teaching_prompt\":\"How can you expand on each point with specific examples or arguments?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R08\",\"R14\",\"R15\",\"R16\",\"R31\",\"R32\"],\"pattern_key\":null},{\"domain\":\"organisation_cohesion\",\"observation_type\":\"organisation_issue\",\"polarity\":\"negative\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"On one hand, the fashion industry is undeniably a source of profit and income.\",\"occurrence_index\":0},{\"quote\":\"Nevertheless, for those who are neither impressed nor motivated by numbers and figures, the fashion industry is seen as one which segregates people, isolating those who not fit their laws and commands.\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The essay uses connectors like 'On one hand' and 'Nevertheless' to structure arguments, but the transitions between ideas could be smoother and more logically connected.\",\"suggested_change\":\"Ensure each paragraph transitions smoothly to the next, maintaining a logical flow of ideas. Consider using additional linking phrases to clarify the relationship between points.\",\"voice_preservation\":null,\"communicative_impact\":\"minor\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Using connectors to improve the logical flow of ideas.\",\"teaching_prompt\":\"How can you use connectors to ensure a smooth transition between ideas?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R25\",\"R26\",\"R27\"] ,\"pattern_key\":null},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"those who not fit their laws and commands\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"those who do not fit their laws and commands\",\"diagnosis\":\"The sentence is missing the auxiliary verb 'do' for the negative form.\",\"suggested_change\":\"those who do not fit their laws and commands\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_lapse\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Forming negative sentences correctly.\",\"teaching_prompt\":\"What is the correct structure for forming negative sentences?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R17\"] ,\"pattern_key\":null},{\"domain\":\"vocabulary_collocation\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"it put into a good use\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"if put to good use\",\"diagnosis\":\"The phrase 'put into a good use' is incorrect. The correct collocation is 'put to good use.'\",\"suggested_change\":\"if put to good use\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Using correct collocations.\",\"teaching_prompt\":\"What is the correct collocation for 'put to good use'?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R12\",\"R13\"] ,\"pattern_key\":null},{\"domain\":\"strength\",\"observation_type\":\"strength\",\"polarity\":\"positive\",\"scope\":\"local\",\"text_quote\":\"The society we live today is characterised by technology in constant development, fast speed processes, information travelling and getting to people at a blink of an eye and a complex web of social networking.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":null,\"diagnosis\":\"The introduction effectively sets the context for the discussion by describing the modern world and its characteristics, which is relevant to the topic of fashion.\",\"suggested_change\":null,\"voice_preservation\":null,\"communicative_impact\":\"none\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":null,\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R45\",\"R46\"] ,\"pattern_key\":null}]}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"base_correction_strategy\":\"focused\",\"principal_focus\":\"content_development\",\"strategy_rationale\":\"The response addresses the task but lacks depth in content development, particularly in discussing the mandatory content points. While there are some grammatical and vocabulary issues, they do not significantly impede understanding. Therefore, focusing on content development will provide the most educational value.\",\"observations\":[{\"domain\":\"content_development\",\"observation_type\":\"development_opportunity\",\"polarity\":\"negative\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"Discuss whether people's appearance is important.\",\"occurrence_index\":0},{\"quote\":\"Discuss the price of clothes.\",\"occurrence_index\":0},{\"quote\":\"Include your own idea related to the topic.\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The response touches on the importance of appearance and the price of clothes but lacks depth and specific examples. The own idea is present but not fully developed.\",\"suggested_change\":\"Expand on each content point with specific examples or arguments. For instance, discuss how societal pressure on appearance affects individuals or provide examples of how high clothing prices impact different demographics.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Developing content with specific examples and arguments.\",\"teaching_prompt\":\"How can you expand on each content point with specific examples or arguments?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R08\",\"R14\",\"R15\",\"R16\",\"R31\",\"R32\"],\"pattern_key\":null},{\"domain\":\"organisation_cohesion\",\"observation_type\":\"organisation_issue\",\"polarity\":\"negative\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"The society we live today is characterised by technology in constant development, fast speed processes, information travelling and getting to people at a blink of an eye and a complex web of social networking.\",\"occurrence_index\":0},{\"quote\":\"On one hand, the fashion industry is undeniably a source of profit and income.\",\"occurrence_index\":0},{\"quote\":\"Nevertheless, for those who are neither impressed nor motivated by numbers and figures, the fashion industry is seen as one which segregates people, isolating those who not fit their laws and commands.\",\"occurrence_index\":0},{\"quote\":\"I do believe that the fashion industry, as it is today, has a harmful effect, because it values a minority of people in detriment to the majority.\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The essay lacks clear paragraph transitions and topic sentences that guide the reader through the argument. The introduction is broad and not directly related to the task.\",\"suggested_change\":\"Use clear topic sentences and transitions to guide the reader through the argument. Ensure the introduction directly relates to the task by mentioning the fashion industry's impact on people's lives.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Using clear topic sentences and transitions.\",\"teaching_prompt\":\"How can you use topic sentences and transitions to guide the reader?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R25\",\"R26\",\"R27\"] ,\"pattern_key\":null},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"those who not fit their laws and commands\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"those who do not fit their laws and commands\",\"diagnosis\":\"The sentence lacks the auxiliary verb 'do' needed for negation in the present simple tense.\",\"suggested_change\":\"those who do not fit their laws and commands\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Using auxiliary verbs for negation in present simple tense.\",\"teaching_prompt\":\"How do you form negative sentences in the present simple tense?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R17\"] ,\"pattern_key\":null},{\"domain\":\"vocabulary_collocation\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"in detriment to the majority\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"at the expense of the majority\",\"diagnosis\":\"The phrase 'in detriment to' is not a correct collocation in English. The correct phrase is 'at the expense of.'\",\"suggested_change\":\"at the expense of the majority\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct collocation: 'at the expense of.'\",\"teaching_prompt\":\"What is the correct collocation for expressing something done at the cost of something else?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R12\",\"R13\"] ,\"pattern_key\":null},{\"domain\":\"strength\",\"observation_type\":\"strength\",\"polarity\":\"positive\",\"scope\":\"local\",\"text_quote\":\"it hires millions of people all over the world and generates millions of dollars every year\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":null,\"diagnosis\":\"The sentence effectively uses specific data to support the argument about the economic impact of the fashion industry.\",\"suggested_change\":null,\"voice_preservation\":null,\"communicative_impact\":\"none\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":null,\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R45\",\"R46\"] ,\"pattern_key\":null}]}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"assessable\":true,\"unassessable_reason\":null,\"overall_confidence\":\"medium\",\"criteria\":[{\"criterion\":\"content\",\"mark\":3,\"band_anchor\":\"3\",\"positive_evidence\":[\"The response discusses whether people's appearance is important by stating that 'people place too much importance on appearance and the material, world' (occurrence 7).\",\"The response addresses the price of clothes by mentioning that 'the costs of fashion item unrealistically high' (occurrence 9).\",\"The candidate includes their own idea by suggesting that the fashion industry 'values a minority of people in detriment to the majority' (occurrence 11).\"],\"limiting_evidence\":[\"The discussion on whether people's appearance is important is not fully developed, as it only briefly mentions the issue without exploring it in depth.\",\"The point about the price of clothes is mentioned but not expanded upon, leaving the reader with limited information.\",\"The candidate's own idea is presented but lacks detailed development or examples.\"],\"text_evidence\":[{\"quote\":\"people place too much importance on appearance and the material, world\",\"occurrence_index\":7},{\"quote\":\"the costs of fashion item unrealistically high\",\"occurrence_index\":9},{\"quote\":\"values a minority of people in detriment to the majority\",\"occurrence_index\":11}],\"why_not_higher\":\"The response does not fully develop the discussion on whether people's appearance is important or the price of clothes, leaving the reader with some information gaps.\",\"why_not_lower\":\"The response addresses all three mandatory content points, providing some information on each, which exceeds minimal task fulfilment.\",\"adjacent_band_evidence\":null,\"confidence\":\"medium\",\"confidence_reason\":\"The response addresses all mandatory points but lacks depth in development, making the decision between bands 3 and 4 less clear-cut.\",\"source_rule_ids\":[\"C03\",\"C14\",\"C18\"],\"evidence_observation_ids\":[]},{\"criterion\":\"communicative_achievement\",\"mark\":3,\"band_anchor\":\"3\",\"positive_evidence\":[\"The essay uses a neutral to semi-formal register appropriate for an essay addressed to an English teacher.\",\"The response presents a reasoned argument, stating 'I do believe that the fashion industry, as it is today, has a harmful effect' (occurrence 10).\",\"The essay holds the reader's attention by discussing both positive and negative aspects of the fashion industry.\"],\"limiting_evidence\":[\"The argument lacks complexity and depth, mainly presenting straightforward ideas without exploring them in detail.\",\"The response does not fully exploit the opportunity to communicate more complex ideas about the fashion industry's impact.\"],\"text_evidence\":[{\"quote\":\"I do believe that the fashion industry, as it is today, has a harmful effect\",\"occurrence_index\":10}],\"why_not_higher\":\"The response does not consistently use the conventions of the essay genre to communicate more complex ideas effectively.\",\"why_not_lower\":\"The response uses the conventions of the essay genre to communicate straightforward ideas and holds the reader's attention.\",\"adjacent_band_evidence\":null,\"confidence\":\"high\",\"confidence_reason\":\"The response clearly fits the Band 3 descriptor, with straightforward ideas communicated effectively, but lacks the complexity for a higher band.\",\"source_rule_ids\":[\"CA06\",\"CA12\"],\"evidence_observation_ids\":[]},{\"criterion\":\"organisation\",\"mark\":3,\"band_anchor\":\"3\",\"positive_evidence\":[\"The essay has a clear structure with an introduction, body, and conclusion.\",\"Linking words such as 'On one hand' (occurrence 3) and 'Nevertheless' (occurrence 5) are used to connect ideas and paragraphs.\"],\"limiting_evidence\":[\"The cohesion within paragraphs is sometimes weak, with ideas not always fully developed or connected.\",\"The response relies on basic linking words and lacks more sophisticated organisational patterns.\"],\"text_evidence\":[{\"quote\":\"On one hand\",\"occurrence_index\":3},{\"quote\":\"Nevertheless\",\"occurrence_index\":5}],\"why_not_higher\":\"The response lacks the variety of cohesive devices and organisational patterns needed for a higher band.\",\"why_not_lower\":\"The text is generally well organised and coherent, with a clear structure and use of linking words.\",\"adjacent_band_evidence\":null,\"confidence\":\"high\",\"confidence_reason\":\"The organisation is clear and coherent, fitting well within the Band 3 descriptor.\",\"source_rule_ids\":[\"O01\",\"O13\"],\"evidence_observation_ids\":[]},{\"criterion\":\"language\",\"mark\":3,\"band_anchor\":\"3\",\"positive_evidence\":[\"The response uses everyday vocabulary generally appropriately, such as 'technology in constant development' (occurrence 1) and 'source of profit and income' (occurrence 3).\",\"Simple grammatical forms are used with a good degree of control, such as 'It hires millions of people all over the world' (occurrence 3).\"],\"limiting_evidence\":[\"Errors are noticeable, such as 'the material, world' (occurrence 7) and 'it put into a good use' (occurrence 11), but meaning can still be determined.\",\"The response occasionally overuses certain lexis, such as 'fashion industry' without varying the expression.\"],\"text_evidence\":[{\"quote\":\"technology in constant development\",\"occurrence_index\":1},{\"quote\":\"source of profit and income\",\"occurrence_index\":3},{\"quote\":\"It hires millions of people all over the world\",\"occurrence_index\":3}],\"why_not_higher\":\"The response lacks the range and control of less common lexis and complex grammatical forms needed for a higher band.\",\"why_not_lower\":\"The response uses everyday vocabulary and simple grammatical forms with a good degree of control, allowing meaning to be determined.\",\"adjacent_band_evidence\":null,\"confidence\":\"high\",\"confidence_reason\":\"The language used is consistent with Band 3, with clear evidence of control and appropriate vocabulary.\",\"source_rule_ids\":[\"L03\",\"L15\"],\"evidence_observation_ids\":[]}] }"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"opening_strengths\":[],\"annotations\":[],\"criterion_feedback\":[{\"criterion\":\"content\",\"summary\":\"The response addresses all three content points but lacks depth.\",\"what_worked\":\"You successfully addressed all three content points: the importance of appearance, the price of clothes, and your own idea about the fashion industry's impact. This shows a good understanding of the task requirements.\",\"what_limited_the_band\":\"The discussion on each point is not fully developed. For example, the importance of appearance and the price of clothes are mentioned but not explored in depth, leaving some information gaps.\",\"evidence_indices\":[0,1,2],\"next_focus\":\"Focus on developing each content point more fully by providing detailed explanations and examples.\"},{\"criterion\":\"communicative_achievement\",\"summary\":\"The essay communicates straightforward ideas but lacks complexity.\",\"what_worked\":\"Your essay maintains a neutral to semi-formal register and presents a reasoned argument, which is appropriate for the task. You also manage to hold the reader's attention by discussing both positive and negative aspects of the fashion industry.\",\"what_limited_the_band\":\"The argument lacks complexity and depth, as it mainly presents straightforward ideas without exploring them in detail.\",\"evidence_indices\":[0],\"next_focus\":\"Work on developing more complex ideas and arguments to enhance the depth of your essay.\"},{\"criterion\":\"organisation\",\"summary\":\"The essay is generally well organised but lacks sophisticated cohesion.\",\"what_worked\":\"Your essay has a clear structure with an introduction, body, and conclusion. You use linking words like 'On one hand' and 'Nevertheless' to connect ideas and paragraphs.\",\"what_limited_the_band\":\"The cohesion within paragraphs is sometimes weak, and the response relies on basic linking words without more sophisticated organisational patterns.\",\"evidence_indices\":[0,1],\"next_focus\":\"Practice using a wider variety of cohesive devices and organisational patterns to improve the flow of your writing.\"},{\"criterion\":\"language\",\"summary\":\"The language used is generally appropriate but lacks range and control.\",\"what_worked\":\"You use everyday vocabulary appropriately and control simple grammatical forms well, which helps convey your ideas clearly.\",\"what_limited_the_band\":\"There are noticeable errors, such as 'the material, world' and 'it put into a good use', and the response occasionally overuses certain lexis.\",\"evidence_indices\":[0,1,2],\"next_focus\":\"Expand your range of vocabulary and work on controlling more complex grammatical structures to enhance your writing.\"}],\"review_next\":[{\"concept\":\"Developing content points\",\"reason\":\"The essay addresses all content points but lacks depth. Developing each point more fully with explanations and examples will strengthen your argument.\",\"source\":\"assessment_limitation\",\"source_ids\":[\"content\"]},{\"concept\":\"Complexity in arguments\",\"reason\":\"The essay presents straightforward ideas but lacks complexity. Developing more complex arguments will enhance the depth of your writing.\",\"source\":\"assessment_limitation\",\"source_ids\":[\"communicative_achievement\"]},{\"concept\":\"Cohesive devices\",\"reason\":\"The essay uses basic linking words. Practicing a wider variety of cohesive devices will improve the flow and coherence of your writing.\",\"source\":\"assessment_limitation\",\"source_ids\":[\"organisation\"]},{\"concept\":\"Range of vocabulary\",\"reason\":\"The essay uses everyday vocabulary but lacks range. Expanding your vocabulary will allow you to express ideas more precisely and effectively.\",\"source\":\"assessment_limitation\",\"source_ids\":[\"language\"]}]}"
+    }
+  ]
+}

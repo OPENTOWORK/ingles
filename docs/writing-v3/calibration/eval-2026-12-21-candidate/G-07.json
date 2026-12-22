@@ -1,0 +1,311 @@
+{
+  "label": "candidate",
+  "case_id": "G-07",
+  "task_type": "essay",
+  "part": 8,
+  "model_config": {
+    "model": "gpt-4o-2024-08-06",
+    "snapshot_id": "gpt-4o-2024-08-06",
+    "temperature": 0,
+    "response_format": "json_schema"
+  },
+  "expected_marks": {
+    "content": 5,
+    "communicative_achievement": 2,
+    "organisation": 2,
+    "language": 2
+  },
+  "latency_ms": 67519,
+  "persisted": false,
+  "v3": {
+    "ok": true,
+    "code": null,
+    "error": null,
+    "validation_status": "passed",
+    "scores": {
+      "content": 3,
+      "communication": 3,
+      "organisation": 2,
+      "language": 2,
+      "total": 10,
+      "wordCount": 134
+    },
+    "assessment_marks": {
+      "content": 3,
+      "communicative_achievement": 3,
+      "organisation": 2,
+      "language": 2,
+      "raw_total": 10
+    },
+    "retries": 3,
+    "usage": [
+      {
+        "execution_id": null,
+        "stage": "task_analysis",
+        "attempt": 1,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 768,
+        "output_tokens": 201,
+        "total_tokens": 969,
+        "latency_ms": 2525,
+        "retry": false,
+        "provider_metadata": {
+          "id": "chatcmpl-ExV3nspvAAsKgSmcroVqBAqfJHiwa",
+          "system_fingerprint": "fp_edb8e19150",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.00393,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "observation",
+        "attempt": 1,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 3254,
+        "output_tokens": 1873,
+        "total_tokens": 5127,
+        "latency_ms": 15303,
+        "retry": false,
+        "provider_metadata": {
+          "id": "chatcmpl-ExV3q0A99oJqg5TU7s3md4ekkYmiC",
+          "system_fingerprint": "fp_54bffa46ff",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.026865,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "observation",
+        "attempt": 2,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 3254,
+        "output_tokens": 2043,
+        "total_tokens": 5297,
+        "latency_ms": 14490,
+        "retry": true,
+        "provider_metadata": {
+          "id": "chatcmpl-ExV45qttuMgCHpYhGwulpAWRIfEQz",
+          "system_fingerprint": "fp_54bffa46ff",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.028565,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "observation",
+        "attempt": 3,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 3254,
+        "output_tokens": 2131,
+        "total_tokens": 5385,
+        "latency_ms": 15307,
+        "retry": true,
+        "provider_metadata": {
+          "id": "chatcmpl-ExV4Kgd7R01YJaTs7QGpMceFZuiA1",
+          "system_fingerprint": "fp_54bffa46ff",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.029445000000000002,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "assessment",
+        "attempt": 1,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 5984,
+        "output_tokens": 1201,
+        "total_tokens": 7185,
+        "latency_ms": 6807,
+        "retry": false,
+        "provider_metadata": {
+          "id": "chatcmpl-ExV4Zov5PAm1YM1HxP5iPCXQIgh69",
+          "system_fingerprint": "fp_80af543338",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.02697,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "assessment",
+        "attempt": 2,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 6041,
+        "output_tokens": 1355,
+        "total_tokens": 7396,
+        "latency_ms": 7343,
+        "retry": true,
+        "provider_metadata": {
+          "id": "chatcmpl-ExV4gCbknDLM8ATP1nMLgFte4myD7",
+          "system_fingerprint": "fp_80af543338",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.028652500000000004,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "feedback_composition",
+        "attempt": 1,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 3099,
+        "output_tokens": 616,
+        "total_tokens": 3715,
+        "latency_ms": 5718,
+        "retry": false,
+        "provider_metadata": {
+          "id": "chatcmpl-ExV4nzgDt0d9wFoBRIoepH0sZ1fhX",
+          "system_fingerprint": "fp_bfeb120610",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.013907500000000001,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      }
+    ]
+  },
+  "feedback": {
+    "marks_match": true,
+    "feedback_marks": {
+      "content": 3,
+      "communicative_achievement": 3,
+      "organisation": 2,
+      "language": 2,
+      "raw_total": 10
+    },
+    "criteria": [
+      {
+        "key": "content",
+        "mark": 3,
+        "summary": "The task is substantially completed, but one required point is missing.",
+        "what_limited": "The response did not include your own idea related to the topic, which left a notable gap in the content.",
+        "next_focus": "Ensure to include all required points, including your own idea, to fully meet the task requirements."
+      },
+      {
+        "key": "communicative_achievement",
+        "mark": 3,
+        "summary": "The response uses essay conventions to communicate straightforward ideas.",
+        "what_limited": "The argument was straightforward and lacked complexity, which limited the engagement with the reader.",
+        "next_focus": "Work on developing more complex arguments to engage the reader more fully."
+      },
+      {
+        "key": "organisation",
+        "mark": 2,
+        "summary": "The response has a basic structure but lacks coherence across paragraphs.",
+        "what_limited": "The coherence is mainly local, and the organisational pattern is simple, lacking flexibility and cross-paragraph connections.",
+        "next_focus": "Focus on improving coherence across paragraphs and using a wider range of linking devices."
+      },
+      {
+        "key": "language",
+        "mark": 2,
+        "summary": "Some range is visible, but errors affect meaning and control is uneven.",
+        "what_limited": "Errors such as 'doesn’t has' and 'In the other hand' were noticeable and sometimes impeded meaning. The range of vocabulary and grammar was limited.",
+        "next_focus": "Work on improving grammatical accuracy and expanding your range of vocabulary and structures."
+      }
+    ],
+    "content_highlights": []
+  },
+  "learner": {
+    "outcome": "v3_feedback",
+    "engine": "v3",
+    "marks": {
+      "content": 3,
+      "communication": 3,
+      "organisation": 2,
+      "language": 2,
+      "total": 10,
+      "wordCount": 134
+    },
+    "reason": null
+  },
+  "legacy_ok": null,
+  "raw_responses": [
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"target_reader\":null,\"target_reader_evidence_quote\":null,\"communicative_purpose\":\"To present a reasoned argument about whether the fashion industry has a bad effect on people's lives, using provided notes and the writer's own idea.\",\"register\":\"neutral to semi-formal\",\"tone\":null,\"mandatory_content_points\":[{\"point\":\"Discuss whether people's appearance is important.\",\"evidence_quote\":\"Write about: 1. whether people’s appearance is important\"},{\"point\":\"Discuss the price of clothes.\",\"evidence_quote\":\"Write about: 2. the price of clothes\"},{\"point\":\"Include your own idea related to the topic.\",\"evidence_quote\":\"Write about: 3. …………………… (your own idea)\"}],\"required_functions\":[{\"function\":\"Present a reasoned argument.\",\"evidence_quote\":\"Write an essay using all the notes and giving reasons for your point of view.\"}],\"task_specific_mandatory_conventions\":[],\"ambiguities\":[],\"inferred_task_type\":\"essay\"}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"base_correction_strategy\":\"focused\",\"principal_focus\":\"grammar\",\"strategy_rationale\":\"The text contains several grammatical issues that affect clarity and reliability, such as subject-verb agreement and incorrect verb forms. Addressing these will improve the overall coherence and readability of the essay. Other issues, such as vocabulary and organisation, are present but less frequent or impactful.\",\"observations\":[{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"the fashion industry say to the society\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"the fashion industry tells society\",\"diagnosis\":\"Subject-verb agreement error: 'industry' is singular, so the verb should be 'says'.\",\"suggested_change\":\"the fashion industry says to society\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"unreliable\",\"within_script_frequency\":\"repeated_in_script\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Ensure subject-verb agreement in sentences.\",\"teaching_prompt\":\"Review subject-verb agreement rules, especially for singular and plural subjects.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R17\",\"R33\",\"R41\"] ,\"pattern_key\":\"subject_verb_agreement\"},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"the fashion industry guide the people\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"the fashion industry guides people\",\"diagnosis\":\"Subject-verb agreement error: 'industry' is singular, so the verb should be 'guides'.\",\"suggested_change\":\"the fashion industry guides people\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"unreliable\",\"within_script_frequency\":\"repeated_in_script\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Ensure subject-verb agreement in sentences.\",\"teaching_prompt\":\"Review subject-verb agreement rules, especially for singular and plural subjects.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R17\",\"R33\",\"R41\"],\"pattern_key\":\"subject_verb_agreement\"},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"doesn’t has a bad influence\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"doesn't have a bad influence\",\"diagnosis\":\"Incorrect verb form: 'doesn't' should be followed by the base form 'have'.\",\"suggested_change\":\"doesn't have a bad influence\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"unreliable\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Use the base form of the verb after 'doesn't'.\",\"teaching_prompt\":\"Practice using 'doesn't' with the base form of verbs.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R17\",\"R33\",\"R41\"] ,\"pattern_key\":null},{\"domain\":\"organisation_cohesion\",\"observation_type\":\"organisation_issue\",\"polarity\":\"negative\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"In today’s world, the fashion industry has a strong importance in people’s lives.\",\"occurrence_index\":0},{\"quote\":\"Some people claim that the fashion industry has a bad effect on people’s lives, they say that the fashion industry creates clothes that the society has to wear.\",\"occurrence_index\":0},{\"quote\":\"In the other hand, the fashion industry guide the people to be in a good appearance, because, nowadays, the appearance of the person is more important than the person itself.\",\"occurrence_index\":0},{\"quote\":\"In my opinion, the fashion industry doesn’t has a bad influence on people’s lives.\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The essay lacks clear paragraphing and logical progression of ideas, making it difficult for the reader to follow the argument.\",\"suggested_change\":\"Consider using separate paragraphs for each main point and ensure a logical flow between them.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"medium\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Organise essays with clear paragraphing and logical progression.\",\"teaching_prompt\":\"Practice structuring essays with clear introductions, body paragraphs, and conclusions.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R25\",\"R27\",\"R31\"] ,\"pattern_key\":null},{\"domain\":\"vocabulary_collocation\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"the fashion industry has a strong importance\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"the fashion industry is very important\",\"diagnosis\":\"Incorrect collocation: 'strong importance' is not a natural combination in English.\",\"suggested_change\":\"the fashion industry is very important\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Use natural collocations to express importance.\",\"teaching_prompt\":\"Learn common collocations for expressing importance, such as 'very important' or 'of great importance'.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R12\",\"R13\",\"R33\"] ,\"pattern_key\":null},{\"domain\":\"content_development\",\"observation_type\":\"development_opportunity\",\"polarity\":\"neutral\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"Some people claim that the fashion industry has a bad effect on people’s lives, they say that the fashion industry creates clothes that the society has to wear.\",\"occurrence_index\":0},{\"quote\":\"Furthermore, the clothes’ price is extremely high and people, who can’t afford it, should not be in the society.\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The essay mentions the high price of clothes but does not develop this point with examples or further explanation.\",\"suggested_change\":\"Expand on the point about the high price of clothes with examples or consequences.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"medium\",\"confidence\":\"medium\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Develop points with examples or further explanation.\",\"teaching_prompt\":\"Practice expanding on points with examples or consequences to strengthen arguments.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R14\",\"R15\",\"R33\"] ,\"pattern_key\":null},{\"domain\":\"strength\",\"observation_type\":\"strength\",\"polarity\":\"positive\",\"scope\":\"local\",\"text_quote\":\"In my opinion, the fashion industry doesn’t has a bad influence on people’s lives.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":null,\"diagnosis\":\"The writer clearly states their opinion, which is a key requirement of the task.\",\"suggested_change\":null,\"voice_preservation\":null,\"communicative_impact\":\"none\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":null,\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R45\",\"R46\"] ,\"pattern_key\":null}]}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"base_correction_strategy\":\"focused\",\"principal_focus\":\"grammar\",\"strategy_rationale\":\"The text contains several grammatical errors that affect clarity and reliability, such as subject-verb agreement and incorrect verb forms. Addressing these issues will improve the overall coherence and readability of the essay. Other areas, such as vocabulary and organisation, also have issues, but grammar is the most foundational and frequent problem.\",\"observations\":[{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"the fashion industry say to the society\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"the fashion industry says to society\",\"diagnosis\":\"Subject-verb agreement error: 'industry' is singular and requires 'says'.\",\"suggested_change\":\"the fashion industry says to society\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"unreliable\",\"within_script_frequency\":\"repeated_in_script\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Ensure subject-verb agreement in sentences.\",\"teaching_prompt\":\"Review subject-verb agreement rules, especially for singular and plural nouns.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R17\",\"R33\",\"R41\"] ,\"pattern_key\":\"subject_verb_agreement\"},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"the fashion industry guide the people\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"the fashion industry guides people\",\"diagnosis\":\"Subject-verb agreement error: 'industry' is singular and requires 'guides'.\",\"suggested_change\":\"the fashion industry guides people\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"unreliable\",\"within_script_frequency\":\"repeated_in_script\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Ensure subject-verb agreement in sentences.\",\"teaching_prompt\":\"Review subject-verb agreement rules, especially for singular and plural nouns.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R17\",\"R33\",\"R41\"],\"pattern_key\":\"subject_verb_agreement\"},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"doesn’t has a bad influence\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"doesn't have a bad influence\",\"diagnosis\":\"Incorrect verb form: 'doesn't' should be followed by the base form 'have'.\",\"suggested_change\":\"doesn't have a bad influence\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"unreliable\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Use the base form of the verb after 'doesn't'.\",\"teaching_prompt\":\"Practice using 'doesn't' with the base form of verbs.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R17\",\"R33\",\"R41\"] ,\"pattern_key\":null},{\"domain\":\"organisation_cohesion\",\"observation_type\":\"organisation_issue\",\"polarity\":\"negative\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"Some people claim that the fashion industry has a bad effect on people’s lives, they say that the fashion industry creates clothes that the society has to wear.\",\"occurrence_index\":0},{\"quote\":\"In the other hand, the fashion industry guide the people to be in a good appearance, because, nowadays, the appearance of the person is more important than the person itself.\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The essay lacks clear paragraphing and logical progression of ideas, making it difficult to follow the argument.\",\"suggested_change\":\"Use paragraphs to separate different points and ensure a logical flow of ideas.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"medium\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Organise essays with clear paragraphing.\",\"teaching_prompt\":\"Practice structuring essays with clear introductions, body paragraphs, and conclusions.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R25\",\"R27\",\"R31\"] ,\"pattern_key\":null},{\"domain\":\"vocabulary_collocation\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"the fashion industry has a strong importance\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"the fashion industry is very important\",\"diagnosis\":\"Incorrect collocation: 'strong importance' is not a natural combination.\",\"suggested_change\":\"the fashion industry is very important\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Use natural collocations to express importance.\",\"teaching_prompt\":\"Learn common collocations for expressing importance, such as 'very important' or 'of great importance'.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R12\",\"R13\",\"R33\"] ,\"pattern_key\":null},{\"domain\":\"punctuation\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"In the other hand\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"On the other hand\",\"diagnosis\":\"Incorrect preposition and missing comma: 'In the other hand' should be 'On the other hand,' with a comma.\",\"suggested_change\":\"On the other hand,\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Use correct prepositions and punctuation in transitional phrases.\",\"teaching_prompt\":\"Practice using transitional phrases like 'On the other hand,' with correct punctuation.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R28\",\"R33\"] ,\"pattern_key\":null},{\"domain\":\"content_development\",\"observation_type\":\"development_opportunity\",\"polarity\":\"neutral\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"Some people claim that the fashion industry has a bad effect on people’s lives, they say that the fashion industry creates clothes that the society has to wear.\",\"occurrence_index\":0},{\"quote\":\"Furthermore, the clothes’ price is extremely high and people, who can’t afford it, should not be in the society.\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The essay presents claims but lacks specific examples or evidence to support them.\",\"suggested_change\":\"Provide specific examples or evidence to support claims about the fashion industry's impact.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"medium\",\"confidence\":\"medium\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Support arguments with specific examples or evidence.\",\"teaching_prompt\":\"Practice developing arguments with specific examples or evidence.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R14\",\"R15\",\"R33\"] ,\"pattern_key\":null},{\"domain\":\"strength\",\"observation_type\":\"strength\",\"polarity\":\"positive\",\"scope\":\"local\",\"text_quote\":\"In today’s world, the fashion industry has a strong importance in people’s lives.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":null,\"diagnosis\":\"The introduction effectively sets the context for the discussion about the fashion industry's role in people's lives.\",\"suggested_change\":null,\"voice_preservation\":null,\"communicative_impact\":\"none\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"not_applicable\",\"transferability\":\"very_local\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":null,\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R45\",\"R46\"] ,\"pattern_key\":null}]}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"base_correction_strategy\":\"focused\",\"principal_focus\":\"grammar\",\"strategy_rationale\":\"The text contains several grammatical issues that affect clarity and reliability, such as subject-verb agreement and incorrect verb forms. Addressing these will improve the overall coherence and readability of the essay. Other issues, such as vocabulary and organisation, are present but less frequent or impactful.\",\"observations\":[{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"the fashion industry say to the society\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"the fashion industry says to society\",\"diagnosis\":\"Subject-verb agreement error: 'industry' is singular and requires 'says'.\",\"suggested_change\":\"the fashion industry says to society\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"unreliable\",\"within_script_frequency\":\"repeated_in_script\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Ensure subject-verb agreement in sentences.\",\"teaching_prompt\":\"Review subject-verb agreement rules, especially for singular and plural subjects.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R17\",\"R41\"] ,\"pattern_key\":\"subject_verb_agreement\"},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"the fashion industry guide the people\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"the fashion industry guides people\",\"diagnosis\":\"Subject-verb agreement error: 'industry' is singular and requires 'guides'.\",\"suggested_change\":\"the fashion industry guides people\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"unreliable\",\"within_script_frequency\":\"repeated_in_script\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Ensure subject-verb agreement in sentences.\",\"teaching_prompt\":\"Review subject-verb agreement rules, especially for singular and plural subjects.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R17\",\"R41\"],\"pattern_key\":\"subject_verb_agreement\"},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"doesn’t has a bad influence\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"doesn't have a bad influence\",\"diagnosis\":\"Incorrect verb form: 'doesn't' should be followed by the base form 'have'.\",\"suggested_change\":\"doesn't have a bad influence\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"unreliable\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Use the base form of the verb after 'doesn't'.\",\"teaching_prompt\":\"Practice using 'do/does' with the base form of verbs.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R17\",\"R41\"] ,\"pattern_key\":null},{\"domain\":\"organisation_cohesion\",\"observation_type\":\"organisation_issue\",\"polarity\":\"negative\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"In today’s world, the fashion industry has a strong importance in people’s lives.\",\"occurrence_index\":0},{\"quote\":\"Some people claim that the fashion industry has a bad effect on people’s lives, they say that the fashion industry creates clothes that the society has to wear.\",\"occurrence_index\":0},{\"quote\":\"In the other hand, the fashion industry guide the people to be in a good appearance, because, nowadays, the appearance of the person is more important than the person itself.\",\"occurrence_index\":0},{\"quote\":\"In my opinion, the fashion industry doesn’t has a bad influence on people’s lives.\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The essay lacks clear paragraphing and logical progression of ideas, making it difficult to follow the argument.\",\"suggested_change\":\"Consider using separate paragraphs for each main point and ensure logical transitions between them.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"medium\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Use paragraphs to structure essays logically.\",\"teaching_prompt\":\"Plan your essay with clear paragraphs for each main idea.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R25\",\"R27\",\"R31\"] ,\"pattern_key\":null},{\"domain\":\"vocabulary_collocation\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"the fashion industry has a strong importance\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"the fashion industry is very important\",\"diagnosis\":\"Incorrect collocation: 'strong importance' is not a natural combination.\",\"suggested_change\":\"the fashion industry is very important\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Use natural collocations to express importance.\",\"teaching_prompt\":\"Learn common collocations with 'importance', such as 'great importance' or 'very important'.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R12\",\"R13\"] ,\"pattern_key\":null},{\"domain\":\"punctuation\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"Some people claim that the fashion industry has a bad effect on people’s lives, they say that the fashion industry creates clothes that the society has to wear.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"Some people claim that the fashion industry has a bad effect on people’s lives. They say that the fashion industry creates clothes that society has to wear.\",\"diagnosis\":\"Comma splice: two independent clauses are incorrectly joined by a comma.\",\"suggested_change\":\"Some people claim that the fashion industry has a bad effect on people’s lives. They say that the fashion industry creates clothes that society has to wear.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Use periods or conjunctions to separate independent clauses.\",\"teaching_prompt\":\"Practice identifying and correcting comma splices.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R28\"] ,\"pattern_key\":null},{\"domain\":\"content_development\",\"observation_type\":\"development_opportunity\",\"polarity\":\"neutral\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"Some people claim that the fashion industry has a bad effect on people’s lives, they say that the fashion industry creates clothes that the society has to wear.\",\"occurrence_index\":0},{\"quote\":\"Furthermore, the clothes’ price is extremely high and people, who can’t afford it, should not be in the society.\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The argument lacks depth and specific examples to support the claims about the fashion industry's impact.\",\"suggested_change\":\"Provide specific examples or evidence to support the claims about the fashion industry's impact on society.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"medium\",\"confidence\":\"medium\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Develop arguments with specific examples or evidence.\",\"teaching_prompt\":\"Think of real-world examples or data that illustrate your points.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R14\",\"R15\"] ,\"pattern_key\":null},{\"domain\":\"strength\",\"observation_type\":\"strength\",\"polarity\":\"positive\",\"scope\":\"local\",\"text_quote\":\"In my opinion, the fashion industry doesn’t has a bad influence on people’s lives.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":null,\"diagnosis\":\"The writer clearly states their opinion, which is a key requirement of the task.\",\"suggested_change\":null,\"voice_preservation\":null,\"communicative_impact\":\"none\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":null,\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R45\",\"R46\"] ,\"pattern_key\":null}]}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"assessable\":true,\"unassessable_reason\":null,\"overall_confidence\":\"medium\",\"criteria\":[{\"criterion\":\"content\",\"mark\":3,\"band_anchor\":\"3\",\"positive_evidence\":[\"The response addresses the importance of people's appearance: 'the appearance of the person is more important than the person itself.'\",\"The response discusses the price of clothes: 'the clothes’ price is extremely high and people, who can’t afford it, should not be in the society.'\",\"The response presents a reasoned argument: 'In my opinion, the fashion industry doesn’t has a bad influence on people’s lives.'\"],\"limiting_evidence\":[\"The response does not clearly include the candidate's own idea related to the topic.\"],\"text_evidence\":[{\"quote\":\"the appearance of the person is more important than the person itself\",\"occurrence_index\":1},{\"quote\":\"the clothes’ price is extremely high and people, who can’t afford it, should not be in the society\",\"occurrence_index\":1},{\"quote\":\"In my opinion, the fashion industry doesn’t has a bad influence on people’s lives\",\"occurrence_index\":1}],\"why_not_higher\":\"The response does not clearly include the candidate's own idea related to the topic, which is a mandatory content point.\",\"why_not_lower\":\"The response addresses the importance of people's appearance and the price of clothes, and presents a reasoned argument, which are substantial parts of the task.\",\"adjacent_band_evidence\":null,\"confidence\":\"medium\",\"confidence_reason\":\"The response is short, which limits the evidence available for a higher confidence level. The missing own idea is a clear gap.\",\"source_rule_ids\":[\"C01\",\"C03\",\"C05\",\"C14\"],\"evidence_observation_ids\":[]},{\"criterion\":\"communicative_achievement\",\"mark\":3,\"band_anchor\":\"3\",\"positive_evidence\":[\"The response uses the conventions of an essay to hold the target reader’s attention and communicate straightforward ideas.\",\"The response presents a reasoned argument: 'In my opinion, the fashion industry doesn’t has a bad influence on people’s lives.'\"],\"limiting_evidence\":[\"The response lacks complexity and flexibility in presenting ideas, relying mainly on straightforward statements.\"],\"text_evidence\":[{\"quote\":\"In my opinion, the fashion industry doesn’t has a bad influence on people’s lives\",\"occurrence_index\":1}],\"why_not_higher\":\"The response lacks complexity and flexibility in presenting ideas, relying mainly on straightforward statements.\",\"why_not_lower\":\"The response uses the conventions of an essay to hold the target reader’s attention and communicate straightforward ideas.\",\"adjacent_band_evidence\":null,\"confidence\":\"high\",\"confidence_reason\":\"The response clearly uses essay conventions and communicates straightforward ideas effectively, which aligns well with Band 3.\",\"source_rule_ids\":[\"CA03\",\"CA06\",\"CA12\"],\"evidence_observation_ids\":[]},{\"criterion\":\"organisation\",\"mark\":2,\"band_anchor\":\"2\",\"positive_evidence\":[\"The response has a recognisable structure with an introduction, body, and conclusion.\",\"Basic linking words are used, such as 'Furthermore' and 'In the other hand.'\"],\"limiting_evidence\":[\"The coherence is mainly local, with limited cohesion and some repetition.\",\"The response lacks clear paragraph development and progression.\"],\"text_evidence\":[{\"quote\":\"Furthermore, the clothes’ price is extremely high\",\"occurrence_index\":1},{\"quote\":\"In the other hand, the fashion industry guide the people\",\"occurrence_index\":1}],\"why_not_higher\":\"The coherence is mainly local, with limited cohesion and some repetition, and the response lacks clear paragraph development and progression.\",\"why_not_lower\":\"The response has a recognisable structure with an introduction, body, and conclusion, and uses basic linking words.\",\"adjacent_band_evidence\":{\"lower_band_reference\":\"O13\",\"lower_band_evidence\":\"Text is generally well organised and coherent, using a variety of linking words and cohesive devices.\",\"higher_band_reference\":\"O14\",\"higher_band_evidence\":\"The text is clearly well organised and contains some higher-band cohesion or patterning, but cross-paragraph connection, consistency or flexibility is not fully sustained.\"},\"confidence\":\"medium\",\"confidence_reason\":\"The response shows some organisation but lacks the coherence and progression needed for a higher band, making the decision less secure.\",\"source_rule_ids\":[\"O01\",\"O02\",\"O08\",\"O16\"],\"evidence_observation_ids\":[]},{\"criterion\":\"language\",\"mark\":2,\"band_anchor\":\"2\",\"positive_evidence\":[\"The response uses basic vocabulary reasonably appropriately.\",\"Simple grammatical forms are used with some degree of control.\"],\"limiting_evidence\":[\"Errors are noticeable and sometimes impede meaning, such as 'doesn’t has' and 'In the other hand.'\",\"The range of vocabulary and grammar is limited, with some inappropriate usage.\"],\"text_evidence\":[{\"quote\":\"doesn’t has\",\"occurrence_index\":1},{\"quote\":\"In the other hand\",\"occurrence_index\":1}],\"why_not_higher\":\"Errors are noticeable and sometimes impede meaning, and the range of vocabulary and grammar is limited, with some inappropriate usage.\",\"why_not_lower\":\"The response uses basic vocabulary reasonably appropriately and simple grammatical forms with some degree of control.\",\"adjacent_band_evidence\":{\"lower_band_reference\":\"L18\",\"lower_band_evidence\":\"Some range beyond the Band 1 anchor is visible, but control, breadth or sentence reliability is too uneven for Band 3.\",\"higher_band_reference\":\"L16\",\"higher_band_evidence\":\"The response contains substantial Band 5 evidence but lacks full consistency, breadth or flexibility. Some less common lexis or complex grammar may be less secure, yet communication remains reliable.\"},\"confidence\":\"medium\",\"confidence_reason\":\"The response shows some control and range, but errors are noticeable, making the decision less secure.\",\"source_rule_ids\":[\"L01\",\"L03\",\"L06\",\"L08\"],\"evidence_observation_ids\":[]}] }"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"assessable\":true,\"unassessable_reason\":null,\"overall_confidence\":\"medium\",\"criteria\":[{\"criterion\":\"content\",\"mark\":3,\"band_anchor\":\"The task is substantially completed, but at least one notable point, function or required development is missing, limited or only indirectly addressed.\",\"positive_evidence\":[\"The response discusses whether people's appearance is important: 'the appearance of the person is more important than the person itself.'\",\"The response discusses the price of clothes: 'the clothes’ price is extremely high and people, who can’t afford it, should not be in the society.'\",\"The response presents a reasoned argument: 'In my opinion, the fashion industry doesn’t has a bad influence on people’s lives.'\"],\"limiting_evidence\":[\"The response does not include the candidate's own idea related to the topic.\"],\"text_evidence\":[{\"quote\":\"the appearance of the person is more important than the person itself.\",\"occurrence_index\":3},{\"quote\":\"the clothes’ price is extremely high and people, who can’t afford it, should not be in the society.\",\"occurrence_index\":2},{\"quote\":\"In my opinion, the fashion industry doesn’t has a bad influence on people’s lives.\",\"occurrence_index\":4}],\"why_not_higher\":\"The response does not include the candidate's own idea related to the topic, leaving a notable information gap.\",\"why_not_lower\":\"The response addresses two of the three mandatory content points and presents a reasoned argument, providing substantial information.\",\"adjacent_band_evidence\":null,\"confidence\":\"high\",\"confidence_reason\":\"The task analysis clearly identifies the mandatory content points, and the response's fulfilment of these points is straightforward to evaluate.\",\"source_rule_ids\":[\"C01\",\"C03\",\"C14\"],\"evidence_observation_ids\":[]},{\"criterion\":\"communicative_achievement\",\"mark\":3,\"band_anchor\":\"Uses the conventions of the communicative task to hold the target reader’s attention and communicate straightforward ideas.\",\"positive_evidence\":[\"The response uses the conventions of an essay to present a reasoned argument: 'In my opinion, the fashion industry doesn’t has a bad influence on people’s lives.'\",\"The response maintains a neutral to semi-formal register appropriate for an essay.\"],\"limiting_evidence\":[\"The argument is straightforward and lacks complexity, focusing mainly on simple ideas.\"],\"text_evidence\":[{\"quote\":\"In my opinion, the fashion industry doesn’t has a bad influence on people’s lives.\",\"occurrence_index\":4}],\"why_not_higher\":\"The response communicates straightforward ideas but lacks the complexity and flexibility needed to fully engage the reader at a higher level.\",\"why_not_lower\":\"The response maintains an appropriate register and presents a reasoned argument, effectively using the conventions of an essay.\",\"adjacent_band_evidence\":null,\"confidence\":\"medium\",\"confidence_reason\":\"The response's communicative achievement is clear, but the lack of complexity makes the decision less secure.\",\"source_rule_ids\":[\"CA03\",\"CA06\",\"CA12\"],\"evidence_observation_ids\":[]},{\"criterion\":\"organisation\",\"mark\":2,\"band_anchor\":\"A recognisable structure exists, but coherence is mainly local.\",\"positive_evidence\":[\"The response has a basic structure with an introduction and body paragraphs.\",\"Some linking words are used, such as 'Furthermore' and 'In the other hand.'\"],\"limiting_evidence\":[\"The coherence is mainly local, with limited cross-paragraph connection.\",\"The organisational pattern is simple and lacks flexibility.\"],\"text_evidence\":[{\"quote\":\"Furthermore, the clothes’ price is extremely high and people, who can’t afford it, should not be in the society.\",\"occurrence_index\":2},{\"quote\":\"In the other hand, the fashion industry guide the people to be in a good appearance, because, nowadays, the appearance of the person is more important than the person itself.\",\"occurrence_index\":3}],\"why_not_higher\":\"The response lacks sustained cross-paragraph coherence and flexibility in organisational patterns.\",\"why_not_lower\":\"The response has a recognisable structure and uses some linking words, allowing for basic coherence.\",\"adjacent_band_evidence\":{\"lower_band_reference\":\"A recognisable structure exists, but coherence is mainly local.\",\"lower_band_evidence\":\"The response has a basic structure with an introduction and body paragraphs, but coherence is mainly local.\",\"higher_band_reference\":\"Text is generally well organised and coherent, using a variety of linking words and cohesive devices.\",\"higher_band_evidence\":\"The response lacks a variety of cohesive devices and cross-paragraph coherence.\"},\"confidence\":\"medium\",\"confidence_reason\":\"The response's organisation is somewhat clear, but the lack of flexibility and cross-paragraph coherence makes the decision less secure.\",\"source_rule_ids\":[\"O01\",\"O02\",\"O08\"],\"evidence_observation_ids\":[]},{\"criterion\":\"language\",\"mark\":2,\"band_anchor\":\"Some range beyond the Band 1 anchor is visible, but control, breadth or sentence reliability is too uneven for Band 3.\",\"positive_evidence\":[\"The response uses some everyday vocabulary appropriately, such as 'fashion industry,' 'appearance,' and 'price.'\",\"There is an attempt to use more complex structures, such as 'the fashion industry guide the people to be in a good appearance.'\"],\"limiting_evidence\":[\"Errors are noticeable and sometimes impede meaning, such as 'doesn’t has' and 'In the other hand.'\",\"The range of vocabulary and grammar is limited, with some overuse of simple structures.\"],\"text_evidence\":[{\"quote\":\"the fashion industry guide the people to be in a good appearance\",\"occurrence_index\":3},{\"quote\":\"doesn’t has\",\"occurrence_index\":4},{\"quote\":\"In the other hand\",\"occurrence_index\":3}],\"why_not_higher\":\"The response lacks the range and control needed for Band 3, with errors that sometimes impede meaning.\",\"why_not_lower\":\"The response demonstrates some range beyond basic vocabulary and grammar, with attempts at more complex structures.\",\"adjacent_band_evidence\":{\"lower_band_reference\":\"Uses basic vocabulary reasonably appropriately. Uses simple grammatical forms with some degree of control.\",\"lower_band_evidence\":\"The response uses some everyday vocabulary appropriately and attempts more complex structures.\",\"higher_band_reference\":\"Uses everyday vocabulary generally appropriately, while occasionally overusing certain lexis. Uses simple grammatical forms with a good degree of control.\",\"higher_band_evidence\":\"Errors are noticeable and sometimes impede meaning, and the range of vocabulary and grammar is limited.\"},\"confidence\":\"medium\",\"confidence_reason\":\"The response shows some range and attempts at complexity, but the errors and limited control make the decision less secure.\",\"source_rule_ids\":[\"L02\",\"L03\",\"L06\"],\"evidence_observation_ids\":[]}] }"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"opening_strengths\":[],\"annotations\":[],\"criterion_feedback\":[{\"criterion\":\"content\",\"summary\":\"The task is substantially completed, but one required point is missing.\",\"what_worked\":\"You addressed two of the three required points by discussing the importance of appearance and the price of clothes. You also presented a reasoned argument about the fashion industry's influence.\",\"what_limited_the_band\":\"The response did not include your own idea related to the topic, which left a notable gap in the content.\",\"evidence_indices\":[0,1,2],\"next_focus\":\"Ensure to include all required points, including your own idea, to fully meet the task requirements.\"},{\"criterion\":\"communicative_achievement\",\"summary\":\"The response uses essay conventions to communicate straightforward ideas.\",\"what_worked\":\"You maintained a neutral to semi-formal register and presented a reasoned argument, which are appropriate for an essay.\",\"what_limited_the_band\":\"The argument was straightforward and lacked complexity, which limited the engagement with the reader.\",\"evidence_indices\":[0],\"next_focus\":\"Work on developing more complex arguments to engage the reader more fully.\"},{\"criterion\":\"organisation\",\"summary\":\"The response has a basic structure but lacks coherence across paragraphs.\",\"what_worked\":\"Your essay has a recognisable structure with an introduction and body paragraphs, and you used some linking words.\",\"what_limited_the_band\":\"The coherence is mainly local, and the organisational pattern is simple, lacking flexibility and cross-paragraph connections.\",\"evidence_indices\":[0,1],\"next_focus\":\"Focus on improving coherence across paragraphs and using a wider range of linking devices.\"},{\"criterion\":\"language\",\"summary\":\"Some range is visible, but errors affect meaning and control is uneven.\",\"what_worked\":\"You used some everyday vocabulary appropriately and attempted more complex structures.\",\"what_limited_the_band\":\"Errors such as 'doesn’t has' and 'In the other hand' were noticeable and sometimes impeded meaning. The range of vocabulary and grammar was limited.\",\"evidence_indices\":[0,1,2],\"next_focus\":\"Work on improving grammatical accuracy and expanding your range of vocabulary and structures.\"}],\"review_next\":[{\"concept\":\"Including all task points\",\"reason\":\"You missed including your own idea, which is a required part of the task. Ensuring all points are covered is crucial for fully meeting task requirements.\",\"source\":\"assessment_limitation\",\"source_ids\":[\"content\"]},{\"concept\":\"Developing complex arguments\",\"reason\":\"Your argument was straightforward and lacked complexity, which limited engagement. Developing more nuanced arguments can enhance your writing.\",\"source\":\"assessment_limitation\",\"source_ids\":[\"communicative_achievement\"]},{\"concept\":\"Improving coherence across paragraphs\",\"reason\":\"The essay's coherence was mainly local, with limited cross-paragraph connection. Enhancing coherence can improve the overall flow of your writing.\",\"source\":\"assessment_limitation\",\"source_ids\":[\"organisation\"]},{\"concept\":\"Grammatical accuracy\",\"reason\":\"Errors in grammar were noticeable and sometimes impeded meaning. Improving accuracy will help convey your ideas more clearly.\",\"source\":\"assessment_limitation\",\"source_ids\":[\"language\"]}]}"
+    }
+  ]
+}

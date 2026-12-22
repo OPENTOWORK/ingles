@@ -214,7 +214,9 @@ function AppNavInner({ session, userRole, onLogout, hideMobileToggle = false }) 
                   <NavLink
                     key={item.href}
                     href={resolveNavItemHref(item.href, session)}
-                    className={desktopLinkClass(item.href)}
+                    className={`${desktopLinkClass(item.href)}${
+                      item.tourId === 'nav-training' ? ' app-nav__link--training' : ''
+                    }`}
                     onClick={closeDesktopDropdowns}
                     {...(item.tourId ? { 'data-tour': item.tourId } : {})}
                   >

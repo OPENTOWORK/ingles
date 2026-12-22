@@ -1,12 +1,32 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useLayoutEffect, useMemo, useSyncExternalStore } from 'react';
 import { usePathname } from 'next/navigation';
 
 let historyPatched = false;
+let publishedSearch = '';
+let publishedReady = false;
+const searchListeners = new Set();
+
+function emitSearch() {
+  searchListeners.forEach((listener) => listener());
+}
+
+function publishMountedSearch(search, ready) {
+  if (publishedSearch === search && publishedReady === ready) return;
+  publishedSearch = search;
+  publishedReady = ready;
+  emitSearch();
+}
+
+function subscribeMountedSearch(listener) {
+  searchListeners.add(listener);
+  return () => searchListeners.delete(listener);
+}
 
 function notifySearchChange() {
   if (typeof window === 'undefined') return;
+  publishMountedSearch(window.location.search.replace(/^\?/, ''), true);
   window.dispatchEvent(new Event('dralo:searchchange'));
 }
 
@@ -45,12 +65,12 @@ function readSearch() {
  */
 export function useMountedSearchParams() {
   const pathname = usePathname();
-  const [search, setSearch] = useState('');
+  const search = useSyncExternalStore(subscribeMountedSearch, () => publishedSearch, () => '');
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     ensureHistoryPatch();
-    const sync = () => setSearch(readSearch());
-    sync();
+    publishMountedSearch(readSearch(), true);
+    const sync = () => publishMountedSearch(readSearch(), true);
     window.addEventListener('popstate', sync);
     window.addEventListener('dralo:searchchange', sync);
     return () => {
@@ -60,4 +80,9 @@ export function useMountedSearchParams() {
   }, [pathname]);
 
   return useMemo(() => new URLSearchParams(search), [search]);
+}
+
+/** False until the client has read window.location.search. */
+export function useMountedSearchReady() {
+  return useSyncExternalStore(subscribeMountedSearch, () => publishedReady, () => false);
 }

@@ -1,6 +1,7 @@
 'use client';
 
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createExamContentLoadGate } from '@/utils/examContentLoad';
 import { useMountedSearchParams } from '@/hooks/useMountedSearchParams';
 import { useB2ExamPracticeSlot } from '@/hooks/useB2ExamPracticeSlot';
 import { useB2AutoOpenExamFromUrl } from '@/hooks/useB2AutoOpenExamFromUrl';
@@ -34,6 +35,11 @@ import {
 } from '@/features/speaking/domain/b2-speaking-exam-parts';
 import { useMediaRecorder } from '@/features/speaking/ui/hooks/useMediaRecorder';
 import { getB2LongTurnPhotoUrls } from '@/data/b2-speaking-long-turn-photos';
+import {
+  describeB2LongTurnPrompts,
+  enrichB2SpeakingTaskContext,
+  parseB2SpeakingPaper,
+} from '@/features/speaking/domain/b2-speaking-paper';
 import B2ExamPracticeModuleNav from '@/components/b2/B2ExamPracticeModuleNav';
 import ExamPracticeProgressPanel from '@/components/exam/ExamPracticeProgressPanel';
 import ExamPracticeSessionSideRail from '@/components/exam/ExamPracticeSessionSideRail';
@@ -132,7 +138,7 @@ function resolveLongTurnPhotos(taskContext, examSlot) {
  */
 function B2SpeakingExamPracticeInner({ title, subtitle, loadingLabel, refreshLabel, lang = 'en' }) {
   const searchParams = useMountedSearchParams();
-  const { examSlot, selectExamSlot } = useB2ExamPracticeSlot();
+  const { examSlot, selectExamSlot, slotReady } = useB2ExamPracticeSlot();
   const scoreSource = resolvePracticeScoreSourceFromExamModeParam(searchParams.get('examMode'));
   const scoring = useB2ExamScoringSession({
     partMin: B2_SPEAKING_PART_MIN,
@@ -166,12 +172,17 @@ function B2SpeakingExamPracticeInner({ title, subtitle, loadingLabel, refreshLab
   const examModePartScoresRef = useRef({});
   const examModePersistedPartsRef = useRef({});
   const speakingPartSnapshotsRef = useRef({});
+  const loadGateRef = useRef(null);
+  if (!loadGateRef.current) loadGateRef.current = createExamContentLoadGate();
 
   useEffect(() => {
     void reloadExamNamesBySlot('b2').then(({ names }) => setExamLabelsBySlot(names));
   }, [scoring.examenIdBySlot]);
 
   const loadParts = useCallback(async () => {
+    const targetSlot = Number(examSlot);
+    const attempt = loadGateRef.current.begin(targetSlot);
+    const stillCurrent = () => attempt.isCurrent();
     setLoading(true);
     setError('');
     try {
@@ -205,7 +216,8 @@ function B2SpeakingExamPracticeInner({ title, subtitle, loadingLabel, refreshLab
         .ilike('nombre', 'b2')
         .maybeSingle();
       if (!levelError && levelData?.id) {
-        const { examenId } = await resolveB2ExamenId(supabase, levelData.id, { slot: examSlot });
+        const { examenId } = await resolveB2ExamenId(supabase, levelData.id, { slot: targetSlot });
+        if (!stillCurrent()) return;
         if (examenId) {
           const { data: rawQuestions } = await fetchB2PreguntasByExamen(supabase, {
             examenId,
@@ -225,15 +237,16 @@ function B2SpeakingExamPracticeInner({ title, subtitle, loadingLabel, refreshLab
         }
       }
 
+      if (!stillCurrent()) return;
       setPartsData(mapped);
       setSelectedPartId((prev) => {
         if (prev && mapped.some((p) => p.id === prev)) return prev;
         return mapped[0]?.id ?? null;
       });
     } catch (e) {
-      setError(e?.message || 'Could not load Speaking parts.');
+      if (stillCurrent()) setError(e?.message || 'Could not load Speaking parts.');
     } finally {
-      setLoading(false);
+      if (stillCurrent()) setLoading(false);
     }
   }, [examSlot]);
 
@@ -319,9 +332,10 @@ function B2SpeakingExamPracticeInner({ title, subtitle, loadingLabel, refreshLab
   }, [skillNav.active, skillNav.selectedPartNumber, tabPartsData, selectedPartId]);
 
   useEffect(() => {
+    if (!slotReady) return;
     if (skillNav.active && !skillNav.entrySlotReady) return;
     void loadParts();
-  }, [loadParts, skillNav.active, skillNav.entrySlotReady]);
+  }, [loadParts, skillNav.active, skillNav.entrySlotReady, slotReady]);
 
   useEffect(() => {
     const qPart = searchParams.get('part');
@@ -1121,8 +1135,16 @@ function B2SpeakingPartSession({
   };
 
   const taskContext = part.descripcion || partConfig?.instructions || '';
-  const taskContextRef = useRef(taskContext);
-  taskContextRef.current = taskContext;
+  const spokenContext = useMemo(
+    () => enrichB2SpeakingTaskContext(part.partNumber, taskContext, examSlot),
+    [part.partNumber, taskContext, examSlot],
+  );
+  const taskContextRef = useRef(spokenContext);
+  taskContextRef.current = spokenContext;
+  const paperPrompts = useMemo(() => {
+    if (partConfig?.uiMode === 'long_turn') return describeB2LongTurnPrompts(spokenContext, examSlot);
+    return parseB2SpeakingPaper(part.partNumber, spokenContext);
+  }, [partConfig?.uiMode, part.partNumber, spokenContext, examSlot]);
   const photoUrls = useMemo(
     () => resolveLongTurnPhotos(taskContext, examSlot),
     [taskContext, examSlot],
@@ -1944,6 +1966,19 @@ function B2SpeakingPartSession({
       ) : null}
 
       {partConfig?.uiMode === 'long_turn' ? (
+        <div className="levels-b2-speaking-session__prompts" aria-label="Part 2 questions">
+          <h3 className="levels-b2-speaking-session__prompt-label">Main question</h3>
+          <p className="levels-b2-speaking-session__prompt-text">
+            {paperPrompts.comparePrompt || 'No compare question is stored for this test.'}
+          </p>
+          <h3 className="levels-b2-speaking-session__prompt-label">Follow-up question</h3>
+          <p className="levels-b2-speaking-session__prompt-text">
+            {paperPrompts.followUp || 'No follow-up question is stored for this test.'}
+          </p>
+        </div>
+      ) : null}
+
+      {partConfig?.uiMode === 'long_turn' ? (
         <div className="levels-b2-speaking-session__photos">
           {[0, 1].map((i) => (
             <div key={i} className="levels-b2-speaking-session__photo">
@@ -1964,10 +1999,39 @@ function B2SpeakingPartSession({
       ) : null}
 
       {partConfig?.uiMode === 'collaborative' ? (
-        <div className="levels-b2-speaking-session__collab">
-          {isEn
-            ? 'Work with the examiner as your partner: exchange ideas and try to reach a decision.'
-            : 'Trabaja con el examinador como si fuera tu compañero: intercambia ideas e intentad llegar a una decisión.'}
+        <div className="levels-b2-speaking-session__prompts" aria-label="Part 3 questions">
+          <h3 className="levels-b2-speaking-session__prompt-label">Central question</h3>
+          <p className="levels-b2-speaking-session__prompt-text">
+            {paperPrompts.centralQuestion || 'No central question is stored for this test.'}
+          </p>
+          {paperPrompts.taskPrompts?.length ? (
+            <ul className="levels-b2-speaking-session__prompt-list">
+              {paperPrompts.taskPrompts.map((prompt) => (
+                <li key={prompt}>{prompt}</li>
+              ))}
+            </ul>
+          ) : null}
+          <h3 className="levels-b2-speaking-session__prompt-label">Decision question</h3>
+          <p className="levels-b2-speaking-session__prompt-text">
+            {paperPrompts.decisionQuestion || 'No decision question is stored for this test.'}
+          </p>
+        </div>
+      ) : null}
+
+      {partConfig?.uiMode === 'discussion' ? (
+        <div className="levels-b2-speaking-session__prompts" aria-label="Part 4 questions">
+          <h3 className="levels-b2-speaking-session__prompt-label">Discussion questions</h3>
+          {paperPrompts.discussionQuestions?.length ? (
+            <ol className="levels-b2-speaking-session__prompt-list">
+              {paperPrompts.discussionQuestions.map((prompt) => (
+                <li key={prompt}>{prompt}</li>
+              ))}
+            </ol>
+          ) : (
+            <p className="levels-b2-speaking-session__prompt-text">
+              No discussion questions are stored for this test.
+            </p>
+          )}
         </div>
       ) : null}
 

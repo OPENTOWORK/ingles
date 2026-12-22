@@ -115,12 +115,16 @@ describe('RUOE audited tags', () => {
     assert.deepEqual(item.acceptedAnswers, ['but', 'yet']);
     assert.deepEqual(item.contentCorrection.removedAnswers, ['although']);
     assert.deepEqual(item.contentCorrection.auditedAnswers, ['but', 'yet', 'although']);
-    assert.equal(report.contentCorrections.length, 1);
-    assert.equal(report.contentCorrections[0].writtenToDatabase, false);
+    assert.equal(report.contentCorrections.length, 3);
+    assert.equal(report.contentCorrections.every((row) => row.writtenToDatabase === false), true);
     assert.equal(
       report.items.filter((row) => row.contentCorrection).length,
-      1,
+      3,
     );
+    const regret = report.items.find((row) => row.tagId === 'EX002P401IF');
+    assert.deepEqual(regret.acceptedAnswers, ['regret not telling him', 'regret not having told him']);
+    const asked = report.items.find((row) => row.tagId === 'EX010P402IF');
+    assert.deepEqual(asked.acceptedAnswers, ['regret not asking', 'regret not having asked']);
   });
 
   it('counts the split tense tags and the new degree tag', () => {

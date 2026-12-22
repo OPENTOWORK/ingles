@@ -69,7 +69,15 @@ export default function StudentProfilePreview() {
           subscriptionPlan={plan}
           planSlug="premium"
           onOpenSubscription={() => handleSelectTab('subscription')}
-          onOpenExams={() => handleSelectTab('exam-statistics')}
+          onOpenExams={() => {
+            const url = new URL(window.location.href);
+            url.searchParams.set('tab', 'exam-statistics');
+            url.searchParams.set('scope', 'full-papers');
+            url.searchParams.set('period', 'all');
+            window.history.replaceState({ profileTab: 'exam-statistics' }, '', `${url.pathname}${url.search}`);
+            handleSelectTab('exam-statistics');
+          }}
+          onOpenErrorAnalytics={() => handleSelectTab('error-analytics')}
           accessToken=""
           fullName={fullName}
           setFullName={setFullName}

@@ -163,6 +163,19 @@ export async function saveB2PartPuntuacionIfComplete({
   }
 
   const isV2 = Number(progress.scoringVersion) === 2;
+  if (scoreSource !== 'exam_mode') {
+    try {
+      const { preservePreviousPartAttempt } = await import('@/utils/recordLearnerActivityAttempt');
+      await preservePreviousPartAttempt({
+        examId: examenId,
+        examSlot: progress.examSlot,
+        partNumber,
+        scoreSource,
+      });
+    } catch (preserveError) {
+      console.warn('[saveB2PartPuntuacionIfComplete] preserve previous:', preserveError?.message || preserveError);
+    }
+  }
   const [puntRes, estRes] = await Promise.all([
     upsertLevelsPartPuntuacion({
       userId,
@@ -186,6 +199,35 @@ export async function saveB2PartPuntuacionIfComplete({
 
   if (puntRes.error) {
     return { saved: false, error: puntRes.error, progress };
+  }
+
+  try {
+    const awarded = isV2
+      ? progress.puntosObtenidos ?? progress.pointsEarned ?? progress.correct
+      : progress.correct;
+    const max = isV2
+      ? progress.puntosMaximos ?? progress.maxPoints ?? progress.questionTotal ?? progress.total
+      : progress.questionTotal ?? progress.total;
+    const { recordStandalonePartAttempt, resolveSkillPracticeAttemptId } = await import(
+      '@/utils/recordLearnerActivityAttempt'
+    );
+    if (scoreSource !== 'exam_mode') {
+      await recordStandalonePartAttempt({
+        userId,
+        attemptId: progress.learningAttemptId || resolveSkillPracticeAttemptId({
+          userId,
+          examSlot: progress.examSlot,
+          partNumber,
+        }),
+        examId: examenId,
+        examSlot: progress.examSlot,
+        partNumber,
+        pointsAwarded: awarded,
+        pointsMax: max,
+      });
+    }
+  } catch (attemptError) {
+    console.warn('[saveB2PartPuntuacionIfComplete] activity attempt:', attemptError?.message || attemptError);
   }
 
   let starsError = null;

@@ -1,0 +1,311 @@
+{
+  "label": "baseline",
+  "case_id": "G-10",
+  "task_type": "report",
+  "part": 9,
+  "model_config": {
+    "model": "gpt-4o-2024-08-06",
+    "snapshot_id": "gpt-4o-2024-08-06",
+    "temperature": 0,
+    "response_format": "json_schema"
+  },
+  "expected_marks": {
+    "content": 5,
+    "communicative_achievement": 4,
+    "organisation": 4,
+    "language": 3
+  },
+  "latency_ms": 60534,
+  "persisted": false,
+  "v3": {
+    "ok": true,
+    "code": null,
+    "error": null,
+    "validation_status": "passed",
+    "scores": {
+      "content": 5,
+      "communication": 4,
+      "organisation": 4,
+      "language": 3,
+      "total": 16,
+      "wordCount": 208
+    },
+    "assessment_marks": {
+      "content": 5,
+      "communicative_achievement": 4,
+      "organisation": 4,
+      "language": 3,
+      "raw_total": 16
+    },
+    "retries": 3,
+    "usage": [
+      {
+        "execution_id": null,
+        "stage": "task_analysis",
+        "attempt": 1,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 806,
+        "output_tokens": 218,
+        "total_tokens": 1024,
+        "latency_ms": 2088,
+        "retry": false,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUsoe97JtYRnaP9yxgyOpD6j9T4N",
+          "system_fingerprint": "fp_edb8e19150",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.004195,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "observation",
+        "attempt": 1,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 3360,
+        "output_tokens": 1554,
+        "total_tokens": 4914,
+        "latency_ms": 11355,
+        "retry": false,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUsqoKWtOqtN9c8CmZ38sZAkTbEn",
+          "system_fingerprint": "fp_54bffa46ff",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.023940000000000003,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "observation",
+        "attempt": 2,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 3360,
+        "output_tokens": 1999,
+        "total_tokens": 5359,
+        "latency_ms": 14149,
+        "retry": true,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUt1eekxDplMu9afXQp9pQRsduwP",
+          "system_fingerprint": "fp_54bffa46ff",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.028390000000000002,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "observation",
+        "attempt": 3,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 3360,
+        "output_tokens": 1539,
+        "total_tokens": 4899,
+        "latency_ms": 12396,
+        "retry": true,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUtG22AaRHdtvtvxyK5DVtNaTtbJ",
+          "system_fingerprint": "fp_54bffa46ff",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.023790000000000002,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "assessment",
+        "attempt": 1,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 6033,
+        "output_tokens": 1155,
+        "total_tokens": 7188,
+        "latency_ms": 7081,
+        "retry": false,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUtSmMeEgsMlzbQVXwrFWfOo4cZz",
+          "system_fingerprint": "fp_80af543338",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.0266325,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "assessment",
+        "attempt": 2,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 6103,
+        "output_tokens": 1247,
+        "total_tokens": 7350,
+        "latency_ms": 9035,
+        "retry": true,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUtZGXg7MWcIJhMmm6cf6LNXp7p0",
+          "system_fingerprint": "fp_80af543338",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.027727500000000002,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "feedback_composition",
+        "attempt": 1,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 3117,
+        "output_tokens": 617,
+        "total_tokens": 3734,
+        "latency_ms": 4395,
+        "retry": false,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUtipjzK9j16tO9LHQ0cuDrLaKDS",
+          "system_fingerprint": "fp_bfeb120610",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.0139625,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      }
+    ]
+  },
+  "feedback": {
+    "marks_match": true,
+    "feedback_marks": {
+      "content": 5,
+      "communicative_achievement": 4,
+      "organisation": 4,
+      "language": 3,
+      "raw_total": 16
+    },
+    "criteria": [
+      {
+        "key": "content",
+        "mark": 5,
+        "summary": "The content fully meets the task requirements.",
+        "what_limited": "Band 5 is the highest band, and the response meets all the content requirements fully.",
+        "next_focus": "Continue to ensure all content points are fully addressed and developed in future tasks."
+      },
+      {
+        "key": "communicative_achievement",
+        "mark": 4,
+        "summary": "The report maintains a formal and objective register, suitable for the target reader.",
+        "what_limited": "The report lacks some flexibility in communicating complex ideas, as it mainly focuses on straightforward information and recommendations.",
+        "next_focus": "Work on incorporating more complex ideas and varied sentence structures to enhance engagement with the reader."
+      },
+      {
+        "key": "organisation",
+        "mark": 4,
+        "summary": "The report is clearly organised with headings and cohesive devices.",
+        "what_limited": "The organisation lacks full flexibility and consistency, as some sections are more developed than others, and the progression could be smoother.",
+        "next_focus": "Focus on ensuring all sections are equally developed and the progression of ideas is smooth throughout the report."
+      },
+      {
+        "key": "language",
+        "mark": 3,
+        "summary": "The language is generally appropriate but contains noticeable errors.",
+        "what_limited": "Errors are noticeable, such as 'prefered', 'oportunity', and 'were really important computers', but meaning can still be determined.",
+        "next_focus": "Pay attention to spelling and grammatical accuracy to reduce errors and improve clarity."
+      }
+    ],
+    "content_highlights": []
+  },
+  "learner": {
+    "outcome": "v3_feedback",
+    "engine": "v3",
+    "marks": {
+      "content": 5,
+      "communication": 4,
+      "organisation": 4,
+      "language": 3,
+      "total": 16,
+      "wordCount": 208
+    },
+    "reason": null
+  },
+  "legacy_ok": null,
+  "raw_responses": [
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"target_reader\":\"group leader of the British teachers\",\"target_reader_evidence_quote\":\"You have been asked to write a report for the group leader.\",\"communicative_purpose\":\"To inform the group leader of British teachers about how technology is used in education in the candidate's country and to recommend specific lessons for observation.\",\"register\":\"formal, objective and impersonal\",\"tone\":null,\"mandatory_content_points\":[{\"point\":\"Include information about how technology is used to teach different subjects.\",\"evidence_quote\":\"include information about how technology is used to teach different subjects\"},{\"point\":\"Recommend which lessons the teachers should watch to see technology being used.\",\"evidence_quote\":\"recommend which lessons the teachers should watch to see technology being used\"}],\"required_functions\":[{\"function\":\"Provide recommendations.\",\"evidence_quote\":\"recommend which lessons the teachers should watch to see technology being used\"}],\"task_specific_mandatory_conventions\":[{\"convention\":\"Provide recommendations or conclusions.\",\"evidence_quote\":\"recommend which lessons the teachers should watch to see technology being used\"}],\"ambiguities\":[],\"inferred_task_type\":\"report\"}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"base_correction_strategy\":\"focused\",\"principal_focus\":\"organisation_cohesion\",\"strategy_rationale\":\"The text has several issues related to organisation and cohesion, such as the lack of clear paragraphing and the need for more structured recommendations. Addressing these will improve the overall clarity and flow of the report. Other issues, such as grammar and vocabulary, are present but less frequent and impactful.\",\"observations\":[{\"domain\":\"organisation_cohesion\",\"observation_type\":\"organisation_issue\",\"polarity\":\"negative\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"Use of Technology in education\",\"occurrence_index\":0},{\"quote\":\"Introduction\",\"occurrence_index\":0},{\"quote\":\"Technology in different subjects\",\"occurrence_index\":0},{\"quote\":\"Recommendations\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The report uses headings, but the content under each heading lacks clear paragraphing and logical progression. The introduction is not clearly separated from the rest of the content, and the recommendations section could be more structured.\",\"suggested_change\":\"Ensure each section under the headings is clearly paragraphed and logically progresses from one point to the next. Separate the introduction from the main content and provide a structured list of recommendations.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"systematic_in_script\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Organising content with clear paragraphing and logical progression.\",\"teaching_prompt\":\"How can you use paragraphing to improve the clarity and flow of your report?\"},\"teacher_dna_rule_ids\":[\"R25\",\"R27\",\"R31\",\"R32\"],\"pattern_key\":null},{\"domain\":\"content_development\",\"observation_type\":\"development_opportunity\",\"polarity\":\"neutral\",\"scope\":\"local\",\"text_quote\":\"I conducted a survey among teachers and students in order to find out what is prefered to be used by them.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"I conducted a survey among teachers and students to find out what they prefer to use.\",\"diagnosis\":\"The sentence introduces the method of gathering information but does not elaborate on the survey results or how they inform the recommendations.\",\"suggested_change\":\"Expand on the survey results and explain how they inform the recommendations.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"medium\",\"confidence\":\"medium\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Developing content by elaborating on methods and results.\",\"teaching_prompt\":\"How can you expand on your methods and results to strengthen your report?\"},\"teacher_dna_rule_ids\":[\"R14\",\"R15\",\"R16\"] ,\"pattern_key\":null},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"what is prefered to be used by them.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"what they prefer to use.\",\"diagnosis\":\"The phrase \\\"what is prefered to be used by them\\\" is grammatically incorrect and awkward. It should be \\\"what they prefer to use.\\\"\",\"suggested_change\":\"what they prefer to use.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_lapse\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Using correct verb forms and structures.\",\"teaching_prompt\":\"How can you ensure your verb forms and structures are correct?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R17\"] ,\"pattern_key\":null},{\"domain\":\"vocabulary_collocation\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"an oportunity to make the lessons more enjoyable\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"an opportunity to make the lessons more enjoyable\",\"diagnosis\":\"The word \\\"oportunity\\\" is misspelled. The correct spelling is \\\"opportunity.\\\"\",\"suggested_change\":\"an opportunity to make the lessons more enjoyable\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_lapse\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct spelling of common words.\",\"teaching_prompt\":\"How can you check the spelling of common words?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R17\"] ,\"pattern_key\":null},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"For most of the people who I asked for their reply were really important computers and interactive boards in the classrooms.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"For most of the people I asked, computers and interactive boards in the classrooms were really important.\",\"diagnosis\":\"The sentence structure is awkward and unclear. It should be rephrased for clarity and grammatical accuracy.\",\"suggested_change\":\"For most of the people I asked, computers and interactive boards in the classrooms were really important.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Constructing clear and grammatically correct sentences.\",\"teaching_prompt\":\"How can you structure your sentences to improve clarity?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R17\",\"R19\"] ,\"pattern_key\":null},{\"domain\":\"strength\",\"observation_type\":\"strength\",\"polarity\":\"positive\",\"scope\":\"local\",\"text_quote\":\"The majority of the people claimed that the best thing were computers and interactive boards.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":null,\"diagnosis\":\"The sentence effectively communicates a clear finding from the survey, highlighting the importance of computers and interactive boards.\",\"suggested_change\":null,\"voice_preservation\":null,\"communicative_impact\":\"none\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":null,\"teacher_dna_rule_ids\":[\"R45\",\"R46\"] ,\"pattern_key\":null}]}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"base_correction_strategy\":\"focused\",\"principal_focus\":\"organisation_cohesion\",\"strategy_rationale\":\"The text has several issues related to organisation and cohesion, such as the lack of clear headings and some unclear transitions between ideas. Addressing these will help the reader follow the report more easily. Other issues, such as grammar and vocabulary, are present but less frequent and impactful.\",\"observations\":[{\"domain\":\"organisation_cohesion\",\"observation_type\":\"organisation_issue\",\"polarity\":\"negative\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"Use of Technology in education\",\"occurrence_index\":0},{\"quote\":\"Technology in different subjects\",\"occurrence_index\":0},{\"quote\":\"Recommendations\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The headings used in the report are not consistently formatted, and the introduction heading is missing. This affects the clarity and structure of the report.\",\"suggested_change\":\"Ensure all sections have clear and consistent headings, including an introduction heading.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Use consistent and clear headings in reports.\",\"teaching_prompt\":\"How can headings improve the clarity and structure of a report?\"},\"teacher_dna_rule_ids\":[\"R25\",\"R27\"] ,\"pattern_key\":null},{\"domain\":\"organisation_cohesion\",\"observation_type\":\"organisation_issue\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"This report is intended to inform how technology is used in common lessons and recommend the most interesting technical developments to be seen.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":null,\"diagnosis\":\"The introduction lacks a clear statement of the report's purpose and does not explicitly address the target reader or the specific context of British teachers.\",\"suggested_change\":\"Revise the introduction to clearly state the purpose of the report and its relevance to the British teachers.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Craft clear introductions that state the purpose and relevance of the report.\",\"teaching_prompt\":\"What elements should be included in a report introduction to make it clear and relevant?\"},\"teacher_dna_rule_ids\":[\"R25\",\"R27\"],\"pattern_key\":null},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"what is prefered to be used by them\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"what they prefer to use\",\"diagnosis\":\"The phrase \\\"what is prefered to be used by them\\\" is grammatically incorrect. The passive voice is unnecessary here, and there is a spelling error in \\\"prefered.\\\"\",\"suggested_change\":\"what they prefer to use\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"unreliable\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Use active voice for clarity and correct spelling of common verbs.\",\"teaching_prompt\":\"How can you decide when to use active or passive voice?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R17\"],\"pattern_key\":null},{\"domain\":\"vocabulary_collocation\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"an oportunity to make the lessons more enjoyable\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"an opportunity to make the lessons more enjoyable\",\"diagnosis\":\"The word \\\"oportunity\\\" is misspelled. The correct spelling is \\\"opportunity.\\\"\",\"suggested_change\":\"an opportunity to make the lessons more enjoyable\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_lapse\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct spelling of common words.\",\"teaching_prompt\":\"What are some strategies to remember the spelling of commonly misspelled words?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R17\"],\"pattern_key\":null},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"The majority of the people claimed that the best thing were computers and interactive boards.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"The majority of the people claimed that the best things were computers and interactive boards.\",\"diagnosis\":\"Subject-verb agreement error. \\\"Thing\\\" should be plural to match \\\"computers and interactive boards.\\\"\",\"suggested_change\":\"The majority of the people claimed that the best things were computers and interactive boards.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"unreliable\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Ensure subject-verb agreement in sentences.\",\"teaching_prompt\":\"How can you check for subject-verb agreement in your writing?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R17\"],\"pattern_key\":null},{\"domain\":\"content_development\",\"observation_type\":\"development_opportunity\",\"polarity\":\"neutral\",\"scope\":\"local\",\"text_quote\":\"For instance, people were interested in Science mentioned these points:\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"For instance, people who were interested in Science mentioned these points:\",\"diagnosis\":\"The sentence structure is awkward and lacks clarity. It needs restructuring to clearly convey the intended meaning.\",\"suggested_change\":\"For instance, people who were interested in Science mentioned these points:\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Use clear and precise sentence structures to convey ideas.\",\"teaching_prompt\":\"How can restructuring a sentence improve clarity?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R19\"],\"pattern_key\":null},{\"domain\":\"organisation_cohesion\",\"observation_type\":\"organisation_issue\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"For most of the people who I asked for their reply were really important computers and interactive boards in the classrooms.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"For most of the people I asked, computers and interactive boards in the classrooms were really important.\",\"diagnosis\":\"The sentence structure is convoluted, making it difficult to follow. It needs rephrasing for clarity and coherence.\",\"suggested_change\":\"For most of the people I asked, computers and interactive boards in the classrooms were really important.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Use clear sentence structures to improve readability.\",\"teaching_prompt\":\"How can you simplify complex sentences to make them clearer?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R19\"],\"pattern_key\":null},{\"domain\":\"strength\",\"observation_type\":\"strength\",\"polarity\":\"positive\",\"scope\":\"local\",\"text_quote\":\"I conducted a survey among teachers and students in order to find out what is prefered to be used by them.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":null,\"diagnosis\":\"The writer demonstrates initiative by conducting a survey to gather information, which adds credibility to the report.\",\"suggested_change\":null,\"voice_preservation\":null,\"communicative_impact\":\"none\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"not_applicable\",\"transferability\":\"very_local\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":null,\"teacher_dna_rule_ids\":[\"R45\",\"R46\"],\"pattern_key\":null}]}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"base_correction_strategy\":\"focused\",\"principal_focus\":\"organisation_cohesion\",\"strategy_rationale\":\"The text has several issues related to organisation and cohesion, such as the lack of clear headings and some unclear transitions between ideas. Addressing these will help the reader follow the report more easily. Other issues, such as grammar and vocabulary, are present but less frequent and impactful.\",\"observations\":[{\"domain\":\"organisation_cohesion\",\"observation_type\":\"organisation_issue\",\"polarity\":\"negative\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"Use of Technology in education\",\"occurrence_index\":0},{\"quote\":\"Technology in different subjects\",\"occurrence_index\":0},{\"quote\":\"Recommendations\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The headings used in the report are not consistently formatted, and the introduction lacks a heading. This inconsistency can make it difficult for the reader to follow the structure of the report.\",\"suggested_change\":\"Ensure all sections have clear and consistently formatted headings, including a heading for the introduction.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"systematic_in_script\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Consistent use of headings in reports.\",\"teaching_prompt\":\"How can consistent headings improve the clarity of a report?\"},\"teacher_dna_rule_ids\":[\"R25\",\"R27\",\"R31\"] ,\"pattern_key\":\"inconsistent_headings\"},{\"domain\":\"organisation_cohesion\",\"observation_type\":\"organisation_issue\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"This report is intended to inform how technology is used in common lessons and recommend the most interesting technical developments to be seen.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"The report aims to inform about the use of technology in lessons and recommend interesting technological developments.\",\"diagnosis\":\"The introduction does not clearly state the purpose of the report in relation to the task, which is to inform the group leader about technology use in education and recommend lessons for observation.\",\"suggested_change\":\"Revise the introduction to clearly state the purpose of informing the group leader about technology use in education and recommending lessons for observation.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Clear introduction of report purpose.\",\"teaching_prompt\":\"How can a clear introduction help the reader understand the report's purpose?\"},\"teacher_dna_rule_ids\":[\"R25\",\"R27\",\"R31\"] ,\"pattern_key\":null},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"what is prefered to be used by them\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"what they prefer to use\",\"diagnosis\":\"The phrase 'what is prefered to be used by them' is grammatically incorrect. The passive voice is unnecessary here, and 'prefered' is misspelled.\",\"suggested_change\":\"what they prefer to use\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct use of active voice and spelling of 'preferred'.\",\"teaching_prompt\":\"Why is the active voice more appropriate here?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R17\",\"R41\"] ,\"pattern_key\":null},{\"domain\":\"vocabulary_collocation\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"an oportunity to make the lessons more enjoyable\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"an opportunity to make the lessons more enjoyable\",\"diagnosis\":\"The word 'opportunity' is misspelled as 'oportunity'.\",\"suggested_change\":\"an opportunity to make the lessons more enjoyable\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_lapse\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct spelling of 'opportunity'.\",\"teaching_prompt\":\"Check the spelling of 'opportunity'.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R17\"] ,\"pattern_key\":null},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"For most of the people who I asked for their reply were really important computers and interactive boards in the classrooms.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"For most of the people I asked, computers and interactive boards in the classrooms were really important.\",\"diagnosis\":\"The sentence structure is awkward and unclear, making it difficult to understand the intended meaning.\",\"suggested_change\":\"For most of the people I asked, computers and interactive boards in the classrooms were really important.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Clear sentence structure.\",\"teaching_prompt\":\"How can sentence structure affect clarity?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R19\"] ,\"pattern_key\":null},{\"domain\":\"strength\",\"observation_type\":\"strength\",\"polarity\":\"positive\",\"scope\":\"local\",\"text_quote\":\"I conducted a survey among teachers and students in order to find out what is prefered to be used by them.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":null,\"diagnosis\":\"The writer demonstrates initiative by conducting a survey to gather information, which adds credibility to the report.\",\"suggested_change\":null,\"voice_preservation\":null,\"communicative_impact\":\"none\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"not_applicable\",\"transferability\":\"very_local\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":null,\"teacher_dna_rule_ids\":[\"R45\",\"R46\"] ,\"pattern_key\":null}]}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"assessable\":true,\"unassessable_reason\":null,\"overall_confidence\":\"high\",\"criteria\":[{\"criterion\":\"content\",\"mark\":5,\"band_anchor\":\"5\",\"positive_evidence\":[\"The report includes information about how technology is used to teach different subjects, such as computers and interactive boards, and specific examples for Science and Physics.\",\"The report provides recommendations on which lessons the teachers should watch, suggesting computers and interactive boards in classrooms and specialised classrooms for particular subjects.\"],\"limiting_evidence\":[],\"text_evidence\":[{\"quote\":\"The majority of the people claimed that the best thing were computers and interactive boards.\",\"occurrence_index\":0},{\"quote\":\"For instance, people were interested in Science mentioned these points: – newly equipped chemical lab with its recently purchased substances – equipment suitable for teaching Physics (e.g. digital watches, laser)\",\"occurrence_index\":0},{\"quote\":\"I would therefore recommend seeing this. On the other hand, if you are interested in particular subjects you ought to see their specialised classrooms with a variety of modern technical developments, too.\",\"occurrence_index\":0}],\"why_not_higher\":\"Band 5 is the highest band and the descriptor is met.\",\"why_not_lower\":null,\"adjacent_band_evidence\":null,\"confidence\":\"high\",\"confidence_reason\":\"The response fully addresses all mandatory content points and functions, leaving no meaningful content gap.\" ,\"source_rule_ids\":[\"C01\",\"C03\",\"C12\"],\"evidence_observation_ids\":[]},{\"criterion\":\"communicative_achievement\",\"mark\":4,\"band_anchor\":\"4\",\"positive_evidence\":[\"The report uses a formal and objective register appropriate for the target reader, the group leader of British teachers.\",\"The report includes a clear introduction explaining the purpose of the report.\"],\"limiting_evidence\":[\"The report lacks some flexibility in communicating complex ideas, as it mainly focuses on straightforward information and recommendations.\"],\"text_evidence\":[{\"quote\":\"This report is intended to inform how technology is used in common lessons and recommend the most interesting technical developments to be seen.\",\"occurrence_index\":0}],\"why_not_higher\":\"The response lacks sustained complexity and flexibility in communicating ideas, which limits its effectiveness in fully engaging the reader.\",\"why_not_lower\":\"The response is clearly successful in using the conventions of the communicative task, maintaining a formal and objective register, and providing clear information and recommendations.\",\"adjacent_band_evidence\":{\"lower_band_reference\":\"CA03\",\"lower_band_evidence\":\"The response uses the conventions of the communicative task to hold the target reader’s attention and communicate straightforward ideas.\",\"higher_band_reference\":\"CA08\",\"higher_band_evidence\":\"The response does not consistently communicate complex ideas effectively, which is required for Band 5.\"},\"confidence\":\"high\",\"confidence_reason\":\"The evidence clearly supports a Band 4 decision, with a formal register and clear communication of ideas.\" ,\"source_rule_ids\":[\"CA03\",\"CA12\",\"CA13\"],\"evidence_observation_ids\":[]},{\"criterion\":\"organisation\",\"mark\":4,\"band_anchor\":\"4\",\"positive_evidence\":[\"The report is organised with clear headings, such as 'Introduction', 'Technology in different subjects', and 'Recommendations'.\",\"The report uses a variety of cohesive devices, such as listing and examples, to organise information.\"],\"limiting_evidence\":[\"The organisation lacks full flexibility and consistency in cross-paragraph connection, as some sections are more list-like.\"],\"text_evidence\":[{\"quote\":\"Technology in different subjects\",\"occurrence_index\":0},{\"quote\":\"Recommendations\",\"occurrence_index\":0}],\"why_not_higher\":\"The response lacks sustained text-level control and flexibility in organisational patterns, which is required for Band 5.\",\"why_not_lower\":\"The response is clearly well organised with headings and cohesive devices, making it easy to follow.\",\"adjacent_band_evidence\":{\"lower_band_reference\":\"O03\",\"lower_band_evidence\":\"The text is generally well organised and coherent, using a variety of linking words and cohesive devices.\",\"higher_band_reference\":\"O05\",\"higher_band_evidence\":\"The response does not demonstrate sustained text-level control and flexibility in organisational patterns.\"},\"confidence\":\"high\",\"confidence_reason\":\"The evidence supports a Band 4 decision, with clear organisation and use of cohesive devices.\" ,\"source_rule_ids\":[\"O01\",\"O03\",\"O14\"],\"evidence_observation_ids\":[]},{\"criterion\":\"language\",\"mark\":3,\"band_anchor\":\"3\",\"positive_evidence\":[\"The response uses everyday vocabulary generally appropriately, such as 'computers', 'interactive boards', and 'technical developments'.\",\"Simple grammatical forms are used with a good degree of control, such as 'I conducted a survey among teachers and students'.\"],\"limiting_evidence\":[\"Errors are noticeable, such as 'prefered', 'oportunity', and 'were really important computers', but meaning can still be determined.\"],\"text_evidence\":[{\"quote\":\"I conducted a survey among teachers and students in order to find out what is prefered to be used by them.\",\"occurrence_index\":0},{\"quote\":\"The majority of the people claimed that the best thing were computers and interactive boards.\",\"occurrence_index\":0}],\"why_not_higher\":\"The response lacks the range and control of less common lexis and complex grammatical forms required for Band 4.\",\"why_not_lower\":\"The response uses everyday vocabulary generally appropriately and simple grammatical forms with a good degree of control, allowing meaning to be determined despite errors.\",\"adjacent_band_evidence\":null,\"confidence\":\"high\",\"confidence_reason\":\"The evidence clearly supports a Band 3 decision, with functional B2 range and control despite noticeable errors.\" ,\"source_rule_ids\":[\"L01\",\"L03\",\"L15\"],\"evidence_observation_ids\":[]}]}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"assessable\":true,\"unassessable_reason\":null,\"overall_confidence\":\"high\",\"criteria\":[{\"criterion\":\"content\",\"mark\":5,\"band_anchor\":\"5\",\"positive_evidence\":[\"The report includes information about how technology is used to teach different subjects, such as computers and interactive boards, and specific equipment for Science and Physics.\",\"The report provides recommendations on which lessons the teachers should watch, suggesting observing computers and interactive boards in classrooms and specialised classrooms for particular subjects.\"],\"limiting_evidence\":[],\"text_evidence\":[{\"quote\":\"The majority of the people claimed that the best thing were computers and interactive boards.\",\"occurrence_index\":1},{\"quote\":\"For instance, people were interested in Science mentioned these points: – newly equipped chemical lab with its recently purchased substances – equipment suitable for teaching Physics (e.g. digital watches, laser)\",\"occurrence_index\":1},{\"quote\":\"I would therefore recommend seeing this. On the other hand, if you are interested in particular subjects you ought to see their specialised classrooms with a variety of modern technical developments, too.\",\"occurrence_index\":1}],\"why_not_higher\":\"Band 5 is the highest band, and the response meets all the content requirements fully.\",\"why_not_lower\":\"All content points are addressed and developed, leaving no meaningful information gaps for the target reader.\",\"adjacent_band_evidence\":null,\"confidence\":\"high\",\"confidence_reason\":\"The response clearly addresses all mandatory content points with sufficient development, leaving no information gaps.\",\"source_rule_ids\":[\"C01\",\"C03\",\"C12\"],\"evidence_observation_ids\":[]},{\"criterion\":\"communicative_achievement\",\"mark\":4,\"band_anchor\":\"4\",\"positive_evidence\":[\"The report uses a formal and objective register appropriate for the target reader, the group leader of British teachers.\",\"The report includes a clear introduction explaining the purpose of the report.\",\"The report provides recommendations, fulfilling the communicative purpose.\"],\"limiting_evidence\":[\"The report lacks some flexibility in communicating complex ideas, as it mainly focuses on straightforward information and recommendations.\"],\"text_evidence\":[{\"quote\":\"This report is intended to inform how technology is used in common lessons and recommend the most interesting technical developments to be seen.\",\"occurrence_index\":1},{\"quote\":\"I would therefore recommend seeing this. On the other hand, if you are interested in particular subjects you ought to see their specialised classrooms with a variety of modern technical developments, too.\",\"occurrence_index\":1}],\"why_not_higher\":\"The response lacks sustained complexity and flexibility in communicating ideas, which limits its effectiveness in fully engaging the target reader.\",\"why_not_lower\":\"The response successfully uses the conventions of the report genre and maintains an appropriate register, effectively communicating the required information and recommendations.\",\"adjacent_band_evidence\":{\"lower_band_reference\":\"CA03\",\"lower_band_evidence\":\"The response uses the conventions of the communicative task to hold the target reader’s attention and communicate straightforward ideas.\",\"higher_band_reference\":\"CA08\",\"higher_band_evidence\":\"The response does not consistently communicate complex ideas effectively, which is required for Band 5.\"},\"confidence\":\"high\",\"confidence_reason\":\"The response clearly meets the requirements for Band 4, with some limitations in complexity and flexibility.\" ,\"source_rule_ids\":[\"CA03\",\"CA06\",\"CA13\"],\"evidence_observation_ids\":[]},{\"criterion\":\"organisation\",\"mark\":4,\"band_anchor\":\"4\",\"positive_evidence\":[\"The report is organised with clear headings, such as 'Introduction', 'Technology in different subjects', and 'Recommendations'.\",\"The report uses a variety of cohesive devices, such as listing and examples, to organise information.\"],\"limiting_evidence\":[\"The organisation lacks full flexibility and consistency, as some sections are more developed than others, and the progression could be smoother.\"],\"text_evidence\":[{\"quote\":\"Introduction\",\"occurrence_index\":1},{\"quote\":\"Technology in different subjects\",\"occurrence_index\":1},{\"quote\":\"Recommendations\",\"occurrence_index\":1}],\"why_not_higher\":\"The organisation lacks the sustained flexibility and consistency required for Band 5, as some sections are more developed than others.\",\"why_not_lower\":\"The report is clearly organised with headings and uses cohesive devices effectively, which exceeds the requirements for Band 3.\",\"adjacent_band_evidence\":{\"lower_band_reference\":\"O03\",\"lower_band_evidence\":\"The text is generally well organised and coherent, using a variety of linking words and cohesive devices.\",\"higher_band_reference\":\"O05\",\"higher_band_evidence\":\"The text does not demonstrate sustained text-level control and flexibility across the entire response.\"},\"confidence\":\"high\",\"confidence_reason\":\"The response clearly meets the requirements for Band 4, with some limitations in flexibility and consistency.\" ,\"source_rule_ids\":[\"O01\",\"O03\",\"O14\"],\"evidence_observation_ids\":[]},{\"criterion\":\"language\",\"mark\":3,\"band_anchor\":\"3\",\"positive_evidence\":[\"The response uses everyday vocabulary generally appropriately, such as 'computers', 'interactive boards', and 'chemical lab'.\",\"The response uses simple grammatical forms with a good degree of control, such as 'I conducted a survey among teachers and students'.\"],\"limiting_evidence\":[\"Errors are noticeable, such as 'prefered', 'oportunity', and 'were really important computers', but meaning can still be determined.\"],\"text_evidence\":[{\"quote\":\"I conducted a survey among teachers and students in order to find out what is prefered to be used by them.\",\"occurrence_index\":1},{\"quote\":\"The majority of the people claimed that the best thing were computers and interactive boards.\",\"occurrence_index\":1}],\"why_not_higher\":\"The response lacks the range and control of less common lexis and complex grammatical forms required for Band 4.\",\"why_not_lower\":\"The response uses everyday vocabulary generally appropriately and simple grammatical forms with a good degree of control, which exceeds the requirements for Band 2.\",\"adjacent_band_evidence\":null,\"confidence\":\"high\",\"confidence_reason\":\"The response clearly meets the requirements for Band 3, with noticeable errors but clear meaning.\" ,\"source_rule_ids\":[\"L01\",\"L03\",\"L15\"],\"evidence_observation_ids\":[]}]}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"opening_strengths\":[],\"annotations\":[],\"criterion_feedback\":[{\"criterion\":\"content\",\"summary\":\"The content fully meets the task requirements.\",\"what_worked\":\"The report effectively covers how technology is used in different subjects, such as computers and interactive boards, and specific equipment for Science and Physics. It also provides clear recommendations on which lessons the teachers should observe, addressing all content points comprehensively.\",\"what_limited_the_band\":\"Band 5 is the highest band, and the response meets all the content requirements fully.\",\"evidence_indices\":[0,1,2],\"next_focus\":\"Continue to ensure all content points are fully addressed and developed in future tasks.\"},{\"criterion\":\"communicative_achievement\",\"summary\":\"The report maintains a formal and objective register, suitable for the target reader.\",\"what_worked\":\"The report uses a formal and objective register appropriate for the group leader of British teachers. It includes a clear introduction and provides recommendations, fulfilling the communicative purpose.\",\"what_limited_the_band\":\"The report lacks some flexibility in communicating complex ideas, as it mainly focuses on straightforward information and recommendations.\",\"evidence_indices\":[0,1],\"next_focus\":\"Work on incorporating more complex ideas and varied sentence structures to enhance engagement with the reader.\"},{\"criterion\":\"organisation\",\"summary\":\"The report is clearly organised with headings and cohesive devices.\",\"what_worked\":\"The report is organised with clear headings, such as 'Introduction', 'Technology in different subjects', and 'Recommendations'. It uses a variety of cohesive devices, such as listing and examples, to organise information.\",\"what_limited_the_band\":\"The organisation lacks full flexibility and consistency, as some sections are more developed than others, and the progression could be smoother.\",\"evidence_indices\":[0,1,2],\"next_focus\":\"Focus on ensuring all sections are equally developed and the progression of ideas is smooth throughout the report.\"},{\"criterion\":\"language\",\"summary\":\"The language is generally appropriate but contains noticeable errors.\",\"what_worked\":\"The response uses everyday vocabulary generally appropriately, such as 'computers', 'interactive boards', and 'chemical lab'. It uses simple grammatical forms with a good degree of control.\",\"what_limited_the_band\":\"Errors are noticeable, such as 'prefered', 'oportunity', and 'were really important computers', but meaning can still be determined.\",\"evidence_indices\":[0,1],\"next_focus\":\"Pay attention to spelling and grammatical accuracy to reduce errors and improve clarity.\"}],\"review_next\":[{\"concept\":\"Incorporating complex ideas\",\"reason\":\"Developing the ability to communicate more complex ideas will enhance the effectiveness and engagement of your writing.\",\"source\":\"assessment_limitation\",\"source_ids\":[\"communicative_achievement\"]},{\"concept\":\"Ensuring smooth progression of ideas\",\"reason\":\"A smoother progression of ideas will improve the overall coherence and flow of your writing.\",\"source\":\"assessment_limitation\",\"source_ids\":[\"organisation\"]},{\"concept\":\"Spelling and grammatical accuracy\",\"reason\":\"Improving accuracy in spelling and grammar will help reduce errors and enhance clarity in your writing.\",\"source\":\"assessment_limitation\",\"source_ids\":[\"language\"]}]}"
+    }
+  ]
+}

@@ -88,6 +88,20 @@ export async function persistLevelsPartProgress({
           deltaIntentos: 1,
         };
 
+  if (progress.complete) {
+    try {
+      const { preservePreviousPartAttempt } = await import('@/utils/recordLearnerActivityAttempt');
+      await preservePreviousPartAttempt({
+        examId: examenId,
+        examSlot: progress.examSlot,
+        partNumber,
+        scoreSource,
+      });
+    } catch (preserveError) {
+      console.warn('[persistLevelsPartProgress] preserve previous:', preserveError?.message || preserveError);
+    }
+  }
+
   const [puntRes, estRes] = await Promise.all([
     upsertLevelsPartPuntuacion({
       userId,
@@ -135,6 +149,44 @@ export async function persistLevelsPartProgress({
 
   if (puntRes.error || estRes.error) {
     return { saved: false, error: puntRes.error || estRes.error };
+  }
+
+  if (progress.complete) {
+    const awarded = isV2 ? correct : itemCorrect;
+    const max = isV2 ? total : itemTotal;
+    try {
+      const {
+        recordPaperPartAttempt,
+        recordStandalonePartAttempt,
+        resolveSkillPracticeAttemptId,
+      } = await import('@/utils/recordLearnerActivityAttempt');
+      if (scoreSource === LEVELS_SCORE_SOURCE.EXAM_MODE) {
+        await recordPaperPartAttempt({
+          attemptId: progress.learningAttemptId || null,
+          parentAttemptId: progress.parentAttemptId || null,
+          examId: examenId,
+          partNumber,
+          pointsAwarded: awarded,
+          pointsMax: max,
+        });
+      } else {
+        await recordStandalonePartAttempt({
+          userId,
+          attemptId: progress.learningAttemptId || resolveSkillPracticeAttemptId({
+            userId,
+            examSlot: progress.examSlot,
+            partNumber,
+          }),
+          examId: examenId,
+          examSlot: progress.examSlot,
+          partNumber,
+          pointsAwarded: awarded,
+          pointsMax: max,
+        });
+      }
+    } catch (attemptError) {
+      console.warn('[persistLevelsPartProgress] activity attempt:', attemptError?.message || attemptError);
+    }
   }
 
   return {

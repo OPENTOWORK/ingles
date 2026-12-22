@@ -78,6 +78,11 @@ export function buildStudentProfileHistoryUrl(currentHref, tabId) {
   if (!tabId || tabId === 'overview') url.searchParams.delete('tab');
   else url.searchParams.set('tab', tabId);
   if (tabId !== 'subscription') url.searchParams.delete('invite');
+  if (tabId !== 'exam-statistics') {
+    url.searchParams.delete('scope');
+    url.searchParams.delete('level');
+    url.searchParams.delete('period');
+  }
   return `${url.pathname}${url.search}`;
 }
 

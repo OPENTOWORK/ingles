@@ -36,10 +36,15 @@
 
 .intro h1 {
   margin: 0;
+  color: var(--brand-purple, #6a4be8);
   font-size: clamp(32px, 4vw, 39px);
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.08;
+}
+
+:global(body.reading-night-mode) .intro h1 {
+  color: #c4b5fd;
 }
 
 .intro p {
@@ -364,6 +369,10 @@
   display: block;
   margin-bottom: 2px;
   font-size: 13px;
+}
+
+.notCorrect {
+  color: #b63859;
 }
 
 .feedbackOk summary,

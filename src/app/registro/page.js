@@ -58,7 +58,7 @@ export default function RegistroPage() {
   const [password, setPassword] = useState('');
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [acceptedDataProtection, setAcceptedDataProtection] = useState(false);
-  const [acceptedMarketing, setAcceptedMarketing] = useState(false);
+  const [declinedMarketing, setDeclinedMarketing] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [showPasswordRules, setShowPasswordRules] = useState(false);
   const [fromCampaign, setFromCampaign] = useState(false);
@@ -95,6 +95,7 @@ export default function RegistroPage() {
     passed: rule.test(password),
   }));
   const passwordIsStrong = passwordChecks.every((rule) => rule.passed);
+  const acceptedMarketing = !declinedMarketing;
 
   const persistMarketingConsent = async (userId, userEmail, marketingAccepted) => {
     if (!userId) return;
@@ -352,8 +353,9 @@ export default function RegistroPage() {
     if (Number.isFinite(createdMs) && Date.now() - createdMs < 3 * 60 * 1000) {
       trackSignUp({ method, userId: user?.id });
       trackCompleteRegistration({ userId: user?.id, email: user?.email });
+      // Solo al crear la cuenta: sin marcar la casilla, quien se dio de baja volvería a quedar suscrito.
+      await persistMarketingConsent(user?.id, user?.email, acceptedMarketing);
     }
-    await persistMarketingConsent(user?.id, user?.email, acceptedMarketing);
     router.replace(path);
   };
 
@@ -607,12 +609,12 @@ export default function RegistroPage() {
           <label className="login-page__checkbox-label" style={checkboxLabelStyle}>
             <input
               type="checkbox"
-              checked={acceptedMarketing}
-              onChange={(e) => setAcceptedMarketing(e.target.checked)}
+              checked={declinedMarketing}
+              onChange={(e) => setDeclinedMarketing(e.target.checked)}
             />
             <span>
               {FORM_LEGAL_SNIPPETS.marketing ||
-                'Deseo recibir comunicaciones comerciales, novedades y recursos de Dralo.'}
+                'No quiero recibir comunicaciones comerciales, novedades, recursos y promociones de Dralo.'}
             </span>
           </label>
         </div>

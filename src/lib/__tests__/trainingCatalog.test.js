@@ -21,6 +21,7 @@ import {
   groupTrainingLessons,
   locateTrainingSkill,
   moveOpenSkill,
+  nextTrainingCatalogExercise,
   nextTrainingExercise,
   trainingExerciseRowLabel,
   parseTrainingSkillQuery,
@@ -178,6 +179,41 @@ test('the interaction type does not decide the linguistic skill', () => {
   assert.equal(resolveTrainingItemSkill({ itemId: 'level-12' }).skillId, null);
 });
 
+test('Next follows catalogue order inside every published topic', () => {
+  let topics = 0;
+  let withSuccessor = 0;
+  let lastExercises = 0;
+  for (const skill of skills) {
+    if (skill.availability !== 'available') {
+      assert.equal(skill.exercises.length, 0, skill.skillId);
+      continue;
+    }
+    const lessons = groupTrainingLessons(skill.exercises);
+    assert.ok(lessons.length > 0, skill.skillId);
+    for (const lesson of lessons) {
+      topics += 1;
+      assert.ok(lesson.exercises.length > 0, lesson.title);
+      lesson.exercises.forEach((exercise, index) => {
+        const successor = lesson.exercises[index + 1] || null;
+        const next = nextTrainingCatalogExercise(skill.skillId, exercise.exerciseId);
+        if (successor) {
+          withSuccessor += 1;
+          assert.equal(next?.exerciseId, successor.exerciseId, exercise.exerciseId);
+          assert.equal(next.href, successor.href, exercise.exerciseId);
+          assert.equal(next.lessonCode, exercise.lessonCode, exercise.exerciseId);
+        } else {
+          lastExercises += 1;
+          assert.equal(next, null, exercise.exerciseId);
+          assert.equal(nextTrainingExercise(skill.skillId, exercise.exerciseId), null, exercise.exerciseId);
+        }
+      });
+    }
+  }
+  assert.equal(topics, 63);
+  assert.equal(withSuccessor, 190);
+  assert.equal(lastExercises, 63);
+});
+
 test('Next follows the catalog order inside the same lesson', () => {
   const nn = skills.find((skill) => skill.skillId === 'NN');
   const heroes = nn.exercises.find((exercise) => exercise.exerciseId === 'pilot-nn-agent-suffixes');
@@ -191,6 +227,20 @@ test('Next follows the catalog order inside the same lesson', () => {
   assert.equal(nextTrainingExercise('NN', nn.exercises.at(-1).exerciseId), null);
   const rs = skills.find((skill) => skill.skillId === 'RS');
   const passive = rs.exercises.find((exercise) => exercise.exerciseId === 'pilot-rs-reporting-passives');
+  const reporting = groupTrainingLessons(rs.exercises).find((lesson) => lesson.key === 'A.3.4.4');
+  assert.deepEqual(reporting.exercises.map((exercise) => exercise.exerciseId), [
+    'pdf-rs-a-3-4-4-set1',
+    'pdf-rs-a-3-4-4-set2',
+    'pdf-rs-a-3-4-4-set3',
+    'pdf-rs-a-3-4-4-set4',
+    'pilot-rs-reporting-passives',
+  ]);
+  assert.deepEqual(
+    reporting.exercises.map((exercise) => trainingExerciseRowLabel(exercise)),
+    ['Exercise 1', 'Exercise 2', 'Exercise 3', 'Exercise 4', 'Exercise 5'],
+  );
+  assert.equal(passive.href, '/training/set/pilot-rs-reporting-passives/?skill=RS');
+  assert.equal(nextTrainingExercise('RS', 'pdf-rs-a-3-4-4-set4'), passive.href);
   assert.equal(rs.exercises.at(-1).exerciseId, passive.exerciseId);
   assert.equal(nextTrainingExercise('RS', 'pilot-rs-reporting-passives'), null);
   const visible = skills.reduce((sum, skill) => sum + skill.exercises.length, 0);

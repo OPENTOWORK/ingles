@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import LevelsAnswerJustification from '@/components/levels/LevelsAnswerJustification';
 import { getRuoeAnswerContext } from '@/utils/ruoeAnswerReview';
+import { getRuoeAnalyticalItemByQuestion } from '@/lib/ruoeErrorAnalytics/reader';
+import { pendingRuoeExplanation } from '@/lib/ruoeErrorAnalytics/contentCorrections';
 import { landingFont } from '@/components/home/landing/landingFont';
 import reviewStyles from './RuoeAnswerReview.module.css';
 import { formatEnglishAnswerForDisplay } from '@/utils/b2ExamPaperShared';
@@ -91,8 +93,15 @@ export default function SkillPartExplanationsPanel({
         }
 
         if (ruoeReview) {
-          const { part, passage, passageEvidenceId } = ruoeReview;
+          const { exam, part, passage, passageEvidenceId } = ruoeReview;
           const context = getRuoeAnswerContext(part, passage, entry.questionNumber);
+          const testedSkill = part >= 1 && part <= 4
+            ? getRuoeAnalyticalItemByQuestion(exam, part, entry.questionNumber)?.training?.visibleName || ''
+            : '';
+          const preparedExplanation = pendingRuoeExplanation(exam, part, entry.questionNumber);
+          const hint = preparedExplanation
+            ? { text: preparedExplanation, loading: false, error: null }
+            : aiHintsByKey[entry.questionKey];
           const answers = formatEnglishAnswerForDisplay(entry.correctAnswer).split(' · ');
           const answer = answers[0];
           return (
@@ -129,14 +138,15 @@ export default function SkillPartExplanationsPanel({
               {passageEvidenceId && <a href={`#${passageEvidenceId}`}>View evidence in the passage</a>}
               {onRequestExplanation && (
                 <LevelsAnswerJustification
-                  hint={aiHintsByKey[entry.questionKey]}
+                  hint={hint}
+                  skillLabel={testedSkill}
                   ruoeReview
                   expandReview={expandReview}
                   readingReview={part >= 5 && part <= 7}
                   readingPassage={passage}
                   hideEvidence={Boolean(passageEvidenceId)}
                   readingGap={part === 6 ? entry.questionNumber : undefined}
-                  onOpenReview={() => requestExplanation(entry)}
+                  onOpenReview={preparedExplanation ? undefined : () => requestExplanation(entry)}
                 />
               )}
               {(!isCorrect || entry.scoreLabel) && (

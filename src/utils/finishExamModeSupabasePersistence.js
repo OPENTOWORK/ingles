@@ -17,5 +17,20 @@ export async function finishExamModeSupabasePersistence({
   if (!uid) return;
 
   const { persistExamModeSectionScores } = await import('@/utils/persistExamModeSectionScores');
-  await persistExamModeSectionScores({ userId: uid, examenId, partSnapshots });
+  let paperAttemptId = null;
+  try {
+    const { loadExamModeSession } = await import('@/utils/examModeSession');
+    const session = loadExamModeSession(level, examSlot, uid);
+    paperAttemptId = session?.learningAttemptId || null;
+  } catch {
+    paperAttemptId = null;
+  }
+  await persistExamModeSectionScores({
+    userId: uid,
+    examenId,
+    partSnapshots,
+    examSlot,
+    paperAttemptId,
+    levelSlug: level,
+  });
 }

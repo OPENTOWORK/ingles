@@ -1,0 +1,341 @@
+{
+  "label": "baseline",
+  "case_id": "G-06",
+  "task_type": "informal_email",
+  "part": 9,
+  "model_config": {
+    "model": "gpt-4o-2024-08-06",
+    "snapshot_id": "gpt-4o-2024-08-06",
+    "temperature": 0,
+    "response_format": "json_schema"
+  },
+  "expected_marks": {
+    "content": 5,
+    "communicative_achievement": 3,
+    "organisation": 4,
+    "language": 3
+  },
+  "latency_ms": 74964,
+  "persisted": false,
+  "v3": {
+    "ok": true,
+    "code": null,
+    "error": null,
+    "validation_status": "passed",
+    "scores": {
+      "content": 5,
+      "communication": 4,
+      "organisation": 3,
+      "language": 3,
+      "total": 15,
+      "wordCount": 157
+    },
+    "assessment_marks": {
+      "content": 5,
+      "communicative_achievement": 4,
+      "organisation": 3,
+      "language": 3,
+      "raw_total": 15
+    },
+    "retries": 4,
+    "usage": [
+      {
+        "execution_id": null,
+        "stage": "task_analysis",
+        "attempt": 1,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 780,
+        "output_tokens": 254,
+        "total_tokens": 1034,
+        "latency_ms": 3054,
+        "retry": false,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUnzGO6t7PinyuhGneuNyFDClWlU",
+          "system_fingerprint": "fp_edb8e19150",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.004489999999999999,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "observation",
+        "attempt": 1,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 3366,
+        "output_tokens": 2081,
+        "total_tokens": 5447,
+        "latency_ms": 15386,
+        "retry": false,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUo2DSNcXWE73MTFdFm5KPt28c0E",
+          "system_fingerprint": "fp_54bffa46ff",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.029225,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "observation",
+        "attempt": 2,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 3366,
+        "output_tokens": 2224,
+        "total_tokens": 5590,
+        "latency_ms": 14875,
+        "retry": true,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUoHoJ0708qEOvaXaONzzrkcWUo9",
+          "system_fingerprint": "fp_54bffa46ff",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.030655,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "observation",
+        "attempt": 3,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 3366,
+        "output_tokens": 2116,
+        "total_tokens": 5482,
+        "latency_ms": 15168,
+        "retry": true,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUoWGX85eWc6ramr9MElApPrwKEB",
+          "system_fingerprint": "fp_54bffa46ff",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.029574999999999997,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "assessment",
+        "attempt": 1,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 6054,
+        "output_tokens": 1069,
+        "total_tokens": 7123,
+        "latency_ms": 6673,
+        "retry": false,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUolypl0lu8nwgcs6CpSRIVbI0Gm",
+          "system_fingerprint": "fp_80af543338",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.025825,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "assessment",
+        "attempt": 2,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 6177,
+        "output_tokens": 999,
+        "total_tokens": 7176,
+        "latency_ms": 8199,
+        "retry": true,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUotHKplxMnW7b7Sb4BsDjTX42AB",
+          "system_fingerprint": "fp_80af543338",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.025432500000000004,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "assessment",
+        "attempt": 3,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 6141,
+        "output_tokens": 1113,
+        "total_tokens": 7254,
+        "latency_ms": 7206,
+        "retry": true,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUp0lq9wVThBJM1pdotyOvjAFpoP",
+          "system_fingerprint": "fp_80af543338",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.0264825,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "feedback_composition",
+        "attempt": 1,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 3017,
+        "output_tokens": 564,
+        "total_tokens": 3581,
+        "latency_ms": 4356,
+        "retry": false,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUp79F4cQSxUm7KHcRul8Znv02Xc",
+          "system_fingerprint": "fp_bfeb120610",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.013182500000000002,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      }
+    ]
+  },
+  "feedback": {
+    "marks_match": true,
+    "feedback_marks": {
+      "content": 5,
+      "communicative_achievement": 4,
+      "organisation": 3,
+      "language": 3,
+      "raw_total": 15
+    },
+    "criteria": [
+      {
+        "key": "content",
+        "mark": 5,
+        "summary": "The content fully meets the task requirements.",
+        "what_limited": "Band 5 is the highest band and the descriptor is met.",
+        "next_focus": "Continue to ensure all content is relevant and fully informative for the task."
+      },
+      {
+        "key": "communicative_achievement",
+        "mark": 4,
+        "summary": "The response maintains a friendly and informal tone.",
+        "what_limited": "The response lacks some flexibility in expressing complex ideas, such as when discussing the benefits of biking.",
+        "next_focus": "Work on expressing more complex ideas with flexibility to enhance communication."
+      },
+      {
+        "key": "organisation",
+        "mark": 3,
+        "summary": "The organisation is generally clear but could be more sophisticated.",
+        "what_limited": "Some connections are conventional, and there is a lack of more sophisticated organisational patterns.",
+        "next_focus": "Practice using a wider variety of cohesive devices and organisational patterns to improve coherence."
+      },
+      {
+        "key": "language",
+        "mark": 3,
+        "summary": "Language use is generally appropriate but contains noticeable errors.",
+        "what_limited": "Errors are noticeable, such as 'intrested' instead of 'interested' and 'memorise' instead of 'memories.' There is limited use of complex grammatical forms.",
+        "next_focus": "Focus on expanding your vocabulary and using more complex grammatical structures accurately."
+      }
+    ],
+    "content_highlights": []
+  },
+  "learner": {
+    "outcome": "v3_feedback",
+    "engine": "v3",
+    "marks": {
+      "content": 5,
+      "communication": 4,
+      "organisation": 3,
+      "language": 3,
+      "total": 15,
+      "wordCount": 157
+    },
+    "reason": null
+  },
+  "legacy_ok": null,
+  "raw_responses": [
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"target_reader\":\"David\",\"target_reader_evidence_quote\":\"You have received this email from your English-speaking friend David.\",\"communicative_purpose\":\"To provide David with information about places his friends could visit in the local area and the best way to travel around.\",\"register\":\"informal, friendly and natural\",\"tone\":\"friendly\",\"mandatory_content_points\":[{\"point\":\"Suggest some places David's friends could visit in the local area.\",\"evidence_quote\":\"Can you tell me about some of the places they could visit?\"},{\"point\":\"Recommend the best way to travel around the area (car, bike, or coach).\",\"evidence_quote\":\"What’s the best way to travel around – car, bike or coach?\"}],\"required_functions\":[{\"function\":\"Provide information about local places of interest.\",\"evidence_quote\":\"Can you tell me about some of the places they could visit?\"},{\"function\":\"Advise on the best mode of transportation for touring the area.\",\"evidence_quote\":\"What’s the best way to travel around – car, bike or coach?\"}],\"task_specific_mandatory_conventions\":[{\"convention\":\"Respond to David's email.\",\"evidence_quote\":\"Write your email.\"}],\"ambiguities\":[],\"inferred_task_type\":\"informal_email\"}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"base_correction_strategy\":\"focused\",\"principal_focus\":\"grammar\",\"strategy_rationale\":\"The text contains several grammatical issues that affect clarity and naturalness, such as incorrect verb forms and article usage. Addressing these will improve the overall readability and effectiveness of the communication. Other issues, such as vocabulary and punctuation, are present but less frequent and impactful.\",\"observations\":[{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"I have many ideas what I can show them and tell about.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"I have many ideas about what I can show them and tell them about.\",\"diagnosis\":\"The sentence lacks a preposition and a relative pronoun, leading to an incomplete structure.\",\"suggested_change\":\"I have many ideas about what I can show them and tell them about.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Use of prepositions and relative pronouns in complex sentences.\",\"teaching_prompt\":\"Review the use of prepositions and relative pronouns to complete sentence structures.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R17\",\"R41\"] ,\"pattern_key\":\"relative_pronoun_preposition\"},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"In my opinion the best way to travel around will be by bike because of small distances between the places and views are amazing.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"In my opinion, the best way to travel around is by bike because the distances between places are small and the views are amazing.\",\"diagnosis\":\"The sentence contains a tense inconsistency and a missing article, which affects clarity.\",\"suggested_change\":\"In my opinion, the best way to travel around is by bike because the distances between places are small and the views are amazing.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Consistency in verb tense and article usage.\",\"teaching_prompt\":\"Practice maintaining consistent verb tense and using articles correctly in sentences.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R17\",\"R41\"],\"pattern_key\":\"tense_article_consistency\"},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"Your friends could sunbath or swim if they would like but the water is quite cold in this season.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"Your friends could sunbathe or swim if they would like, but the water is quite cold in this season.\",\"diagnosis\":\"The verb 'sunbath' is incorrect; the correct form is 'sunbathe'.\",\"suggested_change\":\"Your friends could sunbathe or swim if they would like, but the water is quite cold in this season.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct verb forms for activities.\",\"teaching_prompt\":\"Review the correct forms of verbs related to activities, such as 'sunbathe'.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R17\",\"R41\"],\"pattern_key\":\"verb_form_activity\"},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"Beautiful sightseeing of sunrise is the best memorise!\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"Watching the sunrise is the best memory!\",\"diagnosis\":\"The sentence uses incorrect noun forms and lacks clarity.\",\"suggested_change\":\"Watching the sunrise is the best memory!\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct noun forms and clarity in expressing experiences.\",\"teaching_prompt\":\"Practice using correct noun forms and clear expressions for experiences.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R17\",\"R41\"],\"pattern_key\":\"noun_form_clarity\"},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"Would you mind send me some your ideas?\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"Would you mind sending me some of your ideas?\",\"diagnosis\":\"The sentence lacks the correct gerund form and a preposition.\",\"suggested_change\":\"Would you mind sending me some of your ideas?\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Use of gerunds and prepositions in polite requests.\",\"teaching_prompt\":\"Review the use of gerunds and prepositions in polite requests.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R17\",\"R41\"],\"pattern_key\":\"gerund_preposition_request\"},{\"domain\":\"vocabulary_collocation\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"intrested\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"interested\",\"diagnosis\":\"Spelling error in the word 'interested'.\",\"suggested_change\":\"interested\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_lapse\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct spelling of common adjectives.\",\"teaching_prompt\":\"Practice spelling common adjectives correctly.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R17\",\"R41\"],\"pattern_key\":\"spelling_common_adjective\"},{\"domain\":\"organisation_cohesion\",\"observation_type\":\"organisation_issue\",\"polarity\":\"negative\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"I’m glad your friends are visiting my area soon for a week’s touring holiday.\",\"occurrence_index\":0},{\"quote\":\"In my opinion the best way to travel around will be by bike because of small distances between the places and views are amazing.\",\"occurrence_index\":0},{\"quote\":\"My area includes also beautiful Baltic Sea which many tourist visit especially in summer.\",\"occurrence_index\":0},{\"quote\":\"You wrote that they are intrested in history of my local area.\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The text lacks clear paragraphing, which affects the flow and clarity of ideas.\",\"suggested_change\":\"Use paragraphs to separate different ideas or topics, such as travel recommendations and places to visit.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Effective use of paragraphs to organize ideas.\",\"teaching_prompt\":\"Practice organizing ideas into clear paragraphs.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R25\",\"R27\"],\"pattern_key\":null},{\"domain\":\"strength\",\"observation_type\":\"strength\",\"polarity\":\"positive\",\"scope\":\"local\",\"text_quote\":\"I look forward to hearing from you soon.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":null,\"diagnosis\":\"The closing sentence is polite and appropriate for an informal email.\",\"suggested_change\":null,\"voice_preservation\":null,\"communicative_impact\":\"none\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"not_applicable\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":null,\"teacher_dna_rule_ids\":[\"R45\",\"R46\"],\"pattern_key\":null}]}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"base_correction_strategy\":\"focused\",\"principal_focus\":\"grammar\",\"strategy_rationale\":\"The text contains several grammatical issues that affect clarity and naturalness, such as incorrect verb forms and article usage. Addressing these will improve the overall readability and effectiveness of the communication. Other issues, such as vocabulary and punctuation, are present but less frequent and impactful.\",\"observations\":[{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"I have many ideas what I can show them and tell about.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"I have many ideas about what I can show them and tell them about.\",\"diagnosis\":\"The sentence structure is incorrect. The phrase 'what I can show them and tell about' lacks a preposition and a pronoun, making it unclear.\",\"suggested_change\":\"I have many ideas about what I can show them and tell them about.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct use of prepositions and pronouns in complex sentences.\",\"teaching_prompt\":\"Review the use of prepositions and pronouns in sentences that describe actions or ideas.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R41\"] ,\"pattern_key\":\"grammar_preposition_pronoun\"},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"In my opinion the best way to travel around will be by bike because of small distances between the places and views are amazing.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"In my opinion, the best way to travel around is by bike because the distances between places are small and the views are amazing.\",\"diagnosis\":\"The sentence contains a tense error and a missing article. 'Will be' should be 'is' for a general statement, and 'the' is needed before 'small distances'.\",\"suggested_change\":\"In my opinion, the best way to travel around is by bike because the distances between places are small and the views are amazing.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct use of present tense for general statements and article usage.\",\"teaching_prompt\":\"Review the use of present tense for general truths and the use of articles in sentences.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R41\"],\"pattern_key\":\"grammar_tense_article\"},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"Your friends could sunbath or swim if they would like but the water is quite cold in this season.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"Your friends could sunbathe or swim if they like, but the water is quite cold this season.\",\"diagnosis\":\"The verb 'sunbath' is incorrect; it should be 'sunbathe'. The conditional 'if they would like' is awkward; 'if they like' is more natural.\",\"suggested_change\":\"Your friends could sunbathe or swim if they like, but the water is quite cold this season.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct verb forms and natural conditional structures.\",\"teaching_prompt\":\"Review the correct forms of verbs and natural conditional expressions.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R41\"],\"pattern_key\":\"grammar_verb_conditional\"},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"Beautiful sightseeing of sunrise is the best memorise!\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"Watching the sunrise is the best memory!\",\"diagnosis\":\"The phrase 'Beautiful sightseeing of sunrise' is awkward and incorrect. 'Sightseeing' is not used for specific events like a sunrise. 'Memorise' is a verb, not a noun.\",\"suggested_change\":\"Watching the sunrise is the best memory!\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct use of nouns and verbs in descriptive sentences.\",\"teaching_prompt\":\"Review the use of nouns and verbs in sentences that describe experiences.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R41\"],\"pattern_key\":\"grammar_noun_verb\"},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"You wrote that they are intrested in history of my local area.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"You wrote that they are interested in the history of my local area.\",\"diagnosis\":\"The word 'intrested' is misspelled; it should be 'interested'. The article 'the' is missing before 'history'.\",\"suggested_change\":\"You wrote that they are interested in the history of my local area.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct spelling and article usage in sentences.\",\"teaching_prompt\":\"Review the correct spelling of common adjectives and the use of articles.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R41\"],\"pattern_key\":\"grammar_spelling_article\"},{\"domain\":\"punctuation\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"Would you mind send me some your ideas?\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"Would you mind sending me some of your ideas?\",\"diagnosis\":\"The phrase 'send me some your ideas' is missing 'of' and the gerund form 'sending'.\",\"suggested_change\":\"Would you mind sending me some of your ideas?\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct use of gerunds and prepositions in polite requests.\",\"teaching_prompt\":\"Review the use of gerunds and prepositions in polite requests.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R41\"],\"pattern_key\":\"grammar_gerund_preposition\"},{\"domain\":\"strength\",\"observation_type\":\"strength\",\"polarity\":\"positive\",\"scope\":\"local\",\"text_quote\":\"I’m glad your friends are visiting my area soon for a week’s touring holiday.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":null,\"diagnosis\":\"The opening sentence effectively sets a friendly and welcoming tone, appropriate for an informal email to a friend.\",\"suggested_change\":null,\"voice_preservation\":null,\"communicative_impact\":\"none\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"not_applicable\",\"transferability\":\"very_local\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":null,\"teacher_dna_rule_ids\":[\"R02\",\"R29\"] ,\"pattern_key\":null},{\"domain\":\"organisation_cohesion\",\"observation_type\":\"organisation_issue\",\"polarity\":\"negative\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"I have many ideas what I can show them and tell about.\",\"occurrence_index\":0},{\"quote\":\"In my opinion the best way to travel around will be by bike because of small distances between the places and views are amazing.\",\"occurrence_index\":0},{\"quote\":\"My area includes also beautiful Baltic Sea which many tourist visit especially in summer.\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The email lacks clear paragraphing and logical progression of ideas, making it difficult for the reader to follow the suggestions and recommendations.\",\"suggested_change\":\"Organise the email into clear paragraphs, each focusing on a specific topic, such as places to visit and transportation recommendations.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Effective paragraphing and logical progression in informal writing.\",\"teaching_prompt\":\"Practice organising ideas into clear paragraphs with logical progression.\"},\"teacher_dna_rule_ids\":[\"R25\",\"R27\",\"R31\"],\"pattern_key\":null}]}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"base_correction_strategy\":\"focused\",\"principal_focus\":\"grammar\",\"strategy_rationale\":\"The text contains several grammatical issues that affect clarity and naturalness, such as incorrect verb forms and article usage. Addressing these will improve the overall readability and effectiveness of the communication. Other issues, such as vocabulary and punctuation, are present but less frequent and impactful.\",\"observations\":[{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"I have many ideas what I can show them and tell about.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"I have many ideas about what I can show them and tell them about.\",\"diagnosis\":\"The sentence structure is incorrect. The phrase 'what I can show them and tell about' lacks a preposition and a clear object for 'tell'.\",\"suggested_change\":\"I have many ideas about what I can show them and tell them about.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct use of prepositions and sentence structure in complex sentences.\",\"teaching_prompt\":\"Ensure that complex sentences have the correct prepositions and objects.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R41\"] ,\"pattern_key\":\"sentence_structure_preposition\"},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"In my opinion the best way to travel around will be by bike because of small distances between the places and views are amazing.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"In my opinion, the best way to travel around is by bike because the distances between places are small and the views are amazing.\",\"diagnosis\":\"The sentence lacks a comma after 'In my opinion' and has a missing article before 'small distances'. The conjunction 'and' is used incorrectly, leading to a run-on sentence.\",\"suggested_change\":\"In my opinion, the best way to travel around is by bike because the distances between places are small and the views are amazing.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct use of commas and conjunctions to avoid run-on sentences.\",\"teaching_prompt\":\"Use commas to separate introductory phrases and ensure conjunctions connect clauses correctly.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R28\",\"R41\"],\"pattern_key\":\"comma_conjunction_usage\"},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"Your friends could sunbath or swim if they would like but the water is quite cold in this season.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"Your friends could sunbathe or swim if they would like, but the water is quite cold this season.\",\"diagnosis\":\"The verb 'sunbath' is incorrect; it should be 'sunbathe'. The sentence also lacks a comma before 'but'.\",\"suggested_change\":\"Your friends could sunbathe or swim if they would like, but the water is quite cold this season.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct verb forms and punctuation in compound sentences.\",\"teaching_prompt\":\"Ensure verbs are in their correct forms and use commas to separate clauses.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R17\",\"R28\",\"R41\"],\"pattern_key\":\"verb_form_punctuation\"},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"Beautiful sightseeing of sunrise is the best memorise!\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"Watching the sunrise is the best memory!\",\"diagnosis\":\"The phrase 'Beautiful sightseeing of sunrise' is awkward and incorrect. 'Memorise' is a verb, not a noun.\",\"suggested_change\":\"Watching the sunrise is the best memory!\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct use of nouns and verbs in descriptive sentences.\",\"teaching_prompt\":\"Ensure that nouns and verbs are used correctly in descriptions.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R41\"],\"pattern_key\":\"noun_verb_usage\"},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"museum of our local history where I can go with them.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"a museum of our local history where I can go with them.\",\"diagnosis\":\"The sentence lacks an article before 'museum'.\",\"suggested_change\":\"a museum of our local history where I can go with them.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct use of articles before nouns.\",\"teaching_prompt\":\"Ensure articles are used correctly before nouns.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R41\"],\"pattern_key\":\"article_usage\"},{\"domain\":\"vocabulary_collocation\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"intrested in history\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"interested in history\",\"diagnosis\":\"The word 'intrested' is a misspelling of 'interested'.\",\"suggested_change\":\"interested in history\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_lapse\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct spelling of common adjectives.\",\"teaching_prompt\":\"Check the spelling of common adjectives.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R41\"],\"pattern_key\":\"spelling_adjective\"},{\"domain\":\"organisation_cohesion\",\"observation_type\":\"organisation_issue\",\"polarity\":\"negative\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"I’m glad your friends are visiting my area soon for a week’s touring holiday.\",\"occurrence_index\":0},{\"quote\":\"In my opinion the best way to travel around will be by bike because of small distances between the places and views are amazing.\",\"occurrence_index\":0},{\"quote\":\"My area includes also beautiful Baltic Sea which many tourist visit especially in summer.\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The text lacks clear paragraphing, which affects the flow and clarity of ideas.\",\"suggested_change\":\"Use paragraphs to separate different ideas or topics, such as travel recommendations and places to visit.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Use of paragraphs to organise ideas.\",\"teaching_prompt\":\"Organise your writing into paragraphs to separate different ideas or topics.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R25\",\"R27\"],\"pattern_key\":null},{\"domain\":\"strength\",\"observation_type\":\"strength\",\"polarity\":\"positive\",\"scope\":\"local\",\"text_quote\":\"I look forward to hearing from you soon.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":null,\"diagnosis\":\"The closing sentence is appropriate and friendly, fitting the informal tone of the email.\",\"suggested_change\":null,\"voice_preservation\":null,\"communicative_impact\":\"none\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"not_applicable\",\"transferability\":\"very_local\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":null,\"teacher_dna_rule_ids\":[\"R02\",\"R45\",\"R46\"],\"pattern_key\":null}]}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"assessable\":true,\"unassessable_reason\":null,\"overall_confidence\":\"high\",\"criteria\":[{\"criterion\":\"content\",\"mark\":5,\"band_anchor\":\"5\",\"positive_evidence\":[\"The response suggests places David's friends could visit, such as the Baltic Sea and a local history museum.\",\"The response recommends the best way to travel around the area, which is by bike.\"],\"limiting_evidence\":[],\"text_evidence\":[{\"quote\":\"Your friends could sunbath or swim if they would like but the water is quite cold in this season.\",\"occurrence_index\":0},{\"quote\":\"We have museum of our local history where I can go with them.\",\"occurrence_index\":0},{\"quote\":\"In my opinion the best way to travel around will be by bike because of small distances between the places and views are amazing.\",\"occurrence_index\":0}],\"why_not_higher\":\"Band 5 is the highest band; all content points are fully addressed and developed.\",\"why_not_lower\":null,\"adjacent_band_evidence\":null,\"confidence\":\"high\",\"confidence_reason\":\"All mandatory content points and functions are fully addressed and developed, leaving no information gaps.\",\"source_rule_ids\":[\"C01\",\"C03\",\"C12\"],\"evidence_observation_ids\":[]},{\"criterion\":\"communicative_achievement\",\"mark\":5,\"band_anchor\":\"5\",\"positive_evidence\":[\"The response uses an appropriate informal greeting and closing, such as 'Dear David' and 'Best wishes, Sam'.\",\"The response maintains a friendly, natural register throughout.\",\"The response effectively communicates straightforward and complex ideas, such as recommending travel by bike and describing local attractions.\"],\"limiting_evidence\":[],\"text_evidence\":[{\"quote\":\"Dear David,\",\"occurrence_index\":0},{\"quote\":\"I’m glad your friends are visiting my area soon for a week’s touring holiday.\",\"occurrence_index\":0},{\"quote\":\"I look forward to hearing from you soon.\",\"occurrence_index\":0}],\"why_not_higher\":\"Band 5 is the highest band; the response effectively uses the conventions of the communicative task.\",\"why_not_lower\":null,\"adjacent_band_evidence\":null,\"confidence\":\"high\",\"confidence_reason\":\"The response consistently uses the conventions of the communicative task effectively, maintaining a friendly and natural register.\",\"source_rule_ids\":[\"CA01\",\"CA03\",\"CA11\"],\"evidence_observation_ids\":[]},{\"criterion\":\"organisation\",\"mark\":4,\"band_anchor\":\"4\",\"positive_evidence\":[\"The text is clearly well organised with a logical flow of ideas.\",\"There is some use of cohesive devices, such as 'In my opinion' and 'What do you think about it?'.\"],\"limiting_evidence\":[\"The response lacks some flexibility in organisational patterns, with a few abrupt transitions.\"],\"text_evidence\":[{\"quote\":\"In my opinion the best way to travel around will be by bike because of small distances between the places and views are amazing.\",\"occurrence_index\":0},{\"quote\":\"What do you think about it? Would you mind send me some your ideas?\",\"occurrence_index\":0}],\"why_not_higher\":\"The response lacks full flexibility in organisational patterns, with some abrupt transitions.\",\"why_not_lower\":\"The text is clearly well organised and contains some higher-band cohesion or patterning.\",\"adjacent_band_evidence\":{\"lower_band_reference\":\"O13\",\"lower_band_evidence\":\"The text is generally coherent and easy to follow, with a clear structure.\",\"higher_band_reference\":\"O05\",\"higher_band_evidence\":\"The response lacks sustained text-level control and flexibility in organisational patterns.\"},\"confidence\":\"high\",\"confidence_reason\":\"The response is clearly well organised, but lacks full flexibility in organisational patterns.\",\"source_rule_ids\":[\"O01\",\"O04\",\"O14\"],\"evidence_observation_ids\":[]},{\"criterion\":\"language\",\"mark\":3,\"band_anchor\":\"3\",\"positive_evidence\":[\"Uses everyday vocabulary generally appropriately, such as 'touring holiday', 'local history', and 'sunbath'.\",\"Uses simple grammatical forms with a good degree of control, such as 'I’m glad your friends are visiting'.\"],\"limiting_evidence\":[\"Errors are noticeable, such as 'intrested' instead of 'interested', and 'memorise' instead of 'memories'.\",\"Some sentences lack grammatical accuracy, such as 'Would you mind send me some your ideas?'.\"],\"text_evidence\":[{\"quote\":\"I’m glad your friends are visiting my area soon for a week’s touring holiday.\",\"occurrence_index\":0},{\"quote\":\"Your friends could sunbath or swim if they would like but the water is quite cold in this season.\",\"occurrence_index\":0},{\"quote\":\"What do you think about it? Would you mind send me some your ideas?\",\"occurrence_index\":0}],\"why_not_higher\":\"The response lacks full consistency and control in language use, with noticeable errors.\",\"why_not_lower\":\"The writer has a functional B2 range and can use some more demanding resources, despite noticeable errors.\",\"adjacent_band_evidence\":null,\"confidence\":\"high\",\"confidence_reason\":\"The response demonstrates a functional B2 range with some errors, but meaning remains clear.\",\"source_rule_ids\":[\"L01\",\"L03\",\"L15\"],\"evidence_observation_ids\":[]}] }"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"assessable\":true,\"unassessable_reason\":null,\"overall_confidence\":\"high\",\"criteria\":[{\"criterion\":\"content\",\"mark\":5,\"band_anchor\":\"band_5\",\"positive_evidence\":[\"The response suggests places David's friends could visit, such as the Baltic Sea and a local history museum.\",\"The response recommends the best way to travel around the area, suggesting bikes due to small distances and amazing views.\"],\"limiting_evidence\":[],\"text_evidence\":[{\"quote\":\"I have many ideas what I can show them and tell about.\",\"occurrence_index\":0},{\"quote\":\"In my opinion the best way to travel around will be by bike because of small distances between the places and views are amazing.\",\"occurrence_index\":1},{\"quote\":\"My area includes also beautiful Baltic Sea which many tourist visit especially in summer.\",\"occurrence_index\":2},{\"quote\":\"We have museum of our local history where I can go with them.\",\"occurrence_index\":3}],\"why_not_higher\":\"Band 5 is the highest band and the descriptor is met.\",\"why_not_lower\":\"All content points are addressed and developed, fully informing the target reader.\",\"adjacent_band_evidence\":null,\"confidence\":\"high\",\"confidence_reason\":\"The response clearly addresses all mandatory content points and functions, leaving no information gaps.\",\"source_rule_ids\":[\"C01\",\"C03\",\"C12\"],\"evidence_observation_ids\":[]},{\"criterion\":\"communicative_achievement\",\"mark\":4,\"band_anchor\":\"band_4\",\"positive_evidence\":[\"The response uses an informal greeting and closing, maintaining a friendly tone throughout.\",\"The response effectively communicates the required information and advice to David.\"],\"limiting_evidence\":[\"The response occasionally lacks clarity, such as in 'I have many ideas what I can show them and tell about.'\"],\"text_evidence\":[{\"quote\":\"Dear David,\",\"occurrence_index\":0},{\"quote\":\"I look forward to hearing from you soon.\",\"occurrence_index\":1},{\"quote\":\"Best wishes,\",\"occurrence_index\":2}],\"why_not_higher\":\"The response lacks full consistency in clarity and expression, which affects the overall communicative impact.\",\"why_not_lower\":\"The response maintains a friendly and informal tone, effectively communicating the required information to David.\",\"adjacent_band_evidence\":null,\"confidence\":\"high\",\"confidence_reason\":\"The response generally uses the conventions of an informal email effectively, but some expressions lack clarity.\",\"source_rule_ids\":[\"CA03\",\"CA06\",\"CA12\"],\"evidence_observation_ids\":[]},{\"criterion\":\"organisation\",\"mark\":3,\"band_anchor\":\"band_3\",\"positive_evidence\":[\"The response is generally well-organised with a clear structure.\",\"There is a logical progression of ideas, moving from greeting to suggestions and closing.\"],\"limiting_evidence\":[\"Some sentences lack cohesion, such as 'I have many ideas what I can show them and tell about.'\"],\"text_evidence\":[{\"quote\":\"I’m glad your friends are visiting my area soon for a week’s touring holiday.\",\"occurrence_index\":0},{\"quote\":\"In my opinion the best way to travel around will be by bike because of small distances between the places and views are amazing.\",\"occurrence_index\":1},{\"quote\":\"I look forward to hearing from you soon.\",\"occurrence_index\":2}],\"why_not_higher\":\"The response lacks more sophisticated organisational patterns and some sentences lack cohesion.\",\"why_not_lower\":\"The response is generally coherent and easy to follow, with a clear structure.\",\"adjacent_band_evidence\":null,\"confidence\":\"high\",\"confidence_reason\":\"The response is coherent and generally well-organised, but lacks more advanced organisational patterns.\",\"source_rule_ids\":[\"O01\",\"O03\",\"O13\"],\"evidence_observation_ids\":[]},{\"criterion\":\"language\",\"mark\":3,\"band_anchor\":\"band_3\",\"positive_evidence\":[\"The response uses everyday vocabulary generally appropriately.\",\"Simple grammatical forms are used with a good degree of control.\"],\"limiting_evidence\":[\"There are noticeable errors, such as 'intrested' instead of 'interested' and 'memorise' instead of 'memories'.\",\"Some sentences are awkwardly constructed, affecting clarity.\"],\"text_evidence\":[{\"quote\":\"I have many ideas what I can show them and tell about.\",\"occurrence_index\":0},{\"quote\":\"Your friends could sunbath or swim if they would like but the water is quite cold in this season.\",\"occurrence_index\":1}],\"why_not_higher\":\"The response lacks a wider range of vocabulary and more complex grammatical structures.\",\"why_not_lower\":\"The response uses everyday vocabulary and simple grammatical forms with a good degree of control, despite some errors.\",\"adjacent_band_evidence\":null,\"confidence\":\"high\",\"confidence_reason\":\"The response demonstrates a functional B2 range with some errors, but meaning remains clear.\",\"source_rule_ids\":[\"L01\",\"L03\",\"L15\"],\"evidence_observation_ids\":[]}]}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"assessable\":true,\"unassessable_reason\":null,\"overall_confidence\":\"high\",\"criteria\":[{\"criterion\":\"content\",\"mark\":5,\"band_anchor\":\"5\",\"positive_evidence\":[\"The response suggests places David's friends could visit, such as the Baltic Sea and a local history museum.\",\"The response recommends the best way to travel around the area, which is by bike.\"],\"limiting_evidence\":[],\"text_evidence\":[{\"quote\":\"I have many ideas what I can show them and tell about.\",\"occurrence_index\":1},{\"quote\":\"In my opinion the best way to travel around will be by bike because of small distances between the places and views are amazing.\",\"occurrence_index\":2},{\"quote\":\"My area includes also beautiful Baltic Sea which many tourist visit especially in summer.\",\"occurrence_index\":3},{\"quote\":\"We have museum of our local history where I can go with them.\",\"occurrence_index\":5}],\"why_not_higher\":\"Band 5 is the highest band and the descriptor is met.\",\"why_not_lower\":\"All content is relevant to the task, and the target reader is fully informed about places to visit and the best way to travel.\",\"adjacent_band_evidence\":null,\"confidence\":\"high\",\"confidence_reason\":\"The response clearly addresses all mandatory content points and functions, leaving no meaningful content gap.\",\"source_rule_ids\":[\"C01\",\"C03\",\"C12\"],\"evidence_observation_ids\":[]},{\"criterion\":\"communicative_achievement\",\"mark\":4,\"band_anchor\":\"4\",\"positive_evidence\":[\"The response uses an informal greeting and closing, maintaining a friendly tone throughout.\",\"The response addresses David directly and responds to his email.\"],\"limiting_evidence\":[\"The response lacks some flexibility in expressing complex ideas, such as when discussing the benefits of biking.\"],\"text_evidence\":[{\"quote\":\"Dear David,\",\"occurrence_index\":0},{\"quote\":\"I’m glad your friends are visiting my area soon for a week’s touring holiday.\",\"occurrence_index\":1},{\"quote\":\"I look forward to hearing from you soon.\",\"occurrence_index\":9},{\"quote\":\"Best wishes,\",\"occurrence_index\":10}],\"why_not_higher\":\"The response is clearly successful and often effective, but lacks sustained complexity and flexibility in communicating ideas.\",\"why_not_lower\":\"The response maintains a friendly, natural register and uses the conventions of an informal email effectively.\",\"adjacent_band_evidence\":{\"lower_band_reference\":\"CA03\",\"lower_band_evidence\":\"The response uses the conventions of the communicative task to hold the target reader’s attention and communicate straightforward ideas.\",\"higher_band_reference\":\"CA05\",\"higher_band_evidence\":\"The response does not consistently use the conventions of the communicative task to hold the target reader’s attention and communicate complex ideas effectively.\"},\"confidence\":\"high\",\"confidence_reason\":\"The response effectively uses the conventions of an informal email, but lacks some complexity and flexibility.\",\"source_rule_ids\":[\"CA03\",\"CA04\",\"CA13\"],\"evidence_observation_ids\":[]},{\"criterion\":\"organisation\",\"mark\":3,\"band_anchor\":\"3\",\"positive_evidence\":[\"The text is generally well organised and coherent, with a clear structure.\",\"The response uses a variety of linking words and cohesive devices, such as 'because' and 'also.'\"],\"limiting_evidence\":[\"Some connections are conventional, and there is a lack of more sophisticated organisational patterns.\"],\"text_evidence\":[{\"quote\":\"In my opinion the best way to travel around will be by bike because of small distances between the places and views are amazing.\",\"occurrence_index\":2},{\"quote\":\"My area includes also beautiful Baltic Sea which many tourist visit especially in summer.\",\"occurrence_index\":3}],\"why_not_higher\":\"The response lacks a variety of cohesive devices and organisational patterns to a generally good effect.\",\"why_not_lower\":\"The text is generally well organised and coherent, using a variety of linking words and cohesive devices.\",\"adjacent_band_evidence\":null,\"confidence\":\"high\",\"confidence_reason\":\"The response is coherent and easy to follow, but lacks more sophisticated organisational patterns.\",\"source_rule_ids\":[\"O03\",\"O13\",\"O14\"],\"evidence_observation_ids\":[]},{\"criterion\":\"language\",\"mark\":3,\"band_anchor\":\"3\",\"positive_evidence\":[\"The response uses everyday vocabulary generally appropriately, such as 'touring holiday' and 'local history.'\",\"Simple grammatical forms are used with a good degree of control.\"],\"limiting_evidence\":[\"Errors are noticeable, such as 'intrested' instead of 'interested' and 'memorise' instead of 'memories.'\",\"There is limited use of complex grammatical forms.\"],\"text_evidence\":[{\"quote\":\"I have many ideas what I can show them and tell about.\",\"occurrence_index\":1},{\"quote\":\"Your friends could sunbath or swim if they would like but the water is quite cold in this season.\",\"occurrence_index\":4},{\"quote\":\"Beautiful sightseeing of sunrise is the best memorise!\",\"occurrence_index\":4}],\"why_not_higher\":\"The response lacks a range of less common lexis and complex grammatical forms with control and flexibility.\",\"why_not_lower\":\"The response uses everyday vocabulary generally appropriately and simple grammatical forms with a good degree of control.\",\"adjacent_band_evidence\":null,\"confidence\":\"high\",\"confidence_reason\":\"The response demonstrates a functional B2 range with some errors, but meaning remains clear.\",\"source_rule_ids\":[\"L03\",\"L04\",\"L15\"],\"evidence_observation_ids\":[]}] }"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"opening_strengths\":[],\"annotations\":[],\"criterion_feedback\":[{\"criterion\":\"content\",\"summary\":\"The content fully meets the task requirements.\",\"what_worked\":\"You successfully provided information about places David's friends could visit, such as the Baltic Sea and a local history museum. You also recommended the best way to travel around the area, which is by bike.\",\"what_limited_the_band\":\"Band 5 is the highest band and the descriptor is met.\",\"evidence_indices\":[0,1,2,3],\"next_focus\":\"Continue to ensure all content is relevant and fully informative for the task.\"},{\"criterion\":\"communicative_achievement\",\"summary\":\"The response maintains a friendly and informal tone.\",\"what_worked\":\"Your email uses an informal greeting and closing, maintaining a friendly tone throughout. You addressed David directly and responded to his email effectively.\",\"what_limited_the_band\":\"The response lacks some flexibility in expressing complex ideas, such as when discussing the benefits of biking.\",\"evidence_indices\":[0,1,2,3],\"next_focus\":\"Work on expressing more complex ideas with flexibility to enhance communication.\"},{\"criterion\":\"organisation\",\"summary\":\"The organisation is generally clear but could be more sophisticated.\",\"what_worked\":\"The text is generally well organised and coherent, with a clear structure. You used linking words like 'because' and 'also' to connect ideas.\",\"what_limited_the_band\":\"Some connections are conventional, and there is a lack of more sophisticated organisational patterns.\",\"evidence_indices\":[0,1],\"next_focus\":\"Practice using a wider variety of cohesive devices and organisational patterns to improve coherence.\"},{\"criterion\":\"language\",\"summary\":\"Language use is generally appropriate but contains noticeable errors.\",\"what_worked\":\"You used everyday vocabulary generally appropriately, such as 'touring holiday' and 'local history.' Simple grammatical forms are used with a good degree of control.\",\"what_limited_the_band\":\"Errors are noticeable, such as 'intrested' instead of 'interested' and 'memorise' instead of 'memories.' There is limited use of complex grammatical forms.\",\"evidence_indices\":[0,1,2],\"next_focus\":\"Focus on expanding your vocabulary and using more complex grammatical structures accurately.\"}],\"review_next\":[{\"concept\":\"Expressing complex ideas\",\"reason\":\"Improving your ability to express complex ideas with flexibility will enhance your communicative achievement.\",\"source\":\"assessment_limitation\",\"source_ids\":[\"communicative_achievement\"]},{\"concept\":\"Cohesive devices\",\"reason\":\"Using a wider variety of cohesive devices will improve the organisation and coherence of your writing.\",\"source\":\"assessment_limitation\",\"source_ids\":[\"organisation\"]},{\"concept\":\"Complex grammatical structures\",\"reason\":\"Incorporating more complex grammatical structures accurately will enhance your language use.\",\"source\":\"assessment_limitation\",\"source_ids\":[\"language\"]}]}"
+    }
+  ]
+}

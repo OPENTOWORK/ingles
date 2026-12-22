@@ -768,16 +768,6 @@ export default function ProfilePage() {
 
     setDeletingAccount(true);
     try {
-      const { error: otpError } = await supabase.auth.verifyOtp({
-        email: user.email,
-        token: deleteCode.trim(),
-        type: deleteOtpType === 'email' ? 'email' : 'magiclink',
-      });
-
-      if (otpError) {
-        throw new Error('Invalid or expired code. Request a new one.');
-      }
-
       const accessToken =
         layoutSession?.access_token ||
         (await supabase.auth.getSession()).data?.session?.access_token;
@@ -791,6 +781,7 @@ export default function ProfilePage() {
           Authorization: `Bearer ${accessToken}`,
           'Content-Type': 'application/json',
         },
+        body: JSON.stringify({ code: deleteCode.trim(), otpType: deleteOtpType }),
       });
       const payload = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -800,13 +791,8 @@ export default function ProfilePage() {
       await supabase.auth.signOut();
 
       let message = 'Your account has been deleted.';
-      if (payload.subscription?.accessUntil) {
-        const when = new Date(payload.subscription.accessUntil).toLocaleDateString('en-GB', {
-          day: 'numeric',
-          month: 'long',
-          year: 'numeric',
-        });
-        message += ` Your paid plan stays active until ${when}. You will not be charged again after that date.`;
+      if (payload.subscription) {
+        message += ' Your subscription will not renew, so you will not be charged again.';
       }
       alert(message);
       router.push('/registro');
@@ -1145,7 +1131,17 @@ export default function ProfilePage() {
           subscriptionPlan={subscriptionPlan}
           planSlug={planSlug}
           onOpenSubscription={() => handleSelectTab('subscription')}
-          onOpenExams={() => handleSelectTab('exam-statistics')}
+          onOpenExams={() => {
+            if (typeof window !== 'undefined') {
+              const url = new URL(window.location.href);
+              url.searchParams.set('tab', 'exam-statistics');
+              url.searchParams.set('scope', 'full-papers');
+              url.searchParams.set('period', 'all');
+              window.history.replaceState({ profileTab: 'exam-statistics' }, '', `${url.pathname}${url.search}`);
+            }
+            handleSelectTab('exam-statistics');
+          }}
+          onOpenErrorAnalytics={() => handleSelectTab('error-analytics')}
           accessToken={layoutSession?.access_token}
           fullName={fullName}
           setFullName={setFullName}
@@ -1729,10 +1725,9 @@ export default function ProfilePage() {
             </p>
             {subscriptionIsActive ? (
               <p className="profile-settings-panel__danger-notice" role="status">
-                You have an active paid subscription. If you delete your account, billing stops at the end of
-                your current period
-                {subscriptionPeriodLabel ? ` (${subscriptionPeriodLabel})` : ''}. Your plan stays active until
-                that date and you will not be charged again.
+                You have an active paid subscription. If you delete your account, you lose access straight away
+                and the subscription will not renew after your current period
+                {subscriptionPeriodLabel ? ` (${subscriptionPeriodLabel})` : ''}, so you will not be charged again.
               </p>
             ) : null}
             <div className="profile-settings-panel__danger-actions">

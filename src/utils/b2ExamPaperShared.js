@@ -313,7 +313,7 @@ export function omitSpeakingExaminerQuestionBlocks(blocks = [], partNumber = 0) 
   const pn = Number(partNumber);
   if (pn < 14 || pn > 17) return blocks;
 
-  if (pn === 14 || pn === 17) {
+  if (pn === 14) {
     return blocks.filter((block) => {
       const text = String(block.text || '').trim();
       return !/\?\s*$/.test(text) && !SPEAKING_EXAMINER_PROMPT.test(text);
@@ -323,12 +323,7 @@ export function omitSpeakingExaminerQuestionBlocks(blocks = [], partNumber = 0) 
   if (pn === 15) {
     return blocks.filter((block) => {
       const text = String(block.text || '').trim();
-      const lower = text.toLowerCase();
-      if (/^compare the two photographs/i.test(text)) return false;
-      if (/^theme:/i.test(lower)) return false;
       if (/^photo [ab]:/i.test(text)) return false;
-      if (/partner follow-up/i.test(lower)) return false;
-      if (/\?\s*$/.test(text)) return false;
       return true;
     });
   }

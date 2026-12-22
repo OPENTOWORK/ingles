@@ -76,7 +76,9 @@ export const FORBIDDEN_HEURISTIC_RULES: ForbiddenHeuristicRule[] = [
     description: 'Connector or cohesive-device counting',
     severity: 'hard_failure',
     patterns: [
-      new RegExp(`\\bnumber of ${COUNTED_LINKS}\\b`, 'i'),
+      // "a limited number of cohesive devices" is the official Band 1 descriptor,
+      // not a count. Any other "number of connectors/linkers/devices" stays forbidden.
+      new RegExp(`\\b(?<!limited )number of ${COUNTED_LINKS}\\b`, 'i'),
       new RegExp(`\\b(?:connector|linker)\\s+(?:count|total)\\b`, 'i'),
       new RegExp(`\\bcount(?:s|ed|ing)? (?:the )?${COUNTED_LINKS}\\b`, 'i'),
     ],
@@ -253,6 +255,7 @@ export const LEGITIMATE_PHRASES: string[] = [
   'The candidate gives one concrete example and one consequence.',
   'The response has three paragraphs.',
   'The text uses two connectors and relies mainly on reference.',
+  'Text is connected and coherent, using basic linking words and a limited number of cohesive devices.',
   'Verb-form slips occur in three places without blocking meaning.',
 ];
 

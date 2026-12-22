@@ -184,7 +184,7 @@ function parseFormSnippets(raw) {
   if (registroMatch) snippets.registration = registroMatch[0].trim();
 
   const marketingMatch = text.match(
-    /Quiero recibir comunicaciones comerciales[^.]*\./i,
+    /No quiero recibir comunicaciones comerciales[^.]*\./i,
   );
   if (marketingMatch) snippets.marketing = marketingMatch[0].trim();
 

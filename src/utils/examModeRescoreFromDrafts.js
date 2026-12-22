@@ -115,6 +115,7 @@ async function rescoreDraftMcqSection(meta, sec, examSlot, patch, snapshotsOut) 
   if (!partsData.length) return;
 
   const { scores, partSnapshots } = scoreExamModeDrafts({
+    examNumber: examSlot,
     partMin: meta.partMin,
     partMax: meta.partMax,
     partsData,

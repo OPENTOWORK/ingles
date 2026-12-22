@@ -1,12 +1,16 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useMountedSearchParams } from '@/hooks/useMountedSearchParams';
+import { useMountedSearchParams, useMountedSearchReady } from '@/hooks/useMountedSearchParams';
+import {
+  partNumberFromPracticeQuery,
+  requestedSkillExamSlot,
+  stalledResumeExamSlot,
+} from '@/utils/examContentLoad';
 import { getSkillPracticeThemeKey, resolveSkillPracticeExamSlot } from '@/utils/skillPartFirstProgress';
 import { useExamStarGatingBypass } from '@/hooks/useExamStarGatingBypass';
 import { usePlanEntitlements } from '@/hooks/usePlanEntitlements';
 import { useExamSlotPlanGating } from '@/hooks/useExamSlotPlanGating';
-import { clampB2ExamSlot } from '@/utils/b2ResolveExam';
 import { getSessionUserId } from '@/utils/levelsEstadisticas';
 import { getNivelesLevelHub } from '@/data/nivelesLevelHub';
 import { getExamSkillSectionTitle } from '@/data/levelExamPartMap';
@@ -75,6 +79,7 @@ export function useSkillPartFirstNavigation({
   lang = 'en',
 }) {
   const searchParams = useMountedSearchParams();
+  const searchReady = useMountedSearchReady();
   const bypassStarGating = useExamStarGatingBypass();
   const { maxExamSlot } = usePlanEntitlements();
   const planGating = useExamSlotPlanGating(progressBySlot, { lang });
@@ -122,19 +127,17 @@ export function useSkillPartFirstNavigation({
   );
 
   useEffect(() => {
-    if (!active || partBootstrapRef.current) return;
+    if (!active || !searchReady || partBootstrapRef.current) return;
 
-    const qPart = searchParams.get('part');
-    let partNum = partMin;
-    if (qPart) {
-      const n = Number(qPart);
-      if (Number.isFinite(n) && n >= partMin && n <= partMax) {
-        partNum = n;
-      }
-    }
+    const partNum = partNumberFromPracticeQuery({
+      searchReady: true,
+      queryPart: searchParams.get('part'),
+      partMin,
+      partMax,
+    });
     setSelectedPartNumber(partNum);
     partBootstrapRef.current = true;
-  }, [active, searchParams, partMin, partMax]);
+  }, [active, searchReady, searchParams, partMin, partMax]);
 
   useEffect(() => {
     if (!active) {
@@ -183,11 +186,8 @@ export function useSkillPartFirstNavigation({
   }, [active, examenCatalogKey, onRefreshProgress, progressBySlot, progressReadyForResume]);
 
   useEffect(() => {
-    if (!active || !selectedPartNumber || !progressReadyForResume) return;
+    if (!active || !searchReady || !selectedPartNumber || !progressReadyForResume) return;
 
-    const qExam = searchParams.get('examen');
-    const explicitSlot =
-      qExam && Number.isFinite(Number(qExam)) ? clampB2ExamSlot(qExam) : null;
     const currentSlot = Number(examSlot);
     const progressForResume = resumeProgressBySlot ?? progressBySlot;
     const resumeAlreadyApplied = resumeAppliedForPartRef.current === selectedPartNumber;
@@ -198,7 +198,11 @@ export function useSkillPartFirstNavigation({
     const openingAnotherPart = freshPartEntryRef.current;
     freshPartEntryRef.current = false;
     // Test 1 in the URL is the automatic default. A later test is a direct link.
-    const requestedSlot = openingAnotherPart ? null : explicitSlot > 1 ? explicitSlot : null;
+    const requestedSlot = requestedSkillExamSlot({
+      searchReady: true,
+      queryExamen: searchParams.get('examen'),
+      openingAnotherPart,
+    });
     const allowedSlot = resolveSkillPracticeExamSlot(
       progressForResume,
       selectedPartNumber,
@@ -214,6 +218,7 @@ export function useSkillPartFirstNavigation({
     active,
     selectedPartNumber,
     progressReadyForResume,
+    searchReady,
     searchParams,
     resumeProgressBySlot,
     progressBySlot,
@@ -270,13 +275,18 @@ export function useSkillPartFirstNavigation({
   }, [selectedPartNumber, partMin, partMax, selectPartNumber]);
 
   useEffect(() => {
-    if (!active || entrySlotReady) return undefined;
+    if (!active || !searchReady || entrySlotReady) return undefined;
     const timer = setTimeout(() => {
       setEntrySlotReady(true);
-      if (!examPracticeOpenRef.current) onSelectExamRef.current?.(1);
+      if (!examPracticeOpenRef.current) {
+        const queryExamen = typeof window !== 'undefined'
+          ? new URLSearchParams(window.location.search).get('examen')
+          : searchParams.get('examen');
+        onSelectExamRef.current?.(stalledResumeExamSlot(queryExamen));
+      }
     }, 4000);
     return () => clearTimeout(timer);
-  }, [active, entrySlotReady]);
+  }, [active, searchReady, entrySlotReady, searchParams]);
 
   const practiceReady = active
     ? Boolean(selectedPartNumber && examPracticeOpen)

@@ -1,0 +1,251 @@
+{
+  "label": "baseline",
+  "case_id": "G-01",
+  "task_type": "essay",
+  "part": 8,
+  "model_config": {
+    "model": "gpt-4o-2024-08-06",
+    "snapshot_id": "gpt-4o-2024-08-06",
+    "temperature": 0,
+    "response_format": "json_schema"
+  },
+  "expected_marks": {
+    "content": 4,
+    "communicative_achievement": 3,
+    "organisation": 3,
+    "language": 3
+  },
+  "latency_ms": 47412,
+  "persisted": false,
+  "v3": {
+    "ok": true,
+    "code": null,
+    "error": null,
+    "validation_status": "passed",
+    "scores": {
+      "content": 3,
+      "communication": 3,
+      "organisation": 2,
+      "language": 2,
+      "total": 10,
+      "wordCount": 184
+    },
+    "assessment_marks": {
+      "content": 3,
+      "communicative_achievement": 3,
+      "organisation": 2,
+      "language": 2,
+      "raw_total": 10
+    },
+    "retries": 1,
+    "usage": [
+      {
+        "execution_id": null,
+        "stage": "task_analysis",
+        "attempt": 1,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 765,
+        "output_tokens": 222,
+        "total_tokens": 987,
+        "latency_ms": 3949,
+        "retry": false,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUj7GvTDsJEmIIoVC1IEtMTYMXoo",
+          "system_fingerprint": "fp_edb8e19150",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.0041325,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "observation",
+        "attempt": 1,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 3341,
+        "output_tokens": 1950,
+        "total_tokens": 5291,
+        "latency_ms": 17764,
+        "retry": false,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUjAbj2e1VdPj0amt5MBh3zm1OZy",
+          "system_fingerprint": "fp_54bffa46ff",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.0278525,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "assessment",
+        "attempt": 1,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 6741,
+        "output_tokens": 1478,
+        "total_tokens": 8219,
+        "latency_ms": 10122,
+        "retry": false,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUjSg0JoNHQaxbRYwrL7w3B5FxxI",
+          "system_fingerprint": "fp_80af543338",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.0316325,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "feedback_composition",
+        "attempt": 1,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 4133,
+        "output_tokens": 974,
+        "total_tokens": 5107,
+        "latency_ms": 7979,
+        "retry": false,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUjczrYLJAeXGZHfTHsSrUXy8ahT",
+          "system_fingerprint": "fp_bfeb120610",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.0200725,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "feedback_composition",
+        "attempt": 2,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 4133,
+        "output_tokens": 917,
+        "total_tokens": 5050,
+        "latency_ms": 7504,
+        "retry": true,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUjkOWuX67KRHjm1jZw5gnYLo5NI",
+          "system_fingerprint": "fp_bfeb120610",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.0195025,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      }
+    ]
+  },
+  "feedback": {
+    "marks_match": true,
+    "feedback_marks": {
+      "content": 3,
+      "communicative_achievement": 3,
+      "organisation": 2,
+      "language": 2,
+      "raw_total": 10
+    },
+    "criteria": [
+      {
+        "key": "content",
+        "mark": 3,
+        "summary": "The response addresses all required points but lacks detailed development.",
+        "what_limited": "The response lacks detailed development and examples for each point, leaving the reader with an information gap.",
+        "next_focus": "Focus on providing detailed examples and explanations to support each point."
+      },
+      {
+        "key": "communicative_achievement",
+        "mark": 3,
+        "summary": "The response communicates straightforward ideas but lacks complexity.",
+        "what_limited": "The response relies on straightforward statements and lacks complexity and flexibility in communicating ideas.",
+        "next_focus": "Work on varying sentence structures and using more complex expressions to enhance communication."
+      },
+      {
+        "key": "organisation",
+        "mark": 2,
+        "summary": "The response has a basic structure but lacks clear paragraphing and progression.",
+        "what_limited": "The response lacks clear paragraph structure and progression of ideas, leading to a list-like development.",
+        "next_focus": "Practice organising ideas into clear paragraphs with logical progression and stronger cross-paragraph connections."
+      },
+      {
+        "key": "language",
+        "mark": 2,
+        "summary": "The response uses some appropriate vocabulary but contains frequent grammatical errors.",
+        "what_limited": "Frequent grammatical errors and limited vocabulary range affect clarity and communication of complex ideas.",
+        "next_focus": "Focus on improving grammatical accuracy, particularly subject-verb agreement and article usage."
+      }
+    ],
+    "content_highlights": []
+  },
+  "learner": {
+    "outcome": "v3_feedback",
+    "engine": "v3",
+    "marks": {
+      "content": 3,
+      "communication": 3,
+      "organisation": 2,
+      "language": 2,
+      "total": 10,
+      "wordCount": 184
+    },
+    "reason": null
+  },
+  "legacy_ok": null,
+  "raw_responses": [
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"target_reader\":null,\"target_reader_evidence_quote\":null,\"communicative_purpose\":\"To present and justify a personal viewpoint on whether environmental problems related to pollution and damage can be solved, using specified notes and an additional idea.\",\"register\":\"neutral to semi-formal\",\"tone\":null,\"mandatory_content_points\":[{\"point\":\"Discuss the role of transport in environmental problems.\",\"evidence_quote\":\"Write about: 1. transport\"},{\"point\":\"Discuss the role of rivers and seas in environmental problems.\",\"evidence_quote\":\"Write about: 2. rivers and seas\"},{\"point\":\"Introduce and discuss an additional idea related to environmental problems.\",\"evidence_quote\":\"Write about: 3. ...................................... (your own idea)\"}],\"required_functions\":[{\"function\":\"Present a personal viewpoint on whether environmental problems can be solved.\",\"evidence_quote\":\"Do you think these problems can be solved?\"},{\"function\":\"Provide reasons for the viewpoint presented.\",\"evidence_quote\":\"giving reasons for your point of view\"}],\"task_specific_mandatory_conventions\":[],\"ambiguities\":[],\"inferred_task_type\":\"essay\"}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"base_correction_strategy\":\"focused\",\"principal_focus\":\"grammar\",\"strategy_rationale\":\"The text contains several grammatical issues that affect clarity and naturalness, such as article usage, verb forms, and sentence structure. Addressing these will improve overall communication. Other areas like vocabulary and organisation also have issues, but grammar is the most frequent and impactful.\",\"observations\":[{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"pollution and damage to the environment is the most serious\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"pollution and damage to the environment are the most serious\",\"diagnosis\":\"Subject-verb agreement error with compound subject.\",\"suggested_change\":\"pollution and damage to the environment are the most serious\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Ensure subject-verb agreement, especially with compound subjects.\",\"teaching_prompt\":\"Review subject-verb agreement rules, particularly for compound subjects.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R17\",\"R41\"] ,\"pattern_key\":\"subject_verb_agreement_compound_subject\"},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"if people won’t change their attitude\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"if people don't change their attitude\",\"diagnosis\":\"Incorrect use of future tense in conditional clause.\",\"suggested_change\":\"if people don't change their attitude\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Use present tense in the 'if' clause of first conditional sentences.\",\"teaching_prompt\":\"Review the structure of first conditional sentences.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R17\",\"R41\"],\"pattern_key\":\"conditional_tense_mismatch\"},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"a huge damage to the environment brings a transport\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"transport causes huge damage to the environment\",\"diagnosis\":\"Incorrect article usage and unnatural sentence structure.\",\"suggested_change\":\"transport causes huge damage to the environment\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Use articles correctly and structure sentences naturally.\",\"teaching_prompt\":\"Review article usage and sentence structure.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R17\",\"R41\"],\"pattern_key\":\"article_usage_sentence_structure\"},{\"domain\":\"vocabulary_collocation\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"one of disadvantage of these accustomed things\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"one disadvantage of these common things\",\"diagnosis\":\"Incorrect collocation and article usage.\",\"suggested_change\":\"one disadvantage of these common things\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Use correct collocations and articles.\",\"teaching_prompt\":\"Review common collocations and article usage.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R12\",\"R13\"],\"pattern_key\":\"collocation_article_usage\"},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"our rivers and seas are in not less danger situation\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"our rivers and seas are in no less dangerous situation\",\"diagnosis\":\"Incorrect negation and adjective form.\",\"suggested_change\":\"our rivers and seas are in no less dangerous situation\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Use correct negation and adjective forms.\",\"teaching_prompt\":\"Review negation and adjective forms.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R17\",\"R41\"],\"pattern_key\":\"negation_adjective_form\"},{\"domain\":\"organisation_cohesion\",\"observation_type\":\"organisation_issue\",\"polarity\":\"negative\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"To begin with pollution and damage to the environment is the most serious and difficult problem for countries of all over the world.\",\"occurrence_index\":0},{\"quote\":\"First of all a huge damage to the environment brings a transport.\",\"occurrence_index\":0},{\"quote\":\"In addition to this our rivers and seas are in not less danger situation.\",\"occurrence_index\":0},{\"quote\":\"Apart from this I’m inclined to believe that every person can and must contribute to solving this important problem.\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"Lack of clear paragraph structure and progression of ideas.\",\"suggested_change\":null,\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"medium\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Organise ideas into clear paragraphs with logical progression.\",\"teaching_prompt\":\"Review paragraph structure and idea progression.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R25\",\"R27\"],\"pattern_key\":null},{\"domain\":\"content_development\",\"observation_type\":\"development_opportunity\",\"polarity\":\"neutral\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"Needless to say that use of environment friendly engines helps us to save atmosphere from pollution.\",\"occurrence_index\":0},{\"quote\":\"Obviously that cleaning manufacturing water helps to avoid extinction of ocean residents.\",\"occurrence_index\":0},{\"quote\":\"Doing a little steps for protection our environment every day we will be able to save our Earth.\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"Ideas are presented but lack detailed development and examples.\",\"suggested_change\":null,\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"medium\",\"confidence\":\"medium\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Develop ideas with examples and details.\",\"teaching_prompt\":\"Consider adding examples or details to support your points.\"},\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R14\",\"R15\"],\"pattern_key\":null},{\"domain\":\"strength\",\"observation_type\":\"strength\",\"polarity\":\"positive\",\"scope\":\"local\",\"text_quote\":\"I’m inclined to believe that every person can and must contribute to solving this important problem.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":null,\"diagnosis\":\"The sentence effectively expresses a personal viewpoint and encourages individual responsibility.\",\"suggested_change\":null,\"voice_preservation\":null,\"communicative_impact\":\"none\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"not_applicable\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":null,\"teacher_dna_rule_ids\":[\"R01\",\"R04\",\"R45\",\"R46\"],\"pattern_key\":null}]}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"assessable\":true,\"unassessable_reason\":null,\"overall_confidence\":\"high\",\"criteria\":[{\"criterion\":\"content\",\"mark\":3,\"band_anchor\":\"3\",\"positive_evidence\":[\"The response discusses the role of transport in environmental problems: 'a huge damage to the environment brings a transport.'\",\"The response discusses the role of rivers and seas in environmental problems: 'our rivers and seas are in not less danger situation.'\",\"The response introduces an additional idea related to environmental problems: 'every person can and must contribute to solving this important problem.'\"],\"limiting_evidence\":[\"The discussion on transport lacks detailed development and examples: 'Needless to say that use of environment friendly engines helps us to save atmosphere from pollution.'\",\"The discussion on rivers and seas lacks detailed development and examples: 'Obviously that cleaning manufacturing water helps to avoid extinction of ocean residents.'\",\"The additional idea about individual contribution lacks detailed development and examples: 'Doing a little steps for protection our environment every day we will be able to save our Earth.'\"],\"text_evidence\":[{\"quote\":\"a huge damage to the environment brings a transport.\",\"occurrence_index\":1},{\"quote\":\"our rivers and seas are in not less danger situation.\",\"occurrence_index\":1},{\"quote\":\"every person can and must contribute to solving this important problem.\",\"occurrence_index\":1}],\"why_not_higher\":\"The response lacks detailed development and examples for each of the mandatory content points, leaving the reader with an information gap.\",\"why_not_lower\":\"The response addresses all mandatory content points, providing a basic discussion for each, which informs the reader on the whole.\",\"adjacent_band_evidence\":null,\"confidence\":\"high\",\"confidence_reason\":\"The task analysis clearly outlines the mandatory content points, and the response addresses each point, albeit with limited development.\",\"source_rule_ids\":[\"C03\",\"C04\",\"C14\"],\"evidence_observation_ids\":[\"obs_f29df2b3b559\"]},{\"criterion\":\"communicative_achievement\",\"mark\":3,\"band_anchor\":\"3\",\"positive_evidence\":[\"The response uses the conventions of an essay to communicate straightforward ideas.\",\"The personal viewpoint is clearly expressed: 'I’m inclined to believe that every person can and must contribute to solving this important problem.'\"],\"limiting_evidence\":[\"The response lacks complexity and flexibility in communicating ideas, relying mainly on straightforward statements.\",\"There is some inconsistency in register and expression, such as 'a huge damage to the environment brings a transport.'\"],\"text_evidence\":[{\"quote\":\"I’m inclined to believe that every person can and must contribute to solving this important problem.\",\"occurrence_index\":1},{\"quote\":\"a huge damage to the environment brings a transport.\",\"occurrence_index\":1}],\"why_not_higher\":\"The response does not effectively communicate complex ideas or maintain a consistent register throughout.\",\"why_not_lower\":\"The response uses the conventions of an essay to communicate straightforward ideas, and the personal viewpoint is clearly expressed.\",\"adjacent_band_evidence\":null,\"confidence\":\"high\",\"confidence_reason\":\"The response clearly fits the Band 3 descriptor, with straightforward ideas communicated effectively, but lacking complexity.\",\"source_rule_ids\":[\"CA03\",\"CA06\",\"CA12\"],\"evidence_observation_ids\":[\"obs_8be52b68476c\"]},{\"criterion\":\"organisation\",\"mark\":2,\"band_anchor\":\"2\",\"positive_evidence\":[\"The response has a recognisable structure with an introduction, body, and conclusion.\",\"Basic linking words are used to connect ideas, such as 'First of all' and 'In addition to this.'\"],\"limiting_evidence\":[\"The response lacks clear paragraph structure and progression of ideas, leading to a list-like development.\",\"Cohesion is mainly local, with limited cross-paragraph connection.\"],\"text_evidence\":[{\"quote\":\"To begin with pollution and damage to the environment is the most serious and difficult problem for countries of all over the world.\",\"occurrence_index\":1},{\"quote\":\"First of all a huge damage to the environment brings a transport.\",\"occurrence_index\":1},{\"quote\":\"In addition to this our rivers and seas are in not less danger situation.\",\"occurrence_index\":1},{\"quote\":\"Apart from this I’m inclined to believe that every person can and must contribute to solving this important problem.\",\"occurrence_index\":1}],\"why_not_higher\":\"The response lacks clear paragraph structure and progression of ideas, with cohesion mainly local and limited cross-paragraph connection.\",\"why_not_lower\":\"The response has a recognisable structure with basic linking words, allowing the reader to follow the text to some extent.\",\"adjacent_band_evidence\":{\"lower_band_reference\":\"O01\",\"lower_band_evidence\":\"The response has a recognisable structure with basic linking words, allowing the reader to follow the text to some extent.\",\"higher_band_reference\":\"O14\",\"higher_band_evidence\":\"The response lacks clear paragraph structure and progression of ideas, with cohesion mainly local and limited cross-paragraph connection.\"},\"confidence\":\"high\",\"confidence_reason\":\"The evidence clearly supports a Band 2 decision, with recognisable structure but limited cohesion and progression.\",\"source_rule_ids\":[\"O02\",\"O08\",\"O14\"],\"evidence_observation_ids\":[\"obs_c2eb44faae88\"]},{\"criterion\":\"language\",\"mark\":2,\"band_anchor\":\"2\",\"positive_evidence\":[\"The response uses some everyday vocabulary appropriately, such as 'environment friendly engines' and 'cleaning manufacturing water.'\",\"There is an attempt to use more complex grammatical structures, such as conditionals.\"],\"limiting_evidence\":[\"Frequent grammatical errors, such as subject-verb agreement and incorrect article usage, impede meaning at times.\",\"The range of vocabulary and grammar is limited, with noticeable errors affecting clarity.\"],\"text_evidence\":[{\"quote\":\"pollution and damage to the environment is the most serious\",\"occurrence_index\":1},{\"quote\":\"if people won’t change their attitude\",\"occurrence_index\":1},{\"quote\":\"a huge damage to the environment brings a transport\",\"occurrence_index\":1},{\"quote\":\"one of disadvantage of these accustomed things\",\"occurrence_index\":1},{\"quote\":\"our rivers and seas are in not less danger situation\",\"occurrence_index\":1}],\"why_not_higher\":\"The frequent grammatical errors and limited range of vocabulary and grammar prevent reliable communication of more complex ideas.\",\"why_not_lower\":\"The response uses some everyday vocabulary appropriately and attempts more complex grammatical structures, showing some range beyond Band 1.\",\"adjacent_band_evidence\":{\"lower_band_reference\":\"L01\",\"lower_band_evidence\":\"The response uses some everyday vocabulary appropriately and attempts more complex grammatical structures, showing some range beyond Band 1.\",\"higher_band_reference\":\"L16\",\"higher_band_evidence\":\"The frequent grammatical errors and limited range of vocabulary and grammar prevent reliable communication of more complex ideas.\"},\"confidence\":\"high\",\"confidence_reason\":\"The evidence clearly supports a Band 2 decision, with some range but frequent errors affecting clarity.\",\"source_rule_ids\":[\"L02\",\"L03\",\"L18\"],\"evidence_observation_ids\":[\"obs_12f0cf8e1fb6\",\"obs_047e7df1914a\",\"obs_24bec4c9502b\",\"obs_364d86caa0d5\",\"obs_a0e0684a916b\"]}]}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"opening_strengths\":[{\"observation_id\":\"obs_8be52b68476c\",\"headline\":\"Effective Expression of Personal Viewpoint\",\"explanation\":\"The sentence 'I’m inclined to believe that every person can and must contribute to solving this important problem.' effectively expresses a personal viewpoint and encourages individual responsibility.\"}],\"annotations\":[{\"observation_id\":\"obs_12f0cf8e1fb6\",\"feedback_kind\":\"correction\",\"local_explanation\":\"There is a subject-verb agreement error with the compound subject 'pollution and damage to the environment.'\",\"suggested_change\":\"pollution and damage to the environment are the most serious\",\"teaching_prompt\":null},{\"observation_id\":\"obs_047e7df1914a\",\"feedback_kind\":\"correction\",\"local_explanation\":\"The future tense is incorrectly used in the conditional clause. Use the present tense for general conditions.\",\"suggested_change\":\"if people don't change their attitude\",\"teaching_prompt\":null},{\"observation_id\":\"obs_24bec4c9502b\",\"feedback_kind\":\"correction\",\"local_explanation\":\"The sentence structure is unnatural, and the article usage is incorrect. 'Transport causes huge damage to the environment' is clearer.\",\"suggested_change\":\"transport causes huge damage to the environment\",\"teaching_prompt\":null},{\"observation_id\":\"obs_364d86caa0d5\",\"feedback_kind\":\"correction\",\"local_explanation\":\"The phrase 'one of disadvantage' is incorrect. Use 'one disadvantage' for correct collocation and article usage.\",\"suggested_change\":\"one disadvantage of these common things\",\"teaching_prompt\":null},{\"observation_id\":\"obs_a0e0684a916b\",\"feedback_kind\":\"correction\",\"local_explanation\":\"The negation and adjective form are incorrect. Use 'no less dangerous situation' for clarity.\",\"suggested_change\":\"our rivers and seas are in no less dangerous situation\",\"teaching_prompt\":null}],\"criterion_feedback\":[{\"criterion\":\"content\",\"summary\":\"The response addresses all mandatory content points but lacks detailed development and examples.\",\"what_worked\":\"The essay discusses the role of transport, rivers and seas, and introduces an additional idea about individual contributions to solving environmental problems.\",\"what_limited_the_band\":\"The lack of detailed development and examples for each content point leaves the reader with an information gap.\",\"evidence_indices\":[0,1,2],\"next_focus\":\"Focus on providing more detailed development and examples for each content point to enhance the depth of your discussion.\"},{\"criterion\":\"communicative_achievement\",\"summary\":\"The response communicates straightforward ideas using essay conventions but lacks complexity and flexibility.\",\"what_worked\":\"The essay uses the conventions of an essay to communicate ideas, and the personal viewpoint is clearly expressed.\",\"what_limited_the_band\":\"The response relies mainly on straightforward statements and shows inconsistency in register and expression.\",\"evidence_indices\":[0,1],\"next_focus\":\"Work on varying sentence structures and maintaining a consistent register to enhance the complexity and flexibility of your communication.\"},{\"criterion\":\"organisation\",\"summary\":\"The response has a recognisable structure but lacks clear paragraph structure and progression of ideas.\",\"what_worked\":\"The essay has an introduction, body, and conclusion, with basic linking words connecting ideas.\",\"what_limited_the_band\":\"The lack of clear paragraph structure and progression of ideas results in a list-like development with limited cohesion.\",\"evidence_indices\":[0,1,2,3],\"next_focus\":\"Practice organising your ideas into clear paragraphs with logical progression to improve cohesion and coherence.\"},{\"criterion\":\"language\",\"summary\":\"The response uses some appropriate vocabulary and attempts complex structures but is limited by frequent grammatical errors.\",\"what_worked\":\"Some everyday vocabulary is used appropriately, and there is an attempt to use more complex grammatical structures.\",\"what_limited_the_band\":\"Frequent grammatical errors and a limited range of vocabulary and grammar affect clarity and prevent reliable communication of complex ideas.\",\"evidence_indices\":[0,1,2,3,4],\"next_focus\":\"Focus on improving grammatical accuracy, particularly with subject-verb agreement and article usage, to enhance clarity.\"}],\"review_next\":[{\"concept\":\"detailed content development\",\"reason\":\"Providing detailed development and examples for each content point will enhance the depth and persuasiveness of your essay.\",\"source\":\"assessment_limitation\",\"source_ids\":[\"obs_f29df2b3b559\"]},{\"concept\":\"paragraph structure and progression\",\"reason\":\"Clear paragraph structure and logical progression of ideas are essential for coherence and cohesion in your writing.\",\"source\":\"assessment_limitation\",\"source_ids\":[\"obs_c2eb44faae88\"]},{\"concept\":\"subject-verb agreement\",\"reason\":\"Ensuring subject-verb agreement is crucial for grammatical accuracy and clarity in your writing.\",\"source\":\"observation\",\"source_ids\":[\"obs_12f0cf8e1fb6\"]}]}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"opening_strengths\":[{\"observation_id\":\"obs_8be52b68476c\",\"headline\":\"Effective Expression of Personal Viewpoint\",\"explanation\":\"The sentence 'I’m inclined to believe that every person can and must contribute to solving this important problem.' effectively expresses a personal viewpoint and encourages individual responsibility.\"}],\"annotations\":[{\"observation_id\":\"obs_12f0cf8e1fb6\",\"feedback_kind\":\"correction\",\"local_explanation\":\"Subject-verb agreement error with compound subject. Use 'are' for plural subjects.\",\"suggested_change\":\"pollution and damage to the environment are the most serious\",\"teaching_prompt\":null},{\"observation_id\":\"obs_047e7df1914a\",\"feedback_kind\":\"correction\",\"local_explanation\":\"Incorrect use of future tense in conditional clause. Use present tense for real conditions.\",\"suggested_change\":\"if people don't change their attitude\",\"teaching_prompt\":null},{\"observation_id\":\"obs_24bec4c9502b\",\"feedback_kind\":\"correction\",\"local_explanation\":\"Incorrect article usage and unnatural sentence structure. Use 'transport causes' for clarity.\",\"suggested_change\":\"transport causes huge damage to the environment\",\"teaching_prompt\":null},{\"observation_id\":\"obs_364d86caa0d5\",\"feedback_kind\":\"correction\",\"local_explanation\":\"Incorrect collocation and article usage. Use 'one disadvantage of these common things' for correct expression.\",\"suggested_change\":\"one disadvantage of these common things\",\"teaching_prompt\":null},{\"observation_id\":\"obs_a0e0684a916b\",\"feedback_kind\":\"correction\",\"local_explanation\":\"Incorrect negation and adjective form. Use 'no less dangerous situation' for correct expression.\",\"suggested_change\":\"our rivers and seas are in no less dangerous situation\",\"teaching_prompt\":null}],\"criterion_feedback\":[{\"criterion\":\"content\",\"summary\":\"The response addresses all required points but lacks detailed development.\",\"what_worked\":\"The essay discusses transport, rivers and seas, and introduces an additional idea about individual contributions to solving environmental problems.\",\"what_limited_the_band\":\"The response lacks detailed development and examples for each point, leaving the reader with an information gap.\",\"evidence_indices\":[0,1,2],\"next_focus\":\"Focus on providing detailed examples and explanations to support each point.\"},{\"criterion\":\"communicative_achievement\",\"summary\":\"The response communicates straightforward ideas but lacks complexity.\",\"what_worked\":\"The essay uses the conventions of an essay and clearly expresses a personal viewpoint.\",\"what_limited_the_band\":\"The response relies on straightforward statements and lacks complexity and flexibility in communicating ideas.\",\"evidence_indices\":[0,1],\"next_focus\":\"Work on varying sentence structures and using more complex expressions to enhance communication.\"},{\"criterion\":\"organisation\",\"summary\":\"The response has a basic structure but lacks clear paragraphing and progression.\",\"what_worked\":\"The essay has a recognisable structure with an introduction, body, and conclusion, and uses basic linking words.\",\"what_limited_the_band\":\"The response lacks clear paragraph structure and progression of ideas, leading to a list-like development.\",\"evidence_indices\":[0,1,2,3],\"next_focus\":\"Practice organising ideas into clear paragraphs with logical progression and stronger cross-paragraph connections.\"},{\"criterion\":\"language\",\"summary\":\"The response uses some appropriate vocabulary but contains frequent grammatical errors.\",\"what_worked\":\"The essay uses some everyday vocabulary appropriately and attempts more complex grammatical structures.\",\"what_limited_the_band\":\"Frequent grammatical errors and limited vocabulary range affect clarity and communication of complex ideas.\",\"evidence_indices\":[0,1,2,3,4],\"next_focus\":\"Focus on improving grammatical accuracy, particularly subject-verb agreement and article usage.\"}],\"review_next\":[{\"concept\":\"Detailed content development\",\"reason\":\"The essay addresses all points but lacks detailed development and examples, which are crucial for a higher content score.\",\"source\":\"assessment_limitation\",\"source_ids\":[\"content\"]},{\"concept\":\"Complex sentence structures\",\"reason\":\"Using more varied and complex sentence structures can enhance communicative achievement and clarity.\",\"source\":\"assessment_limitation\",\"source_ids\":[\"communicative_achievement\"]},{\"concept\":\"Paragraph structure and progression\",\"reason\":\"Improving paragraph structure and logical progression of ideas will enhance the organisation of the essay.\",\"source\":\"assessment_limitation\",\"source_ids\":[\"organisation\"]},{\"concept\":\"Grammatical accuracy\",\"reason\":\"Frequent grammatical errors, such as subject-verb agreement and article usage, impede clarity and should be addressed.\",\"source\":\"assessment_limitation\",\"source_ids\":[\"language\"]}]}"
+    }
+  ]
+}

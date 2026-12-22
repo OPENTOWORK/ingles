@@ -1,5 +1,6 @@
 'use client';
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createExamContentLoadGate } from '@/utils/examContentLoad';
 import { landingFont } from '@/components/home/landing/landingFont';
 import { useLevelsExamAdminFlow, createAdminExamSelectHandler, buildExamSlotPickerProps } from '@/hooks/useLevelsExamAdminFlow';
 import { useExamSlotPlanGating } from '@/hooks/useExamSlotPlanGating';
@@ -20,6 +21,7 @@ import { computeB2PartScoreMetrics } from '@/utils/levelsPaperScoreMetrics';
 import { getActiveB2RuoePartScoring } from '@/utils/levelsB2PartScoring';
 import { isB2ScoringV2Enabled, isB2RuoeV2SessionPersistenceBlocked } from '@/lib/b2ScoringV2FeatureFlag';
 import { parseB2KeyWordAnswerKeyRows } from '@/lib/parseB2KeyWordAnswerKey';
+import { applyPendingRuoeOpenRows } from '@/lib/ruoeErrorAnalytics/contentCorrections';
 import { gradeB2Part4Gap } from '@/lib/b2Part4Grading';
 import { postLevelsAnswerJustification } from '@/utils/levelsJustifyClient';
 import {
@@ -82,7 +84,7 @@ const UOE_PAGE_PART_MAX = 4;
 function UseOfEnglishExamsPageInner() {
   const searchParams = useMountedSearchParams();
   const { userRole } = useUserRole();
-  const { examSlot, selectExamSlot } = useB2ExamPracticeSlot();
+  const { examSlot, selectExamSlot, slotReady } = useB2ExamPracticeSlot();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [partsData, setPartsData] = useState([]);
@@ -105,10 +107,15 @@ function UseOfEnglishExamsPageInner() {
   const [partFinishNotice, setPartFinishNotice] = useState(null);
 
   const mountedRef = useRef(true);
+  const loadGateRef = useRef(null);
+  if (!loadGateRef.current) loadGateRef.current = createExamContentLoadGate();
   const lastSavedPartSigRef = useRef('');
   const currentExamenIdRef = useRef(null);
 
-  const loadUseOfEnglishData = useCallback(async () => {
+  const loadUseOfEnglishData = useCallback(async (slotOverride) => {
+    const targetSlot = Number(slotOverride ?? examSlot);
+    const attempt = loadGateRef.current.begin(targetSlot);
+    const stillCurrent = () => attempt.isCurrent();
     setLoading(true);
     setError('');
     setSelectedOptions({});
@@ -135,15 +142,12 @@ function UseOfEnglishExamsPageInner() {
         idsBySlot = await getCachedB2ExamenIdsBySlot(supabase, levelData.id);
       }
 
-      const examenId = idsBySlot[examSlot];
+      const examenId = idsBySlot[targetSlot];
       if (!examenId) {
-        throw new Error(`No se pudo obtener el examen ${examSlot} de B2.`);
+        throw new Error(`No se pudo obtener el examen ${targetSlot} de B2.`);
       }
 
-      if (mountedRef.current) {
-        setCurrentExamenId(examenId);
-        currentExamenIdRef.current = examenId;
-      }
+      if (!stillCurrent()) return;
 
       const { data: questionsData, error: questionsError } = await fetchB2PreguntasByExamen(supabase, {
         examenId,
@@ -245,8 +249,10 @@ function UseOfEnglishExamsPageInner() {
         );
       }
 
-      if (!mountedRef.current) return;
+      if (!mountedRef.current || !stillCurrent()) return;
 
+      setCurrentExamenId(examenId);
+      currentExamenIdRef.current = examenId;
       setPartsData(normalizedParts);
       setSelectedPartId(normalizedParts[0]?.id || null);
       const initialQuestionSelection = normalizedParts.reduce((acc, part) => {
@@ -257,11 +263,11 @@ function UseOfEnglishExamsPageInner() {
       }, {});
       setSelectedQuestionByPart(initialQuestionSelection);
     } catch (loadError) {
-      if (mountedRef.current) {
+      if (mountedRef.current && stillCurrent()) {
         setError(loadError.message || 'Error cargando datos de Use of English.');
       }
     } finally {
-      if (mountedRef.current) {
+      if (mountedRef.current && stillCurrent()) {
         setLoading(false);
       }
     }
@@ -308,11 +314,16 @@ function UseOfEnglishExamsPageInner() {
 
   useEffect(() => {
     mountedRef.current = true;
+    if (!slotReady) {
+      return () => {
+        mountedRef.current = false;
+      };
+    }
     loadUseOfEnglishData();
     return () => {
       mountedRef.current = false;
     };
-  }, [loadUseOfEnglishData]);
+  }, [loadUseOfEnglishData, slotReady]);
 
   useEffect(() => {
     const qPart = searchParams.get('part');
@@ -785,12 +796,13 @@ function UseOfEnglishExamsPageInner() {
   const isOpenClozePart = partNumberUoe >= 2 && partNumberUoe <= 4;
   const isKeyWordPart = partNumberUoe === 4;
   const scoringV2Part4 = isB2ScoringV2Enabled() && isKeyWordPart;
+  const gradedOpenRows = useMemo(
+    () => applyPendingRuoeOpenRows(examSlot, partNumberUoe, selectedQuestion?.respuestasAbiertas || []),
+    [examSlot, partNumberUoe, selectedQuestion?.respuestasAbiertas],
+  );
   const part4ParsedKeys = useMemo(
-    () =>
-      scoringV2Part4
-        ? parseB2KeyWordAnswerKeyRows(selectedQuestion?.respuestasAbiertas || [])
-        : new Map(),
-    [scoringV2Part4, selectedQuestion?.respuestasAbiertas, selectedQuestion?.preguntaId],
+    () => (scoringV2Part4 ? parseB2KeyWordAnswerKeyRows(gradedOpenRows) : new Map()),
+    [scoringV2Part4, gradedOpenRows, selectedQuestion?.preguntaId],
   );
   const isInlinePassagePart = isOpenClozePart;
   const inferredOpenQuestionNumbers = useMemo(
@@ -800,13 +812,13 @@ function UseOfEnglishExamsPageInner() {
   const openAnswerMap = useMemo(
     () =>
       getOpenAnswerMap(
-        selectedQuestion?.respuestasAbiertas || [],
+        gradedOpenRows,
         selectedQuestion?.respuestas || [],
         inferredOpenQuestionNumbers,
       ),
     [
+      gradedOpenRows,
       inferredOpenQuestionNumbers,
-      selectedQuestion?.respuestasAbiertas,
       selectedQuestion?.respuestas,
     ],
   );
@@ -1072,6 +1084,7 @@ function UseOfEnglishExamsPageInner() {
 
   const handleOpenGapCheck = useCallback(
     (questionNumber, questionKey, currentValue) => {
+      if (!String(currentValue || '').trim()) return;
       if (scoringV2Part4) {
         if (openGrades[questionKey] && typeof openGrades[questionKey].score === 'number') return;
         const grade = gradeB2Part4Gap(currentValue, part4ParsedKeys, questionNumber);
@@ -1226,7 +1239,7 @@ function UseOfEnglishExamsPageInner() {
       if (!entries.length) return null;
       return (
         <SkillPartExplanationsPanel
-          ruoeReview={{ part: partNumberUoe, passage: selectedPartContent.texto }}
+          ruoeReview={{ exam: examSlot, part: partNumberUoe, passage: selectedPartContent.texto }}
           entries={entries}
           aiHintsByKey={aiHintsByKey}
           onRequestExplanation={handlePart1ExplanationRequest}
@@ -1250,7 +1263,7 @@ function UseOfEnglishExamsPageInner() {
       if (!entries.length) return null;
       return (
         <SkillPartExplanationsPanel
-          ruoeReview={{ part: partNumberUoe, passage: selectedPartContent.texto }}
+          ruoeReview={{ exam: examSlot, part: partNumberUoe, passage: selectedPartContent.texto }}
           entries={entries}
           aiHintsByKey={aiHintsByKey}
           onRequestExplanation={handleOpenGapExplanationRequest}
@@ -1271,7 +1284,7 @@ function UseOfEnglishExamsPageInner() {
       if (!entries.length) return null;
       return (
         <SkillPartExplanationsPanel
-          ruoeReview={{ part: partNumberUoe, passage: selectedPartContent.texto }}
+          ruoeReview={{ exam: examSlot, part: partNumberUoe, passage: selectedPartContent.texto }}
           entries={entries}
           aiHintsByKey={aiHintsByKey}
           onRequestExplanation={handleOpenGapExplanationRequest}

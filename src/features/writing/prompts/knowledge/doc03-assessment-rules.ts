@@ -31,7 +31,7 @@ export const CONTENT_RULES: AssessmentRule[] = [
   { id: 'C01', rule: 'Build the requirement map first, before reading for quality.' },
   { id: 'C02', rule: 'Match development to the instruction verb: explain, compare, evaluate, recommend.' },
   { id: 'C03', rule: 'Judge the reader outcome: what required information does the target reader still lack?' },
-  { id: 'C04', rule: 'Do not equate mention with development.' },
+  { id: 'C04', rule: 'A bare mention that leaves the reader uninformed is not fulfilment. Brief coverage that fulfils the requirement and informs the reader is fulfilment.' },
   { id: 'C05', rule: 'Treat the central question as mandatory.' },
   { id: 'C06', rule: 'Separate relevance from quality of English. A grammatically weak idea can still fulfil a content requirement.' },
   { id: 'C07', rule: 'Do not reward optional decoration. Titles, rhetorical questions and anecdotes count only when the task makes them necessary.' },
@@ -39,13 +39,13 @@ export const CONTENT_RULES: AssessmentRule[] = [
   { id: 'C09', rule: 'Treat repetition as no new development.' },
   { id: 'C10', rule: 'Assess irrelevance by task relation, not by whether material is personal.' },
   { id: 'C11', rule: 'Use mandatory status from Task Requirements. A missing recommendation is a failure only when the wording requires one.' },
-  { id: 'C12', rule: 'Reserve Band 5 for no meaningful gap.' },
+  { id: 'C12', rule: 'Reserve Band 5 for a fully informed reader. Do not withhold Band 5 only because a fulfilled point is brief.' },
   { id: 'C13', rule: 'Use Band 4 for near-complete fulfilment with a limited omission or underdeveloped point.' },
-  { id: 'C14', rule: 'Use Band 3 for substantial but incomplete fulfilment leaving a real information gap.' },
+  { id: 'C14', rule: 'Use Band 3 when minor irrelevances or omissions may be present and the reader is on the whole informed. Do not require a notable point to be missing.' },
   { id: 'C15', rule: 'Do not apply an automatic word-count penalty.' },
   { id: 'C16', rule: 'Do not fact-check ordinary opinions.' },
   { id: 'C17', rule: 'Require explicit evidence for Content 0.' },
-  { id: 'C18', rule: 'Explain every Content ceiling by naming the exact missing or underdeveloped requirement.' },
+  { id: 'C18', rule: 'When Content is below Band 5, name what still leaves the reader short of fully informed. Do not invent an underdeveloped point when the reader is already fully informed.' },
 ];
 
 /** Doc 03 §3.10 — Communicative Achievement. */

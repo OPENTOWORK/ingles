@@ -113,6 +113,10 @@
   letter-spacing: -0.03em;
 }
 
+.catalogHead .titleBrand {
+  color: var(--brand-purple, #6a4be8);
+}
+
 .catalogHead .subtitle {
   margin: 8px 0 0;
   color: #6e6782;
@@ -135,6 +139,10 @@
 
 :global(body.reading-night-mode) .catalogHead .title {
   color: var(--train-ink);
+}
+
+:global(body.reading-night-mode) .catalogHead .title.titleBrand {
+  color: #c4b5fd;
 }
 
 :global(body.reading-night-mode) .catalogHead .subtitle {

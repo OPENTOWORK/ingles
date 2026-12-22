@@ -290,9 +290,9 @@ const PRIVACY_FINALIDADES_TABLE = [
     legalBasis: 'Consentimiento o ejecución de la solicitud realizada por el usuario',
   },
   {
-    purpose: 'Enviar comunicaciones comerciales o informativas',
-    data: 'Email, consentimiento, preferencias',
-    legalBasis: 'Consentimiento del usuario',
+    purpose: 'Enviar comunicaciones comerciales sobre servicios propios de Dralo',
+    data: 'Email, preferencia de baja',
+    legalBasis: 'Relación previa con el usuario y artículo 21.2 de la LSSI, con oposición en el registro y en cada comunicación',
   },
   {
     purpose: 'Analizar el uso de la web y mejorar la plataforma',

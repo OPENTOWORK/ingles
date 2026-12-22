@@ -526,6 +526,20 @@ test('the same count fails as soon as it justifies a mark', () => {
   }
 });
 
+test('FH-03 allows the official Band 1 descriptor and still rejects connector counting', () => {
+  const official =
+    'Text is connected and coherent, using basic linking words and a limited number of cohesive devices.';
+  assert.equal(isForbiddenHeuristic(official), null);
+  assert.equal(
+    isForbiddenHeuristic('The number of cohesive devices is what sets the Organisation band.'),
+    'FH-03',
+  );
+  assert.equal(
+    isForbiddenHeuristic('It uses six connectors, therefore the Organisation mark rises to 4.'),
+    'FH-03',
+  );
+});
+
 test('causation is judged sentence by sentence, not across a whole rationale', () => {
   // Two independent facts must not be welded into a causal claim by proximity.
   assert.equal(

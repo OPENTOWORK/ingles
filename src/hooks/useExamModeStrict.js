@@ -12,6 +12,7 @@ import {
   resolveExamModeSectionKey,
 } from '@/utils/examModeSession';
 import { getCambridgeSectionDurationSeconds } from '@/data/cambridgeExamTimings';
+import { clampB2ExamSlot } from '@/utils/b2ResolveExam';
 
 /**
  * Exam-mode rules for a practice section page.
@@ -37,7 +38,7 @@ export function useExamModeStrict({ slug, partMin, partMax, sectionTitle }) {
   const examModeRequested = examModeParam === '1';
   const partParam = Number(searchParams.get('part'));
   const repeatPartRequested = searchParams.get('repeatPart') === '1';
-  const examSlot = Math.min(5, Math.max(1, Number(searchParams.get('examen') || searchParams.get('exam') || 1)));
+  const examSlot = clampB2ExamSlot(searchParams.get('examen') || searchParams.get('exam') || 1);
 
   const sectionKey = useMemo(
     () => resolveExamModeSectionKey(slug, partMin, partMax),

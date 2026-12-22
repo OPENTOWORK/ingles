@@ -50,9 +50,12 @@ export function getPlacementLockReason() {
   return null;
 }
 
-/** Extrae el slug CEFR de rutas /niveles/b2/… o /niveles/speaking-lab/b2/… */
+/**
+ * Extrae el slug CEFR de rutas /exam-practice/b2/…, /exam-practice/speaking-lab/b2/…
+ * o sus equivalentes internos bajo /niveles/ (usePathname devuelve la URL pública).
+ */
 export function cefrSlugFromNivelesPath(pathname = '') {
   if (!pathname) return null;
-  const match = pathname.match(/^\/niveles\/(?:speaking-lab\/)?([a-z0-9]+)/i);
+  const match = pathname.match(/^\/(?:niveles|exam-practice)\/(?:speaking-lab\/)?([a-z0-9]+)/i);
   return match ? cefrSlugToLevel(match[1]) : null;
 }

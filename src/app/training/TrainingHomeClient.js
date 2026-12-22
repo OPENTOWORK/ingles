@@ -133,7 +133,9 @@ export default function TrainingHomeClient() {
       <div className={styles.catalogWrap}>
         <header className={styles.catalogHead}>
           <p className={styles.eyebrow}>{sample === 'analytics' ? 'Profile · Error Analytics' : 'B2 First · Training'}</p>
-          <h1 className={styles.title}>{sample === 'analytics' ? 'Error Analytics' : 'Training'}</h1>
+          <h1 className={sample === 'analytics' ? styles.title : `${styles.title} ${styles.titleBrand}`}>
+            {sample === 'analytics' ? 'Error Analytics' : 'Training'}
+          </h1>
           <p className={styles.subtitle}>
             {sample === 'analytics'
               ? 'Sample of a registered student. The numbers are invented.'

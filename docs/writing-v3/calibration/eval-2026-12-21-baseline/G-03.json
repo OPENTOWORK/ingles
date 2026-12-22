@@ -1,0 +1,341 @@
+{
+  "label": "baseline",
+  "case_id": "G-03",
+  "task_type": "essay",
+  "part": 8,
+  "model_config": {
+    "model": "gpt-4o-2024-08-06",
+    "snapshot_id": "gpt-4o-2024-08-06",
+    "temperature": 0,
+    "response_format": "json_schema"
+  },
+  "expected_marks": {
+    "content": 5,
+    "communicative_achievement": 5,
+    "organisation": 4,
+    "language": 5
+  },
+  "latency_ms": 64396,
+  "persisted": false,
+  "v3": {
+    "ok": true,
+    "code": null,
+    "error": null,
+    "validation_status": "passed",
+    "scores": {
+      "content": 5,
+      "communication": 4,
+      "organisation": 3,
+      "language": 4,
+      "total": 16,
+      "wordCount": 204
+    },
+    "assessment_marks": {
+      "content": 5,
+      "communicative_achievement": 4,
+      "organisation": 3,
+      "language": 4,
+      "raw_total": 16
+    },
+    "retries": 4,
+    "usage": [
+      {
+        "execution_id": null,
+        "stage": "task_analysis",
+        "attempt": 1,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 765,
+        "output_tokens": 221,
+        "total_tokens": 986,
+        "latency_ms": 2877,
+        "retry": false,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUkyOXYbpZXqUgjAHjgwikrf8qZJ",
+          "system_fingerprint": "fp_edb8e19150",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.0041225,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "observation",
+        "attempt": 1,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 3371,
+        "output_tokens": 1403,
+        "total_tokens": 4774,
+        "latency_ms": 11338,
+        "retry": false,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUl0fDKU2wbHdiSUpjB3nHcGnd7F",
+          "system_fingerprint": "fp_54bffa46ff",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.0224575,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "observation",
+        "attempt": 2,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 3371,
+        "output_tokens": 1415,
+        "total_tokens": 4786,
+        "latency_ms": 10538,
+        "retry": true,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUlC9eJi7rSweP1H9OjP7BmFLhgT",
+          "system_fingerprint": "fp_54bffa46ff",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.0225775,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "observation",
+        "attempt": 3,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 3371,
+        "output_tokens": 1392,
+        "total_tokens": 4763,
+        "latency_ms": 10566,
+        "retry": true,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUlMlU2PWGMzlzITDvS64JutAMUS",
+          "system_fingerprint": "fp_54bffa46ff",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.0223475,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "assessment",
+        "attempt": 1,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 6058,
+        "output_tokens": 1284,
+        "total_tokens": 7342,
+        "latency_ms": 8076,
+        "retry": false,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUlXuGQ3bFXRYeQIaPxtEZdTEJLV",
+          "system_fingerprint": "fp_80af543338",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.027985000000000003,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "assessment",
+        "attempt": 2,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 6210,
+        "output_tokens": 1419,
+        "total_tokens": 7629,
+        "latency_ms": 8205,
+        "retry": true,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUlfMu6mfwbgvoGVeAUDTma4wGOP",
+          "system_fingerprint": "fp_80af543338",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.029715,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "assessment",
+        "attempt": 3,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 6142,
+        "output_tokens": 1180,
+        "total_tokens": 7322,
+        "latency_ms": 7631,
+        "retry": true,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUlncgmypv7mIu7huRU6n6aA9OWU",
+          "system_fingerprint": "fp_80af543338",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.027155000000000002,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      },
+      {
+        "execution_id": null,
+        "stage": "feedback_composition",
+        "attempt": 1,
+        "requested_model": "gpt-4o-2024-08-06",
+        "actual_model": "gpt-4o-2024-08-06",
+        "prompt_version": "1.0.0",
+        "input_tokens": 3063,
+        "output_tokens": 584,
+        "total_tokens": 3647,
+        "latency_ms": 5137,
+        "retry": false,
+        "provider_metadata": {
+          "id": "chatcmpl-ExUlvNVfjjbuIgFmuGWqyly7iG0XA",
+          "system_fingerprint": "fp_bfeb120610",
+          "finish_reason": "stop"
+        },
+        "cost_usd": 0.013497499999999999,
+        "cost_basis": {
+          "pricing_source": "openai_list_price_usd_per_1m_tokens",
+          "model_key": "gpt-4o-2024-08-06",
+          "input_usd_per_1m": 2.5,
+          "output_usd_per_1m": 10,
+          "token_source": "provider_reported"
+        }
+      }
+    ]
+  },
+  "feedback": {
+    "marks_match": true,
+    "feedback_marks": {
+      "content": 5,
+      "communicative_achievement": 4,
+      "organisation": 3,
+      "language": 4,
+      "raw_total": 16
+    },
+    "criteria": [
+      {
+        "key": "content",
+        "mark": 5,
+        "summary": "The content fully meets the task requirements.",
+        "what_limited": "There are no limitations in this criterion as you have addressed all the content points thoroughly.",
+        "next_focus": "Continue to ensure all task points are addressed with relevant details and examples."
+      },
+      {
+        "key": "communicative_achievement",
+        "mark": 4,
+        "summary": "The essay communicates effectively but lacks sustained complexity.",
+        "what_limited": "The essay could benefit from more complex and flexible communication of ideas to enhance reader engagement and effectiveness.",
+        "next_focus": "Work on incorporating more complex ideas and varied sentence structures to engage the reader more effectively."
+      },
+      {
+        "key": "organisation",
+        "mark": 3,
+        "summary": "The organisation is clear but relies on conventional patterns.",
+        "what_limited": "The organisation relies on conventional connections and lacks the flexibility and variety seen in higher-band responses.",
+        "next_focus": "Experiment with more varied organisational patterns and cohesive devices to enhance the flow and coherence of your writing."
+      },
+      {
+        "key": "language",
+        "mark": 4,
+        "summary": "The language use is effective but not consistently complex.",
+        "what_limited": "Some complex structures and less common vocabulary were not always used securely, affecting the overall reliability of the language.",
+        "next_focus": "Focus on practising complex grammatical structures and expanding your use of less common vocabulary to improve accuracy and reliability."
+      }
+    ],
+    "content_highlights": []
+  },
+  "learner": {
+    "outcome": "v3_feedback",
+    "engine": "v3",
+    "marks": {
+      "content": 5,
+      "communication": 4,
+      "organisation": 3,
+      "language": 4,
+      "total": 16,
+      "wordCount": 204
+    },
+    "reason": null
+  },
+  "legacy_ok": null,
+  "raw_responses": [
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"target_reader\":null,\"target_reader_evidence_quote\":null,\"communicative_purpose\":\"To present and justify a personal viewpoint on whether environmental problems related to pollution and damage can be solved, using specified notes as a basis for discussion.\",\"register\":\"neutral to semi-formal\",\"tone\":null,\"mandatory_content_points\":[{\"point\":\"Discuss the role of transport in environmental problems.\",\"evidence_quote\":\"Write about: 1. transport\"},{\"point\":\"Discuss the role of rivers and seas in environmental problems.\",\"evidence_quote\":\"Write about: 2. rivers and seas\"},{\"point\":\"Include a discussion on an additional environmental problem of your choice.\",\"evidence_quote\":\"Write about: 3. ...................................... (your own idea)\"}],\"required_functions\":[{\"function\":\"Provide reasons for your point of view.\",\"evidence_quote\":\"giving reasons for your point of view\"}],\"task_specific_mandatory_conventions\":[{\"convention\":\"Use all the notes provided in the task.\",\"evidence_quote\":\"Write an essay using all the notes\"}],\"ambiguities\":[],\"inferred_task_type\":\"essay\"}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"base_correction_strategy\":\"focused\",\"principal_focus\":\"content_development\",\"strategy_rationale\":\"The response addresses the task but lacks depth in discussing the specified content points and providing reasons for the viewpoint. The focus will be on content development to ensure the essay fully meets the task requirements and provides a well-rounded argument.\",\"observations\":[{\"domain\":\"content_development\",\"observation_type\":\"development_opportunity\",\"polarity\":\"negative\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"Discuss the role of transport in environmental problems.\",\"occurrence_index\":0},{\"quote\":\"Discuss the role of rivers and seas in environmental problems.\",\"occurrence_index\":0},{\"quote\":\"Include a discussion on an additional environmental problem of your choice.\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The essay touches on the role of transport and rivers/seas in environmental problems but lacks depth and specific examples. The additional environmental problem is mentioned but not clearly identified or developed.\",\"suggested_change\":\"Expand on each content point with specific examples and explanations. Clearly identify and develop the additional environmental problem chosen.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Developing content with specific examples and explanations.\",\"teaching_prompt\":\"How can you expand on each content point with specific examples and explanations?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R08\",\"R14\",\"R15\",\"R16\",\"R31\",\"R32\"],\"pattern_key\":null},{\"domain\":\"organisation_cohesion\",\"observation_type\":\"organisation_issue\",\"polarity\":\"negative\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"If we surf the web looking for pollution and environmental catastrophes, we will find out that every country in the world suffers them.\",\"occurrence_index\":0},{\"quote\":\"If a country decided to live isolated from the rest of the world, living on what it can naturally grow and produce, it surely wouldn’t be highly polluted.\",\"occurrence_index\":0},{\"quote\":\"Investing on electrical transport would benefit the environment a lot.\",\"occurrence_index\":0},{\"quote\":\"We also have to take care of our rivers and seas.\",\"occurrence_index\":0},{\"quote\":\"But what about ourselves? We also can do a lot!\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The essay lacks clear paragraphing and logical progression between ideas, making it difficult for the reader to follow the argument.\",\"suggested_change\":\"Use clear paragraphing to separate different content points and ensure logical progression between ideas.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Using paragraphing to organise ideas logically.\",\"teaching_prompt\":\"How can you use paragraphing to separate different content points and ensure logical progression?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R25\",\"R27\",\"R31\"] ,\"pattern_key\":null},{\"domain\":\"vocabulary_collocation\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"Investing on electrical transport\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"Investing in electrical transport\",\"diagnosis\":\"The preposition 'on' is incorrect in this context. The correct collocation is 'investing in'.\",\"suggested_change\":\"Investing in electrical transport\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct preposition use in collocations.\",\"teaching_prompt\":\"What is the correct preposition to use with 'investing'?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R12\",\"R13\"],\"pattern_key\":null},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"throwing highly toxic substances to rivers\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"throwing highly toxic substances into rivers\",\"diagnosis\":\"The preposition 'to' is incorrect in this context. The correct preposition is 'into'.\",\"suggested_change\":\"throwing highly toxic substances into rivers\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct preposition use with verbs of motion.\",\"teaching_prompt\":\"What is the correct preposition to use with 'throwing' in this context?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R12\",\"R13\"],\"pattern_key\":null},{\"domain\":\"strength\",\"observation_type\":\"strength\",\"polarity\":\"positive\",\"scope\":\"local\",\"text_quote\":\"This is a natural consequence of the struggle between development and environment.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":null,\"diagnosis\":\"The sentence effectively introduces the central theme of the essay, highlighting the tension between development and environmental preservation.\",\"suggested_change\":null,\"voice_preservation\":null,\"communicative_impact\":\"none\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"not_applicable\",\"transferability\":\"very_local\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":null,\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R45\",\"R46\"],\"pattern_key\":null}]}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"base_correction_strategy\":\"focused\",\"principal_focus\":\"content_development\",\"strategy_rationale\":\"The response addresses the task but lacks depth in discussing the specified content points and providing reasons for the viewpoint. Focusing on content development will help the student expand their ideas and better justify their viewpoint.\",\"observations\":[{\"domain\":\"content_development\",\"observation_type\":\"development_opportunity\",\"polarity\":\"neutral\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"Investing on electrical transport would benefit the environment a lot.\",\"occurrence_index\":0},{\"quote\":\"We also have to take care of our rivers and seas.\",\"occurrence_index\":0},{\"quote\":\"But what about ourselves? We also can do a lot!\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The essay mentions the role of transport and rivers/seas in environmental problems but lacks detailed discussion and reasoning. The additional environmental problem is mentioned but not developed.\",\"suggested_change\":\"Expand on each content point by providing specific examples, reasons, and potential solutions. For instance, discuss how transport contributes to pollution and how electric transport can mitigate this. Similarly, elaborate on the impact of pollution in rivers and seas and propose stricter regulations or cleanup initiatives.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Developing content with specific examples and reasoning.\",\"teaching_prompt\":\"How can you expand on each point with examples and reasons?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R08\",\"R14\",\"R15\",\"R16\",\"R31\",\"R32\",\"R57\"],\"pattern_key\":null},{\"domain\":\"organisation_cohesion\",\"observation_type\":\"organisation_issue\",\"polarity\":\"negative\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"If we surf the web looking for pollution and environmental catastrophes, we will find out that every country in the world suffers them.\",\"occurrence_index\":0},{\"quote\":\"If a country decided to live isolated from the rest of the world, living on what it can naturally grow and produce, it surely wouldn’t be highly polluted.\",\"occurrence_index\":0},{\"quote\":\"But we all want exotic food and technological items from all over the world, so we have to pay the price.\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The essay lacks clear paragraphing and transitions between ideas, making it difficult to follow the argument.\",\"suggested_change\":\"Use clear paragraphing to separate the introduction, discussion of each content point, and conclusion. Use transition words to guide the reader through the argument.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Using paragraphing and transitions to organize ideas.\",\"teaching_prompt\":\"How can you use paragraphs and transitions to make your argument clearer?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R25\",\"R26\",\"R27\",\"R31\"] ,\"pattern_key\":null},{\"domain\":\"vocabulary_collocation\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"Investing on electrical transport\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"Investing in electric transport\",\"diagnosis\":\"The preposition 'on' is incorrect in this context. The correct collocation is 'investing in'.\",\"suggested_change\":\"Investing in electric transport\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct use of prepositions in collocations.\",\"teaching_prompt\":\"What is the correct preposition to use with 'investing'?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R12\",\"R13\",\"R41\"] ,\"pattern_key\":null},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"throwing highly toxic substances to rivers\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"throwing highly toxic substances into rivers\",\"diagnosis\":\"The preposition 'to' is incorrect in this context. The correct preposition is 'into'.\",\"suggested_change\":\"throwing highly toxic substances into rivers\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct use of prepositions with verbs of motion.\",\"teaching_prompt\":\"What is the correct preposition to use with 'throwing' when indicating direction?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R12\",\"R13\",\"R41\"] ,\"pattern_key\":null},{\"domain\":\"strength\",\"observation_type\":\"strength\",\"polarity\":\"positive\",\"scope\":\"local\",\"text_quote\":\"This is a natural consequence of the struggle between development and environment.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":null,\"diagnosis\":\"The sentence effectively introduces the central theme of the essay, highlighting the conflict between development and environmental preservation.\",\"suggested_change\":null,\"voice_preservation\":null,\"communicative_impact\":\"none\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"not_applicable\",\"transferability\":\"very_local\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":null,\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R45\",\"R46\"] ,\"pattern_key\":null}]}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"base_correction_strategy\":\"focused\",\"principal_focus\":\"content_development\",\"strategy_rationale\":\"The response addresses the task but lacks depth in discussing the specified content points and providing reasons for the viewpoint. The focus will be on content development to ensure the essay meets the task requirements more fully. Other issues, such as grammar and vocabulary, are present but secondary.\",\"observations\":[{\"domain\":\"content_development\",\"observation_type\":\"development_opportunity\",\"polarity\":\"neutral\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"Discuss the role of transport in environmental problems.\",\"occurrence_index\":0},{\"quote\":\"Discuss the role of rivers and seas in environmental problems.\",\"occurrence_index\":0},{\"quote\":\"Include a discussion on an additional environmental problem of your choice.\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The essay touches on the role of transport and rivers/seas in environmental problems but lacks depth and specific examples. The additional environmental problem is mentioned but not clearly identified or developed.\",\"suggested_change\":\"Expand on each content point with specific examples and explanations. For transport, discuss how different modes contribute to pollution. For rivers and seas, provide examples of pollution incidents and their impact. Clearly identify and elaborate on an additional environmental problem.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"high\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Developing content with specific examples and explanations.\",\"teaching_prompt\":\"How can you expand on each content point with specific examples and explanations?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R08\",\"R14\",\"R15\",\"R16\",\"R31\",\"R32\"],\"pattern_key\":null},{\"domain\":\"organisation_cohesion\",\"observation_type\":\"organisation_issue\",\"polarity\":\"negative\",\"scope\":\"global\",\"text_quote\":null,\"occurrence_index\":0,\"supporting_quotes\":[{\"quote\":\"If we surf the web looking for pollution and environmental catastrophes, we will find out that every country in the world suffers them.\",\"occurrence_index\":0},{\"quote\":\"Investing on electrical transport would benefit the environment a lot.\",\"occurrence_index\":0},{\"quote\":\"We also have to take care of our rivers and seas.\",\"occurrence_index\":0},{\"quote\":\"But what about ourselves? We also can do a lot!\",\"occurrence_index\":0}],\"intended_meaning\":null,\"diagnosis\":\"The essay lacks clear paragraphing and transitions between ideas, making it difficult for the reader to follow the argument.\",\"suggested_change\":\"Use clear paragraphing to separate different content points and use transitions to guide the reader through the argument.\",\"voice_preservation\":null,\"communicative_impact\":\"impaired\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"similar_tasks\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Using paragraphing and transitions to organise an essay.\",\"teaching_prompt\":\"How can you use paragraphing and transitions to organise your essay more clearly?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R25\",\"R27\"] ,\"pattern_key\":null},{\"domain\":\"grammar\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"Investing on electrical transport would benefit the environment a lot.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"Investing in electrical transport would benefit the environment a lot.\",\"diagnosis\":\"The preposition 'on' is incorrect in this context. The correct preposition is 'in'.\",\"suggested_change\":\"Investing in electrical transport would benefit the environment a lot.\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_lapse\",\"foundational_importance\":\"basic_expected_form\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct use of prepositions with 'investing'.\",\"teaching_prompt\":\"What is the correct preposition to use with 'investing'?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R17\"] ,\"pattern_key\":null},{\"domain\":\"vocabulary_collocation\",\"observation_type\":\"accuracy_error\",\"polarity\":\"negative\",\"scope\":\"local\",\"text_quote\":\"solar boards\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":\"solar panels\",\"diagnosis\":\"The term 'solar boards' is not the standard term. The correct term is 'solar panels'.\",\"suggested_change\":\"solar panels\",\"voice_preservation\":{\"preserves_stance\":true,\"preserves_central_meaning\":true,\"register_is_the_target\":false},\"communicative_impact\":\"minor\",\"within_script_frequency\":\"isolated\",\"knowledge_status\":\"likely_knowledge_gap\",\"foundational_importance\":\"target_level_control\",\"transferability\":\"across_writing_and_use_of_english\",\"pedagogical_priority\":\"medium\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":{\"transferable_point\":\"Correct terminology for solar energy equipment.\",\"teaching_prompt\":\"What is the correct term for devices that convert sunlight into electricity?\"},\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R12\",\"R13\"] ,\"pattern_key\":null},{\"domain\":\"strength\",\"observation_type\":\"strength\",\"polarity\":\"positive\",\"scope\":\"local\",\"text_quote\":\"This is a natural consequence of the struggle between development and environment.\",\"occurrence_index\":0,\"supporting_quotes\":[],\"intended_meaning\":null,\"diagnosis\":\"The sentence effectively introduces the central theme of the essay, highlighting the tension between development and environmental preservation.\",\"suggested_change\":null,\"voice_preservation\":null,\"communicative_impact\":\"none\",\"within_script_frequency\":\"not_applicable\",\"knowledge_status\":\"uncertain\",\"foundational_importance\":\"not_applicable\",\"transferability\":\"very_local\",\"pedagogical_priority\":\"low\",\"confidence\":\"high\",\"ambitious_attempt\":false,\"learning_opportunity\":null,\"teacher_dna_rule_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R45\",\"R46\"] ,\"pattern_key\":null}]}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"assessable\":true,\"unassessable_reason\":null,\"overall_confidence\":\"high\",\"criteria\":[{\"criterion\":\"content\",\"mark\":5,\"band_anchor\":\"band5\",\"positive_evidence\":[\"The response discusses the role of transport in environmental problems: 'Investing on electrical transport would benefit the environment a lot.'\",\"The response discusses the role of rivers and seas in environmental problems: 'We also have to take care of our rivers and seas. We all have heard about factories throwing highly toxic substances to rivers.'\",\"The response includes a discussion on an additional environmental problem: 'But what about ourselves? We also can do a lot! If, when possible, we bought larger packs of food, we would be producing less rubbish.'\",\"The response provides reasons for the point of view: 'Investing on electrical transport would benefit the environment a lot. Even more if this electricity came from a natural source of energy like wind, rivers and solar boards.'\"],\"limiting_evidence\":[],\"text_evidence\":[{\"quote\":\"Investing on electrical transport would benefit the environment a lot.\",\"occurrence_index\":1},{\"quote\":\"We also have to take care of our rivers and seas. We all have heard about factories throwing highly toxic substances to rivers.\",\"occurrence_index\":1},{\"quote\":\"But what about ourselves? We also can do a lot! If, when possible, we bought larger packs of food, we would be producing less rubbish.\",\"occurrence_index\":1},{\"quote\":\"Investing on electrical transport would benefit the environment a lot. Even more if this electricity came from a natural source of energy like wind, rivers and solar boards.\",\"occurrence_index\":1}],\"why_not_higher\":\"Band 5 is the highest band and the descriptor is met.\",\"why_not_lower\":null,\"adjacent_band_evidence\":null,\"confidence\":\"high\",\"confidence_reason\":\"All mandatory content points and functions are fully addressed and developed.\" ,\"source_rule_ids\":[\"C01\",\"C03\",\"C05\",\"C12\"],\"evidence_observation_ids\":[]},{\"criterion\":\"communicative_achievement\",\"mark\":4,\"band_anchor\":\"band4\",\"positive_evidence\":[\"The response uses the conventions of an essay, with a clear introduction, body, and conclusion.\",\"The register is appropriate for an essay, being neutral to semi-formal.\",\"The response communicates straightforward ideas effectively, such as the benefits of electrical transport and the need for strict laws on pollution.\"],\"limiting_evidence\":[\"The response lacks some complexity in idea communication, mainly focusing on straightforward ideas without deeper exploration.\"],\"text_evidence\":[{\"quote\":\"If we surf the web looking for pollution and environmental catastrophes, we will find out that every country in the world suffers them.\",\"occurrence_index\":1},{\"quote\":\"Investing on electrical transport would benefit the environment a lot.\",\"occurrence_index\":1},{\"quote\":\"A really strict law should be applied to fine these factories and make them change their policy.\",\"occurrence_index\":1}],\"why_not_higher\":\"The response does not consistently communicate complex ideas or hold the reader's attention with more demanding content.\",\"why_not_lower\":\"The response effectively uses essay conventions and communicates straightforward ideas clearly, maintaining reader engagement.\",\"adjacent_band_evidence\":null,\"confidence\":\"high\",\"confidence_reason\":\"The response clearly meets the requirements for Band 4, with some evidence of higher-band features but not consistently enough for Band 5.\",\"source_rule_ids\":[\"CA03\",\"CA06\",\"CA12\",\"CA13\"],\"evidence_observation_ids\":[]},{\"criterion\":\"organisation\",\"mark\":4,\"band_anchor\":\"band4\",\"positive_evidence\":[\"The text is well-organised with a clear introduction, body, and conclusion.\",\"There is a logical progression of ideas, moving from general statements to specific examples.\",\"Cohesive devices are used effectively, such as 'But what about ourselves?' to introduce a new point.\"],\"limiting_evidence\":[\"While the text is well-organised, it lacks some flexibility and variety in cohesive devices, relying on straightforward linking.\"],\"text_evidence\":[{\"quote\":\"If we surf the web looking for pollution and environmental catastrophes, we will find out that every country in the world suffers them.\",\"occurrence_index\":1},{\"quote\":\"But what about ourselves? We also can do a lot!\",\"occurrence_index\":1}],\"why_not_higher\":\"The response lacks the sustained use of a variety of cohesive devices and organisational patterns needed for Band 5.\",\"why_not_lower\":\"The text is clearly well-organised and coherent, with some evidence of higher-band patterning.\",\"adjacent_band_evidence\":null,\"confidence\":\"high\",\"confidence_reason\":\"The organisation is clearly above Band 3, with some higher-band features, but not enough for Band 5.\",\"source_rule_ids\":[\"O01\",\"O03\",\"O04\",\"O14\"],\"evidence_observation_ids\":[]},{\"criterion\":\"language\",\"mark\":3,\"band_anchor\":\"band3\",\"positive_evidence\":[\"Uses everyday vocabulary generally appropriately, such as 'pollution,' 'environment,' and 'factories.'\",\"Uses simple grammatical forms with a good degree of control, such as 'Investing on electrical transport would benefit the environment a lot.'\"],\"limiting_evidence\":[\"Errors are noticeable, such as 'Investing on electrical transport' instead of 'Investing in electrical transport.'\",\"There is limited use of complex grammatical forms, and some errors may impede meaning, such as 'solar boards' instead of 'solar panels.'\"],\"text_evidence\":[{\"quote\":\"Investing on electrical transport would benefit the environment a lot.\",\"occurrence_index\":1},{\"quote\":\"Even more if this electricity came from a natural source of energy like wind, rivers and solar boards.\",\"occurrence_index\":1}],\"why_not_higher\":\"The response lacks the range and control of vocabulary and grammar needed for Band 4, with errors that are noticeable and sometimes impede meaning.\",\"why_not_lower\":\"The response uses everyday vocabulary generally appropriately and simple grammatical forms with a good degree of control.\",\"adjacent_band_evidence\":null,\"confidence\":\"high\",\"confidence_reason\":\"The language use is clearly functional at a B2 level, with some errors but overall clear meaning.\",\"source_rule_ids\":[\"L01\",\"L03\",\"L06\",\"L15\"],\"evidence_observation_ids\":[]}]}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"assessable\":true,\"unassessable_reason\":null,\"overall_confidence\":\"high\",\"criteria\":[{\"criterion\":\"content\",\"mark\":5,\"band_anchor\":\"5\",\"positive_evidence\":[\"The response discusses the role of transport in environmental problems: 'Investing on electrical transport would benefit the environment a lot.'\",\"The response discusses the role of rivers and seas in environmental problems: 'We also have to take care of our rivers and seas.'\",\"The response includes a discussion on an additional environmental problem: 'But what about ourselves? We also can do a lot! If, when possible, we bought larger packs of food, we would be producing less rubbish.'\",\"The response provides reasons for the point of view: 'Investing on electrical transport would benefit the environment a lot. Even more if this electricity came from a natural source of energy like wind, rivers and solar boards.'\"],\"limiting_evidence\":[],\"text_evidence\":[{\"quote\":\"Investing on electrical transport would benefit the environment a lot.\",\"occurrence_index\":0},{\"quote\":\"We also have to take care of our rivers and seas.\",\"occurrence_index\":0},{\"quote\":\"But what about ourselves? We also can do a lot! If, when possible, we bought larger packs of food, we would be producing less rubbish.\",\"occurrence_index\":0},{\"quote\":\"Investing on electrical transport would benefit the environment a lot. Even more if this electricity came from a natural source of energy like wind, rivers and solar boards.\",\"occurrence_index\":0}],\"why_not_higher\":\"Band 5 is the highest band and the descriptor is met.\",\"why_not_lower\":\"All content points are addressed and developed, and the target reader is fully informed.\",\"adjacent_band_evidence\":null,\"confidence\":\"high\",\"confidence_reason\":\"The response clearly addresses all mandatory content points and provides reasons for the viewpoint, leaving no meaningful content gap.\" ,\"source_rule_ids\":[\"C01\",\"C03\",\"C12\"],\"evidence_observation_ids\":[]},{\"criterion\":\"communicative_achievement\",\"mark\":4,\"band_anchor\":\"4\",\"positive_evidence\":[\"The response uses the conventions of an essay effectively, with a clear introduction, body, and conclusion.\",\"The register is appropriate for an essay intended for an English teacher, maintaining a neutral to semi-formal tone.\",\"The response communicates straightforward and some complex ideas, such as the impact of transport and personal responsibility on the environment.\"],\"limiting_evidence\":[\"The complexity and flexibility in communicating ideas are not fully sustained throughout the essay.\"],\"text_evidence\":[{\"quote\":\"If we surf the web looking for pollution and environmental catastrophes, we will find out that every country in the world suffers them.\",\"occurrence_index\":0},{\"quote\":\"Investing on electrical transport would benefit the environment a lot.\",\"occurrence_index\":0},{\"quote\":\"But what about ourselves? We also can do a lot!\",\"occurrence_index\":0}],\"why_not_higher\":\"The response lacks sustained complexity and flexibility in communicating ideas, which is required for Band 5.\",\"why_not_lower\":\"The response is clearly successful and often effective in using the conventions of the task, which exceeds Band 3.\",\"adjacent_band_evidence\":{\"lower_band_reference\":\"CA12\",\"lower_band_evidence\":\"Band 3 responses use the conventions of the communicative task to hold the target reader’s attention and communicate straightforward ideas.\",\"higher_band_reference\":\"CA11\",\"higher_band_evidence\":\"Band 5 responses use the conventions of the communicative task effectively to hold the target reader’s attention and communicate straightforward and complex ideas, as appropriate.\"},\"confidence\":\"high\",\"confidence_reason\":\"The response effectively uses essay conventions and communicates ideas clearly, but lacks the sustained complexity for Band 5.\" ,\"source_rule_ids\":[\"CA03\",\"CA06\",\"CA13\"],\"evidence_observation_ids\":[]},{\"criterion\":\"organisation\",\"mark\":4,\"band_anchor\":\"4\",\"positive_evidence\":[\"The text is clearly well organised with an introduction, body, and conclusion.\",\"There is a logical progression of ideas, moving from general statements about pollution to specific solutions.\",\"Cohesive devices are used effectively, such as 'But what about ourselves?' to introduce a new point.\"],\"limiting_evidence\":[\"Cross-paragraph connection and flexibility are not fully sustained, with some mechanical transitions.\"],\"text_evidence\":[{\"quote\":\"If we surf the web looking for pollution and environmental catastrophes, we will find out that every country in the world suffers them.\",\"occurrence_index\":0},{\"quote\":\"Investing on electrical transport would benefit the environment a lot.\",\"occurrence_index\":0},{\"quote\":\"But what about ourselves? We also can do a lot!\",\"occurrence_index\":0}],\"why_not_higher\":\"The response lacks fully sustained cross-paragraph connection and flexibility, which is required for Band 5.\",\"why_not_lower\":\"The text is clearly well organised and contains some higher-band cohesion or patterning, which exceeds Band 3.\",\"adjacent_band_evidence\":{\"lower_band_reference\":\"O13\",\"lower_band_evidence\":\"Band 3 responses are generally well organised and coherent, using a variety of linking words and cohesive devices.\",\"higher_band_reference\":\"O05\",\"higher_band_evidence\":\"Band 5 responses are well organised and coherent, using a variety of cohesive devices and organisational patterns to generally good effect.\"},\"confidence\":\"high\",\"confidence_reason\":\"The response is well organised with clear progression, but lacks the sustained flexibility for Band 5.\" ,\"source_rule_ids\":[\"O01\",\"O04\",\"O14\"],\"evidence_observation_ids\":[]},{\"criterion\":\"language\",\"mark\":4,\"band_anchor\":\"4\",\"positive_evidence\":[\"The response uses a range of vocabulary, including less common lexis such as 'environmental catastrophes' and 'poisoning effects'.\",\"There is a mix of simple and complex grammatical forms, such as conditional sentences: 'If, when possible, we bought larger packs of food, we would be producing less rubbish.'\"],\"limiting_evidence\":[\"Some errors are present, such as 'Investing on electrical transport' instead of 'Investing in electrical transport', but they do not impede communication.\"],\"text_evidence\":[{\"quote\":\"environmental catastrophes\",\"occurrence_index\":0},{\"quote\":\"poisoning effects\",\"occurrence_index\":0},{\"quote\":\"If, when possible, we bought larger packs of food, we would be producing less rubbish.\",\"occurrence_index\":0}],\"why_not_higher\":\"The response lacks the full consistency, breadth, and flexibility required for Band 5.\",\"why_not_lower\":\"The response contains substantial Band 5 evidence but lacks full consistency, breadth or flexibility, which exceeds Band 3.\",\"adjacent_band_evidence\":null,\"confidence\":\"high\",\"confidence_reason\":\"The response demonstrates a good range of vocabulary and grammar with some errors, but maintains clear communication.\" ,\"source_rule_ids\":[\"L02\",\"L03\",\"L16\"],\"evidence_observation_ids\":[]}]}"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"assessable\":true,\"unassessable_reason\":null,\"overall_confidence\":\"high\",\"criteria\":[{\"criterion\":\"content\",\"mark\":5,\"band_anchor\":\"Band 5\",\"positive_evidence\":[\"The response discusses the role of transport in environmental problems by suggesting investment in electrical transport and the challenges posed by petrol companies.\",\"The role of rivers and seas in environmental problems is addressed by mentioning factories dumping toxic substances and the need for strict laws.\",\"An additional environmental problem is discussed by suggesting that individuals can reduce rubbish by buying larger packs of food.\"],\"limiting_evidence\":[],\"text_evidence\":[{\"quote\":\"Investing on electrical transport would benefit the environment a lot.\",\"occurrence_index\":1},{\"quote\":\"We also have to take care of our rivers and seas.\",\"occurrence_index\":1},{\"quote\":\"But what about ourselves? We also can do a lot! If, when possible, we bought larger packs of food, we would be producing less rubbish.\",\"occurrence_index\":1}],\"why_not_higher\":\"Band 5 is the highest band, and the response meets all the requirements for this band.\",\"why_not_lower\":\"All content points are addressed and developed, fully informing the target reader.\",\"adjacent_band_evidence\":null,\"confidence\":\"high\",\"confidence_reason\":\"The response clearly addresses all mandatory content points with sufficient development, leaving no information gaps.\",\"source_rule_ids\":[\"C01\",\"C03\",\"C12\"],\"evidence_observation_ids\":[]},{\"criterion\":\"communicative_achievement\",\"mark\":4,\"band_anchor\":\"Band 4\",\"positive_evidence\":[\"The essay uses a neutral to semi-formal register appropriate for an essay addressed to an English teacher.\",\"The response presents and justifies a personal viewpoint on environmental problems, fulfilling the communicative purpose.\"],\"limiting_evidence\":[\"The response lacks sustained complexity and flexibility in communicating ideas, which limits its effectiveness.\"],\"text_evidence\":[{\"quote\":\"If we surf the web looking for pollution and environmental catastrophes, we will find out that every country in the world suffers them.\",\"occurrence_index\":1},{\"quote\":\"Investing on electrical transport would benefit the environment a lot.\",\"occurrence_index\":1}],\"why_not_higher\":\"The response does not consistently use complex ideas or maintain a high level of reader engagement throughout.\",\"why_not_lower\":\"The conventions of an essay are used effectively, and the target reader's attention is held through clear communication of ideas.\",\"adjacent_band_evidence\":{\"lower_band_reference\":\"CA03\",\"lower_band_evidence\":\"The response holds the target reader's attention and communicates straightforward ideas, but lacks consistent complexity.\",\"higher_band_reference\":\"CA05\",\"higher_band_evidence\":\"The response does not consistently use complex ideas or maintain a high level of reader engagement throughout.\"},\"confidence\":\"high\",\"confidence_reason\":\"The response clearly uses the conventions of an essay and communicates ideas effectively, but lacks sustained complexity.\",\"source_rule_ids\":[\"CA03\",\"CA04\",\"CA13\"],\"evidence_observation_ids\":[]},{\"criterion\":\"organisation\",\"mark\":3,\"band_anchor\":\"Band 3\",\"positive_evidence\":[\"The essay has a clear structure with an introduction, body, and conclusion.\",\"Linking words and cohesive devices are used to connect ideas, such as 'If', 'But', and 'Even more'.\",\"The response is easy to follow overall.\"],\"limiting_evidence\":[\"Some connections are conventional, and there is limited use of higher-band organisational patterns.\"],\"text_evidence\":[{\"quote\":\"If we surf the web looking for pollution and environmental catastrophes, we will find out that every country in the world suffers them.\",\"occurrence_index\":1},{\"quote\":\"But what about ourselves? We also can do a lot!\",\"occurrence_index\":1}],\"why_not_higher\":\"The response lacks higher-band organisational patterns and flexibility, relying on conventional connections.\",\"why_not_lower\":\"The text is generally well organised and coherent, with a clear structure and use of linking words.\",\"adjacent_band_evidence\":null,\"confidence\":\"high\",\"confidence_reason\":\"The response is coherent and organised, but lacks the flexibility and patterning needed for a higher band.\",\"source_rule_ids\":[\"O01\",\"O03\",\"O13\"],\"evidence_observation_ids\":[]},{\"criterion\":\"language\",\"mark\":4,\"band_anchor\":\"Band 4\",\"positive_evidence\":[\"The response uses a range of vocabulary, including terms like 'environmental catastrophes', 'exotic food', and 'toxic substances'.\",\"There is an attempt to use complex grammatical structures, such as conditional sentences.\",\"Errors are present but do not impede communication.\"],\"limiting_evidence\":[\"Some complex structures and less common lexis are less secure, affecting reliability.\"],\"text_evidence\":[{\"quote\":\"If a country decided to live isolated from the rest of the world, living on what it can naturally grow and produce, it surely wouldn’t be highly polluted.\",\"occurrence_index\":1},{\"quote\":\"A really strict law should be applied to fine these factories and make them change their policy.\",\"occurrence_index\":1}],\"why_not_higher\":\"The response lacks full consistency and flexibility in using complex grammar and less common lexis.\",\"why_not_lower\":\"The response demonstrates a substantial range of vocabulary and grammar, with errors that do not impede communication.\",\"adjacent_band_evidence\":{\"lower_band_reference\":\"L03\",\"lower_band_evidence\":\"The response uses everyday vocabulary generally appropriately and simple grammatical forms with control.\",\"higher_band_reference\":\"L05\",\"higher_band_evidence\":\"The response lacks full consistency and flexibility in using complex grammar and less common lexis.\"},\"confidence\":\"high\",\"confidence_reason\":\"The response shows a substantial range of vocabulary and grammar, but lacks full consistency for a higher band.\",\"source_rule_ids\":[\"L02\",\"L04\",\"L16\"],\"evidence_observation_ids\":[]}] }"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "content": "{\"opening_strengths\":[],\"annotations\":[],\"criterion_feedback\":[{\"criterion\":\"content\",\"summary\":\"The content fully meets the task requirements.\",\"what_worked\":\"Your essay effectively covers all the required points: transport, rivers and seas, and an additional idea about individual actions. Each point is well-developed, providing a comprehensive view on how these issues contribute to environmental problems and potential solutions.\",\"what_limited_the_band\":\"There are no limitations in this criterion as you have addressed all the content points thoroughly.\",\"evidence_indices\":[0,1,2],\"next_focus\":\"Continue to ensure all task points are addressed with relevant details and examples.\"},{\"criterion\":\"communicative_achievement\",\"summary\":\"The essay communicates effectively but lacks sustained complexity.\",\"what_worked\":\"You maintained a neutral to semi-formal tone suitable for an essay and clearly presented your viewpoint on environmental issues. This helped in fulfilling the communicative purpose of the task.\",\"what_limited_the_band\":\"The essay could benefit from more complex and flexible communication of ideas to enhance reader engagement and effectiveness.\",\"evidence_indices\":[0,1],\"next_focus\":\"Work on incorporating more complex ideas and varied sentence structures to engage the reader more effectively.\"},{\"criterion\":\"organisation\",\"summary\":\"The organisation is clear but relies on conventional patterns.\",\"what_worked\":\"Your essay has a clear structure with an introduction, body, and conclusion. You used linking words to connect ideas, making the text easy to follow.\",\"what_limited_the_band\":\"The organisation relies on conventional connections and lacks the flexibility and variety seen in higher-band responses.\",\"evidence_indices\":[0,1],\"next_focus\":\"Experiment with more varied organisational patterns and cohesive devices to enhance the flow and coherence of your writing.\"},{\"criterion\":\"language\",\"summary\":\"The language use is effective but not consistently complex.\",\"what_worked\":\"You used a good range of vocabulary and attempted complex grammatical structures, such as conditionals, which added depth to your writing.\",\"what_limited_the_band\":\"Some complex structures and less common vocabulary were not always used securely, affecting the overall reliability of the language.\",\"evidence_indices\":[0,1],\"next_focus\":\"Focus on practising complex grammatical structures and expanding your use of less common vocabulary to improve accuracy and reliability.\"}],\"review_next\":[{\"concept\":\"Complex grammatical structures\",\"reason\":\"Practising complex structures will help you communicate more nuanced ideas and improve the overall sophistication of your writing.\",\"source\":\"assessment_limitation\",\"source_ids\":[\"language\"]},{\"concept\":\"Varied organisational patterns\",\"reason\":\"Using a wider range of organisational patterns can make your writing more engaging and coherent, helping to hold the reader's attention.\",\"source\":\"assessment_limitation\",\"source_ids\":[\"organisation\"]},{\"concept\":\"Complexity and flexibility in communication\",\"reason\":\"Developing these skills will enhance your ability to engage the reader and convey your ideas more effectively.\",\"source\":\"assessment_limitation\",\"source_ids\":[\"communicative_achievement\"]}]}"
+    }
+  ]
+}

@@ -86,6 +86,8 @@ describe('pilot training sets', () => {
 
   it('accepts only the two-to-five-word reporting passive keys', () => {
     const set = getPilotTrainingSet('pilot-rs-reporting-passives');
+    assert.equal(set.setLabel, 'Exercise 5');
+    assert.equal(set.exerciseId, 'pilot-rs-reporting-passives');
     assert.equal(set.items.length, 5);
     assert.deepEqual(pilotJourneyKeys(set.exerciseId, 'PC'), []);
     for (const item of set.items) {

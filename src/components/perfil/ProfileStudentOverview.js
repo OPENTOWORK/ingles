@@ -1,15 +1,14 @@
 'use client';
 
 import { useMemo } from 'react';
-import { buildExamStatisticsFromLevels } from '@/lib/examStatisticsFromLevels';
+import {
+  buildOverviewModel,
+  formatPercent,
+  formatScoreLabel,
+  normaliseLearnerActivities,
+  SECTION_LABELS,
+} from '@/lib/learnerActivityResults';
 import { useLevelsPracticeData } from '@/hooks/useLevelsPracticeData';
-
-const SKILL_LABELS = {
-  reading: 'Reading and Use of English',
-  writing: 'Writing',
-  listening: 'Listening',
-  speaking: 'Speaking',
-};
 
 function formatResultDate(value) {
   const date = value instanceof Date ? value : new Date(value);
@@ -17,77 +16,103 @@ function formatResultDate(value) {
   return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
-export function useStudentExamSummary(userId, enabled) {
-  const { data, loading, error } = useLevelsPracticeData(userId, { enabled });
-  const statistics = useMemo(() => {
-    if (!enabled || !data) return null;
-    return buildExamStatisticsFromLevels({
-      ...data,
-      timeRange: 'all',
-      levelFilter: null,
-    });
-  }, [data, enabled]);
-  return { statistics, loading: enabled && loading, error };
+function examsBreakdown(examsBySection = {}) {
+  const parts = Object.entries(examsBySection)
+    .filter(([, count]) => count > 0)
+    .map(([skill, count]) => `${count} ${SECTION_LABELS[skill] || skill}`);
+  return parts.join(' · ') || 'Completed full papers in this level scope';
 }
 
-export function StudentExamSummaryCards({ statistics, loading, error }) {
-  if (!statistics && loading) {
+export function useStudentExamSummary(userId, enabled, { levelFilter = null } = {}) {
+  const { data, loading, error } = useLevelsPracticeData(userId, { enabled });
+  const overview = useMemo(() => {
+    if (!enabled || !data) return null;
+    return buildOverviewModel(normaliseLearnerActivities(data), { levelFilter });
+  }, [data, enabled, levelFilter]);
+  return {
+    overview,
+    loading: enabled && loading,
+    error,
+    sources: data?.sources || null,
+  };
+}
+
+export function StudentExamSummaryCards({ overview, loading, error, levelFilter = null }) {
+  if (!overview && loading) {
     return <p className="perfil-student__note">Loading your exam results…</p>;
   }
   if (error) {
     return <p className="perfil-student__note">{error}</p>;
   }
-  if (!statistics?.hasData) {
-    return (
-      <section className="perfil-student__card">
-        <h2>Exam results</h2>
-        <p>No completed exam results yet. They will appear here after you finish a practice test.</p>
-      </section>
-    );
-  }
 
-  const skills = Object.entries(statistics.sections).filter(([, section]) => section.attempts > 0);
-  const average = Math.round(statistics.averageScore);
-  const monthStart = new Date();
-  monthStart.setDate(1);
-  monthStart.setHours(0, 0, 0, 0);
-  const thisMonth = statistics.recentAttempts.filter((item) => item.date >= monthStart).length;
+  const scope = levelFilter ? `${String(levelFilter).toUpperCase()} · All time` : 'All levels · All time';
+  const readingAverage = overview?.readingAverage;
+  const hasReadingScores = overview?.readingScoredPapers > 0;
 
   return (
     <div className="perfil-student__metrics" aria-label="Exam summary">
       <article className="perfil-student__card">
-        <span className="perfil-student__pill">Completed records</span>
-        <p className="perfil-student__stat">{statistics.recentAttempts.length || statistics.completedExams}</p>
-        <p>{skills.map(([skill, section]) => `${section.attempts} ${SKILL_LABELS[skill] || skill}`).join(' · ') || 'From your saved practice'}</p>
+        <span className="perfil-student__pill">Exams completed</span>
+        <p className="perfil-student__stat">{overview?.examsCompleted ?? 0}</p>
+        <p>{examsBreakdown(overview?.examsBySection)}</p>
+        <p className="perfil-student__scope">{scope}</p>
       </article>
       <article className="perfil-student__card">
-        <span className="perfil-student__pill">Average score</span>
-        <p className="perfil-student__stat">{Number.isFinite(average) ? `${average}%` : '—'}</p>
-        <p>Across your saved practice results</p>
+        <span className="perfil-student__pill">Reading & Use of English average</span>
+        <p className="perfil-student__stat">{hasReadingScores ? formatPercent(readingAverage) : '—'}</p>
+        <p>
+          {hasReadingScores
+            ? `Across ${overview.readingScoredPapers} scored ${overview.readingScoredPapers === 1 ? 'exam' : 'exams'}`
+            : 'No scored full Reading & Use of English papers in this scope yet.'}
+        </p>
+        <p className="perfil-student__scope">{scope}</p>
       </article>
       <article className="perfil-student__card">
-        <span className="perfil-student__pill">This month</span>
-        <p className="perfil-student__stat">{thisMonth}</p>
-        <p>{thisMonth === 1 ? 'Saved result this month' : 'Saved results this month'}</p>
+        <span className="perfil-student__pill">Practice this month</span>
+        <p className="perfil-student__stat">{overview?.practiceThisMonth ?? 0}</p>
+        <p>
+          {overview?.practiceExamParts || 0} exam {overview?.practiceExamParts === 1 ? 'part' : 'parts'}
+          {' · '}
+          {overview?.practiceTraining || 0} Training {overview?.practiceTraining === 1 ? 'exercise' : 'exercises'}
+        </p>
+        <p className="perfil-student__scope">This month</p>
       </article>
     </div>
   );
 }
 
-export function StudentRecentResults({ statistics, loading }) {
-  if (loading || !statistics?.recentAttempts?.length) return null;
+export function StudentRecentResults({ overview, loading, onOpenExams }) {
+  if (loading) return null;
+  const recent = overview?.recent || [];
   return (
     <section className="perfil-student__card" aria-labelledby="student-recent-results">
-      <h2 id="student-recent-results">Recent results</h2>
-      <ul className="perfil-student__results">
-        {statistics.recentAttempts.slice(0, 6).map((item) => (
-          <li key={item.id || `${item.label}-${item.date?.toISOString?.() || item.percentage}`}>
-            <span>{item.label}</span>
-            <strong>{item.percentage}%</strong>
-            <time dateTime={item.date?.toISOString?.() || undefined}>{formatResultDate(item.date)}</time>
-          </li>
-        ))}
-      </ul>
+      <div className="perfil-student__row">
+        <h2 id="student-recent-results">Recent activity</h2>
+        <button type="button" className="perfil-student__text-link" onClick={onOpenExams}>
+          See exam results →
+        </button>
+      </div>
+      {overview?.partialHistory ? (
+        <p className="perfil-student__note">
+          Older saved scores show the latest stored result for each paper and part. Earlier retakes that were overwritten cannot be rebuilt.
+        </p>
+      ) : null}
+      {recent.length ? (
+        <ul className="perfil-student__results">
+          {recent.map((item) => (
+            <li key={item.id}>
+              <span>
+                <strong>{item.title}</strong>
+                <small>{item.subtitle}</small>
+              </span>
+              <strong>{item.scoreStatus === 'final' ? formatScoreLabel(item) : '—'}</strong>
+              <time dateTime={item.completedAt?.toISOString?.() || undefined}>{formatResultDate(item.completedAt)}</time>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>No completed activities yet. Finished papers, exam parts and Training exercises will appear here.</p>
+      )}
     </section>
   );
 }

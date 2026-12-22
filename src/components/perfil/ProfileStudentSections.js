@@ -101,40 +101,50 @@ export default function ProfileStudentSections(props) {
     onOpenSubscription,
     onOpenExams,
   } = props;
-  const examSummary = useStudentExamSummary(user?.id, Boolean(showProgressTracking && (activeTab === 'overview' || activeTab === 'exam-statistics')));
+  const examSummary = useStudentExamSummary(
+    user?.id,
+    Boolean(showProgressTracking && (activeTab === 'overview' || activeTab === 'exam-statistics')),
+    { levelFilter: null },
+  );
 
   return (
     <div className="perfil-student__sections">
       {activeTab === 'overview' ? (
         <>
-          <SectionHeading tabId="overview" detail="Your plan and saved exam results." />
-          <PlanCards {...props} />
+          <SectionHeading tabId="overview" detail="Your B2 First practice and progress." />
           {showProgressTracking ? (
             <>
               <StudentExamSummaryCards {...examSummary} />
+              <StudentRecentResults {...examSummary} onOpenExams={onOpenExams} />
               <div className="perfil-student__split">
                 <section className="perfil-student__card">
-                  <h2>Your results</h2>
-                  <p>Open exam statistics for the full breakdown of your saved practice.</p>
-                  <button type="button" className="action-btn" onClick={onOpenExams}>
-                    See exam results
+                  <h2>Recommended practice</h2>
+                  <p>Practise what you found difficult recently.</p>
+                  <button type="button" className="perfil-student__text-link" onClick={props.onOpenErrorAnalytics}>
+                    Open Error Analytics →
                   </button>
                 </section>
-                <StudentRecentResults {...examSummary} />
+                <section className="perfil-student__card">
+                  <h2>Current plan</h2>
+                  <p>{props.activePlan?.nombre || props.subscriptionPlan?.nombre || 'Free'}</p>
+                  <button type="button" className="perfil-student__text-link" onClick={onOpenSubscription}>
+                    View subscription →
+                  </button>
+                </section>
               </div>
             </>
-          ) : null}
+          ) : (
+            <PlanCards {...props} />
+          )}
+          {showProgressTracking && (props.showFreePlanUpgrade || props.activatingPlan) ? <PlanCards {...props} /> : null}
         </>
       ) : null}
 
       {activeTab === 'exam-statistics' ? (
         <>
-          <SectionHeading tabId="exam-statistics" detail="Your completed tests and saved practice results." />
+          <SectionHeading tabId="exam-statistics" detail="Your scores and completed attempts." />
           {showProgressTracking ? (
-            <>
-              <ExamStatistics userId={user?.id} embedded />
-              <StudentRecentResults {...examSummary} />
-            </>
+            <ExamStatistics userId={user?.id} embedded />
           ) : (
             <PlanCards {...props} />
           )}
@@ -300,8 +310,8 @@ function AccountSection(props) {
         <p>Only use this if you want to permanently delete your DRALO account and its data.</p>
         {subscriptionIsActive ? (
           <p className="profile-settings-panel__danger-notice" role="status">
-            You have an active paid subscription. If you delete your account, billing stops at the end of your current period
-            {subscriptionPeriodLabel ? ` (${subscriptionPeriodLabel})` : ''}. Your plan stays active until that date and you will not be charged again.
+            You have an active paid subscription. If you delete your account, you lose access straight away and the subscription will not renew after your current period
+            {subscriptionPeriodLabel ? ` (${subscriptionPeriodLabel})` : ''}, so you will not be charged again.
           </p>
         ) : null}
         <button
