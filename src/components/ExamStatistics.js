@@ -88,7 +88,7 @@ export default function ExamStatistics({ userId, embedded = false, previewData =
   }
 
   const historyPage = paginateHistory(statistics?.history || [], { offset: 0, limit: historyLimit });
-  const scopeLabel = `${activityScope === 'full_papers' ? 'Full papers' : 'Standalone practice'} · ${
+  const scopeLabel = `${activityScope === 'full_papers' ? 'Full tests' : 'Standalone practice'} · ${
     levelSlug === 'all' ? 'All levels' : levelSlug.toUpperCase()
   } · ${timeRange === 'all' ? 'All time' : timeRange === 'month' ? 'This month' : 'This week'}`;
 
@@ -115,7 +115,7 @@ export default function ExamStatistics({ userId, embedded = false, previewData =
             className={`exam-stats__view-btn${activityScope === 'full_papers' ? ' is-active' : ''}`}
             onClick={() => setActivityScope('full_papers')}
           >
-            Full papers
+            Full tests
           </button>
           <button
             type="button"
@@ -233,7 +233,7 @@ export default function ExamStatistics({ userId, embedded = false, previewData =
                 </div>
                 {viewMode === 'parts' || expandedSection === section ? (
                   <div className="exam-stats__part-breakdown">
-                    <p>{activityScope === 'full_papers' ? 'Parts within a full paper' : 'Standalone parts'}</p>
+                    <p>{activityScope === 'full_papers' ? 'Parts within a full test' : 'Standalone parts'}</p>
                     {parts.length ? (
                       <ul>
                         {parts.map((part) => (

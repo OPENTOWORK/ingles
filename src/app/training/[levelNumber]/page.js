@@ -5,7 +5,6 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import TrainingLockedExercise from '@/components/training/TrainingLockedExercise';
 import AudioPlayer from '@/components/AudioPlayer';
 import TrainingGapFillExercise from '@/components/training/TrainingGapFillExercise';
-import TrainingStarsCelebration from '@/components/training/TrainingStarsCelebration';
 import { TrainingLivesMeter } from '@/components/training/TrainingLivesMeter';
 import { useUserRole } from '@/context/UserRoleContext';
 import { useTrainingLives } from '@/hooks/useTrainingLives';
@@ -77,8 +76,7 @@ export default function ExercisePage({ params }) {
   const [exercisesReady, setExercisesReady] = useState(false);
   const [stars, setStars] = useState(0); // Sistema de estrellas
   const [completedExercises, setCompletedExercises] = useState([]); // Ejercicios completados
-  const [celebration, setCelebration] = useState(null);
-  const celebrationShownRef = useRef(false);
+  const starsSavedRef = useRef(false);
   const trainingAttemptRef = useRef(null);
 
   const exercise = exercises[currentExercise];
@@ -103,7 +101,7 @@ export default function ExercisePage({ params }) {
     if (typeof window === 'undefined') return;
     if (!showResult || exercises.length === 0) return;
     if (currentExercise !== exercises.length - 1) return;
-    if (celebrationShownRef.current) return;
+    if (starsSavedRef.current) return;
 
     try {
       const storageKey = `stars_${level}_${skill}_${difficulty}`;
@@ -116,12 +114,7 @@ export default function ExercisePage({ params }) {
       localStorage.setItem(storageKey, JSON.stringify(savedStars));
       notifyTrainingStarsUpdated(storageKey);
       void syncTrainingExperience().catch(() => {});
-      celebrationShownRef.current = true;
-      setCelebration({
-        stars,
-        levelNum: parseInt(levelNumber.replace('level-', ''), 10) || 1,
-        improved: stars > previous,
-      });
+      starsSavedRef.current = true;
     } catch (error) {
       console.warn('Could not save stars:', error);
     }
@@ -356,8 +349,7 @@ export default function ExercisePage({ params }) {
     setStartTime(Date.now());
     setStars(0);
     setCompletedExercises([]);
-    setCelebration(null);
-    celebrationShownRef.current = false;
+    starsSavedRef.current = false;
   };
 
   // Función para obtener el siguiente nivel
@@ -424,15 +416,6 @@ export default function ExercisePage({ params }) {
 
   return (
     <main className={styles.page}>
-      {celebration ? (
-        <TrainingStarsCelebration
-          stars={celebration.stars}
-          levelNum={celebration.levelNum}
-          topicLabel={topicLabel}
-          improved={celebration.improved}
-          onClose={() => setCelebration(null)}
-        />
-      ) : null}
       <div className={styles.shell}>
         <div className={styles.card}>
           <header className={styles.header}>
@@ -578,16 +561,6 @@ export default function ExercisePage({ params }) {
                   <p className={styles.feedbackTitle}>
                     Level {levelNumInt} complete — {topicLabel}
                   </p>
-                  <div className={styles.stars}>
-                    {[1, 2, 3].map((star) => (
-                      <span
-                        key={star}
-                        className={star <= stars ? styles.starOn : styles.starOff}
-                      >
-                        ★
-                      </span>
-                    ))}
-                  </div>
                   <p className={styles.feedbackText}>
                     Score: {score}/{exercises.length} (
                     {exercises.length ? ((score / exercises.length) * 100).toFixed(0) : 0}%)

@@ -118,8 +118,8 @@ export default function ExamStudyNotesSidebar({
     toggle: en ? 'Notes' : 'Notas',
     title: en ? 'Study notes' : 'Notas de estudio',
     hint: en
-      ? 'Jot down ideas while you practise. Saved to Profile → Favourites & notes.'
-      : 'Apunta ideas mientras practicas. Se guardan en Perfil → Favourites & notes.',
+      ? 'Jot down ideas while you practise. Saved to Profile → Favourites & Notes.'
+      : 'Apunta ideas mientras practicas. Se guardan en Perfil → Favourites & Notes.',
     session: en ? 'This session' : 'Esta sesión',
     save: en ? 'Save note' : 'Guardar nota',
     saving: en ? 'Saving…' : 'Guardando…',
@@ -128,7 +128,7 @@ export default function ExamStudyNotesSidebar({
     signIn: en
       ? 'Sign in to sync notes to your profile (saved locally on this device until then).'
       : 'Inicia sesión para sincronizar notas en tu perfil (se guardan en este dispositivo hasta entonces).',
-    profile: en ? 'Open in Profile → Favourites & notes' : 'Abrir en Perfil → Favourites & notes',
+    profile: en ? 'Open in Profile → Favourites & Notes' : 'Abrir en Perfil → Favourites & Notes',
     placeholder: en ? 'Write your ideas here…' : 'Escribe tus ideas aquí…',
     titlePh: en ? 'Note title' : 'Título',
     close: en ? 'Close' : 'Cerrar',

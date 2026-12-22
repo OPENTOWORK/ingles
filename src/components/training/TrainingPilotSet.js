@@ -8,7 +8,6 @@ import {
   pilotAccent,
   pilotAttemptRecords,
   pilotSetReady,
-  pilotStars,
 } from '@/data/trainingPilotSets';
 import { currentTrainingAttemptId, recordTrainingSetCompletion } from '@/lib/learningItemResults/client';
 import { recordTrainingItemResult } from '@/lib/learningItemResults/trainingAdapter';
@@ -41,8 +40,6 @@ export default function TrainingPilotSet({ set, nextHref = null, nextRequiresAcc
   const total = set.items.length;
   const filled = answeredCount(set, answers);
   const grades = set.items.map((item) => gradeItem(item, answers[item.itemId]));
-  const correct = grades.filter((grade) => grade.correct).length;
-  const stars = checked ? pilotStars(correct, total) : 0;
 
   function updateAnswer(itemId, value) {
     if (checked) return;
@@ -107,6 +104,7 @@ export default function TrainingPilotSet({ set, nextHref = null, nextRequiresAcc
           <p className={styles.eyebrow}>B2 First · Training</p>
           <h1>Training</h1>
           <p>Exercises to practise grammar and vocabulary.</p>
+          <p>The exercises get more challenging as you progress.</p>
         </header>
         <section
           ref={exerciseRef}
@@ -151,15 +149,6 @@ export default function TrainingPilotSet({ set, nextHref = null, nextRequiresAcc
               <WordFormation set={set} answers={answers} checked={checked} onChange={updateAnswer} />
             )}
           </div>
-          {checked ? (
-            <div className={styles.result} aria-live="polite">
-              <div className={styles.stars} aria-label={stars === 2 ? 'Two stars' : 'One star'}>
-                {stars === 2 ? '★★' : '★'}
-              </div>
-              <h3>{correct} of {total} correct</h3>
-              <p>Completing the set earns one star. Every answer correct earns two. A third star needs consistent mastery across two sets and is not awarded here.</p>
-            </div>
-          ) : null}
           <footer className={styles.footer}>
             <small aria-live="polite">{hint}</small>
             <div className={styles.actions}>

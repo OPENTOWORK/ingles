@@ -104,7 +104,7 @@ describe('student profile navigation', () => {
   it('keeps every student destination addressable and leaves the old tracker alone', () => {
     assert.deepEqual(
       STUDENT_PROFILE_SECTIONS.map((section) => section.label),
-      ['Overview', 'Exam Statistics', 'Error Analytics', 'Training Experience', 'Favourites & notes', 'Your Account', 'Subscription', 'Settings'],
+      ['Overview', 'Exam Statistics', 'Error Analytics', 'Favourites & Notes', 'Your Account', 'Subscription', 'Settings'],
     );
     for (const section of STUDENT_PROFILE_SECTIONS) {
       assert.equal(resolveStudentProfileTab(section.id), section.id);
@@ -115,6 +115,7 @@ describe('student profile navigation', () => {
     assert.equal(resolveStudentProfileTab('', { invite: true }), 'subscription');
     assert.equal(resolveStudentProfileTab('mis-datos', { invite: true }), 'subscription');
     assert.equal(resolveStudentProfileTab('error-tracker', { invite: true }), 'error-tracker');
+    assert.equal(resolveStudentProfileTab('training-experience'), 'error-analytics');
 
     const start = 'http://localhost/profile/?tab=settings&invite=1';
     assert.equal(buildStudentProfileHistoryUrl(start, 'subscription'), '/profile/?tab=subscription&invite=1');

@@ -846,6 +846,13 @@ export function B2ExamPracticeChrome({
             if (phoneSkillChrome) return null;
 
             if (compactPracticeToolbar) {
+              const compactToolbarHasContent = Boolean(
+                categoryTimerEl ||
+                showHeaderFinishNotice ||
+                examModeSaveControls ||
+                (!showSidebarTopRail && headerTools),
+              );
+              if (!compactToolbarHasContent) return null;
               return (
                 <div className="practice-compact-toolbar" ref={statusAreaRef} aria-label={lang === 'es' ? 'Herramientas de práctica' : 'Practice toolbar'}>
                   {categoryTimerEl}

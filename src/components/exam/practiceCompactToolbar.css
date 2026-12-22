@@ -646,6 +646,21 @@ body:not(.reading-night-mode):has(.levels-b2-practice--skill-compact[data-skill-
 .practice-header-strategy { display: flex; align-items: center; flex: 0 0 auto; gap: .5rem; }
 .practice-header-strategy:empty,
 .practice-header-tools:empty { display: none; }
+.practice-header-strategy .levels-listening-strategy,
+.practice-header-strategy .exam-practice-rail-disclosure {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+.practice-header-strategy .levels-listening-strategy__toggle {
+  width: auto;
+}
 .practice-header-strategy .levels-listening-strategy__toggle,
 .practice-header-tools .practice-more-tools > summary,
 .practice-header-tools .practice-phone-tools-trigger {
@@ -736,6 +751,14 @@ body:not(.reading-night-mode):has(.levels-b2-practice--skill-compact[data-skill-
   position: relative; z-index: 20; padding: .65rem .8rem; margin: 0 0 .9rem;
   background: #fff; border: 1px solid #e8e4f7; border-radius: 18px;
   box-shadow: 0 10px 28px rgba(76, 56, 170, 0.07);
+}
+.levels-b2-practice--compact-toolbar .practice-compact-toolbar:empty {
+  display: none;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
 }
 .practice-compact-toolbar .levels-b2-timer.levels-b2-timer {
   display: flex; align-items: center; gap: .65rem; flex: 0 1 auto;
@@ -1174,6 +1197,14 @@ body.reading-night-mode .levels-b2-practice--compact-toolbar[data-skill-theme] .
   margin-bottom: 24px;
   border-radius: 18px;
 }
+.levels-b2-practice--compact-toolbar .practice-compact-toolbar:empty {
+  display: none;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+}
 .practice-simple-timer {
   display: inline-flex; align-items: center; gap: 9px;
   color: #475569; font-family: inherit; font-size: 12px;
@@ -1229,6 +1260,14 @@ body.reading-night-mode .levels-b2-practice--compact-toolbar .levels-exam-split_
   .levels-b2-practice--compact-toolbar[data-skill-theme] .levels-b2-practice__header { padding: 16px; }
   .levels-b2-practice--compact-toolbar[data-skill-theme] .levels-b2-practice__title-headline { font-size: 18px; }
   .levels-b2-practice--compact-toolbar .levels-exam-split-card { padding: 16px; }
+}
+@media (max-width: 639px) {
+  .levels-b2-practice--compact-toolbar[data-skill-theme='reading'] .levels-exam-split-card__title-row--title-mode {
+    margin-bottom: 1.15rem;
+  }
+  .levels-b2-practice--compact-toolbar[data-skill-theme='reading'] .levels-exam-split__enunciado {
+    margin-top: 0.35rem;
+  }
 }
 .levels-b2-practice--compact-toolbar[data-skill-theme="reading"] {
   --skill-accent: #0284c7;

@@ -139,7 +139,13 @@ export default function TrainingHomeClient() {
           <p className={styles.subtitle}>
             {sample === 'analytics'
               ? 'Sample of a registered student. The numbers are invented.'
-              : 'Exercises to practise grammar and vocabulary.'}
+              : (
+                <>
+                  Exercises to practise grammar and vocabulary.
+                  <br />
+                  The exercises get more challenging as you progress.
+                </>
+              )}
           </p>
         </header>
         {sample === 'analytics' ? (

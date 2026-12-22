@@ -63,7 +63,7 @@ export async function POST(req) {
     const avatarUrl = getProfileAvatarPublicUrl(admin, path);
 
     const { data: existingProfile } = await admin
-      .from('profiles')
+      .from('Usuarios_y_Perfil_profiles')
       .select('id, fecha_nacimiento, idioma_preferido, biografia')
       .eq('user_id', userId)
       .maybeSingle();
@@ -82,12 +82,12 @@ export async function POST(req) {
     let profileError = null;
     if (existingProfile?.id) {
       const { error } = await admin
-        .from('profiles')
+        .from('Usuarios_y_Perfil_profiles')
         .update({ foto_url: avatarUrl })
         .eq('user_id', userId);
       profileError = error;
     } else {
-      const { error } = await admin.from('profiles').insert(profilePayload);
+      const { error } = await admin.from('Usuarios_y_Perfil_profiles').insert(profilePayload);
       profileError = error;
     }
 
