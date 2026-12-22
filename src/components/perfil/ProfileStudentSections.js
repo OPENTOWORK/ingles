@@ -11,14 +11,12 @@ import ProfileNightModeSetting from '@/components/perfil/ProfileNightModeSetting
 import ProfileSubscriptionCard from '@/components/perfil/ProfileSubscriptionCard';
 import {
   StudentExamSummaryCards,
-  StudentRecentResults,
   useStudentExamSummary,
 } from '@/components/perfil/ProfileStudentOverview';
 import ErrorAnalyticsPanel from '@/components/perfil/ErrorAnalyticsPanel';
 import ProfileFavouriteExercisesPanel from '@/components/perfil/ProfileFavouriteExercisesPanel';
 import ProfileStudyNotesPanel from '@/components/perfil/ProfileStudyNotesPanel';
 import { profileHelpHref, studentProfileHeading } from '@/lib/studentProfileNav';
-import TrainingExperienceSection from '@/components/training/TrainingExperienceSection';
 import { loadLearningProgress } from '@/lib/learningItemResults/client';
 import { masteryDisplayImage, masteryDisplayLabel } from '@/lib/learningItemResults/mastery';
 
@@ -112,7 +110,6 @@ export default function ProfileStudentSections(props) {
     user,
     showProgressTracking,
     onOpenSubscription,
-    onOpenExams,
   } = props;
   const examSummary = useStudentExamSummary(
     user?.id,
@@ -149,7 +146,6 @@ export default function ProfileStudentSections(props) {
           {showProgressTracking ? (
             <>
               <StudentExamSummaryCards {...examSummary} />
-              <StudentRecentResults {...examSummary} onOpenExams={onOpenExams} />
               <div className="perfil-student__split">
                 <section className="perfil-student__card">
                   <h2>Recommended practice</h2>
@@ -192,13 +188,6 @@ export default function ProfileStudentSections(props) {
             detail="Learn from your mistakes: discover the skills you need to improve on."
           />
           <ErrorAnalyticsPanel accessToken={props.accessToken} />
-        </>
-      ) : null}
-
-      {activeTab === 'training-experience' ? (
-        <>
-          <SectionHeading tabId="training-experience" detail="Experience points and level from your training." />
-          <TrainingExperienceSection accessToken={props.accessToken} lang="en" />
         </>
       ) : null}
 

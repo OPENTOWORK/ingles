@@ -360,8 +360,8 @@
 }
 
 .feedbackNo {
-  color: #245778;
-  background: var(--accent-soft);
+  color: #9f1239;
+  background: #fff1f2;
 }
 
 .feedbackOk strong,
@@ -372,7 +372,8 @@
 }
 
 .notCorrect {
-  color: #b63859;
+  color: #be123c;
+  font-weight: 800;
 }
 
 .feedbackOk summary,

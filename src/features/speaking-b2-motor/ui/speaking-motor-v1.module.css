@@ -55,8 +55,12 @@
 
 .button {
   border: 0;
-  background: var(--brand-purple, #6a4be8);
+  background: #db2777;
   color: #fff;
+}
+
+.button:hover:not(:disabled) {
+  background: #be185d;
 }
 
 .ghost {

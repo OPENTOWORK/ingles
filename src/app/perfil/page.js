@@ -116,17 +116,6 @@ const ProfileAchievementsCarousel = dynamicImport(
 const ProfileGoalsPanel = dynamicImport(
   () => import('@/components/perfil/ProfileGoalsPanel'),
 );
-const TrainingExperienceSection = dynamic(
-  () => import('@/components/training/TrainingExperienceSection'),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="dralo-level-card dralo-level-card--loading">
-        <p className="dralo-level-card__status">Loading your Training experience…</p>
-      </div>
-    ),
-  },
-);
 import SiteMascot from '@/components/SiteMascot';
 import { Gift, TrendingUp, CheckCircle2, Info } from 'lucide-react';
 import toast from 'react-hot-toast';
@@ -1247,10 +1236,6 @@ export default function ProfilePage() {
               </Link>
             </section>
           ) : null}
-
-          <ProfileCollapsibleSection title="Training — Experience">
-            <TrainingExperienceSection accessToken={layoutSession?.access_token} lang="en" />
-          </ProfileCollapsibleSection>
 
           {showProgressTracking ? (
             <ProfileCollapsibleSection

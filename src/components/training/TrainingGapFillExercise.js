@@ -17,7 +17,6 @@ import {
   TokenPicker,
   TypedGapText,
 } from '@/components/training/TrainingItemWidgets';
-import TrainingStarsCelebration from '@/components/training/TrainingStarsCelebration';
 import { BlackFridayResultsNotice } from '@/components/promo/BlackFridayAppPromo';
 import { playTrainingAnswerSound, playTrainingFinishSound } from '@/lib/trainingFeedbackSounds';
 import {
@@ -178,7 +177,6 @@ export default function TrainingGapFillExercise({
   const [results, setResults] = useState([]);
   const [finished, setFinished] = useState(false);
   const [reviewing, setReviewing] = useState(false);
-  const [celebration, setCelebration] = useState(null);
   const [lifeError, setLifeError] = useState('');
 
   const firstGapRef = useRef(null);
@@ -369,7 +367,7 @@ export default function TrainingGapFillExercise({
       });
     }
 
-    const { previous, saved } = saveTrainingLevelStars({
+    const { saved } = saveTrainingLevelStars({
       cefrLevel,
       skill,
       difficulty,
@@ -377,9 +375,6 @@ export default function TrainingGapFillExercise({
       stars,
     });
     if (saved) void syncTrainingExperience().catch(() => {});
-    if (saved || stars > 0) {
-      setCelebration({ stars, improved: saved && stars > previous });
-    }
   }, [finished, stars, cefrLevel, skill, difficulty, levelNumber, userId, exercise.exerciseId, journeySkill, sessionSize, items]);
 
   const restart = () => {
@@ -458,18 +453,6 @@ export default function TrainingGapFillExercise({
           mood={stars >= 2 ? 'correct' : 'wrong'}
           reactionKey={draloReaction}
         />
-        {celebration ? (
-          <TrainingStarsCelebration
-            stars={celebration.stars}
-            levelNum={levelNum}
-            levelLabel={completeLabel}
-            badge={completeLabel ? 'Review complete' : 'Level complete'}
-            topicLabel={topicLabel}
-            improved={celebration.improved}
-            onClose={() => setCelebration(null)}
-          />
-        ) : null}
-
         <div className={styles.shell}>
           <section className={styles.card}>
             {header}
@@ -479,13 +462,6 @@ export default function TrainingGapFillExercise({
             <p className={styles.score}>
               Score: {correctCount} / {total}
             </p>
-            <div className={styles.stars} aria-label={`${stars} of 3 stars`}>
-              {[1, 2, 3].map((star) => (
-                <span key={star} className={star <= stars ? styles.starOn : styles.starOff}>
-                  ★
-                </span>
-              ))}
-            </div>
 
             <ul className={styles.tally}>
               <li>

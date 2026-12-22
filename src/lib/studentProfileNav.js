@@ -7,8 +7,7 @@ export const STUDENT_PROFILE_SECTIONS = [
   { id: 'overview', group: 'Learning', label: 'Overview' },
   { id: 'exam-statistics', group: 'Learning', label: 'Exam Statistics' },
   { id: 'error-analytics', group: 'Learning', label: 'Error Analytics' },
-  { id: 'training-experience', group: 'Learning', label: 'Training Experience' },
-  { id: 'favourites-notes', group: 'Learning', label: 'Favourites & notes' },
+  { id: 'favourites-notes', group: 'Learning', label: 'Favourites & Notes' },
   { id: 'account', group: 'Profile', label: 'Your Account' },
   { id: 'subscription', group: 'Profile', label: 'Subscription' },
   { id: 'settings', group: 'Profile', label: 'Settings' },
@@ -20,6 +19,7 @@ const LEGACY_TAB_IDS = new Set(PROFILE_TABS.map((tab) => tab.id));
 const SECTION_ALIASES = {
   account: 'account',
   'mis-datos': 'account',
+  'training-experience': 'error-analytics',
 };
 
 export function isStudentSidebarSection(tabId) {
