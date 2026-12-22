@@ -77,12 +77,14 @@ export function useSkillPartFirstNavigation({
   examSlotPickerProps = {},
   onRefreshProgress,
   lang = 'en',
+  previewPlan = '',
+  accountSession = false,
 }) {
   const searchParams = useMountedSearchParams();
   const searchReady = useMountedSearchReady();
   const bypassStarGating = useExamStarGatingBypass();
   const { maxExamSlot } = usePlanEntitlements();
-  const planGating = useExamSlotPlanGating(progressBySlot, { lang });
+  const planGating = useExamSlotPlanGating(progressBySlot, { lang, previewPlan, accountSession });
   const slotUnlockOptions = useMemo(
     () => ({ bypassStarGating, maxExamSlot }),
     [bypassStarGating, maxExamSlot],

@@ -1,10 +1,10 @@
 import PracticeSsrHeading from '@/components/b2/PracticeSsrHeading';
 import ExamReadingPracticeClient from '../exam-reading/ExamReadingPracticeClient';
 import { B2_RUOE_PARTS } from '@/data/b2FirstExerciseRoutes';
-import { hasPracticeSession } from '@/lib/guestExerciseSession';
+import { getPracticeAccount } from '@/lib/guestExerciseSession';
 import { loadB2RuoeParts } from '@/lib/b2RuoeExerciseLoad';
 import { guestRuoePartBoard, stripGuestRuoeParts } from '@/lib/guestExerciseContent';
-import { FREE_SAMPLE } from '@/lib/guestExerciseAccess';
+import { accountFreeLimited, FREE_SAMPLE } from '@/lib/guestExerciseAccess';
 import { normalizeItPreviewPlan } from '@/lib/itPreviewRole';
 import { Suspense } from 'react';
 
@@ -20,7 +20,8 @@ export default async function B2ReadingAndUseOfEnglishPage({ searchParams }) {
   const previewPlan = normalizeItPreviewPlan(queryValue(query, 'itPreviewPlan'));
   const previewAccount = queryValue(query, '_itPreview') != null
     && (previewPlan === 'plus' || previewPlan === 'free');
-  const session = await hasPracticeSession();
+  const account = await getPracticeAccount();
+  const session = Boolean(account);
   if (!session && previewAccount) {
     const loaded = await loadB2RuoeParts(FREE_SAMPLE.exam);
     const parts = guestRuoePartBoard(loaded.parts || [], B2_RUOE_PARTS);
@@ -39,6 +40,7 @@ export default async function B2ReadingAndUseOfEnglishPage({ searchParams }) {
             initialExamSlot={FREE_SAMPLE.exam}
             preferStoredSlot={false}
             openOnPartPicker
+            accountSession={false}
             itPreviewPlan={previewPlan}
           />
         </Suspense>
@@ -79,7 +81,11 @@ export default async function B2ReadingAndUseOfEnglishPage({ searchParams }) {
         note="Loading practice…"
       />
       <Suspense fallback={null}>
-        <ExamReadingPracticeClient />
+        <ExamReadingPracticeClient
+          accountSession
+          initialExamSlot={accountFreeLimited(account) ? 1 : undefined}
+          preferStoredSlot={!accountFreeLimited(account)}
+        />
       </Suspense>
     </>
   );

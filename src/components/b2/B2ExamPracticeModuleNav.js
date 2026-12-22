@@ -68,10 +68,11 @@ export default function B2ExamPracticeModuleNav({
   progressBySlot = null,
   livePartProgress = null,
   className = '',
+  previewPlan = '',
 }) {
   const searchParams = useMountedSearchParams();
   const bypassStarGating = useExamStarGatingBypass();
-  const planGating = useExamSlotPlanGating(progressBySlot || {});
+  const planGating = useExamSlotPlanGating(progressBySlot || {}, { previewPlan });
   const examModeParam = searchParams.get('examMode');
   const examFlowFromUrl = examModeParam === '1' || examModeParam === 'review';
   const inExamFlow = examMode || examFlowFromUrl;

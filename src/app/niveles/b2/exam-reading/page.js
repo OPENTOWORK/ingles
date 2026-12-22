@@ -1,12 +1,14 @@
 import { Suspense } from 'react';
 import { GuestModuleLock } from '@/components/exercises/GuestPracticeShell';
 import ExamReadingPracticeClient from './ExamReadingPracticeClient';
-import { hasPracticeSession } from '@/lib/guestExerciseSession';
+import { accountFreeLimited } from '@/lib/guestExerciseAccess';
+import { getPracticeAccount } from '@/lib/guestExerciseSession';
 
 export const dynamic = 'force-dynamic';
 
 export default async function B2ReadingExamsPage() {
-  const session = await hasPracticeSession();
+  const account = await getPracticeAccount();
+  const session = Boolean(account);
   if (!session) {
     return (
       <GuestModuleLock
@@ -19,7 +21,11 @@ export default async function B2ReadingExamsPage() {
   }
   return (
     <Suspense fallback={null}>
-      <ExamReadingPracticeClient />
+      <ExamReadingPracticeClient
+        accountSession
+        initialExamSlot={accountFreeLimited(account) ? 1 : undefined}
+        preferStoredSlot={!accountFreeLimited(account)}
+      />
     </Suspense>
   );
 }

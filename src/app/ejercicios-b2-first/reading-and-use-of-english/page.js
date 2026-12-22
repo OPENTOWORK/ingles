@@ -1,9 +1,9 @@
 import { GuestRuoeBoard } from '@/components/exercises/GuestPracticeShell';
 import ExamReadingPracticeClient from '@/app/niveles/b2/exam-reading/ExamReadingPracticeClient';
 import { b2FirstExerciseMeta } from '@/data/b2FirstExerciseRoutes';
-import { FREE_SAMPLE } from '@/lib/guestExerciseAccess';
+import { accountExamSlot, FREE_SAMPLE } from '@/lib/guestExerciseAccess';
 import { loadB2RuoeParts } from '@/lib/b2RuoeExerciseLoad';
-import { hasPracticeSession } from '@/lib/guestExerciseSession';
+import { getPracticeAccount } from '@/lib/guestExerciseSession';
 import { normalizeItPreviewPlan } from '@/lib/itPreviewRole';
 import { clampB2ExamSlot } from '@/utils/b2ResolveExam';
 import { pageMetadata } from '@/lib/siteSeo';
@@ -29,7 +29,8 @@ export default async function B2RuoePaperPage({ searchParams }) {
   const previewPlan = normalizeItPreviewPlan(queryValue(params, 'itPreviewPlan'));
   const previewAccount = queryValue(params, '_itPreview') != null
     && (previewPlan === 'plus' || previewPlan === 'free');
-  const session = await hasPracticeSession();
+  const account = await getPracticeAccount();
+  const session = Boolean(account);
 
   if (!session && !previewAccount) {
     const query = new URLSearchParams();
@@ -39,9 +40,10 @@ export default async function B2RuoePaperPage({ searchParams }) {
     return <GuestRuoeBoard search={query.toString()} />;
   }
 
-  const examSlot = previewAccount && !session
+  const requestedSlot = previewAccount && !session
     ? FREE_SAMPLE.exam
     : clampB2ExamSlot(params?.examen || params?.exam || 1);
+  const examSlot = accountExamSlot(account, requestedSlot);
   const loaded = await loadB2RuoeParts(examSlot);
 
   return (
@@ -51,7 +53,8 @@ export default async function B2RuoePaperPage({ searchParams }) {
       headingAs="h2"
       preferStoredSlot={false}
       openOnPartPicker
-      itPreviewPlan={previewAccount ? previewPlan : ''}
+      accountSession={session}
+      itPreviewPlan={previewAccount && !session ? previewPlan : ''}
     />
   );
 }

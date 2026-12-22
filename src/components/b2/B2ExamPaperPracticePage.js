@@ -61,6 +61,8 @@ import B2ListeningPracticeBriefing from '@/components/b2/B2ListeningPracticeBrie
 import B2ListeningStrategyPanel from '@/components/b2/B2ListeningStrategyPanel';
 import ExamPracticeProgressPanel from '@/components/exam/ExamPracticeProgressPanel';
 import ExamPracticeSessionSideRail from '@/components/exam/ExamPracticeSessionSideRail';
+import ExamPracticeSideRailTop from '@/components/exam/ExamPracticeSideRailTop';
+import ExamStudyNotesSidebar from '@/components/exam/ExamStudyNotesSidebar';
 import ReadingPracticeChrome from '@/components/exam/ReadingPracticeChrome';
 import AdminExamPartPromptBox from '@/components/admin/AdminExamPartPromptBox';
 import { ReadingPracticeSessionProvider, useReadingPracticeSession } from '@/context/ReadingPracticeSessionContext';
@@ -3949,6 +3951,24 @@ function B2ExamPaperPracticePageInner({
           <>
             {showA2ReadingToolsRail || showA2ListeningToolsRail || showA2SpeakingToolsRail ? (
               <ExamPracticeSessionSideRail
+                showInstantFeedback={!showA2SpeakingToolsRail}
+                topRail={
+                  <ExamPracticeSideRailTop
+                    studyNotes={
+                      <ExamStudyNotesSidebar
+                        context={{
+                          slug: levelSlug,
+                          skillRoute,
+                          examMode: examModeActive,
+                          partNumber,
+                          examSlot,
+                        }}
+                        contextLabel={title}
+                        lang={lang === 'es' ? 'es' : 'en'}
+                      />
+                    }
+                  />
+                }
                 strategy={
                   a2ListeningStrategyPack ? (
                     <B2ListeningStrategyPanel pack={a2ListeningStrategyPack} />
@@ -4848,6 +4868,24 @@ function B2ExamPaperPracticePageInner({
               </div>
               {showPracticeSideRail ? (
                 <ExamPracticeSessionSideRail
+                  showInstantFeedback={skillRoute === 'exam-listening' || skillRoute === 'listening'}
+                  topRail={
+                    <ExamPracticeSideRailTop
+                      studyNotes={
+                        <ExamStudyNotesSidebar
+                          context={{
+                            slug: levelSlug,
+                            skillRoute,
+                            examMode: examModeActive,
+                            partNumber,
+                            examSlot,
+                          }}
+                          contextLabel={title}
+                          lang={lang === 'es' ? 'es' : 'en'}
+                        />
+                      }
+                    />
+                  }
                   strategy={
                     listeningStrategyPack ? (
                       <B2ListeningStrategyPanel

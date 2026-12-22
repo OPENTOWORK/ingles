@@ -11,6 +11,7 @@ import ExamSkillIcon from '@/components/exam/ExamSkillIcon';
 import { B2ExamSlotProgressPicker } from '@/components/b2/B2ExamSlotProgressPicker';
 import LevelsPartScorePanel from '@/components/levels/LevelsPartScorePanel';
 import LevelsPartFinishBanner from '@/components/levels/LevelsPartFinishBanner';
+import ExamStudyNotesSidebar from '@/components/exam/ExamStudyNotesSidebar';
 import ExamPracticeReportError from '@/components/exam/ExamPracticeReportError';
 import ExamPracticeSurfaceStyles from '@/components/exam/ExamPracticeSurfaceStyles';
 import ExamPracticeLevelPicker from '@/components/niveles/ExamPracticeLevelPicker';
@@ -25,6 +26,7 @@ import { ExamPracticeToolsProvider } from '@/context/ExamPracticeToolsContext';
 import { ExamPracticeSidebarSlotsProvider } from '@/context/ExamPracticeSidebarSlotsContext';
 import { useUserRole } from '@/context/UserRoleContext';
 import { useGuestGateLinks } from '@/components/exercises/GuestPracticeShell';
+import { GUEST_PART_LOCK_LABEL } from '@/lib/guestExerciseAccess';
 import { resolvePartFinishNoticeFromProgress } from '@/utils/partFinishNoticeDisplay';
 import { isAdminRole } from '@/utils/authRoles';
 import { useExamSlotPlanGating } from '@/hooks/useExamSlotPlanGating';
@@ -234,7 +236,7 @@ export function B2ExamPracticeChrome({
   levelSlug = null,
   skillRoute = null,
   skillPracticeTheme = null,
-  showStudyNotes = false,
+  showStudyNotes = true,
   studyNotesContext = null,
   studyNotesContextLabel = '',
   studyNotesPlacement = 'header',
@@ -253,20 +255,21 @@ export function B2ExamPracticeChrome({
   /** Si el ejercicio ya viene en el HTML, ábrelo sin pasar por el selector. */
   openExerciseOnLoad = false,
   itPreviewPlan = '',
+  accountSession = false,
   children,
 }) {
   const { userRole, session } = useUserRole();
   const pathname = usePathname() || '';
   const router = useRouter();
   const previewAccount = itPreviewPlan === 'plus' || itPreviewPlan === 'free';
-  const isGuest = !session?.user && !previewAccount;
+  const isGuest = !accountSession && !session?.user && !previewAccount;
   const guestLinks = useGuestGateLinks('part_locked');
   const guestFreePart = /reading-and-use-of-english/.test(`${skillRoute || ''} ${pathname}`);
   const [skillNavOpen, setSkillNavOpen] = useState(false);
   const [toolbarOpen, setToolbarOpen] = useState(false);
   /** Móvil: 'parts' → 'instructions' → 'exercise'. Con el ejercicio ya renderizado, se abre directo. */
   const [phoneStep, setPhoneStep] = useState(openExerciseOnLoad ? 'exercise' : 'parts');
-  const planGating = useExamSlotPlanGating(progressBySlot, { previewPlan: itPreviewPlan });
+  const planGating = useExamSlotPlanGating(progressBySlot, { previewPlan: itPreviewPlan, accountSession });
 
   useEffect(() => {
     setSkillNavOpen(false);
@@ -346,6 +349,7 @@ export function B2ExamPracticeChrome({
           .subtitle,
         score: getPartSavedScoreLabel?.(part, examSlot) || null,
         lockHref: partLockHref(n),
+        lockLabel: partLockHref(n) ? GUEST_PART_LOCK_LABEL : null,
       };
     });
   }, [
@@ -866,6 +870,11 @@ export function B2ExamPracticeChrome({
                     <div className="practice-compact-toolbar__fallback">{headerTools}</div>
                   )}
                   {showHeaderFinishNotice ? <PracticeHeaderFinishNotice notice={resolvedPartFinishNotice} lang={lang} /> : null}
+                  {showStudyNotesInHeader ? (
+                    <ExamStudyNotesSidebar overlayContainerRef={workPanelRef}
+                      context={studyNotesContext} contextLabel={studyNotesContextLabel || title}
+                      lang={lang === 'es' ? 'es' : 'en'} />
+                  ) : null}
                   {examModeSaveControls}
                 </div>
               );
@@ -947,6 +956,14 @@ export function B2ExamPracticeChrome({
                   />
                 ) : null}
 
+                {showStudyNotesInHeader ? (
+                  <ExamStudyNotesSidebar
+                    overlayContainerRef={workPanelRef}
+                    context={studyNotesContext}
+                    contextLabel={studyNotesContextLabel || title}
+                    lang={lang === 'es' ? 'es' : 'en'}
+                  />
+                ) : null}
               </div>
             ) : null}
               </div>

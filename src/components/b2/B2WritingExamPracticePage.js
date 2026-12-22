@@ -14,6 +14,8 @@ import B2WritingPart2TaskPicker from '@/components/b2/B2WritingPart2TaskPicker';
 import B2WritingStrategyPanel from '@/components/b2/B2WritingStrategyPanel';
 import ExamPracticeProgressPanel from '@/components/exam/ExamPracticeProgressPanel';
 import ExamPracticeSessionSideRail from '@/components/exam/ExamPracticeSessionSideRail';
+import ExamPracticeSideRailTop from '@/components/exam/ExamPracticeSideRailTop';
+import ExamStudyNotesSidebar from '@/components/exam/ExamStudyNotesSidebar';
 import ReadingPracticeChrome from '@/components/exam/ReadingPracticeChrome';
 import AdminExamPartPromptBox from '@/components/admin/AdminExamPartPromptBox';
 import SkillPartPracticeHeader from '@/components/exam/SkillPartPracticeHeader';
@@ -1263,6 +1265,23 @@ function B2WritingExamPracticePageInner({ guestPreview = false, onGuestAttemptBl
               </div>
               {showPracticeSideRail ? (
                 <ExamPracticeSessionSideRail
+                  topRail={
+                    <ExamPracticeSideRailTop
+                      studyNotes={
+                        <ExamStudyNotesSidebar
+                          context={{
+                            slug: 'b2',
+                            skillRoute: 'exam-writing',
+                            examMode: examModeActive,
+                            partNumber,
+                            examSlot,
+                          }}
+                          contextLabel="B2 Writing Practice"
+                          lang="en"
+                        />
+                      }
+                    />
+                  }
                   strategy={
                     showStrategySidebar ? <B2WritingStrategyPanel pack={strategyPack} /> : null
                   }

@@ -59,7 +59,12 @@ export function ExamPracticePhonePartPicker({
               </span>
               {locked ? (
                 <span className="phone-practice-step__lock" aria-hidden="true">
-                  <LockMark />
+                  {item.lockLabel ? (
+                    <span className="phone-practice-step__lock-label">{item.lockLabel}</span>
+                  ) : null}
+                  <span className="phone-practice-step__lock-icon">
+                    <LockMark />
+                  </span>
                 </span>
               ) : item.score ? (
                 <span className="phone-practice-step__item-score">{item.score}</span>
@@ -69,9 +74,11 @@ export function ExamPracticePhonePartPicker({
           const href = locked ? item.lockHref : item.href;
           if (href) {
             const label = locked
-              ? (isEn
-                ? `${item.label} locked. Create a free account`
-                : `${item.label} bloqueada. Crear cuenta gratis`)
+              ? (item.lockLabel
+                ? `${item.label}. ${item.lockLabel}`
+                : (isEn
+                  ? `${item.label} locked. Create a free account`
+                  : `${item.label} bloqueada. Crear cuenta gratis`))
               : item.label;
             return (
               <li key={item.id}>

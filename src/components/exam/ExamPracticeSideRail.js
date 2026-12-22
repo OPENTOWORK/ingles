@@ -5,6 +5,7 @@ import { useExamPracticeSidebarSlots } from '@/context/ExamPracticeSidebarSlotsC
 import ExamPracticeSideColumnAnchor from '@/components/exam/ExamPracticeSideColumnAnchor';
 import ExamPracticeHeaderStrategy from '@/components/exam/ExamPracticeHeaderStrategy';
 import PracticePhoneToolsSheet from '@/components/exam/PracticePhoneToolsSheet';
+import PracticeMoreTools from '@/components/exam/PracticeMoreTools';
 
 /**
  * Columna lateral: Progress + Tools. Strategies sit in the practice header.
@@ -15,11 +16,12 @@ export default function ExamPracticeSideRail({
   strategy = null,
   progress = null,
   tools = null,
+  instantFeedback = null,
   finishNotice = null,
 }) {
   const { compactToolbar, portSideRailToToolbar, phoneToolsMenu, menuHeaderTools, menuTimerTools, menuExerciseStars, lang } = useExamPracticeSidebarSlots();
 
-  if (!leading && !topRail && !strategy && !progress && !tools && !finishNotice) return null;
+  if (!leading && !topRail && !strategy && !progress && !tools && !instantFeedback && !finishNotice) return null;
 
   const toolsSummary = (
     <>
@@ -37,6 +39,7 @@ export default function ExamPracticeSideRail({
         {headerStrategy}
         <ExamPracticeSideColumnAnchor>
           <PracticePhoneToolsSheet lang={lang}>
+            {instantFeedback}
             {leading}
             {topRail}
             {menuHeaderTools}
@@ -59,16 +62,14 @@ export default function ExamPracticeSideRail({
           <div className="practice-compact-actions">
             {leading}
             {topRail}
-            <details className="practice-more-tools">
-              <summary>{toolsSummary}</summary>
-              <div className="practice-more-tools__menu">
-                {menuHeaderTools}
-                {menuTimerTools}
-                {menuExerciseStars}
-                {progress}
-                {tools}
-              </div>
-            </details>
+            <PracticeMoreTools summary={toolsSummary}>
+              {instantFeedback}
+              {menuHeaderTools}
+              {menuTimerTools}
+              {menuExerciseStars}
+              {progress}
+              {tools}
+            </PracticeMoreTools>
             {finishNotice}
           </div>
         </ExamPracticeSideColumnAnchor>
@@ -80,8 +81,9 @@ export default function ExamPracticeSideRail({
     <div className="levels-listening-practice-side">
       {leading}
       {topRail}
-      {progress || tools || finishNotice ? (
+      {progress || tools || instantFeedback || finishNotice ? (
         <div className="levels-listening-practice-side__panels">
+          {instantFeedback}
           {progress}
           {tools}
           {finishNotice}

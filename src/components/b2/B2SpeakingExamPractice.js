@@ -43,6 +43,8 @@ import {
 import B2ExamPracticeModuleNav from '@/components/b2/B2ExamPracticeModuleNav';
 import ExamPracticeProgressPanel from '@/components/exam/ExamPracticeProgressPanel';
 import ExamPracticeSessionSideRail from '@/components/exam/ExamPracticeSessionSideRail';
+import ExamPracticeSideRailTop from '@/components/exam/ExamPracticeSideRailTop';
+import ExamStudyNotesSidebar from '@/components/exam/ExamStudyNotesSidebar';
 import B2SpeakingStrategyPanel from '@/components/b2/B2SpeakingStrategyPanel';
 import { getB2SpeakingStrategyPack } from '@/data/b2SpeakingPracticeStrategies';
 import ReadingPracticeChrome from '@/components/exam/ReadingPracticeChrome';
@@ -1010,6 +1012,25 @@ function B2SpeakingExamPracticeInner({ title, subtitle, loadingLabel, refreshLab
         </div>
         {showPracticeSideRail ? (
           <ExamPracticeSessionSideRail
+            topRail={
+              <ExamPracticeSideRailTop
+                studyNotes={
+                  <ExamStudyNotesSidebar
+                    context={{
+                      slug: 'b2',
+                      skillRoute: 'exam-speaking',
+                      examMode: examModeActive,
+                      partNumber,
+                      examSlot,
+                    }}
+                    contextLabel={
+                      lang === 'es' ? 'Práctica B2 Speaking' : 'B2 Speaking Practice'
+                    }
+                    lang={lang === 'es' ? 'es' : 'en'}
+                  />
+                }
+              />
+            }
             strategy={
               speakingStrategyPack ? <B2SpeakingStrategyPanel pack={speakingStrategyPack} /> : null
             }

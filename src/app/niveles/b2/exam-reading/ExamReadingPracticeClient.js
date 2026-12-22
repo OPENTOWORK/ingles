@@ -101,6 +101,8 @@ import {
 import { recordExamModeEvaluations, recordExamPartCompletion, recordExamPracticeItem } from '@/lib/learningItemResults/client';
 import B2ExamPracticeModuleNav from '@/components/b2/B2ExamPracticeModuleNav';
 import ReadingPracticeSideRail from '@/components/exam/ReadingPracticeSideRail';
+import ExamPracticeSideRailTop from '@/components/exam/ExamPracticeSideRailTop';
+import ExamStudyNotesSidebar from '@/components/exam/ExamStudyNotesSidebar';
 import { buildPartFinishNoticeDisplay } from '@/utils/partFinishNoticeDisplay';
 import GuestPracticeSignupPrompt from '@/components/exam/GuestPracticeSignupPrompt';
 import { GuestGateController, useGuestGateLinks } from '@/components/exercises/GuestPracticeShell';
@@ -212,6 +214,7 @@ function B2ReadingExamsPageInner({
   guestCorrectLetters = null,
   openOnPartPicker = false,
   itPreviewPlan = '',
+  accountSession = false,
 }) {
   const pathname = usePathname();
   const router = useRouter();
@@ -544,6 +547,8 @@ function B2ReadingExamsPageInner({
     examSlotPickerProps,
     onRefreshProgress: scoring.refreshPuntuacionesProgress,
     lang: 'en',
+    previewPlan: itPreviewPlan,
+    accountSession,
   });
 
   useB2AutoOpenExamFromUrl({
@@ -2895,6 +2900,7 @@ function B2ReadingExamsPageInner({
         levelSlug="b2"
         skillRoute={skillRoute}
         itPreviewPlan={itPreviewPlan}
+        accountSession={accountSession}
         skillPracticeTheme={skillNav.skillTheme}
         practiceMode={practiceMode}
         timerVariant={isSkillPracticeSession && !examModeActive ? 'session' : 'prominent'}
@@ -3361,6 +3367,7 @@ function B2ReadingExamsPageInner({
         skillPracticeMode={isSkillPracticeSession}
         examMode={examModeActive && !reviewMode}
         skillPracticeTheme={skillNav.skillTheme}
+        previewPlan={itPreviewPlan}
         onContinueInPage={isSkillPracticeSession ? handleKeepPracticing : handleContinueInPage}
         onPreviousInPage={handlePreviousInPage}
         onContinueModule={
@@ -3379,6 +3386,25 @@ function B2ReadingExamsPageInner({
       </div>
       {showPracticeSideRail ? (
         <ReadingPracticeSideRail
+          topRail={
+            <ExamPracticeSideRailTop
+              studyNotes={
+                <ExamStudyNotesSidebar
+                  context={{
+                    slug: 'b2',
+                    skillRoute,
+                    examMode: examModeActive,
+                    partNumber: partNumberReading,
+                    examSlot,
+                  }}
+                  contextLabel={
+                    isCombinedPaper ? 'B2 Reading and Use of English' : 'B2 Reading'
+                  }
+                  lang="en"
+                />
+              }
+            />
+          }
           strategyPack={examModeActive && !reviewMode ? null : readingStrategyPack}
           partNumber={partNumberReading}
           questions={sessionQuestions}
@@ -3424,7 +3450,7 @@ function B2ReadingExamsPageInner({
 export default function ExamReadingPracticeClient(props) {
   return (
     <Suspense fallback={<RuoePracticeSkeleton />}>
-      <ReadingPracticeSessionProvider>
+      <ReadingPracticeSessionProvider defaultInstantFeedback>
         <B2ReadingExamsPageInner {...props} />
       </ReadingPracticeSessionProvider>
     </Suspense>

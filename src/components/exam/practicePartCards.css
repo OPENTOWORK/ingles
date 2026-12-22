@@ -201,8 +201,27 @@
 .levels-b2-practice--choosing-part .phone-practice-step__lock {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
+  gap: 0.45rem;
   margin-top: auto;
+  max-width: 100%;
+  color: #6a4be8;
+}
+
+.levels-b2-practice--choosing-part .phone-practice-step__lock-label {
+  color: #5b3fd4;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.levels-b2-practice--choosing-part .phone-practice-step__lock-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
   width: 2rem;
   height: 2rem;
   border-radius: 999px;
@@ -235,12 +254,28 @@
   .levels-b2-practice--choosing-part .phone-practice-step__item {
     flex-direction: row;
     align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
     min-height: 4.5rem;
     padding: 0.85rem 1rem;
   }
 
+  .levels-b2-practice--choosing-part .phone-practice-step__item-body {
+    flex: 1 1 auto;
+  }
+
   .levels-b2-practice--choosing-part .phone-practice-step__lock {
     margin-top: 0;
+    flex: 0 0 auto;
+    justify-content: flex-end;
+  }
+
+  .levels-b2-practice--choosing-part .phone-practice-step__lock-label {
+    max-width: 7.4rem;
+    font-size: 0.68rem;
+    line-height: 1.15;
+    text-align: right;
+    white-space: normal;
   }
 }
 

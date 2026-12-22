@@ -30,12 +30,12 @@ function slotHasPriorProgress(progressBySlot, slot) {
  * @param {Record<number, object>} progressBySlot
  * El aviso de plan se muestra siempre en español.
  */
-export function useExamSlotPlanGating(progressBySlot = {}, { previewPlan = '' } = {}) {
+export function useExamSlotPlanGating(progressBySlot = {}, { previewPlan = '', accountSession = false } = {}) {
   const { applyLimits, maxExamSlot, refresh, planSlug } = usePlanEntitlements();
   const { session } = useUserRole();
   const plusPreview = previewPlan === 'plus';
   const previewAccount = plusPreview || previewPlan === 'free';
-  const isGuest = !session?.user && !previewAccount;
+  const isGuest = !accountSession && !session?.user && !previewAccount;
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useMountedSearchParams();
@@ -43,7 +43,7 @@ export function useExamSlotPlanGating(progressBySlot = {}, { previewPlan = '' } 
   const examModeParam = searchParams?.get('examMode');
   const inExamMode =
     (pathname || '').includes('/exam-mode') || examModeParam === '1' || examModeParam === 'review';
-  const effectiveApplyLimits = plusPreview ? false : (applyLimits || isGuest);
+  const effectiveApplyLimits = plusPreview ? false : (applyLimits || isGuest || previewPlan === 'free');
   const paidCatalog = plusPreview || (!isGuest && planBypassesExamStarGating(planSlug));
   const effectiveMaxExamSlot = plusPreview
     ? B2_EXAM_SLOT_MAX

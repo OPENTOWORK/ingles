@@ -10,7 +10,7 @@ import {
   B2_RUOE_PARTS,
   b2RuoePartPath,
 } from '@/data/b2FirstExerciseRoutes';
-import { FREE_SAMPLE, guestGateCopy, guestLockKind, guestLockPresentation, withCampaignQuery } from '@/lib/guestExerciseAccess';
+import { FREE_SAMPLE, GUEST_PART_LOCK_LABEL, guestGateCopy, guestLockKind, guestLockPresentation, withCampaignQuery } from '@/lib/guestExerciseAccess';
 import { pushExerciseEvent } from '@/lib/guestExerciseAnalytics';
 import GuestExerciseGate, { LockGlyph } from '@/components/exercises/GuestExerciseGate';
 import { ExamPracticePhonePartPicker } from '@/components/exam/ExamPracticePhoneSteps';
@@ -138,6 +138,7 @@ export function GuestRuoeBoard({ search = '' }) {
       subtitle: part.name,
       href: open ? partOneHref : null,
       lockHref: open ? null : links.registerHref,
+      lockLabel: open ? null : GUEST_PART_LOCK_LABEL,
     };
   });
 

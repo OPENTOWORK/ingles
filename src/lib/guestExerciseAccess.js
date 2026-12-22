@@ -13,8 +13,28 @@ export const FREE_SAMPLE = { exam: 1, part: 1 };
 /** La cuenta gratuita abre el examen 1. Los siguientes son Plan Plus. */
 export const FREE_ACCOUNT_MAX_EXAM = 1;
 
+export function accountFreeLimited(account) {
+  return Boolean(account?.applyLimits) && (Number(account.maxExamSlot) || 1) <= FREE_ACCOUNT_MAX_EXAM;
+}
+
+/** La cuenta Free registrada abre el test 1. Un test posterior queda en Plan Plus. */
+export function accountExamSlot(account, requestedSlot) {
+  const slot = Number(requestedSlot) || 1;
+  if (!account?.applyLimits) return slot;
+  const maxSlot = Number(account.maxExamSlot) || FREE_ACCOUNT_MAX_EXAM;
+  return slot > maxSlot ? maxSlot : slot;
+}
+
+export function accountExamLocked(account, requestedSlot) {
+  if (!account?.applyLimits) return false;
+  const slot = Number(requestedSlot) || 1;
+  const maxSlot = Number(account.maxExamSlot) || FREE_ACCOUNT_MAX_EXAM;
+  return slot > maxSlot;
+}
+
 export const GUEST_LOCK_LABEL_ACCOUNT = 'Gratis con tu cuenta';
 export const GUEST_LOCK_LABEL_PLUS = 'Plan Plus';
+export const GUEST_PART_LOCK_LABEL = 'Regístrate y prueba gratis';
 export const GUEST_LOCK_SR_LABEL = 'Bloqueado: crea una cuenta gratis para acceder';
 export const GUEST_PLUS_SR_LABEL = 'Bloqueado: este contenido es de Plan Plus';
 

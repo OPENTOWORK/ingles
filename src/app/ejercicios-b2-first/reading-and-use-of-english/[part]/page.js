@@ -9,11 +9,12 @@ import {
   b2RuoePartBySlug,
   b2RuoePartPath,
 } from '@/data/b2FirstExerciseRoutes';
-import { guestCanPractice, guestLockKind } from '@/lib/guestExerciseAccess';
+import { accountExamLocked, accountExamSlot, FREE_ACCOUNT_MAX_EXAM, guestCanPractice, guestLockKind } from '@/lib/guestExerciseAccess';
 import { guestPart1CorrectLetters, stripGuestRuoeParts } from '@/lib/guestExerciseContent';
 import { loadB2RuoeParts } from '@/lib/b2RuoeExerciseLoad';
 import { loadGuestSampleAnswerKey } from '@/lib/guestSampleAnswerKey';
-import { hasPracticeSession } from '@/lib/guestExerciseSession';
+import { getPracticeAccount } from '@/lib/guestExerciseSession';
+import { normalizeItPreviewPlan } from '@/lib/itPreviewRole';
 import { clampB2ExamSlot } from '@/utils/b2ResolveExam';
 import { pageMetadata } from '@/lib/siteSeo';
 
@@ -44,9 +45,17 @@ export default async function B2RuoePartPage({ params, searchParams }) {
 
   const query = await Promise.resolve(searchParams);
   const examSlot = clampB2ExamSlot(query?.examen || query?.exam || 1);
-  const session = await hasPracticeSession();
-  const open = guestCanPractice({ hasSession: session, exam: examSlot, part: part.part });
-  const kind = guestLockKind({ exam: examSlot, part: part.part });
+  const previewPlan = normalizeItPreviewPlan(Array.isArray(query?.itPreviewPlan) ? query.itPreviewPlan[0] : query?.itPreviewPlan);
+  const previewAccount = query?._itPreview != null
+    && (previewPlan === 'plus' || previewPlan === 'free');
+  const account = await getPracticeAccount();
+  const session = Boolean(account);
+  const practiceAccount = Boolean(session || previewAccount);
+  const freePreview = previewAccount && previewPlan === 'free' && !session;
+  const plusLockedExam = (freePreview && examSlot > FREE_ACCOUNT_MAX_EXAM)
+    || accountExamLocked(account, examSlot);
+  const open = !plusLockedExam && guestCanPractice({ hasSession: practiceAccount, exam: examSlot, part: part.part });
+  const kind = plusLockedExam ? 'plus' : guestLockKind({ exam: examSlot, part: part.part });
 
   const frame = (children) => (
     <B2FirstExerciseFrame
@@ -84,25 +93,31 @@ export default async function B2RuoePartPage({ params, searchParams }) {
     );
   }
 
-  if (!session) void loadGuestSampleAnswerKey().catch(() => {});
-  const loaded = await loadB2RuoeParts(open && session ? examSlot : 1);
+  if (!practiceAccount) void loadGuestSampleAnswerKey().catch(() => {});
+  const loaded = await loadB2RuoeParts(
+    practiceAccount
+      ? (freePreview ? FREE_ACCOUNT_MAX_EXAM : accountExamSlot(account, examSlot))
+      : 1,
+  );
   const parts = (loaded.parts || []).filter((item) => {
     const number = Number(String(item?.nombre || '').match(/\d+/)?.[0] || 0);
     return number === part.part;
   });
-  const guestCorrectLetters = session ? null : guestPart1CorrectLetters(parts);
-  const visible = session ? parts : stripGuestRuoeParts(parts, { exam: 1 });
+  const guestCorrectLetters = practiceAccount ? null : guestPart1CorrectLetters(parts);
+  const visible = practiceAccount ? parts : stripGuestRuoeParts(parts, { exam: 1 });
 
   // Practice chrome (Notes / Strategy / Tools), not the SEO breadcrumbs frame.
   return (
     <ExamReadingPracticeClient
       initialParts={visible.length ? visible : []}
-      initialExamSlot={session ? loaded.examSlot : 1}
+      initialExamSlot={practiceAccount ? loaded.examSlot : 1}
       lockedPartNumber={part.part}
       headingAs="h2"
       preferStoredSlot={false}
-      guestSample={!session}
+      guestSample={!practiceAccount}
       guestCorrectLetters={guestCorrectLetters && Object.keys(guestCorrectLetters).length ? guestCorrectLetters : null}
+      accountSession={session}
+      itPreviewPlan={previewAccount && !session ? previewPlan : ''}
     />
   );
 }

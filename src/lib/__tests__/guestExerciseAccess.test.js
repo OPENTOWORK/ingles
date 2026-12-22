@@ -3,6 +3,7 @@ import test from 'node:test';
 import {
   FREE_ACCOUNT_MAX_EXAM,
   FREE_SAMPLE,
+  GUEST_PART_LOCK_LABEL,
   guestCanPractice,
   guestGateCopy,
   guestLockKind,
@@ -11,6 +12,9 @@ import {
   guestResultWallCopy,
   isFreeSample,
   withCampaignQuery,
+  accountExamLocked,
+  accountExamSlot,
+  accountFreeLimited,
 } from '@/lib/guestExerciseAccess';
 import {
   buildGuestGradeResult,
@@ -57,6 +61,7 @@ test('sin cuenta, el resto de partes y tests lleva al registro; con cuenta, el t
   assert.equal(guestLockKind({ exam: 1, part: 2 }), 'account');
   assert.equal(guestLockKind({ exam: 2, part: 1 }), 'account');
   assert.equal(guestLockPresentation('account').label, 'Gratis con tu cuenta');
+  assert.equal(GUEST_PART_LOCK_LABEL, 'Regístrate y prueba gratis');
   assert.equal(guestLockPresentation('account').href, '/registro/');
   assert.equal(guestLockPresentation('plus').label, 'Plan Plus');
   assert.equal(guestLockPresentation('plus').href, '/precios/');
@@ -186,4 +191,20 @@ test('la parte 1 directa conserva utm, gclid y fbclid', () => {
   assert.match(href, /fbclid=fb/);
   assert.doesNotMatch(href, /examen=/);
   assert.doesNotMatch(href, /src=/);
+});
+
+test('la cuenta Free registrada se queda en el test 1 y Plus no se recorta', () => {
+  const freeAccount = { applyLimits: true, maxExamSlot: 1 };
+  const plusAccount = { applyLimits: true, maxExamSlot: 20 };
+  const staffAccount = { applyLimits: false, maxExamSlot: 20 };
+
+  assert.equal(accountFreeLimited(freeAccount), true);
+  assert.equal(accountFreeLimited(plusAccount), false);
+  assert.equal(accountExamSlot(freeAccount, 1), 1);
+  assert.equal(accountExamSlot(freeAccount, 4), 1);
+  assert.equal(accountExamLocked(freeAccount, 2), true);
+  assert.equal(accountExamSlot(plusAccount, 8), 8);
+  assert.equal(accountExamLocked(plusAccount, 8), false);
+  assert.equal(accountExamSlot(staffAccount, 8), 8);
+  assert.equal(accountExamLocked(null, 2), false);
 });
