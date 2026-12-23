@@ -6,7 +6,7 @@ import { detectClientDeviceType } from '@/lib/clientDeviceType';
  * Siempre llama al servidor: el trigger de auth.users puede crear la fila antes
  * de que el cliente la vea y, sin esto, Google no recibiría el correo de bienvenida.
  */
-export async function ensureAppUserProfile() {
+export async function ensureAppUserProfile(options = {}) {
   const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
   const userId = sessionData?.session?.user?.id;
   const token = sessionData?.session?.access_token;
@@ -22,7 +22,12 @@ export async function ensureAppUserProfile() {
         Authorization: `Bearer ${token}`,
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ deviceType: detectClientDeviceType() }),
+      body: JSON.stringify({
+        deviceType: detectClientDeviceType(),
+        ...(typeof options.acceptedMarketing === 'boolean'
+          ? { acceptedMarketing: options.acceptedMarketing }
+          : {}),
+      }),
     });
 
     if (res.ok) {

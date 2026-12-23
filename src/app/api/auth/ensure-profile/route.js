@@ -7,12 +7,25 @@ import {
 } from '@/lib/supabaseEnv';
 import { pickRandomMascotVariant } from '@/lib/profileDefaultAvatar';
 import { maybeSendWelcomeRegistrationEmail } from '@/lib/welcomeRegistrationEmail';
-import { notifyAdminsOfRegistration } from '@/lib/notifyAdminsOfRegistration';
+import { notifyAdminsOfRegistration, isRecentSignup } from '@/lib/notifyAdminsOfRegistration';
+import { syncRegisteredUserToBrevoSafe } from '@/lib/brevo/contacts';
 import { maybeGrantProLaunch } from '@/lib/proLaunchOffer';
 import {
   normalizeRegistrationDeviceType,
   persistRegistrationDevice,
 } from '@/lib/registrationDevice';
+
+async function persistRecentMarketingConsent(adminClient, user, acceptedMarketing) {
+  if (typeof acceptedMarketing !== 'boolean') return;
+  if (!isRecentSignup(user?.created_at)) return;
+  const { error } = await adminClient
+    .from('Usuarios_y_Perfil_users')
+    .update({ consentimiento_comercial: acceptedMarketing })
+    .eq('id', user.id);
+  if (error) {
+    console.error('api/auth/ensure-profile marketing consent:', error.message || 'error');
+  }
+}
 
 async function grantProLaunchForAuthUser(adminClient, user) {
   if (!user?.email) return;
@@ -119,6 +132,7 @@ export async function POST(req) {
 
       await grantProLaunchForAuthUser(adminClient, user);
       await persistRegistrationDevice(adminClient, user.id, registrationDevice);
+      await persistRecentMarketingConsent(adminClient, user, body?.acceptedMarketing);
       const welcomeMail = await maybeSendWelcomeRegistrationEmail(adminClient, user);
       try {
         await notifyAdminsOfRegistration(adminClient, {
@@ -133,6 +147,11 @@ export async function POST(req) {
         });
       } catch (err) {
         console.error('api/auth/ensure-profile admin notice:', err);
+      }
+      try {
+        await syncRegisteredUserToBrevoSafe(adminClient, { userId: user.id });
+      } catch (err) {
+        console.error('api/auth/ensure-profile brevo:', err?.message || 'error');
       }
       return NextResponse.json({
         ok: true,
@@ -167,6 +186,8 @@ export async function POST(req) {
       { onConflict: 'user_id', ignoreDuplicates: true },
     );
 
+    await persistRecentMarketingConsent(adminClient, user, body?.acceptedMarketing);
+
     if (user.email) {
       await maybeSendWelcomeRegistrationEmail(adminClient, user);
       try {
@@ -182,6 +203,12 @@ export async function POST(req) {
       } catch (err) {
         console.error('api/auth/ensure-profile admin notice:', err);
       }
+    }
+
+    try {
+      await syncRegisteredUserToBrevoSafe(adminClient, { userId: user.id });
+    } catch (err) {
+      console.error('api/auth/ensure-profile brevo:', err?.message || 'error');
     }
 
     await grantProLaunchForAuthUser(adminClient, user);

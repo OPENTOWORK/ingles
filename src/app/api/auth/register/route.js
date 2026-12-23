@@ -13,6 +13,7 @@ import { registrationEventId } from '@/lib/meta/events';
 import { sendMetaConversion } from '@/lib/meta/conversionsApi';
 import { isIosNativeAppUserAgent } from '@/lib/iosNativeApp';
 import { persistSignupAttribution, fbcFromClick } from '@/lib/signupAttribution';
+import { syncRegisteredUserToBrevoSafe } from '@/lib/brevo/contacts';
 import { queueGoogleOfflineSignup } from '@/lib/google/offlineConversions';
 import { isMarketingMeasurementHost, requestHostname } from '@/lib/marketingHost';
 import {
@@ -402,6 +403,15 @@ export async function POST(req) {
       }
     } catch (err) {
       console.error('api/auth/register confirmation email:', err);
+    }
+
+    try {
+      await withTimeout(
+        syncRegisteredUserToBrevoSafe(adminClient, { userId }),
+        SIGNUP_EMAIL_TIMEOUT_MS,
+      );
+    } catch (err) {
+      console.error('api/auth/register brevo:', err?.message || 'error');
     }
 
     const registrationUserAgent = req.headers.get('user-agent') || '';

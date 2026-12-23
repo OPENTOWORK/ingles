@@ -261,7 +261,7 @@ export default function RegistroPage() {
               Authorization: `Bearer ${data.session.access_token}`,
               'Content-Type': 'application/json',
             },
-            body: JSON.stringify({ deviceType: registrationDevice }),
+            body: JSON.stringify({ deviceType: registrationDevice, acceptedMarketing }),
           });
         } catch {
           /* perfil se puede completar en el primer login */
@@ -376,6 +376,7 @@ export default function RegistroPage() {
       });
       // Solo al crear la cuenta: sin marcar la casilla, quien se dio de baja volvería a quedar suscrito.
       await persistMarketingConsent(user?.id, user?.email, acceptedMarketing);
+      await ensureAppUserProfile({ acceptedMarketing }).catch(() => {});
     }
     router.replace(path);
   };
@@ -417,7 +418,7 @@ export default function RegistroPage() {
     }
 
     toast.success('Cuenta lista');
-    void ensureAppUserProfile().catch(() => {});
+    void ensureAppUserProfile({ acceptedMarketing }).catch(() => {});
     try {
       await claimRememberedCheckout();
     } catch (claimError) {
@@ -441,7 +442,7 @@ export default function RegistroPage() {
         return;
       }
       toast.success('Cuenta lista');
-      void ensureAppUserProfile().catch(() => {});
+      void ensureAppUserProfile({ acceptedMarketing }).catch(() => {});
       try {
         await claimRememberedCheckout();
       } catch (claimError) {
