@@ -627,6 +627,7 @@ export const DEFAULT_AUTOMATED_EMAIL_TEMPLATES = [
       'Correo confirmado: {{correo_confirmado}}',
       'Formulario: {{formulario}}',
       'Llegó desde: {{origen}}',
+      '{{campana_anuncio}}',
       '',
       '{{action_url}}',
       '',

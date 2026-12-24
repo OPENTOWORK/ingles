@@ -314,6 +314,18 @@ function UserDrawer({
                 {user.registrationDeviceLabel || '—'}
               </p>
             </div>
+            <div className={styles.field}>
+              <label>Fuente</label>
+              <p className={styles.planReadonly}>{user.attributionSource || '—'}</p>
+            </div>
+            <div className={styles.field}>
+              <label>Campaña</label>
+              <p className={styles.planReadonly}>{user.attributionCampaign || '—'}</p>
+            </div>
+            <div className={styles.field}>
+              <label>Anuncio</label>
+              <p className={styles.planReadonly}>{user.attributionAd || '—'}</p>
+            </div>
           </section>
 
           <section className={styles.section}>
@@ -606,6 +618,18 @@ export default function AdminUserManagementList({
                       <dd>{item.registrationDeviceLabel || '—'}</dd>
                     </div>
                     <div className={styles.metaItem}>
+                      <dt>Fuente</dt>
+                      <dd>{item.attributionSource || '—'}</dd>
+                    </div>
+                    <div className={styles.metaItem}>
+                      <dt>Campaña</dt>
+                      <dd>{item.attributionCampaign || '—'}</dd>
+                    </div>
+                    <div className={styles.metaItem}>
+                      <dt>Anuncio</dt>
+                      <dd>{item.attributionAd || '—'}</dd>
+                    </div>
+                    <div className={styles.metaItem}>
                       <dt>Placement</dt>
                       <dd>{placement?.done ? placement.level : '—'}</dd>
                     </div>
@@ -697,6 +721,9 @@ export default function AdminUserManagementList({
                   onSort={handleSort}
                 />
                 <th>Correo</th>
+                <th>Fuente</th>
+                <th>Campaña</th>
+                <th>Anuncio</th>
                 <th />
               </tr>
             </thead>
@@ -732,6 +759,9 @@ export default function AdminUserManagementList({
                     <td>{activity?.online ? 'Conectado' : 'Desconectado'}</td>
                     <td>{activity?.totalSessionLabel || formatSessionDuration(0)}</td>
                     <td className="text-gray-600">{item.email}</td>
+                    <td>{item.attributionSource || '—'}</td>
+                    <td>{item.attributionCampaign || '—'}</td>
+                    <td>{item.attributionAd || '—'}</td>
                     <td>
                       <EmailConfirmedMark
                         confirmed={
@@ -755,7 +785,7 @@ export default function AdminUserManagementList({
               })}
               {users.length === 0 ? (
                 <tr>
-                  <td colSpan={10} className="text-center text-gray-500 py-6">
+                  <td colSpan={13} className="text-center text-gray-500 py-6">
                     No hay usuarios que coincidan con los filtros.
                   </td>
                 </tr>

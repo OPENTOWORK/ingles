@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { authenticateAdminRequest } from '@/lib/adminAccess';
+import { attributionAdminFields, loadSignupAttributionsByUserIds } from '@/lib/signupAttribution';
 
 const PROFILE_SELECTS = [
   'id, email, nombre, rol_id, plan_id, creado_en, activo, destacado_equipo, consentimiento_comercial',
@@ -51,13 +52,20 @@ export async function GET(req) {
 
     const users = await loadProfiles(auth.db);
     const staffIds = users.filter((row) => Boolean(row.destacado_equipo)).map((row) => row.id);
-    const [abandonedSessions, abandonedSessionsExcludingStaff] = await Promise.all([
+    const [abandonedSessions, abandonedSessionsExcludingStaff, attributions] = await Promise.all([
       countAbandoned(auth.db),
       countAbandoned(auth.db, staffIds),
+      loadSignupAttributionsByUserIds(
+        auth.db,
+        users.map((row) => row.id),
+      ),
     ]);
 
     return NextResponse.json({
-      users,
+      users: users.map((row) => ({
+        ...row,
+        ...attributionAdminFields(attributions.get(row.id)),
+      })),
       abandonedSessions,
       abandonedSessionsExcludingStaff,
     });

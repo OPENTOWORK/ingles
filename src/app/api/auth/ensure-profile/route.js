@@ -10,10 +10,24 @@ import { maybeSendWelcomeRegistrationEmail } from '@/lib/welcomeRegistrationEmai
 import { notifyAdminsOfRegistration, isRecentSignup } from '@/lib/notifyAdminsOfRegistration';
 import { syncRegisteredUserToBrevoSafe } from '@/lib/brevo/contacts';
 import { maybeGrantProLaunch } from '@/lib/proLaunchOffer';
+import { persistSignupAttribution } from '@/lib/signupAttribution';
 import {
   normalizeRegistrationDeviceType,
   persistRegistrationDevice,
 } from '@/lib/registrationDevice';
+
+async function persistRecentSignupAttribution(adminClient, user, body) {
+  if (!isRecentSignup(user?.created_at)) return;
+  try {
+    await persistSignupAttribution(adminClient, {
+      userId: user.id,
+      visitorId: body?.visitorId,
+      body,
+    });
+  } catch (err) {
+    console.error('api/auth/ensure-profile attribution:', err?.message || 'error');
+  }
+}
 
 async function persistRecentMarketingConsent(adminClient, user, acceptedMarketing) {
   if (typeof acceptedMarketing !== 'boolean') return;
@@ -133,6 +147,7 @@ export async function POST(req) {
       await grantProLaunchForAuthUser(adminClient, user);
       await persistRegistrationDevice(adminClient, user.id, registrationDevice);
       await persistRecentMarketingConsent(adminClient, user, body?.acceptedMarketing);
+      await persistRecentSignupAttribution(adminClient, user, body);
       const welcomeMail = await maybeSendWelcomeRegistrationEmail(adminClient, user);
       try {
         await notifyAdminsOfRegistration(adminClient, {
@@ -187,6 +202,7 @@ export async function POST(req) {
     );
 
     await persistRecentMarketingConsent(adminClient, user, body?.acceptedMarketing);
+    await persistRecentSignupAttribution(adminClient, user, body);
 
     if (user.email) {
       await maybeSendWelcomeRegistrationEmail(adminClient, user);

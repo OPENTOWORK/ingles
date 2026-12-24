@@ -41,12 +41,27 @@ function runBoot(userAgent, capacitor) {
   return context;
 }
 
-function runAttribution(iosApp, search) {
+function runAttribution(iosApp, search, { marketing = true } = {}) {
   const stored = {};
+  const local = {};
+  if (marketing) {
+    local.dralo_cookie_consent = JSON.stringify({
+      mode: 'all',
+      preferences: { marketing: true, analytics: true },
+    });
+  }
   const context = {
     URLSearchParams,
-    location: { pathname: '/precios/', search },
+    location: { pathname: '/precios/', search, protocol: 'https:' },
     document: { cookie: '', referrer: 'https://l.instagram.com/' },
+    localStorage: {
+      getItem(key) {
+        return local[key] || null;
+      },
+      setItem(key, value) {
+        local[key] = value;
+      },
+    },
     sessionStorage: {
       getItem(key) {
         return stored[key] || null;
@@ -57,9 +72,15 @@ function runAttribution(iosApp, search) {
     },
     window: { __DRALO_IOS_NATIVE_APP: iosApp },
   };
+  context.window.localStorage = context.localStorage;
   vm.createContext(context);
   vm.runInContext(ATTRIBUTION_BOOT_SCRIPT, context);
-  return stored.dralo_attribution_v1 ? JSON.parse(stored.dralo_attribution_v1) : null;
+  const raw = local.dralo_attribution_v1 || stored.dralo_attribution_v1;
+  return {
+    attribution: raw ? JSON.parse(raw) : null,
+    cookie: context.document.cookie,
+    local,
+  };
 }
 
 describe('iOS app advertising cutoff', () => {
@@ -102,7 +123,7 @@ describe('iOS app advertising cutoff', () => {
 
   it('does not store ad click ids from the iOS app and still stores them on the web', () => {
     const search = '?utm_source=google&utm_medium=cpc&gclid=abc&fbclid=fb&ttclid=tt';
-    const ios = runAttribution(true, search);
+    const ios = runAttribution(true, search).attribution;
     assert.equal(ios.gclid, undefined);
     assert.equal(ios.fbclid, undefined);
     assert.equal(ios.ttclid, undefined);
@@ -110,13 +131,21 @@ describe('iOS app advertising cutoff', () => {
     assert.equal(ios.landing.includes('gclid'), false);
     assert.equal(ios.landing.includes('fbclid'), false);
 
-    const web = runAttribution(false, search);
+    const web = runAttribution(false, search).attribution;
     assert.equal(web.gclid, 'abc');
     assert.equal(web.fbclid, 'fb');
     assert.equal(web.ttclid, 'tt');
-    const iosFbOnly = runAttribution(true, '?fbclid=only');
-    assert.equal(iosFbOnly.fbclid, undefined);
-    assert.equal(iosFbOnly.landing.includes('fbclid'), false);
+    const iosFbOnly = runAttribution(true, '?fbclid=only').attribution;
+    assert.equal(iosFbOnly, null);
+  });
+
+  it('does not create the attribution cookie without marketing consent', () => {
+    const denied = runAttribution(false, '?utm_source=meta&utm_campaign=camp&fbclid=fb', {
+      marketing: false,
+    });
+    assert.equal(denied.attribution, null);
+    assert.equal(denied.cookie.includes('dralo_attr'), false);
+    assert.equal(denied.local.dralo_attribution_v1, undefined);
   });
 
   it('drops click ids from an iOS visit before they can be saved', () => {

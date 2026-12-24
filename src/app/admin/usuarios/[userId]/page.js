@@ -145,6 +145,24 @@ export default function AdminStudentProfilePage() {
           </p>
         </div>
         <div className="rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
+          <p className="text-xs font-medium uppercase tracking-wide text-gray-500">Fuente</p>
+          <p className="mt-1 text-lg font-semibold text-gray-900">
+            {profile.attributionSource || '—'}
+          </p>
+        </div>
+        <div className="rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
+          <p className="text-xs font-medium uppercase tracking-wide text-gray-500">Campaña</p>
+          <p className="mt-1 text-lg font-semibold text-gray-900">
+            {profile.attributionCampaign || '—'}
+          </p>
+        </div>
+        <div className="rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
+          <p className="text-xs font-medium uppercase tracking-wide text-gray-500">Anuncio</p>
+          <p className="mt-1 text-lg font-semibold text-gray-900">
+            {profile.attributionAd || '—'}
+          </p>
+        </div>
+        <div className="rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
           <p className="text-xs font-medium uppercase tracking-wide text-gray-500">Tiempo total en app</p>
           <p className="mt-1 text-lg font-semibold text-gray-900">
             {presence.totalSessionLabel}

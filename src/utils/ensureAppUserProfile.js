@@ -1,5 +1,6 @@
 import { supabase } from '@/utils/supabaseClient';
 import { detectClientDeviceType } from '@/lib/clientDeviceType';
+import { buildSignupCompleteBody } from '@/lib/signupCompleteClient';
 
 /**
  * Sincroniza el perfil de aplicación y correos de bienvenida (también OAuth/Google).
@@ -24,6 +25,7 @@ export async function ensureAppUserProfile(options = {}) {
       },
       body: JSON.stringify({
         deviceType: detectClientDeviceType(),
+        ...buildSignupCompleteBody({ userId }),
         ...(typeof options.acceptedMarketing === 'boolean'
           ? { acceptedMarketing: options.acceptedMarketing }
           : {}),

@@ -35,7 +35,7 @@ const GuestCloseRegisterPrompt = dynamic(
 );
 import { isClarityExcludedPath } from '@/lib/clarity';
 import { normalizeStoredConsent } from '@/lib/analytics/consent';
-import { activateAdClickCookies } from '@/lib/attributionStore';
+import { activateAdClickCookies, captureAttributionFromLocation, clearStoredAttribution } from '@/lib/attributionStore';
 import { isMarketingMeasurementHost } from '@/lib/marketingHost';
 import { readOrCreateVisitorId } from '@/lib/visitorPresence';
 import { SITE_FOOTER_TAGLINE } from '@/lib/siteSeo';
@@ -560,7 +560,12 @@ function RootLayoutClientInner({ children }) {
     setCookiePreferences(payload.preferences);
     setCookieConsent(payload);
     setShowCookieSettings(false);
-    if (payload.preferences.marketing) activateAdClickCookies();
+    if (payload.preferences.marketing) {
+      captureAttributionFromLocation();
+      activateAdClickCookies();
+    } else {
+      clearStoredAttribution();
+    }
     const visitorId = readOrCreateVisitorId();
     if (visitorId) {
       void fetch('/api/analytics/consent/', {
@@ -842,7 +847,7 @@ function RootLayoutClientInner({ children }) {
                   <span className="legal-footer-meta__sep" aria-hidden="true">
                     ·
                   </span>
-                  <span className="legal-footer-version">Versión 1.0.94</span>
+                  <span className="legal-footer-version">Versión 1.0.95</span>
                 </p>
               </div>
             </div>

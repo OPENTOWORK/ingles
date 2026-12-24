@@ -127,6 +127,7 @@ export default function AdminDashboard() {
   const [connectionFilter, setConnectionFilter] = useState('all');
   const [placementFilter, setPlacementFilter] = useState('all');
   const [marketingFilter, setMarketingFilter] = useState('all');
+  const [campaignFilter, setCampaignFilter] = useState('all');
   const [selectedUserIds, setSelectedUserIds] = useState([]);
   const [mailSubject, setMailSubject] = useState('');
   const [mailMessage, setMailMessage] = useState('');
@@ -1010,6 +1011,12 @@ export default function AdminDashboard() {
           : marketingFilter === 'yes'
             ? Boolean(item.marketingAccepted)
             : !item.marketingAccepted;
+      const matchesCampaign =
+        campaignFilter === 'all'
+          ? true
+          : campaignFilter === 'none'
+            ? !item.utmCampaign
+            : item.utmCampaign === campaignFilter;
 
       return (
         matchesSearch &&
@@ -1019,7 +1026,8 @@ export default function AdminDashboard() {
         matchesPlan &&
         matchesConnection &&
         matchesPlacement &&
-        matchesMarketing
+        matchesMarketing &&
+        matchesCampaign
       );
     })
     .sort((a, b) => {
@@ -1076,7 +1084,8 @@ export default function AdminDashboard() {
     planFilter !== 'all' ||
     connectionFilter !== 'all' ||
     placementFilter !== 'all' ||
-    marketingFilter !== 'all';
+    marketingFilter !== 'all' ||
+    campaignFilter !== 'all';
 
   const clearUserFilters = () => {
     setSearchTerm('');
@@ -1087,6 +1096,7 @@ export default function AdminDashboard() {
     setConnectionFilter('all');
     setPlacementFilter('all');
     setMarketingFilter('all');
+    setCampaignFilter('all');
   };
 
   const selectedUsers = filteredUsers.filter((u) => selectedUserIds.includes(u.id));
@@ -1126,6 +1136,12 @@ export default function AdminDashboard() {
         acepta_comercial: item.marketingAccepted ? 'Si' : 'No',
         conectado: userActivityByUser[item.id]?.online ? 'Si' : 'No',
         tiempo_sesion: userActivityByUser[item.id]?.totalSessionLabel || '0 s',
+        fuente: item.attributionSource || '',
+        campana: item.attributionCampaign || '',
+        anuncio: item.attributionAd || '',
+        utm_source: item.attributionSource || '',
+        utm_campaign: item.utmCampaign || '',
+        utm_content: item.attributionAd === '—' ? '' : item.attributionAd || '',
         creado_en: item.creado_en || '',
       };
     });
@@ -1156,6 +1172,12 @@ export default function AdminDashboard() {
         acepta_comercial: item.marketingAccepted ? 'Si' : 'No',
         conectado: userActivityByUser[item.id]?.online ? 'Si' : 'No',
         tiempo_sesion: userActivityByUser[item.id]?.totalSessionLabel || '0 s',
+        fuente: item.attributionSource || '',
+        campana: item.attributionCampaign || '',
+        anuncio: item.attributionAd || '',
+        utm_source: item.attributionSource || '',
+        utm_campaign: item.utmCampaign || '',
+        utm_content: item.attributionAd === '—' ? '' : item.attributionAd || '',
         creado_en: item.creado_en || '',
       };
     });
@@ -1599,6 +1621,26 @@ export default function AdminDashboard() {
                   <option value="all">Todos ({users.length})</option>
                   <option value="yes">Acepta (V) ({filterCounts.marketingYes})</option>
                   <option value="no">No acepta (X) ({filterCounts.marketingNo})</option>
+                </select>
+              </div>
+              <div className="admin-field">
+                <label>Campaña</label>
+                <select
+                  value={campaignFilter}
+                  onChange={(e) => setCampaignFilter(e.target.value)}
+                  className="w-full border rounded px-3 py-2 text-sm"
+                >
+                  <option value="all">Todas ({users.length})</option>
+                  <option value="none">
+                    Sin campaña ({users.filter((item) => !item.utmCampaign).length})
+                  </option>
+                  {[...new Set(users.map((item) => item.utmCampaign).filter(Boolean))]
+                    .sort((a, b) => a.localeCompare(b, 'es'))
+                    .map((campaign) => (
+                      <option key={campaign} value={campaign}>
+                        {campaign} ({users.filter((item) => item.utmCampaign === campaign).length})
+                      </option>
+                    ))}
                 </select>
               </div>
             </div>

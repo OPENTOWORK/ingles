@@ -1,6 +1,8 @@
 import { dispatchAutomatedEmail } from '@/lib/dispatchAutomatedEmail';
 import { AUTOMATED_EMAIL_TRIGGERS } from '@/lib/automatedEmailTriggers';
+import { campaignAdLine } from '@/lib/attributionCapture';
 import { loadRegistrationSources } from '@/lib/marketingRegistrationAttribution';
+import { loadSignupAttribution, attributionAdminFields } from '@/lib/signupAttribution';
 import { listAdminAndMarketingEmails } from '@/lib/staffNoticeRecipients';
 import { normalizeEmail } from '@/utils/authRoles';
 
@@ -140,12 +142,24 @@ async function registrationNoticeVariables(adminClient, { userId, email, nombre,
   }
 
   let origen = 'No indicado';
+  let campana_anuncio = '';
   if (id) {
     try {
-      const sources = await loadRegistrationSources(adminClient, [{ id, createdAt: signedUpAt }]);
-      origen = sources.get(id) || 'No indicado';
+      const stored = await loadSignupAttribution(adminClient, id);
+      if (stored) {
+        origen = attributionAdminFields(stored).attributionSource || 'No indicado';
+        campana_anuncio = campaignAdLine(stored);
+      }
     } catch (err) {
-      console.error('[notifyAdminsOfRegistration] source:', err);
+      console.error('[notifyAdminsOfRegistration] stored attribution:', err);
+    }
+    if (origen === 'No indicado') {
+      try {
+        const sources = await loadRegistrationSources(adminClient, [{ id, createdAt: signedUpAt }]);
+        origen = sources.get(id) || 'No indicado';
+      } catch (err) {
+        console.error('[notifyAdminsOfRegistration] source:', err);
+      }
     }
   }
 
@@ -157,6 +171,7 @@ async function registrationNoticeVariables(adminClient, { userId, email, nombre,
     correo_confirmado: confirmed ? 'Sí' : 'No',
     formulario: answered ? 'Respondido' : 'Todavía no',
     origen,
+    campana_anuncio,
     action_url: fichaUrl,
   };
 }

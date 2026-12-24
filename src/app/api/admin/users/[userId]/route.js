@@ -13,6 +13,7 @@ import {
 } from '@/lib/userActivity';
 import { resolveRegistrationDeviceType } from '@/lib/registrationDevice';
 import { applyAuditedProfileField, assertAuditTransactionReady } from '@/lib/adminChangeLog';
+import { attributionAdminFields, loadSignupAttribution } from '@/lib/signupAttribution';
 
 async function loadProfile(db, userId) {
   const variants = [
@@ -365,6 +366,7 @@ export async function GET(req, { params }) {
 
     const registrationDeviceType = resolveRegistrationDeviceType(profile, sessions);
     const registrationDeviceLabel = formatDeviceTypeLabel(registrationDeviceType);
+    const attribution = attributionAdminFields(await loadSignupAttribution(db, userId));
 
     return NextResponse.json({
       profile: {
@@ -377,6 +379,9 @@ export async function GET(req, { params }) {
         activo: profile.activo !== false,
         registrationDeviceType,
         registrationDeviceLabel,
+        attributionSource: attribution.attributionSource,
+        attributionCampaign: attribution.attributionCampaign,
+        attributionAd: attribution.attributionAd,
       },
       presence: {
         online: presence ? isUserOnline(presence.last_seen_at) : false,

@@ -127,6 +127,7 @@ test('registration notice includes confirmation, the form, the source and the pr
       correo_confirmado: 'Sí',
       formulario: 'Todavía no',
       origen: 'Anuncio Meta',
+      campana_anuncio: 'Campaña: lanzamiento_dralo_2026 · Anuncio: video_a',
       action_url: 'https://www.dralo.es/admin/usuarios/user-1/',
     }),
   );
@@ -134,6 +135,7 @@ test('registration notice includes confirmation, the form, the source and the pr
   assert.match(body.text, /Correo confirmado: Sí/);
   assert.match(body.text, /Formulario: Todavía no/);
   assert.match(body.text, /Llegó desde: Anuncio Meta/);
+  assert.match(body.text, /Campaña: lanzamiento_dralo_2026 · Anuncio: video_a/);
   const html = buildBrandedEmailFromPlainText(body.text, { ctaLabel: body.ctaLabel });
   assert.match(html.html, /https:\/\/www\.dralo\.es\/admin\/usuarios\/user-1\//);
   assert.match(html.html, /Ver ficha/);

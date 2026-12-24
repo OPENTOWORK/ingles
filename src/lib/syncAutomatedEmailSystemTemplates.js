@@ -53,7 +53,8 @@ export async function syncAutomatedEmailSystemTemplates(db) {
   const shouldRefreshRegistration =
     registration &&
     storedRegistration &&
-    !String(storedRegistration.cuerpo || '').includes('{{origen}}');
+    (!String(storedRegistration.cuerpo || '').includes('{{origen}}') ||
+      !String(storedRegistration.cuerpo || '').includes('{{campana_anuncio}}'));
   const launch = DEFAULT_AUTOMATED_EMAIL_TEMPLATES.find((t) => t.slug === 'pro_launch_premium');
   const storedLaunch = bySlug.get('pro_launch_premium');
   const shouldRefreshLaunch =
