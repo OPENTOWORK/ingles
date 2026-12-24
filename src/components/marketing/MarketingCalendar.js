@@ -10,6 +10,7 @@ import {
   monthNames,
   promoIncludesKey,
   promoOnDay,
+  promoStatus,
 } from '@/lib/marketingCalendar';
 import styles from './MarketingCalendar.module.css';
 
@@ -70,14 +71,6 @@ function formatPromoListDay(promo) {
     return `${promo.start.day}–${promo.end.day} ${start}`;
   }
   return `${promo.start.day} ${start} – ${promo.end.day} ${end}`;
-}
-
-function promoStatus(promo, today) {
-  const untilStart = daysUntil(promo.start, today);
-  const untilEnd = daysUntil(promo.end, today);
-  if (untilStart > 0) return countdownLabel(untilStart);
-  if (untilEnd < 0) return 'Cerrada';
-  return 'En curso';
 }
 
 function countdownLabel(days) {
@@ -182,7 +175,7 @@ export default function MarketingCalendar() {
           <span>
             <strong>{activePromo.name}</strong>
             <span className={styles.nextMeta}>
-              {formatPromoRange(activePromo)} · En curso
+              {formatPromoRange(activePromo)} · {promoStatus(activePromo, today)}
             </span>
           </span>
         </button>
@@ -281,7 +274,7 @@ export default function MarketingCalendar() {
           {selectedPromo ? (
             <article className={styles.detail}>
               <p className={styles.kicker} data-promo={selectedPromo.color}>
-                {selectedPromo.published ? 'Promo' : 'Sin publicar'}
+                {promoStatus(selectedPromo, today)}
               </p>
               <h2 className={styles.detailTitle}>{selectedPromo.name}</h2>
               <p className={styles.detailDate}>{formatPromoRange(selectedPromo)}</p>
@@ -303,6 +296,8 @@ export default function MarketingCalendar() {
               </p>
               <p className={styles.detailNote}>{selectedEvent.note}</p>
             </article>
+          ) : rows.length ? (
+            <p className={styles.empty}>Elige una fecha de la lista.</p>
           ) : (
             <p className={styles.empty}>No hay fechas en este filtro.</p>
           )}
@@ -324,7 +319,7 @@ export default function MarketingCalendar() {
                       <span className={styles.listBody}>
                         <span className={styles.listName}>{promo.name}</span>
                         <span className={styles.listMeta}>
-                          {promo.published ? promoStatus(promo, today) : 'Sin publicar'}
+                          {promoStatus(promo, today)}
                         </span>
                       </span>
                       <span className={styles.dot} data-promo={promo.color} aria-hidden />

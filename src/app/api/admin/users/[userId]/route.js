@@ -14,6 +14,7 @@ import {
 import { resolveRegistrationDeviceType } from '@/lib/registrationDevice';
 import { applyAuditedProfileField, assertAuditTransactionReady } from '@/lib/adminChangeLog';
 import { attributionAdminFields, loadSignupAttribution } from '@/lib/signupAttribution';
+import { WELCOME_FORM_ID, declaredSourceFromAnswers } from '@/lib/marketingAdminReport';
 
 async function loadProfile(db, userId) {
   const variants = [
@@ -367,6 +368,18 @@ export async function GET(req, { params }) {
     const registrationDeviceType = resolveRegistrationDeviceType(profile, sessions);
     const registrationDeviceLabel = formatDeviceTypeLabel(registrationDeviceType);
     const attribution = attributionAdminFields(await loadSignupAttribution(db, userId));
+    let declaredSource = '';
+    try {
+      const { data: welcome } = await db
+        .from('formulario_respuestas')
+        .select('respuestas')
+        .eq('formulario_id', WELCOME_FORM_ID)
+        .eq('user_id', userId)
+        .maybeSingle();
+      declaredSource = declaredSourceFromAnswers(welcome?.respuestas);
+    } catch {
+      declaredSource = '';
+    }
 
     return NextResponse.json({
       profile: {
@@ -382,6 +395,7 @@ export async function GET(req, { params }) {
         attributionSource: attribution.attributionSource,
         attributionCampaign: attribution.attributionCampaign,
         attributionAd: attribution.attributionAd,
+        declaredSource: declaredSource || '—',
       },
       presence: {
         online: presence ? isUserOnline(presence.last_seen_at) : false,

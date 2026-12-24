@@ -1,11 +1,12 @@
 'use client';
 
-import MarketingShell, { MarketingPlaceholder } from '@/components/marketing/MarketingShell';
+import MarketingShell from '@/components/marketing/MarketingShell';
+import MarketingOperationsPanel from '@/components/marketing/MarketingOperationsPanel';
 
 export default function AdminMarketingCampanasPage() {
   return (
-    <MarketingShell title="Campañas" subtitle="Campañas multi-plataforma y costes.">
-      <MarketingPlaceholder moduleName="Campañas" description="Google Ads, Meta, LinkedIn, email, etc." />
+    <MarketingShell title="Campañas" subtitle="Registros, pago e inversión por campaña y anuncio.">
+      <MarketingOperationsPanel section="campaigns" />
     </MarketingShell>
   );
 }

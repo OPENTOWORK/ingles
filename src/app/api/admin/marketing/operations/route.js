@@ -2,20 +2,16 @@ import { NextResponse } from 'next/server';
 import { authenticateMarketingPlanAdminRequest } from '@/lib/adminAccess';
 import { isSchemaNotReadyError } from '@/lib/teacherAccess';
 import { readAllMarketingRows, readMarketingRowsByIds } from '@/lib/marketingMetrics';
+import { monthBoundsIso, monthsSpanning, visitMonthKey } from '@/lib/marketingOperations';
 import {
-  attachUnlinkedSignups,
-  monthBoundsIso,
-  monthlyPlanRevenueEur,
-  monthsSpanning,
-  signupVisitIds,
-  stopsForVisit,
-  summarizeMarketingOperations,
-  visitMonthKey,
-} from '@/lib/marketingOperations';
+  WELCOME_FORM_ID,
+  buildMarketingAdminReport,
+  declaredSourceFromAnswers,
+} from '@/lib/marketingAdminReport';
 import { subscriptionGrantsAccess } from '@/lib/stripe/server';
-import { isStudentRole } from '@/utils/authRoles';
 
 export const dynamic = 'force-dynamic';
+export const maxDuration = 30;
 
 const NO_STORE = {
   'Cache-Control': 'private, no-store, max-age=0, must-revalidate',
@@ -28,79 +24,116 @@ function isLocalAdminIp(ip) {
   return value === '::1' || value === '127.0.0.1' || value === 'localhost';
 }
 
-async function loadPages(db, visitorIds) {
-  const rows = [];
-  const chunkSize = 100;
-  for (let index = 0; index < visitorIds.length; index += chunkSize) {
-    const chunk = visitorIds.slice(index, index + chunkSize);
-    let from = 0;
-    for (;;) {
-      const { data, error } = await db
-        .from('marketing_visitor_pages')
-        .select('visitor_id, path, page_title, visited_at')
-        .in('visitor_id', chunk)
-        .order('visited_at', { ascending: true })
-        .range(from, from + 999);
-      if (error) {
-        if (isSchemaNotReadyError(error)) return rows;
-        throw error;
-      }
-      rows.push(...(data || []));
-      if (!data || data.length < 1000) break;
-      from += 1000;
-    }
-  }
-  return rows;
-}
-
-async function loadAccountContext(db, userIds) {
-  const createdAtByUser = new Map();
-  const staffIds = new Set();
-  if (!userIds.length) return { createdAtByUser, staffIds };
-  let profiles = [];
-  try {
-    profiles = await readMarketingRowsByIds(userIds, (ids) => db
-      .from('Usuarios_y_Perfil_users')
-      .select('id, rol_id, creado_en')
-      .in('id', ids)
-      .order('id'));
-  } catch {
-    return { createdAtByUser, staffIds };
-  }
-  const roleIds = [...new Set(profiles.map((row) => row.rol_id).filter(Boolean))];
+async function loadUsers(db) {
+  const users = await readAllMarketingRows(() => db
+    .from('Usuarios_y_Perfil_users')
+    .select('id, email, rol_id, plan_id, creado_en, destacado_equipo, consentimiento_comercial')
+    .order('creado_en', { ascending: false })
+    .order('id'));
+  const roleIds = [...new Set(users.map((row) => row.rol_id).filter(Boolean))];
   const roleNameById = new Map();
   if (roleIds.length) {
-    const { data: roles } = await db
-      .from('Usuarios_y_Perfil_roles')
-      .select('id, nombre')
-      .in('id', roleIds);
+    const { data: roles } = await db.from('Usuarios_y_Perfil_roles').select('id, nombre').in('id', roleIds);
     for (const role of roles || []) roleNameById.set(String(role.id), role.nombre || '');
   }
-  for (const profile of profiles) {
-    if (profile.creado_en) createdAtByUser.set(profile.id, profile.creado_en);
-    const roleName = roleNameById.get(String(profile.rol_id)) || '';
-    if (roleName && !isStudentRole(roleName)) staffIds.add(profile.id);
+  return users.map((row) => ({
+    ...row,
+    roleName: roleNameById.get(String(row.rol_id)) || '',
+  }));
+}
+
+async function loadDeclaredSources(db) {
+  const declared = new Map();
+  try {
+    const rows = await readAllMarketingRows(() => db
+      .from('formulario_respuestas')
+      .select('user_id, respuestas')
+      .eq('formulario_id', WELCOME_FORM_ID)
+      .order('user_id'));
+    for (const row of rows) {
+      const source = declaredSourceFromAnswers(row.respuestas);
+      if (row.user_id && source) declared.set(row.user_id, source);
+    }
+  } catch (error) {
+    if (!isSchemaNotReadyError(error)) throw error;
   }
-  return { createdAtByUser, staffIds };
+  return declared;
 }
 
-function plainUtc(iso) {
-  return String(iso || '').replace('T', ' ').replace(/\.\d+Z$/, '').replace(/Z$/, '');
+async function loadAttributions(db, userIds) {
+  const byUser = new Map();
+  if (!userIds.length) return byUser;
+  try {
+    const rows = await readMarketingRowsByIds(userIds, (ids) => db
+      .from('user_signup_attribution')
+      .select('user_id, utm_source, utm_campaign, utm_content, source_label, first_utm_campaign, first_utm_content')
+      .in('user_id', ids)
+      .order('user_id'));
+    for (const row of rows) byUser.set(row.user_id, row);
+  } catch (error) {
+    if (!isSchemaNotReadyError(error)) throw error;
+  }
+  return byUser;
 }
 
-async function loadUnlinkedAccounts(db, bounds, linkedUserIds) {
-  const rows = await readAllMarketingRows(() => {
-    let query = db
-      .from('Usuarios_y_Perfil_users')
-      .select('id, rol_id, creado_en')
-      .order('creado_en', { ascending: false })
-      .order('id');
-    if (bounds) query = query.gte('creado_en', plainUtc(bounds.start)).lt('creado_en', plainUtc(bounds.end));
-    return query;
-  });
-  return rows
-    .filter((row) => row.id && row.creado_en && !linkedUserIds.has(row.id))
-    .map((row) => ({ userId: row.id, createdAt: row.creado_en }));
+async function loadPagesForMonth(db, bounds) {
+  const rows = [];
+  try {
+    const pages = await readAllMarketingRows(() => {
+      let query = db
+        .from('marketing_visitor_pages')
+        .select('visitor_id, path, page_title, visited_at')
+        .order('visited_at', { ascending: true })
+        .order('visitor_id');
+      if (bounds) query = query.gte('visited_at', bounds.start).lt('visited_at', bounds.end);
+      return query;
+    }, 1000);
+    rows.push(...pages);
+  } catch (error) {
+    if (!isSchemaNotReadyError(error)) throw error;
+  }
+  const pagesByVisitor = new Map();
+  for (const page of rows) {
+    const list = pagesByVisitor.get(page.visitor_id) || [];
+    list.push(page);
+    pagesByVisitor.set(page.visitor_id, list);
+  }
+  return pagesByVisitor;
+}
+
+async function loadCosts(db) {
+  try {
+    const { data: campaigns, error: campaignError } = await db
+      .from('marketing_campaigns')
+      .select('id, campaign_identifier, name, platform');
+    if (campaignError) {
+      if (isSchemaNotReadyError(campaignError)) return [];
+      throw campaignError;
+    }
+    const { data: costs, error: costError } = await db
+      .from('marketing_campaign_costs')
+      .select('campaign_id, date, spend, platform');
+    if (costError) {
+      if (isSchemaNotReadyError(costError)) return [];
+      throw costError;
+    }
+    const campaignById = new Map((campaigns || []).map((row) => [row.id, row]));
+    return (costs || []).map((row) => {
+      const campaign = campaignById.get(row.campaign_id);
+      const identifier = campaign?.campaign_identifier || campaign?.name || '';
+      const month = String(row.date || '').slice(0, 7);
+      const named = identifier.startsWith('month:') ? '' : identifier;
+      return {
+        month,
+        campaign: named,
+        platform: row.platform || campaign?.platform || '',
+        spend: Number(row.spend) || 0,
+      };
+    });
+  } catch (error) {
+    if (isSchemaNotReadyError(error)) return [];
+    throw error;
+  }
 }
 
 export async function GET(req) {
@@ -111,7 +144,10 @@ export async function GET(req) {
     }
 
     const db = auth.db;
-    const requestedMonth = new URL(req.url).searchParams.get('month') || 'all';
+    const url = new URL(req.url);
+    const section = url.searchParams.get('section') || 'dashboard';
+    const requestedMonth = url.searchParams.get('month') || 'all';
+
     const [oldestResult, newestResult] = await Promise.all([
       db.from('marketing_visitors').select('created_at').order('created_at', { ascending: true }).limit(1),
       db.from('marketing_visitors').select('created_at').order('created_at', { ascending: false }).limit(1),
@@ -122,75 +158,83 @@ export async function GET(req) {
       oldestResult.data?.[0]?.created_at,
       newestResult.data?.[0]?.created_at,
     );
-    const month = requestedMonth === 'latest' ? (months[0] || 'all') : requestedMonth;
+    const month = requestedMonth === 'latest' ? (months[0] || visitMonthKey(new Date().toISOString()) || 'all') : requestedMonth;
     const bounds = month === 'all' ? null : monthBoundsIso(month);
-    const visitors = await readAllMarketingRows(() => {
-      let query = db
-        .from('marketing_visitors')
-        .select('visitor_id, user_id, created_at, last_ip, first_source, first_landing_page')
-        .order('created_at', { ascending: false })
-        .order('visitor_id');
-      if (bounds) query = query.gte('created_at', bounds.start).lt('created_at', bounds.end);
-      return query;
-    });
 
-    const visible = visitors.filter((row) => row.visitor_id && !isLocalAdminIp(row.last_ip));
-    const inPeriod = month === 'all'
-      ? visible
-      : visible.filter((row) => visitMonthKey(row.created_at) === month);
-    const visitorIds = inPeriod.map((row) => row.visitor_id);
-    const userIds = [...new Set(inPeriod.map((row) => row.user_id).filter(Boolean))];
-    const [pages, subscriptionsResult, accountContext] = await Promise.all([
-      loadPages(db, visitorIds),
-      db.from('suscripciones').select('user_id, plan_id, status, interval'),
-      loadAccountContext(db, userIds),
+    const users = await loadUsers(db);
+    const [
+      visitors,
+      attributions,
+      declaredByUser,
+      subscriptionsResult,
+      foundingResult,
+      proLaunchResult,
+      costs,
+    ] = await Promise.all([
+      readAllMarketingRows(() => {
+        let query = db
+          .from('marketing_visitors')
+          .select('visitor_id, user_id, created_at, last_ip, first_source, first_landing_page')
+          .order('created_at', { ascending: false })
+          .order('visitor_id');
+        return query;
+      }, 1000),
+      loadAttributions(db, users.map((row) => row.id)),
+      loadDeclaredSources(db),
+      db.from('suscripciones').select('user_id, plan_id, status, interval, store, stripe_subscription_id'),
+      db.from('founding_member_grants').select('user_id'),
+      db.from('pro_launch_grants').select('user_id'),
+      loadCosts(db),
     ]);
 
-    const pagesByVisitor = new Map();
-    for (const page of pages) {
-      const list = pagesByVisitor.get(page.visitor_id) || [];
-      list.push(page);
-      pagesByVisitor.set(page.visitor_id, list);
+    const visibleVisitors = visitors.filter((row) => row.visitor_id && !isLocalAdminIp(row.last_ip));
+    const linkedVisitorIds = [...new Set(visibleVisitors.filter((row) => row.user_id).map((row) => row.visitor_id))];
+    const acquisitions = new Map();
+    if (linkedVisitorIds.length) {
+      try {
+        const profiles = await readMarketingRowsByIds(linkedVisitorIds, (ids) => db
+          .from('marketing_acquisition_profiles')
+          .select('visitor_id, first_source, first_landing_page, first_utm_campaign, first_utm_content')
+          .in('visitor_id', ids)
+          .order('visitor_id'));
+        for (const row of profiles) acquisitions.set(row.visitor_id, row);
+      } catch (error) {
+        if (!isSchemaNotReadyError(error)) throw error;
+      }
     }
 
-    const visits = inPeriod.map((row) => ({
-      id: row.visitor_id,
-      userId: row.user_id || null,
-      createdAt: row.created_at || null,
-      source: row.first_source || '',
-      landing: row.first_landing_page || '',
-      staff: accountContext.staffIds.has(row.user_id),
-      stops: stopsForVisit(pagesByVisitor.get(row.visitor_id) || [], row.first_landing_page || ''),
+    const pagesByVisitor = section === 'journey'
+      ? await loadPagesForMonth(db, bounds)
+      : new Map();
+
+    const subscriptions = (subscriptionsResult.data || []).map((row) => ({
+      userId: row.user_id,
+      planId: row.plan_id,
+      interval: row.interval,
+      store: row.store,
+      stripeSubscriptionId: row.stripe_subscription_id,
+      status: row.status,
+      grantsAccess: subscriptionGrantsAccess(row.status),
+      amountEur: subscriptionAmountEur(row),
     }));
-    const unlinkedAccounts = await loadUnlinkedAccounts(db, bounds, new Set(visits.map((visit) => visit.userId).filter(Boolean)));
-    const extraContext = await loadAccountContext(db, unlinkedAccounts.map((account) => account.userId));
-    for (const [userId, createdAt] of extraContext.createdAtByUser) {
-      accountContext.createdAtByUser.set(userId, createdAt);
-    }
-    for (const userId of extraContext.staffIds) accountContext.staffIds.add(userId);
-    attachUnlinkedSignups(
-      visits,
-      unlinkedAccounts.map((account) => ({
-        ...account,
-        staff: extraContext.staffIds.has(account.userId),
-      })),
-    );
-    const signups = signupVisitIds(visits, accountContext.createdAtByUser);
-    for (const visit of visits) visit.signedUp = signups.has(visit.id);
 
-    const subscriptions = subscriptionsResult.error
-      ? []
-      : (subscriptionsResult.data || []).map((row) => ({
-          userId: row.user_id,
-          planId: row.plan_id,
-          interval: row.interval,
-          grantsAccess: subscriptionGrantsAccess(row.status),
-          monthlyEur: monthlyPlanRevenueEur(row.plan_id, row.interval),
-        }));
+    const report = buildMarketingAdminReport({
+      month,
+      users,
+      attributions,
+      declaredByUser,
+      visitors: visibleVisitors,
+      acquisitions,
+      pagesByVisitor,
+      subscriptions,
+      foundingIds: new Set((foundingResult.data || []).map((row) => row.user_id)),
+      proLaunchIds: new Set((proLaunchResult.data || []).map((row) => row.user_id)),
+      costs,
+    });
 
     return NextResponse.json({
-      ...summarizeMarketingOperations({ visits, subscriptions }),
-      month,
+      ...report,
+      section,
       months,
       generatedAt: new Date().toISOString(),
     }, { headers: NO_STORE });
@@ -201,4 +245,13 @@ export async function GET(req) {
       { status: 500, headers: NO_STORE },
     );
   }
+}
+
+function subscriptionAmountEur(row) {
+  if (!subscriptionGrantsAccess(row.status)) return 0;
+  const interval = String(row.interval || '').toLowerCase();
+  const plan = String(row.plan_id || '').toLowerCase();
+  if (plan !== 'premium' && plan !== 'pro') return 0;
+  if (interval === 'year') return plan === 'pro' ? 59.88 : 23.88;
+  return plan === 'pro' ? 8.99 : 3.99;
 }

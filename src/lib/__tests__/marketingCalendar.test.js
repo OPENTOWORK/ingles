@@ -8,6 +8,7 @@ import {
   getMarketingPromos,
   promoIncludesKey,
   promoOnDay,
+  promoStatus,
 } from '@/lib/marketingCalendar';
 
 test('San Valentín is 14 February', () => {
@@ -47,6 +48,7 @@ test('each temporary promo keeps its own color', () => {
   assert.equal(blackFriday.endKey, '2026-11-30');
   assert.equal(plus.name, 'Te regalamos un mes gratis con tu Plan Plus');
   assert.equal(plus.published, false);
+  assert.equal(promoStatus(plus, new Date('2026-12-24T12:00:00')), 'Sin publicar');
   assert.equal(plus.color, 'amber');
   assert.equal(plus.startKey, '2026-12-01');
   assert.equal(plus.endKey, '2026-12-31');

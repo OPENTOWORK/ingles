@@ -163,6 +163,12 @@ export default function AdminStudentProfilePage() {
           </p>
         </div>
         <div className="rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
+          <p className="text-xs font-medium uppercase tracking-wide text-gray-500">Origen declarado</p>
+          <p className="mt-1 text-lg font-semibold text-gray-900">
+            {profile.declaredSource || '—'}
+          </p>
+        </div>
+        <div className="rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
           <p className="text-xs font-medium uppercase tracking-wide text-gray-500">Tiempo total en app</p>
           <p className="mt-1 text-lg font-semibold text-gray-900">
             {presence.totalSessionLabel}

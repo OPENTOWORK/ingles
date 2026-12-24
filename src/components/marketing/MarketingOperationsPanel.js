@@ -1,10 +1,13 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { supabase } from '@/utils/supabaseClient';
 import { buildClientApiUrl } from '@/utils/clientApiUrl';
 import RouteLoadingMascot from '@/components/RouteLoadingMascot';
 import styles from './MarketingShell.module.css';
+
+const LOAD_TIMEOUT_MS = 20000;
 
 function euros(value) {
   return new Intl.NumberFormat('es-ES', {
@@ -38,15 +41,19 @@ function monthName(key) {
   return label.charAt(0).toUpperCase() + label.slice(1);
 }
 
-function periodText(report, refreshError) {
-  const count = report?.sampleSize ?? 0;
-  const latest = report?.journeys?.[0]?.when ? ` La más reciente es del ${whenLabel(report.journeys[0].when)}.` : '';
-  const updated = report?.generatedAt ? ` Actualizado a las ${whenLabel(report.generatedAt)}.` : '';
-  const problem = refreshError ? ` ${refreshError}` : '';
-  if (!report?.month || report.month === 'all') {
-    return `Sobre todo el histórico (${count} visitas), sin contar accesos locales.${latest}${updated}${problem}`;
-  }
-  return `Sobre ${monthName(report.month).toLowerCase()} (${count} visitas), sin contar accesos locales.${latest}${updated}${problem}`;
+function pct(value) {
+  return `${Number(value || 0).toLocaleString('es-ES', {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  })}%`;
+}
+
+function deltaLabel(current, previous) {
+  const now = Number(current) || 0;
+  const before = Number(previous) || 0;
+  const diff = now - before;
+  const sign = diff > 0 ? '+' : '';
+  return `${sign}${diff} frente al periodo anterior (${before})`;
 }
 
 function MonthControl({ month, months, onChange }) {
@@ -86,11 +93,11 @@ function Funnel({ steps }) {
           <div className={styles.funnelMeta}>
             <span>{step.label}</span>
             <strong>
-              {step.count} · {step.rateFromStart}%
+              {step.count} · {pct(step.rateFromStart)}
             </strong>
           </div>
           <div className={styles.funnelTrack}>
-            <span style={{ width: `${Math.max(4, Math.round((step.count / max) * 100))}%` }} />
+            <span style={{ width: `${Math.round((step.count / max) * 100)}%` }} />
           </div>
         </div>
       ))}
@@ -98,29 +105,89 @@ function Funnel({ steps }) {
   );
 }
 
-function AcquisitionTable({ rows }) {
-  if (!rows.length) return <p className={styles.meta}>Todavía no hay visitas para agrupar por canal.</p>;
+function Definitions({ report }) {
+  const defs = report?.definitions || {};
+  const period = !report?.month || report.month === 'all'
+    ? 'Todo el histórico'
+    : monthName(report.month);
   return (
-    <table className={styles.table}>
-      <thead>
-        <tr>
-          <th>Canal</th>
-          <th>Visitas</th>
-          <th>Cuentas</th>
-          <th>De pago</th>
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((row) => (
-          <tr key={row.source}>
-            <td>{row.source}</td>
-            <td>{row.visits}</td>
-            <td>{row.accounts}</td>
-            <td>{row.paying}</td>
-          </tr>
+    <div className={styles.card}>
+      <p className={styles.lead}>Periodo: {period}. Cada cifra indica qué cuenta y qué deja fuera.</p>
+      <ul className={styles.definitionList}>
+        {Object.values(defs).map((item) => (
+          <li key={item.label}>
+            <strong>{item.value}</strong> {item.label}. {item.detail}
+          </li>
         ))}
-      </tbody>
-    </table>
+      </ul>
+      <p className={styles.meta}>
+        Gestión de usuarios lista {defs.directoryTotal?.value ?? '—'} cuentas.
+        Marketing usa {defs.marketingAccounts?.value ?? '—'} tras excluir {defs.internalExcluded?.value ?? '—'} internas o de prueba.
+      </p>
+    </div>
+  );
+}
+
+function SpendForm({ month, onSaved }) {
+  const [platform, setPlatform] = useState('meta');
+  const [campaign, setCampaign] = useState('');
+  const [spend, setSpend] = useState('');
+  const [status, setStatus] = useState('');
+
+  async function save(event) {
+    event.preventDefault();
+    setStatus('Guardando…');
+    try {
+      const { data: sessionData } = await supabase.auth.getSession();
+      const token = sessionData?.session?.access_token;
+      const res = await fetch(buildClientApiUrl('/api/admin/marketing/spend'), {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+        credentials: 'include',
+        body: JSON.stringify({
+          month: month && month !== 'all' ? month : new Date().toISOString().slice(0, 7),
+          platform,
+          campaign,
+          spend: Number(spend),
+        }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setStatus(json.error || 'No se pudo guardar.');
+        return;
+      }
+      setStatus('Inversión guardada.');
+      setSpend('');
+      onSaved?.();
+    } catch {
+      setStatus('No se pudo guardar.');
+    }
+  }
+
+  return (
+    <form className={styles.spendForm} onSubmit={save}>
+      <p className={styles.lead}>Inversión publicitaria manual</p>
+      <label>
+        Plataforma
+        <select value={platform} onChange={(event) => setPlatform(event.target.value)}>
+          <option value="meta">Meta</option>
+          <option value="google">Google</option>
+        </select>
+      </label>
+      <label>
+        Campaña
+        <input value={campaign} onChange={(event) => setCampaign(event.target.value)} placeholder="utm_campaign, opcional" />
+      </label>
+      <label>
+        Importe €
+        <input value={spend} onChange={(event) => setSpend(event.target.value)} inputMode="decimal" required />
+      </label>
+      <button type="submit" className={styles.moreButton}>Guardar inversión</button>
+      {status ? <p className={styles.meta}>{status}</p> : null}
+    </form>
   );
 }
 
@@ -130,97 +197,192 @@ export default function MarketingOperationsPanel({ section }) {
   const [journeyLimit, setJourneyLimit] = useState(80);
   const [report, setReport] = useState(null);
   const [error, setError] = useState('');
-  const [refreshError, setRefreshError] = useState('');
   const [loading, setLoading] = useState(true);
+  const [reloadKey, setReloadKey] = useState(0);
   const hasReport = useRef(false);
 
   useEffect(() => {
     let cancelled = false;
-    let requestId = 0;
-    let retryTimer = null;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), LOAD_TIMEOUT_MS);
 
     async function load() {
-      const id = ++requestId;
       try {
         const { data: sessionData } = await supabase.auth.getSession();
         const token = sessionData?.session?.access_token;
         const monthQuery = monthEnabled ? `month=${encodeURIComponent(month)}&` : '';
-        const res = await fetch(buildClientApiUrl(`/api/admin/marketing/operations?${monthQuery}t=${Date.now()}`), {
-          headers: token ? { Authorization: `Bearer ${token}` } : {},
-          credentials: 'include',
-          cache: 'no-store',
-        });
+        const res = await fetch(
+          buildClientApiUrl(`/api/admin/marketing/operations?${monthQuery}section=${encodeURIComponent(section)}&t=${Date.now()}`),
+          {
+            headers: token ? { Authorization: `Bearer ${token}` } : {},
+            credentials: 'include',
+            cache: 'no-store',
+            signal: controller.signal,
+          },
+        );
         const json = await res.json().catch(() => ({}));
-        if (cancelled || id !== requestId) return;
+        if (cancelled) return;
         if (!res.ok) {
-          const message = json.error || 'No se pudieron actualizar las métricas.';
-          if (!hasReport.current) setError(message);
-          else setRefreshError('No se han podido actualizar. Estos datos no están al día.');
-          if (retryTimer) clearTimeout(retryTimer);
-          retryTimer = setTimeout(load, 15000);
+          setError(json.error || 'No se pudieron cargar las métricas.');
+          if (!hasReport.current) setReport(null);
           return;
         }
         hasReport.current = true;
         setError('');
-        setRefreshError('');
         setReport(json);
-      } catch {
-        if (cancelled || id !== requestId) return;
-        if (!hasReport.current) setError('No se pudieron cargar las métricas.');
-        else setRefreshError('No se han podido actualizar. Estos datos no están al día.');
-        if (retryTimer) clearTimeout(retryTimer);
-        retryTimer = setTimeout(load, 15000);
+      } catch (err) {
+        if (cancelled) return;
+        const timedOut = err?.name === 'AbortError';
+        setError(timedOut
+          ? 'La carga ha tardado demasiado. Reinténtalo.'
+          : 'No se pudieron cargar las métricas.');
       } finally {
-        if (!cancelled && id === requestId) setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     }
 
     hasReport.current = false;
     setLoading(true);
-    setRefreshError('');
+    setError('');
     load();
-    const timer = setInterval(() => {
-      if (document.visibilityState === 'visible') load();
-    }, 30000);
-    const refreshIfVisible = () => {
-      if (document.visibilityState === 'visible') load();
-    };
-    window.addEventListener('focus', refreshIfVisible);
-    document.addEventListener('visibilitychange', refreshIfVisible);
-
     return () => {
       cancelled = true;
-      clearInterval(timer);
-      if (retryTimer) clearTimeout(retryTimer);
-      window.removeEventListener('focus', refreshIfVisible);
-      document.removeEventListener('visibilitychange', refreshIfVisible);
+      controller.abort();
+      clearTimeout(timeout);
     };
-  }, [month, monthEnabled]);
+  }, [month, monthEnabled, section, reloadKey]);
 
   const selectedMonth = month === 'latest' ? (report?.month || 'all') : month;
-  const changeMonth = (next) => {
-    setJourneyLimit(80);
-    setMonth(next);
-  };
+  const retry = () => setReloadKey((value) => value + 1);
 
   if (loading) return <RouteLoadingMascot label="Cargando métricas…" variant={5} />;
-  if (error) return <p className={styles.error}>{error}</p>;
+  if (error && !report) {
+    return (
+      <div className={styles.card}>
+        <p className={styles.error}>{error}</p>
+        <button type="button" className={styles.moreButton} onClick={retry}>Reintentar</button>
+      </div>
+    );
+  }
   if (!report) return null;
 
-  const sample = periodText(report, refreshError);
   const monthControl = monthEnabled ? (
-    <MonthControl month={selectedMonth} months={report.months || []} onChange={changeMonth} />
+    <MonthControl month={selectedMonth} months={report.months || []} onChange={(next) => {
+      setJourneyLimit(80);
+      setMonth(next);
+    }} />
   ) : null;
 
   if (section === 'acquisition') {
     return (
-      <section className={styles.card}>
-        <div className={styles.toolbar}>
-          <p className={styles.lead}>De dónde llegan y cuántos registros deja cada canal.</p>
-          {monthControl}
+      <section className={styles.stack}>
+        <Definitions report={report} />
+        <div className={styles.card}>
+          <div className={styles.toolbar}>
+            <p className={styles.lead}>Canal atribuido de cada registro. No incluye el origen declarado.</p>
+            {monthControl}
+          </div>
+          <table className={styles.table}>
+            <thead>
+              <tr>
+                <th>Canal atribuido</th>
+                <th>Registros</th>
+                <th>Pago real</th>
+              </tr>
+            </thead>
+            <tbody>
+              {(report.acquisition || []).map((row) => (
+                <tr key={row.source}>
+                  <td>{row.source}</td>
+                  <td>{row.accounts}</td>
+                  <td>{row.paying}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
-        <p className={styles.meta}>{sample} Cada cuenta cuenta una vez, en el canal con el que se registró.</p>
-        <AcquisitionTable rows={report.acquisition || []} />
+        <div className={styles.card}>
+          <p className={styles.lead}>Origen declarado en «¿Cómo conociste Dralo?»</p>
+          <p className={styles.meta}>Respaldo del formulario de bienvenida. Se muestra aparte de la atribución UTM.</p>
+          <table className={styles.table}>
+            <thead>
+              <tr>
+                <th>Origen declarado</th>
+                <th>Respuestas</th>
+              </tr>
+            </thead>
+            <tbody>
+              {(report.declaredAcquisition || []).map((row) => (
+                <tr key={row.source}>
+                  <td>{row.source}</td>
+                  <td>{row.count}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className={styles.card}>
+          <p className={styles.lead}>Registro a registro</p>
+          <table className={styles.table}>
+            <thead>
+              <tr>
+                <th>Cuenta</th>
+                <th>Atribuido</th>
+                <th>Declarado</th>
+              </tr>
+            </thead>
+            <tbody>
+              {(report.registrations || []).slice(0, 80).map((row) => (
+                <tr key={row.userId}>
+                  <td>
+                    <Link href={`/admin/usuarios/${row.userId}/`}>{row.email || row.userId}</Link>
+                  </td>
+                  <td>{row.attributed?.label || 'Sin atribuir'}</td>
+                  <td>{row.declared || '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    );
+  }
+
+  if (section === 'campaigns') {
+    return (
+      <section className={styles.stack}>
+        <Definitions report={report} />
+        <div className={styles.card}>
+          <div className={styles.toolbar}>
+            <p className={styles.lead}>Registros agrupados por campaña y anuncio.</p>
+            {monthControl}
+          </div>
+          <table className={styles.table}>
+            <thead>
+              <tr>
+                <th>Campaña</th>
+                <th>Anuncio</th>
+                <th>Registros</th>
+                <th>Pago real</th>
+                <th>Coste</th>
+              </tr>
+            </thead>
+            <tbody>
+              {(report.campaigns || []).map((row) => (
+                <tr key={`${row.campaign}-${row.ad}`}>
+                  <td>{row.campaignLabel}</td>
+                  <td>{row.adLabel}</td>
+                  <td>{row.signups}</td>
+                  <td>{row.paid}</td>
+                  <td>{row.spendEur == null ? 'sin datos de inversión' : euros(row.spendEur)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className={styles.card}>
+          <SpendForm month={selectedMonth} onSaved={retry} />
+        </div>
       </section>
     );
   }
@@ -231,10 +393,12 @@ export default function MarketingOperationsPanel({ section }) {
     return (
       <section className={styles.card}>
         <div className={styles.toolbar}>
-          <p className={styles.lead}>Recorrido de cada visita, de la primera página a la última.</p>
+          <p className={styles.lead}>Recorrido agrupado por usuario o sesión. Las visitas idénticas del mismo minuto se cuentan una vez.</p>
           {monthControl}
         </div>
-        <p className={styles.meta}>{sample} Las que crearon cuenta llevan la marca «Cuenta».</p>
+        <p className={styles.meta}>
+          Periodo: {monthName(selectedMonth)}. {rows.length} recorridos.
+        </p>
         {visibleRows.length ? (
           <ul className={styles.journeyList}>
             {visibleRows.map((row) => (
@@ -242,9 +406,12 @@ export default function MarketingOperationsPanel({ section }) {
                 <div className={styles.journeyHead}>
                   <strong>{row.source}</strong>
                   <span>{whenLabel(row.when)}</span>
-                  {row.paying ? <em>De pago</em> : row.account ? <em>Cuenta</em> : null}
+                  <span>{row.visits} visita{row.visits === 1 ? '' : 's'}</span>
+                  {row.account && row.userId ? (
+                    <Link href={`/admin/usuarios/${row.userId}/`}>Cuenta creada</Link>
+                  ) : null}
                 </div>
-                <p>{row.steps.length ? row.steps.join(' → ') : 'Sin páginas registradas'}</p>
+                <p>{row.steps?.length ? row.steps.join(' → ') : 'Sin páginas registradas'}</p>
               </li>
             ))}
           </ul>
@@ -261,51 +428,112 @@ export default function MarketingOperationsPanel({ section }) {
   }
 
   if (section === 'conversions') {
+    const conv = report.conversions || {};
     return (
-      <section className={styles.card}>
-        <div className={styles.toolbar}>
-          <p className={styles.lead}>Embudo desde la visita hasta la suscripción de pago.</p>
-          {monthControl}
+      <section className={styles.stack}>
+        <Definitions report={report} />
+        <div className={styles.card}>
+          <div className={styles.toolbar}>
+            <p className={styles.lead}>De FREE a PLUS, por canal atribuido.</p>
+            {monthControl}
+          </div>
+          <Funnel steps={report.funnel || []} />
+          <p className={styles.meta}>
+            En el periodo: {conv.free ?? 0} siguen en FREE, {conv.plus ?? 0} tienen PLUS u otro plan, {conv.paid ?? 0} tienen pago real.
+          </p>
+          <table className={styles.table}>
+            <thead>
+              <tr>
+                <th>Canal</th>
+                <th>Registros</th>
+                <th>PLUS u otro</th>
+                <th>Pago real</th>
+              </tr>
+            </thead>
+            <tbody>
+              {(conv.byChannel || []).map((row) => (
+                <tr key={row.channel}>
+                  <td>{row.channel}</td>
+                  <td>{row.accounts}</td>
+                  <td>{row.plus}</td>
+                  <td>{row.paid}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
-        <p className={styles.meta}>{sample} El porcentaje es sobre el total de visitas del periodo.</p>
-        <Funnel steps={report.funnel || []} />
       </section>
     );
   }
 
   if (section === 'roi') {
     const roi = report.roi || {};
+    const plus = roi.plusBreakdown || {};
     return (
       <section className={styles.stack}>
+        <Definitions report={report} />
         <div className={styles.stats}>
-          <Stat label="Ingreso mensual" value={euros(roi.monthlyRevenueEur)} hint="Suma de las suscripciones activas" />
-          <Stat label="Clientes de pago" value={roi.payingCustomers ?? 0} />
-          <Stat label="Friendly" value={roi.friendlyCustomers ?? 0} hint="Activos sin ingreso" />
-          <Stat label="Ingreso por visita" value={euros(roi.revenuePerVisitEur)} hint={sample} />
+          <Stat
+            label="Ingreso mensual de pagos reales"
+            value={euros(roi.monthlyRevenueEur)}
+            hint="Solo suscripciones Stripe o Apple activas. Founding y concesiones no suman."
+          />
+          <Stat label="Pagos reales" value={roi.payingCustomers ?? 0} />
+          <Stat
+            label="Inversión"
+            value={roi.adSpendEur == null ? 'sin datos de inversión' : euros(roi.adSpendEur)}
+          />
+          <Stat
+            label="ROI"
+            value={roi.roi == null ? 'sin datos de inversión' : `${roi.roi}%`}
+            hint={roi.costPerSignup == null ? 'Sin coste por registro' : `${euros(roi.costPerSignup)} por registro`}
+          />
         </div>
         <div className={styles.card}>
-          <p className={styles.lead}>ROAS y CAC</p>
+          <p className={styles.lead}>De dónde sale cada PLUS</p>
           <p className={styles.meta}>
-            No hay gasto de anuncios cargado, así que ROAS y CAC no se pueden calcular. El ingreso de arriba
-            es el del Plan Plus, a 3,99 €/mes (o su equivalente anual). Premium ya no se vende.
+            El filtro de Gestión de usuarios etiqueta Plan PLUS · Stripe a todas las cuentas premium.
+            Aquí se separan: pago Stripe {plus.stripe ?? 0}, pago Apple {plus.apple ?? 0}, founding {plus.founding ?? 0},
+            oferta de lanzamiento {plus.proLaunch ?? 0}, concesión gratuita {plus.friendly ?? 0}, sin pago activo {plus.manual ?? 0}.
           </p>
+        </div>
+        <div className={styles.card}>
+          <SpendForm month={report.months?.[0] || new Date().toISOString().slice(0, 7)} onSaved={retry} />
         </div>
       </section>
     );
   }
 
   const dash = report.dashboard || {};
+  const comparison = dash.comparison || {};
   return (
     <section className={styles.stack}>
+      <Definitions report={report} />
       <div className={styles.toolbar}>{monthControl}</div>
       <div className={styles.stats}>
-        <Stat label="Visitas" value={dash.visits ?? 0} hint={sample} />
-        <Stat label="Cuentas" value={dash.accounts ?? 0} hint={`${dash.visitToAccount ?? 0}% de las visitas`} />
-        <Stat label="De pago en esas visitas" value={dash.payingVisits ?? 0} hint={`${dash.accountToPaying ?? 0}% de las cuentas`} />
-        <Stat label="Ingreso mensual" value={euros(dash.monthlyRevenueEur)} hint={`${dash.payingCustomers ?? 0} suscripciones activas`} />
+        <Stat
+          label="Visitas"
+          value={dash.visits ?? 0}
+          hint={`Periodo ${monthName(selectedMonth)}. ${deltaLabel(comparison.visits, comparison.previousVisits)}`}
+        />
+        <Stat
+          label="Registros"
+          value={dash.accounts ?? 0}
+          hint={`${pct(dash.visitToAccount)} de las visitas. ${deltaLabel(comparison.accounts, comparison.previousAccounts)}`}
+        />
+        <Stat
+          label="Pago real en esos registros"
+          value={dash.paying ?? 0}
+          hint={`${pct(dash.accountToPaying)} de los registros`}
+        />
+        <Stat
+          label="Ingreso mensual"
+          value={euros(dash.monthlyRevenueEur)}
+          hint="Solo pagos Stripe o Apple activos"
+        />
       </div>
       <div className={styles.card}>
-        <p className={styles.lead}>Canal principal: {dash.topSource || '—'}</p>
+        <p className={styles.lead}>Embudo del periodo</p>
         <Funnel steps={report.funnel || []} />
       </div>
     </section>

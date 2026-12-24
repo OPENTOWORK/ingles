@@ -331,6 +331,24 @@ export function daysUntil(date, today = new Date()) {
   return Math.round((target.getTime() - start.getTime()) / 86400000);
 }
 
+function promoCountdownLabel(days) {
+  if (days === 0) return 'Hoy';
+  if (days === 1) return 'Mañana';
+  if (days > 1) return `Dentro de ${days} días`;
+  if (days === -1) return 'Ayer';
+  return `Hace ${Math.abs(days)} días`;
+}
+
+/** Un solo estado visible: sin publicar gana a en curso. */
+export function promoStatus(promo, today = new Date()) {
+  if (promo?.published === false) return 'Sin publicar';
+  const untilStart = daysUntil(promo.start, today);
+  const untilEnd = daysUntil(promo.end, today);
+  if (untilStart > 0) return promoCountdownLabel(untilStart);
+  if (untilEnd < 0) return 'Cerrada';
+  return 'En curso';
+}
+
 export function monthNames() {
   return MONTHS;
 }
